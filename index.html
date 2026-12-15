@@ -172,8 +172,16 @@ tr.me td{color:#ffe08a}
 .bubble{position:fixed;transform:translate(-50%,-100%);padding:.4vmin 1.4vmin;border-radius:1.4vmin;background:#fff;color:#222;font-size:2.4vmin;font-weight:700;white-space:nowrap;pointer-events:none}
 .bubble.rbgo{background:#1f7a3e;color:#d8ffe2;font-weight:900;font-size:2.8vmin;border:2px solid #6cf08a;box-shadow:0 0 2vmin rgba(108,240,138,.7);animation:rbp .35s ease-in-out infinite alternate}
 @keyframes rbp{from{transform:translate(-50%,-100%) scale(1)}to{transform:translate(-50%,-100%) scale(1.12)}}
+/* 頭上跳字：招名（金）、成功（青）、沒成功（灰），往上飄再淡出 */
+#pops{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.pop{position:fixed;transform:translate(-50%,-100%);white-space:nowrap;font-weight:900;font-size:3vmin;letter-spacing:.1vmin;color:#ffd84a;text-shadow:0 0 .5vmin #000,0 .3vmin .2vmin #5a2a00,0 0 1.6vmin rgba(255,170,40,.8);animation:popin .22s cubic-bezier(.2,1.6,.4,1)}
+.pop.good{color:#7df4ff;text-shadow:0 0 .5vmin #000,0 .3vmin .2vmin #003a4a,0 0 1.6vmin rgba(80,220,255,.8)}
+.pop.bad{color:#d6dbe2;font-size:2.5vmin;text-shadow:0 0 .5vmin #000,0 .25vmin .2vmin #222}
+@keyframes popin{from{transform:translate(-50%,-100%) scale(.4)}to{transform:translate(-50%,-100%) scale(1)}}
+.btn.flash{animation:bflash .18s ease-in-out infinite alternate}
 .rdin{display:block;width:100%;box-sizing:border-box;margin:1.6vmin 0 .8vmin;padding:1.4vmin 1.6vmin;font-size:3vmin;font-weight:700;letter-spacing:.3vmin;text-transform:uppercase;border-radius:1.2vmin;border:2px solid #c9a24a;background:#1b1712;color:#ffe7a8;outline:none}
 .rdmsg{min-height:3vmin;color:#ff9a8a;font-size:2.4vmin;font-weight:700}
+@keyframes bflash{from{filter:brightness(1);box-shadow:0 0 .6vmin #cfe8ff}to{filter:brightness(1.6);box-shadow:0 0 3vmin #e8f4ff,0 0 1vmin #fff inset}}
 /* 籃板提示：大按鈕、跳躍鈕外圈發光（綠＝現在按搶得到、黃＝已經按了在等） */
 .btn.rbgo{box-shadow:0 0 0 .7vmin rgba(108,240,138,.9),0 0 3.5vmin rgba(108,240,138,.85)!important;animation:rbg .3s ease-in-out infinite alternate}
 .btn.rbwait{box-shadow:0 0 0 .6vmin rgba(255,210,74,.85),0 0 2.6vmin rgba(255,210,74,.6)!important}
@@ -615,6 +623,7 @@ tr.me td{color:#ffe08a}
   <div id="timing" hidden><i class="ok"></i><i class="good"></i><i class="perf"></i><i class="cur"></i></div>
   <div id="react" hidden><div class="ring"></div><div class="core"></div><span id="reactTx">按大按鈕跳！</span></div>
   <div id="bubbles"></div>
+  <div id="pops"></div>
   <div id="lgCut"><canvas id="lgCutF" width="8" height="8"></canvas><div><div class="t1" id="lgCutW"></div><div class="t2" id="lgCutN"></div></div></div>
   <div id="lgDuel" hidden></div>
   <div id="pad"></div>
@@ -632,7 +641,7 @@ tr.me td{color:#ffe08a}
   <div id="flowTip" hidden>搖桿推到底：順流而下</div>
   <div id="lgBar" hidden><div class="lgk" id="lgKind"></div><div class="lgt"><i id="lgFill"></i></div><div class="lgv" id="lgVal"></div></div>
   <button id="bPause" aria-label="暫停"><b class="bi" id="pauseIc"></b></button>
-  <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／封蓋／籃板 左鍵或 J（按一下出手）　傳球 右鍵或 K（按久＝高吊）<br>跳／抄截 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　假動作 G（割髮代首）　指定傳球 1／2　換人操作 V　暫停 P</div>
+  <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／封蓋／籃板 左鍵或 J（按一下出手，出手前再按一次＝假投）　傳球 右鍵或 K（按久＝高吊）<br>跳／抄截 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　指定傳球 1／2　換人操作 V　暫停 P</div>
 </div>
 
 <section id="lobby" class="lobby" hidden>
@@ -741,7 +750,9 @@ tr.me td{color:#ffe08a}
       <div class="detail"><b>手機</b>：橫拿手機。左半邊任何地方按住拖動＝移動（推到最外圈自動加速）。右下大鈕「投籃」按一下就出手，沒有時機條；命中率看武將能力、出手距離和有沒有人干擾，空檔出手最準。防守時變「封蓋」，球投出去或彈出來沒人拿時變「籃板」，同一顆按鈕就能投、蓋、搶。旁邊的「跳」防守時變「抄截」。「傳球」朝搖桿方向的隊友傳，按久一點是高吊球。氣勢滿 100 時「必殺」會發光。</div>
       <div class="detail"><b>電腦</b>：WASD 移動、Shift 加速、滑鼠左鍵（或 J）投籃、封蓋、搶籃板，右鍵（或 K）傳球、空白鍵跳與抄截、E 變向、Q 招牌、R 必殺、F 擋拆、C 背身或貼身防守。</div>
     <div class="detail"><b>必殺（即時）</b>：開必殺時比賽不會停，其他人照常能動。自己開的會拉近特寫（大廳「必殺特寫」可以關掉）；別人開的只在上方跳小橫幅，地上畫出路線和出手點（紅＝對手、金＝隊友）。對手突破型的必殺可以站到路線正面卡位逼停、跳起來封蓋，諸葛亮的長傳可以站在路線上攔截，曹操撲過來時先把球傳掉或背身護球。張飛的必殺要在他 3 格內出手才會被吼到。</div>
-    <div class="detail"><b>動作技</b>：大部分動作技會自己出，按鈕上寫的就是這一下會出的招（投籃、變向、傳球、封蓋、抄截、籃板、擋拆、卡位、貼防都會換字；沒帶上場的招不會出現）。背身招（關羽單刀赴會、呂布虎牢關單打、典韋惡來勾手、張飛長坂強打）＝投籃鈕往下滑；曹操割髮代首＝投籃鈕往上滑做投籃假動作（電腦按 G）。投籃鈕下面會寫「↓招名」「↑招名」提醒。按住傳球鈕 0.25 秒，按鈕變「高吊」再放開＝高吊球（諸葛亮是錦囊高吊）。</div>
+    <div class="detail"><b>動作技</b>：大部分動作技會自己出，按鈕上寫的就是這一下會出的招（投籃、變向、傳球、封蓋、抄截、籃板、擋拆、卡位、貼防都會換字；沒帶上場的招不會出現）。背身招（關羽單刀赴會、呂布虎牢關單打、典韋惡來勾手、張飛長坂強打）＝投籃鈕往下滑，投籃鈕下面會寫「↓招名」。按住傳球鈕 0.25 秒，按鈕變「高吊」再放開＝高吊球（諸葛亮是錦囊高吊）。招式真的起作用時（晃開、撐住抄截、卡位搶到板……）頭上會跳出招名；變向沒騙到人會跳「被跟住」。</div>
+    <div class="detail"><b>假投</b>：每個武將都能假投——按投籃起跳後、球還沒出手前再按一次投籃（按鈕會變「假投」）＝空中收球落地，已經起跳或準備起跳的防守者會被騙，落地愣一下，這時再投就是空檔。曹操帶「割髮代首」騙到人的機率更高。</div>
+    <div class="detail"><b>變向</b>：按變向會往搖桿那一邊大跨步、球換手（沒推搖桿＝轉身）。正前方 2.3 格內有防守者時才有機會晃開或晃倒；晃開會跳「晃開！」、防守者愣 0.5 秒。趙雲「銀槍交叉步」衝得更遠、留下銀色殘影，Lv5 時變向鈕閃「再按！第二步」可以接第二步。</div>
     </div>
     <div class="detail"><b>潛能</b>：每名武將有藍（進攻）、黃（技巧）、綠（防守）三色潛能格，各 4 格，隨球隊等級開放。每個潛能加兩項能力，最高 Lv8：Lv1～5 用「潛能材料」升級，Lv5～8 還要「潛能精華」；黃、綠潛能升到 Lv5 會多一條隨機能力，藍潛能則是主能力多加。潛能材料、精華從比賽、球隊升級和分解潛能拿到（分解會還一部分升級用掉的材料）。另外還有特質潛能，最多 3 個（球隊 Lv1、5、9 開放），用元寶招募、用特質材料升級。潛能會加在你隊上的武將身上，隊友也一樣。</div>
     <div class="detail"><b>連線對戰</b>：大廳左邊「連線對戰」→ 建立房間，把五位數房號告訴朋友，朋友輸入房號加入。最多 6 人分藍、紅兩隊（3 對 3），人不夠的位置電腦補上；房主可以設定時間、電腦難度，以及「帶自己的養成」或「公平模式」。比賽在房主的手機上跑，房主要保持畫面開著；連線中按暫停只會開選單，比賽不會停。打完一樣拿獎勵。只有網站版能連線。</div>
@@ -2061,7 +2072,7 @@ const ringMe = ring(0xffd24a, 0.46, 0.56), ringMark = ring(0xff4a3a, 0.44, 0.5),
 buildCourt();
 
 // ───────── 比賽狀態 ─────────
-let rigs = [], prev = null, cur = null, acc = 0, running = false, paused = false, ended = false, endAt = 0, postBall = null;
+let rigs = [], prev = null, cur = null, acc = 0, running = false, paused = false, ended = false, endAt = 0, postBall = null, crossBall = null;
 const setup = { get hero() { return save.main; }, get diff() { return save.diff; }, get minutes() { return save.minutes; } };
 let lastTeams = null, ultBanner = 0, toastsN = 0, rewarded = false, lastRw = null, ultCam = null;
 const camS = { x: 0, y: 6.8, z: 17.5, tx: 0, ty: 0.9, tz: 4.2, fov: 45 };
@@ -2096,7 +2107,7 @@ function enterHud(tags) {
   rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); });
   rigs = cur.p.map(p => buildRig(p.h, p.tm, tags && p.cid ? tags[p.cid] : ''));
   buildBench(cur.p.map(p => p.h)); Q.skip = 3; Q.n = Q.t = 0; ARENA.cheer = 0.5; ARENA.flash = null; ARENA.jumbo.key = "";
-  $('toasts').innerHTML = ''; $('bubbles').innerHTML = '';
+  $('toasts').innerHTML = ''; $('bubbles').innerHTML = ''; $('pops').innerHTML = ''; POPS.length = 0;
   ended = false; paused = false; running = true;
   show('hud');
   const myHero = cur.me >= 0 ? cur.p[cur.me].h : setup.hero;
@@ -2333,7 +2344,9 @@ function ultSfx(mine) {
   } catch (_) {}
 }
 function handleEvents(s) {
+  slideTeleports(s);
   for (const [type, a, b, n, text] of s.ev) {
+    if (type === 'POP') { spawnPop(a, b, n, text); continue; }
     arenaEvent(type, a, n, s);
     lgEvent(type, a, n, s);
     if (type === 'REBOUND' && a >= 0) rebOffNext[a] = n === 1;
@@ -2397,6 +2410,7 @@ function updateHud() {
     if (rb && !rx0 && lb[12]) { setText('shootTx', lb[12]); setText('jumpTx', lb[12]); }
   }
   setText('crossTx', (lb && lb[3]) || '變向');
+  $('bCross').classList.toggle('flash', !!(lb && lb[3] && lb[3].startsWith('再按')));   // 銀槍交叉步 Lv5：可以接第二步
   setText('sigNm', (lb && lb[8]) || sigBase);
   const alt = atk && lb ? [lb[9] && '↑' + lb[9], lb[1] && '↓' + lb[1], lb[2] && '↔' + lb[2]].filter(Boolean).join(' ') : '';
   setText('shootAlt', alt); $('shootAlt').hidden = !alt;
@@ -2446,6 +2460,48 @@ function fxBurst(x, y, z, col, size, life) {
   const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: FX_GLOW, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   m.position.set(x, y, z); m.layers.set(1); scene.add(m);
   FXS.push({ m, t0: performance.now(), life: life * 1000, size, ring: false });
+}
+// ───────── 頭上跳字（核心的 Web.pop：招名、晃開、被跟住）─────────
+const POPS = [];
+function spawnPop(i, fx, style, text) {
+  const r = rigs[i]; if (!r || !text) return;
+  const now = performance.now();
+  if (POPS.some(p => p.i === i && p.text === text && now - p.t0 < 400)) return;   // 同一個人 0.4 秒內同樣的字不重複
+  const el = document.createElement('div');
+  el.className = 'pop' + (style === 1 ? ' good' : style === 2 ? ' bad' : '');
+  el.textContent = text; $('pops').appendChild(el);
+  const stack = POPS.filter(p => p.i === i && now - p.t0 < 700).length;           // 同時好幾個字就往上疊
+  POPS.push({ i, el, t0: now, text, stack, life: style === 2 ? 900 : 1200 });
+  while (POPS.length > 10) POPS.shift().el.remove();
+  const ip = r.ip; if (!ip) return;
+  if (fx === 1) { fxRing(ip.x, ip.z, 0xffb040, 4.4, 0.55); fxRing(ip.x, ip.z, 0xffffff, 2.6, 0.35); fxBurst(ip.x, 0.4, ip.z, 0xffc060, 2.4, 0.3); camShake = Math.max(camShake, 0.18); }
+  else if (fx === 2) fxBurst(ip.x, 1.0, ip.z, 0xdff0ff, 1.7, 0.35);
+  else if (fx === 3) { fxRing(ip.x, ip.z, 0xd8c8a8, 1.9, 0.4); fxBurst(ip.x, 0.15, ip.z, 0xd8c8a8, 1.1, 0.3); }
+  else if (fx === 4) { fxBurst(ip.x, 0.9, ip.z, 0xffe0a0, 1.5, 0.3); camShake = Math.max(camShake, 0.08); }
+}
+function updatePops(now) {
+  for (let k = POPS.length - 1; k >= 0; k--) {
+    const p = POPS[k], r = rigs[p.i], age = now - p.t0;
+    if (age > p.life || !r || !r.ip || !running) { p.el.remove(); POPS.splice(k, 1); continue; }
+    const u = age / p.life;
+    const v = new THREE.Vector3(r.ip.x, r.ip.y + 32 * P * r.k + 1.05 + 0.5 * u + p.stack * 0.42, r.ip.z).project(camera);
+    if (v.z > 1) { p.el.style.opacity = 0; continue; }
+    p.el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; p.el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px';
+    p.el.style.opacity = u > 0.7 ? ((1 - u) / 0.3).toFixed(2) : 1;
+  }
+}
+/** 一格內瞬間移動 0.55～3 格（側步、後撤步、背身頂人、急停後被衝過頭）：畫面上用 0.15 秒滑過去，不要一閃 */
+function slideTeleports(s) {
+  if (!prev || prev === s || !prev.p) return;
+  s.p.forEach((q, i) => {
+    const p = prev.p[i], r = rigs[i]; if (!p || !r) return;
+    const dx = p.x - q.x, dz = p.z - q.z, d2 = dx * dx + dz * dz;
+    if (d2 < 0.3 || d2 > 9) return;
+    const o = r.sl || (r.sl = { x: 0, z: 0, dx: 0, dz: 0 });
+    o.x += dx; o.z += dz;
+    r.slLat = -dx * Math.cos(r.fy || 0) + dz * Math.sin(r.fy || 0);   // 往身體哪一側移（側步出手的身體傾斜方向）
+    prev.p[i] = Object.assign({}, p, { x: q.x, z: q.z });
+  });
 }
 function updateFx(now) {
   for (let i = FXS.length - 1; i >= 0; i--) {
@@ -2938,6 +2994,8 @@ function rebPose(r, q, ip, dt) {
 }
 function animRig(r, q, ip, dt, time) {
   const A = r.a, st = q.st, an = q.an || '';
+  // 一格內瞬移的畫面補償：0.15 秒內慢慢滑到核心的位置（slideTeleports 記下的位移）
+  if (r.sl) { const kd = Math.exp(-dt * 14); r.sl.x *= kd; r.sl.z *= kd; if (Math.abs(r.sl.x) + Math.abs(r.sl.z) < 0.01) r.sl = null; else { ip.x += r.sl.x; ip.z += r.sl.z; } }
   const run = clamp(ip.spd / 4.6, 0, 1);
   r.phase += dt * (4 + ip.spd * 2.1);
   const sw = Math.sin(r.phase) * 0.95 * run;
@@ -2987,11 +3045,56 @@ function animRig(r, q, ip, dt, time) {
     ra = -0.4 + Math.sin(time * 7 + 1.5) * 0.1; rz = 1.15;
     ll = 0.1 + ph * 0.18 * slide; rl = -0.1 - ph * 0.18 * slide;
   }
+  // ───── 動作技的動作（核心給的動作名稱）─────
+  const tt = cur.t + clamp(acc / DT, 0, 1) - (q.as | 0);   // 這個動作開始幾格了（1 格＝0.05 秒）
+  const kk0 = r.k || 1;
+  let hardFace = false;   // 轉身、轉身後仰：面向直接照動作轉，不做平滑（不然一圈會被吃掉）
+  if (r.sl && !air && st !== 'SHOOT') { splay = 0.35; ll = -0.55; rl = 0.45; }   // 瞬移滑過去：跨大步
+  if (st === 'CROSS') {
+    // 變向：壓低側身大跨步，球從一手換到另一手（轉身＝整個人轉一圈）；銀槍交叉步更低更快，身後留銀色殘影
+    const zyX = an.startsWith('zy_'), kc = clamp(tt / 7, 0, 1), spin = an.endsWith('spin');
+    if (r.crossAt !== q.as) { r.crossAt = q.as; r.dribH = -(r.dribH || 1); if (zyX) fxRing(ip.x, ip.z, 0xdff0ff, 2.3, 0.35); }
+    const to = r.dribH, bh = spin ? to : -to + 2 * to * smo(kc);   // 球從 -to 那手換到 to 那手
+    lean = zyX ? 0.58 : 0.46; drop = zyX ? -0.16 : -0.11; splay = zyX ? 0.42 : 0.32;
+    side = to * (zyX ? 0.32 : 0.24);
+    ll = -0.8 + kc * 0.7; rl = 0.6 - kc * 0.7;
+    if (spin) { face = ip.f + Math.PI * 2 * smo(kc) * to; hardFace = true; }
+    if (holder) {
+      ra = bh > 0 ? -0.45 : 0.3; la = bh < 0 ? -0.45 : 0.3;
+      const ry = face, lx = 0.44 * kk0 * bh, lz2 = (an.includes('back') ? -0.28 : 0.28) * kk0;
+      crossBall = { x: ip.x + lx * Math.cos(ry) + lz2 * Math.sin(ry), y: (0.16 + 0.6 * Math.abs(bh)) * kk0, z: ip.z - lx * Math.sin(ry) + lz2 * Math.cos(ry) };
+    }
+    if (zyX) { r.trT = (r.trT || 0) + dt; if (r.trT > 0.03) { r.trT = 0; fxBurst(ip.x, 0.75 * kk0, ip.z, 0xcfe6ff, 1.25, 0.32); fxBurst(ip.x, 1.35 * kk0, ip.z, 0xe8f4ff, 0.9, 0.26); } }
+  }
+  // 跳投的招式動作：後仰、後撤步、側步、轉身後仰、勾手、拋投、急停跳投（出手後到落地前都保持）
+  if (st === 'SHOOT') r.shotAn = an; else if (!air) r.shotAn = '';
+  const sa = st === 'SHOOT' ? an : st === 'JUMP' && an === 'shoot_follow' ? (r.shotAn || '') : '';
+  if (sa && sa !== 'shoot' && sa !== 'shoot_three') {
+    const ks = clamp(tt / 6, 0, 1);
+    if (/fade|stepback|_back$/.test(sa)) { lean = -0.36; ll = -1.05; rl = 0.3; }
+    if (sa === 'shoot_turnfade' && st === 'SHOOT' && tt < 6) { face = ip.f + Math.PI * (1 - smo(clamp(tt / 5, 0, 1))); hardFace = true; }
+    if (/side|drift/.test(sa)) { side = ((r.slLat || 1) >= 0 ? -1 : 1) * 0.3; splay = 0.34; lean = Math.min(lean, -0.12); }
+    if (sa === 'shoot_hook') { la = -0.95; lz = -0.95; ra = st === 'SHOOT' ? -1.1 - 1.9 * ks : -3.0; rz = st === 'SHOOT' ? 1.35 * (1 - ks) : 0.2; side = 0.3; lean = 0.06; ll = -0.85; rl = 0.25; }
+    if (/float/.test(sa)) { ra = -2.55; la = -1.45; lean = 0.18; ll = -0.85; rl = 0.2; }
+    if (sa === 'shoot_pullup' && st === 'SHOOT') { const kb = 1 - clamp(tt / 3, 0, 1); drop = -0.16 * kb; lean = 0.3 * kb - 0.04; }
+    if (sa === 'shoot_fire') { r.trT = (r.trT || 0) + dt; if (r.trT > 0.05) { r.trT = 0; fxBurst(ip.x, ip.y + 2.0 * kk0, ip.z, 0xff7a20, 1.3, 0.3); } }
+  }
+  // 抄截：截江奪斗整個人撲出去；奸雄抄截先退半步假裝放空，再突然伸手
+  if (st === 'STEAL' && an === 'zy_steal') {
+    lean = 0.75; drop = -0.15; ra = -1.35; la = 0.4; ll = -0.95; rl = 0.65;
+    if (r.stlAt !== q.as) { r.stlAt = q.as; fxBurst(ip.x, 0.8 * kk0, ip.z, 0xbfe0ff, 1.4, 0.3); }
+  } else if (st === 'STEAL' && an === 'cc_steal') {
+    if (tt < 2.5) { lean = -0.22; ra = 0.35; la = 0.35; drop = 0; } else { lean = 0.6; ra = -1.65; la = -0.2; drop = -0.1; }
+  }
+  // 涯角換手上籃：前半段右手、後半段在空中換到左手，身體往另一邊閃
+  if (st === 'LAYUP' && an.startsWith('layup_zy_layup')) { if (tt > 3) { la = -2.95; ra = -1.0; side = -0.28; } else side = 0.18; }
+  // 空中收球（假投）：雙手把球收回胸前落地
+  if (an === 'pumpfake' && air && st === 'JUMP') { la = ra = -1.5; lean = 0.05; ll = -0.2; rl = 0.1; }
   const k = clamp(dt * 16, 0, 1);
   A.la = lerp(A.la, la, k); A.ra = lerp(A.ra, ra, k); A.ll = lerp(A.ll, ll, k); A.rl = lerp(A.rl, rl, k);
   A.lz = lerp(A.lz, lz, k); A.rz = lerp(A.rz, rz, k); A.lean = lerp(A.lean, lean, k); A.roll = lerp(A.roll, roll, clamp(dt * 9, 0, 1)); A.side = lerp(A.side, side, k);
   A.splay = lerp(A.splay || 0, splay, k); A.hy = lerp(A.hy || 0, hy, clamp(dt * 8, 0, 1)); A.drop = lerp(A.drop || 0, drop, k);
-  r.fy = r.fy == null ? face : lerpAng(r.fy, face, clamp(dt * 10, 0, 1));
+  r.fy = r.fy == null || hardFace ? face : lerpAng(r.fy, face, clamp(dt * 10, 0, 1));
   r.armL.rotation.set(A.la, 0, A.lz); r.armR.rotation.set(A.ra, 0, A.rz);
   r.legL.rotation.set(A.ll, 0, -A.splay); r.legR.rotation.set(A.rl, 0, A.splay);
   r.torso.rotation.x = A.lean; r.body.rotation.set(A.roll, 0, A.side); r.body.position.y = A.drop; r.head.rotation.y = A.hy;
@@ -3044,10 +3147,12 @@ function updateCamera(dt, a) {
 function updateScene(dt, time) {
   const a = clamp(acc / DT, 0, 1);
   const me = cur.me;
-  postBall = null;
+  postBall = null; crossBall = null;
   cur.p.forEach((q, i) => { const r = rigs[i]; if (!r) return; const ip = interpP(i, a); animRig(r, q, ip, dt, time); r.ip = ip; });
   let bx = lerp(prev.bx, cur.bx, a), by = lerp(prev.by, cur.by, a), bz = lerp(prev.bz, cur.bz, a);
-  if (postBall) { bx = postBall.x; by = postBall.y; bz = postBall.z; }
+  const hrS = cur.bh >= 0 && rigs[cur.bh] && rigs[cur.bh].sl;   // 持球的人一格內瞬移（側步、後撤步）：球跟著人一起滑
+  if (hrS) { bx += hrS.x; bz += hrS.z; }
+  if (postBall || crossBall) { const pb = postBall || crossBall; bx = pb.x; by = pb.y; bz = pb.z; }
   else if (rebOut) {   // 抱球動作剛結束：球從手上慢慢回到核心的位置
     if (!rebOut.off) rebOut.off = [rebOut.hand[0] - bx, rebOut.hand[1] - by, rebOut.hand[2] - bz];
     const kk = 1 - smo(seg((performance.now() - rebOut.at) / 1000, 0, 0.12));
@@ -3066,6 +3171,7 @@ function updateScene(dt, time) {
   updateFx(performance.now());
   updateLegends(dt);
   updateUltWarn(time);
+  updatePops(performance.now());
   // 對話泡泡
   const bub = $('bubbles'); let html = lgMarks();
   cur.p.forEach((q, i) => {
