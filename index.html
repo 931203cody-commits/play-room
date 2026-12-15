@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>籃壇三國</title>
+<meta name="claude:search" content="三國武將打 3 對 3 半場籃球的網頁遊戲試玩版，電腦用鍵盤滑鼠、手機橫拿用虛擬搖桿和按鈕操作。選一名武將和人機對戰，有投籃時機條、招牌技與必殺特寫。方塊風格的 3D 球場與人物，類似籃球手遊。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0c1120">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="籃壇三國">
+<meta property="og:title" content="籃壇三國">
+<meta property="og:description" content="三國武將 3 對 3 半場籃球，手機橫拿或電腦都能玩">
+<meta property="og:image" content="https://931203cody-commits.github.io/play-room/icon-512.png">
+<script>
+/* 這個網址以前是晶幣英雄傳：把舊的主畫面 App 快取與背景程式清掉（籃壇三國不用） */
+try {
+  if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+  if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+} catch (_) {}
+</script>
+<style>
+:root{--ink:#f4e7c6;--dim:#b9ab8b;--gold:#e3b75a;--red:#c0392b;--bg:#0c1120;--panel:rgba(12,16,28,.84);--line:rgba(227,183,90,.55);color-scheme:dark}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.layer{position:fixed;inset:0;pointer-events:none}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+
+/* ── 記分板 ── */
+#board{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1.2vmin);left:50%;transform:translateX(-50%);display:flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:1.2vmin;overflow:hidden;background:var(--panel);box-shadow:0 .6vmin 2vmin rgba(0,0,0,.45)}
+#board .tm{display:flex;align-items:center;gap:1.2vmin;padding:.6vmin 1.8vmin;font-size:2.6vmin;white-space:nowrap}
+#board .tm b{font-size:5vmin;line-height:1;font-variant-numeric:tabular-nums;min-width:5.5vmin;text-align:center}
+#board .home b{color:#ffd877}#board .away b{color:#fff}
+#board .home{border-right:1px solid var(--line)}#board .away{border-left:1px solid var(--line)}
+#board .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.4vmin 1.6vmin;background:rgba(0,0,0,.35);min-width:13vmin}
+#clock{font-size:4.2vmin;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05}
+#clock.ot{color:#ffc84a}
+#shot{font-size:2.3vmin;color:#ff9a7a;font-variant-numeric:tabular-nums}
+#rule{position:fixed;top:calc(env(safe-area-inset-top,0px) + 20.5vmin);left:max(1.4vmin,env(safe-area-inset-left,0px));font-size:2.2vmin;color:var(--dim);text-shadow:0 1px 2px #000;white-space:nowrap;padding:.3vmin 1.2vmin;border-radius:3vmin;background:rgba(0,0,0,.35)}
+#rule.ot{color:#ffc84a;border:1px solid rgba(255,200,74,.6)}
+.dot{display:inline-block;width:1.4vmin;height:1.4vmin;border-radius:50%;background:#ffb43a;box-shadow:0 0 1vmin #ffb43a;visibility:hidden}
+.dot.on{visibility:visible}
+
+/* ── 左上：自己的武將 ── */
+#mePanel{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1.2vmin);left:max(1.4vmin,env(safe-area-inset-left,0px));width:31vmin;padding:1vmin 1.3vmin;border:1px solid var(--line);border-radius:1.2vmin;background:var(--panel)}
+#meName{font-size:2.8vmin;font-weight:700;display:flex;justify-content:space-between;gap:1vmin;align-items:baseline}
+#meName small{font-size:2vmin;color:var(--dim);font-weight:400}
+.bar{position:relative;height:1.5vmin;margin-top:.8vmin;background:rgba(255,255,255,.12);border-radius:1vmin;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:1vmin}
+#gBar i{background:linear-gradient(90deg,#d9822b,#ffd14f)}
+#gBar.full i{background:linear-gradient(90deg,#ff5d3a,#ffe36a);box-shadow:0 0 1vmin #ffcf4a}
+#sBar i{background:linear-gradient(90deg,#3c9b6a,#7fe0a4)}
+.lbl{display:flex;justify-content:space-between;font-size:1.8vmin;color:var(--dim);margin-top:.5vmin}
+
+/* ── 訊息 ── */
+#toasts{position:fixed;top:calc(env(safe-area-inset-top,0px) + 26vmin);left:max(1.4vmin,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:flex-start;gap:.8vmin}
+.toast{padding:.6vmin 2.2vmin;border-radius:5vmin;background:rgba(10,12,20,.78);border:1px solid rgba(255,255,255,.18);font-size:2.8vmin;white-space:nowrap;animation:tin .18s ease-out}
+.toast.big{font-size:4vmin;font-weight:800;color:#ffe08a;border-color:var(--gold)}
+.toast.bad{color:#ffb0a0}
+@keyframes tin{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+#banner{position:fixed;left:0;right:0;top:34%;height:17vmin;display:flex;align-items:center;justify-content:center;gap:3vmin;background:linear-gradient(90deg,transparent,rgba(120,18,14,.92) 18%,rgba(150,26,18,.95) 50%,rgba(120,18,14,.92) 82%,transparent);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);opacity:0;transform:scaleY(0);transition:opacity .15s,transform .2s}
+#banner.on{opacity:1;transform:none}
+#banner .who{font-size:3.4vmin;color:#ffe9b0}
+#banner .nm{font-size:8vmin;font-weight:900;letter-spacing:.6vmin;color:#fff;text-shadow:0 0 2vmin #ffb347,0 .4vmin 0 #5a0d08}
+#center{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;text-shadow:0 .3vmin .6vmin #000}
+#center .t1{font-size:7vmin;font-weight:900;color:#ffe08a}
+#center .t2{font-size:3.2vmin;margin-top:1vmin}
+
+/* ── 投籃時機條 ── */
+#timing{position:fixed;left:50%;top:62%;transform:translateX(-50%);width:36vmin;height:2.6vmin;border-radius:2vmin;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.4);overflow:hidden}
+#timing .ok{position:absolute;top:0;bottom:0;background:rgba(255,214,90,.25)}
+#timing .good{position:absolute;top:0;bottom:0;background:rgba(120,230,140,.45)}
+#timing .perf{position:absolute;top:0;bottom:0;background:rgba(80,255,140,.95)}
+#timing .cur{position:absolute;top:-.3vmin;bottom:-.3vmin;width:.7vmin;margin-left:-.35vmin;background:#fff;box-shadow:0 0 1vmin #fff}
+#react{position:fixed;left:50%;top:50%;width:26vmin;height:26vmin;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:3.4vmin;font-weight:800;color:#fff;text-shadow:0 0 1vmin #000}
+#react .ring{position:absolute;inset:0;border:.8vmin solid #ffd14f;border-radius:50%}
+#react .core{position:absolute;inset:30%;border:.6vmin solid rgba(255,255,255,.75);border-radius:50%}
+
+/* ── 觸控操作 ── */
+#pad{position:fixed;left:0;top:18%;bottom:0;width:46%;pointer-events:auto}
+#joy{position:fixed;width:24vmin;height:24vmin;margin:-12vmin 0 0 -12vmin;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07)}
+#joy.far{border-color:#ffd14f;box-shadow:0 0 2vmin rgba(255,209,79,.5)}
+#knob{position:absolute;left:50%;top:50%;width:10vmin;height:10vmin;margin:-5vmin 0 0 -5vmin;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 1.5vmin rgba(0,0,0,.5)}
+#btns{position:fixed;inset:0;pointer-events:none}
+.btn{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(20,24,40,.78) 70%);border:2px solid rgba(227,183,90,.7);box-shadow:0 .5vmin 1.5vmin rgba(0,0,0,.5);color:#fff;font-weight:800;text-shadow:0 1px 2px #000;pointer-events:auto;overflow:hidden;line-height:1.1;text-align:center}
+.btn .k{font-size:1.7vmin;color:#ffe2a0;font-weight:600;opacity:.85}
+.btn.down{transform:scale(.92);filter:brightness(1.35)}
+.btn.off{filter:grayscale(.9) brightness(.65)}
+.btn .cd{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(0,0,0,.62) var(--p,0%),transparent 0);pointer-events:none}
+.btn .nm{font-size:1.6vmin;font-weight:600;color:#ffe9b0;max-width:90%;overflow:hidden;white-space:nowrap}
+#bShoot{right:calc(3vmin + env(safe-area-inset-right,0px));bottom:4vmin;width:21vmin;height:21vmin;font-size:4.2vmin;border-color:#ffcf60;background:radial-gradient(circle at 35% 30%,rgba(255,220,140,.35),rgba(140,40,20,.85) 72%)}
+#bPass{right:calc(27vmin + env(safe-area-inset-right,0px));bottom:2.5vmin;width:15vmin;height:15vmin;font-size:3.2vmin}
+#bJump{right:calc(5vmin + env(safe-area-inset-right,0px));bottom:28vmin;width:14vmin;height:14vmin;font-size:3vmin}
+#bCross{right:calc(22vmin + env(safe-area-inset-right,0px));bottom:20vmin;width:12.5vmin;height:12.5vmin;font-size:2.8vmin}
+#bShift{right:calc(43vmin + env(safe-area-inset-right,0px));bottom:3vmin;width:11.5vmin;height:11.5vmin;font-size:2.6vmin}
+#bF{right:calc(37vmin + env(safe-area-inset-right,0px));bottom:17vmin;width:11.5vmin;height:11.5vmin;font-size:2.6vmin}
+#bSig{right:calc(21vmin + env(safe-area-inset-right,0px));bottom:35vmin;width:13vmin;height:13vmin;font-size:2.6vmin}
+#bUlt{right:calc(3vmin + env(safe-area-inset-right,0px));bottom:45vmin;width:16vmin;height:16vmin;font-size:3.2vmin;border-width:3px}
+#bUlt .gauge{position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(rgba(255,190,60,.55) var(--g,0%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%)}
+#bUlt.ready{border-color:#ffe36a;animation:glow 1s infinite alternate}
+@keyframes glow{from{box-shadow:0 0 1vmin #ffb53a}to{box-shadow:0 0 4vmin #ffd84a,0 0 1vmin #fff inset}}
+#bPause{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1.2vmin);right:calc(1.4vmin + env(safe-area-inset-right,0px));width:8vmin;height:8vmin;border-radius:1.2vmin;border:1px solid var(--line);background:var(--panel);font-size:3vmin;pointer-events:auto}
+body.pc #pad,body.pc #joy{display:none}
+body.pc .btn{pointer-events:none;transform:scale(.8);transform-origin:bottom right}
+body.pc .btn.down{transform:scale(.74)}
+#keys{position:fixed;left:max(1.4vmin,env(safe-area-inset-left,0px));bottom:1.2vmin;font-size:1.8vmin;color:var(--dim);line-height:1.6;background:rgba(0,0,0,.35);padding:.6vmin 1.2vmin;border-radius:1vmin}
+body:not(.pc) #keys,body:not(.pc) .btn .k{display:none}
+#keys{transition:opacity .8s}
+#keys.fade{opacity:0}
+/* 畫面窄（直的視窗）：自己的武將面板移到記分板下面，不要蓋住比分 */
+@media (max-aspect-ratio:4/3){#mePanel{top:calc(env(safe-area-inset-top,0px) + 15vmin);width:28vmin}#rule{top:calc(env(safe-area-inset-top,0px) + 33vmin)}#toasts{top:calc(env(safe-area-inset-top,0px) + 38vmin)}}
+
+/* ── 選單、結算 ── */
+.screen{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:radial-gradient(ellipse at 50% 0%,#2a1d14 0%,#121522 55%,#0a0d17 100%);padding:max(2.4vmin,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 3vmin max(16px,env(safe-area-inset-left,0px));pointer-events:auto}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:2.2vmin}
+.title{display:flex;align-items:flex-end;justify-content:space-between;gap:2vmin;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1.2vmin}
+.title h1{margin:0;font-size:clamp(26px,7vmin,64px);letter-spacing:.4vmin;color:#ffe2a0;text-shadow:0 .4vmin 0 #5a0d08,0 0 2vmin rgba(255,170,60,.35);font-weight:900}
+.title .sub{color:var(--dim);font-size:clamp(12px,2.4vmin,18px)}
+.seal{display:inline-block;padding:.2em .5em;border:2px solid #c0392b;color:#ff6b5a;border-radius:.3em;font-size:.45em;vertical-align:middle;margin-left:.4em;transform:rotate(-6deg)}
+h2{margin:0;font-size:clamp(15px,3vmin,22px);color:var(--gold);font-weight:700;letter-spacing:.2vmin}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6vmin}
+.card{display:flex;gap:1.4vmin;align-items:center;padding:1.2vmin;border-radius:1.2vmin;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);cursor:pointer;min-width:0;text-align:left}
+.card.sel{border-color:#ffd16a;background:rgba(255,200,90,.14);box-shadow:0 0 0 2px rgba(255,209,106,.35) inset}
+.card canvas{width:clamp(44px,10vmin,84px);height:clamp(44px,10vmin,84px);image-rendering:pixelated;border-radius:.8vmin;flex:none;background:#000}
+.card .tx{min-width:0}
+.card .n{font-size:clamp(15px,3.2vmin,24px);font-weight:800}
+.card .t{font-size:clamp(11px,2vmin,15px);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .st{font-size:clamp(10px,1.8vmin,13px);color:#cfc3a3;margin-top:.4vmin;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:1.2vmin;align-items:center}
+.chip{padding:.8vmin 2.2vmin;border-radius:5vmin;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font-size:clamp(13px,2.4vmin,17px);cursor:pointer}
+.chip.sel{border-color:#ffd16a;background:rgba(255,200,90,.18);color:#ffe2a0}
+.go{padding:1.4vmin 5vmin;border-radius:1.2vmin;border:2px solid #ffd16a;background:linear-gradient(180deg,#c4412e,#7d1a12);font-size:clamp(18px,3.6vmin,28px);font-weight:900;letter-spacing:.4vmin;cursor:pointer;box-shadow:0 .5vmin 1.5vmin rgba(0,0,0,.5)}
+.go.sec{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);font-weight:700}
+.gobar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:1.2vmin 3vmin;align-items:center;padding:1.2vmin 1.4vmin;border:1px solid var(--line);border-radius:1.2vmin;background:rgba(18,14,12,.94);box-shadow:0 -1vmin 3vmin rgba(0,0,0,.55)}
+.gobar h2{margin-right:.6vmin}
+.detail{font-size:clamp(12px,2.2vmin,15px);color:#d9ceb2;line-height:1.6;background:rgba(0,0,0,.25);border-radius:1vmin;padding:1.2vmin 1.6vmin;border:1px solid rgba(255,255,255,.08)}
+.detail b{color:#ffe2a0}
+.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6vmin}
+@media (max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.help{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,2.2vmin,16px);font-variant-numeric:tabular-nums}
+td,th{padding:.6vmin 1vmin;border-bottom:1px solid rgba(255,255,255,.08);text-align:center;white-space:nowrap}
+th{color:var(--dim);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+tr.me td{color:#ffe08a}
+.tblwrap{overflow-x:auto}
+.big{font-size:clamp(34px,9vmin,80px);font-weight:900;text-align:center;color:#ffe08a;text-shadow:0 .4vmin 0 #5a0d08}
+.big.lose{color:#c9d3e6;text-shadow:0 .4vmin 0 #1a2340}
+.score{text-align:center;font-size:clamp(20px,5vmin,40px);font-weight:800;font-variant-numeric:tabular-nums}
+#rotate{position:fixed;inset:0;background:#0a0d17;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:20px;text-align:center;padding:24px;z-index:50;pointer-events:auto}
+#rotate .ph{width:56px;height:92px;border:4px solid var(--gold);border-radius:10px;animation:rot 1.6s ease-in-out infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--dim);background:var(--bg);z-index:60}
+.bubble{position:fixed;transform:translate(-50%,-100%);padding:.4vmin 1.4vmin;border-radius:1.4vmin;background:#fff;color:#222;font-size:2.4vmin;font-weight:700;white-space:nowrap;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="hud" class="layer" hidden>
+  <div id="board">
+    <div class="tm home"><span class="dot" id="pos0"></span><span id="n0">你的隊</span><b id="s0">0</b></div>
+    <div class="mid"><div id="clock">4:00</div><div id="shot">24</div></div>
+    <div class="tm away"><b id="s1">0</b><span id="n1">對手</span><span class="dot" id="pos1"></span></div>
+  </div>
+  <div id="rule">時間到分數高的贏</div>
+  <div id="mePanel">
+    <div id="meName"><span id="meHero">—</span><small id="meRole"></small></div>
+    <div class="bar" id="gBar"><i></i></div>
+    <div class="lbl"><span>氣勢</span><span id="gNum">0</span></div>
+    <div class="bar" id="sBar"><i></i></div>
+    <div class="lbl"><span>體力</span><span id="sNum">100</span></div>
+  </div>
+  <div id="toasts"></div>
+  <div id="banner"><span class="who" id="banWho"></span><span class="nm" id="banName"></span></div>
+  <div id="center" hidden><div class="t1" id="c1"></div><div class="t2" id="c2"></div></div>
+  <div id="timing" hidden><i class="ok"></i><i class="good"></i><i class="perf"></i><i class="cur"></i></div>
+  <div id="react" hidden><div class="ring"></div><div class="core"></div><span id="reactTx">按「跳」！</span></div>
+  <div id="bubbles"></div>
+  <div id="pad"></div>
+  <div id="joy" hidden><div id="knob"></div></div>
+  <div id="btns">
+    <div class="btn" id="bUlt" data-a="ult"><i class="gauge"></i><span>必殺</span><span class="nm" id="ultNm"></span><span class="k">R</span></div>
+    <div class="btn" id="bSig" data-a="sig"><i class="cd"></i><span>招牌</span><span class="nm" id="sigNm"></span><span class="k">Q</span></div>
+    <div class="btn" id="bJump" data-a="jump"><span id="jumpTx">封蓋</span><span class="k">空白</span></div>
+    <div class="btn" id="bCross" data-a="cross"><i class="cd"></i><span>變向</span><span class="k">E</span></div>
+    <div class="btn" id="bF" data-a="f"><span id="fTx">擋拆</span><span class="k">F</span></div>
+    <div class="btn" id="bShift" data-a="shift"><span id="shiftTx">背身</span><span class="k">C</span></div>
+    <div class="btn" id="bPass" data-a="pass"><span id="passTx">傳球</span><span class="k">右鍵／K</span></div>
+    <div class="btn" id="bShoot" data-a="shoot"><span id="shootTx">投籃</span><span class="k">左鍵／J</span></div>
+  </div>
+  <button id="bPause" aria-label="暫停">❚❚</button>
+  <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／抄截 左鍵或 J（按住、放開出手）　傳球 右鍵或 K（按久＝高吊）<br>封蓋／搶籃板 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　指定傳球 1／2　換人操作 V　暫停 P</div>
+</div>
+
+<section id="menu" class="screen" hidden>
+  <div class="wrap">
+    <div class="title">
+      <div><h1>籃壇三國<span class="seal">網頁試玩</span></h1></div>
+      <div class="sub">3 對 3 半場・電腦和手機都能玩・比賽規則與 Minecraft 版同一份</div>
+    </div>
+    <h2>選你要操作的武將</h2>
+    <div class="grid" id="heroGrid"></div>
+    <div class="detail" id="heroInfo"></div>
+    <div class="gobar">
+      <div class="row"><h2>難度</h2><span id="diffs" class="row"></span></div>
+      <div class="row"><h2>時間</h2><span id="mins" class="row"></span></div>
+      <div class="row" style="margin-left:auto"><button class="go sec" id="fsBtn">全螢幕</button><button class="go" id="goBtn">開戰</button></div>
+    </div>
+    <div class="help">
+      <div class="detail"><b>手機</b>：橫拿手機。左半邊任何地方按住拖動＝移動（推到最外圈自動加速）。右下大鈕「投籃」按住、看時機條放開；防守時變「抄截」，點一下。「傳球」朝搖桿方向的隊友傳，按久一點是高吊球。氣勢滿 100 時「必殺」會發光。</div>
+      <div class="detail"><b>電腦</b>：WASD 移動、Shift 加速、滑鼠左鍵（或 J）投籃與抄截、右鍵（或 K）傳球、空白鍵封蓋與搶籃板、E 變向、Q 招牌、R 必殺、F 擋拆、C 背身或貼身防守。</div>
+    </div>
+    <div class="detail">試玩版只有 8 名初始武將和人機對戰；隊友與對手隨機。規則：時間到分數高的贏，平手延長 1 分鐘，再平手驟死。</div>
+  </div>
+</section>
+
+<section id="pauseScr" class="screen" hidden style="background:rgba(8,10,18,.82)">
+  <div class="wrap" style="align-items:center;justify-content:center;min-height:90%">
+    <div class="big" style="font-size:clamp(30px,8vmin,64px)">暫停</div>
+    <div class="row" style="justify-content:center"><button class="go" id="resumeBtn">繼續比賽</button><button class="go sec" id="quitBtn">離開比賽</button></div>
+  </div>
+</section>
+
+<section id="endScr" class="screen" hidden>
+  <div class="wrap">
+    <div class="big" id="endBig">勝利！</div>
+    <div class="score" id="endScore"></div>
+    <div class="detail" id="endMvp" style="text-align:center"></div>
+    <div class="tblwrap"><table id="endTbl"></table></div>
+    <div class="row" style="justify-content:center"><button class="go" id="againBtn">再來一場</button><button class="go sec" id="backBtn">換武將</button></div>
+  </div>
+</section>
+
+<div id="rotate" hidden><div class="ph"></div><div>請把手機轉成橫向</div></div>
+<div id="loading">載入中…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="core.js"></script>
+<script>
+"use strict";
+(function () {
+const DT = 0.05;                 // 比賽一格＝0.05 秒（每秒 20 格，跟 Minecraft 版一樣）
+const P = 1.8 / 32;              // 方塊人一格的大小（公尺）
+const BODY = 0.85;               // 人物比例（跟 Minecraft 版一樣）
+const FREE = ['zhuge', 'zhaoyun', 'guanyu', 'zhangfei', 'caocao', 'zhangliao', 'dianwei', 'lubu'];
+const LOOK = {
+  guanyu:    { skin: 0xb5402c, hair: 0x15110f, head: 0x2f7a43, trim: 0x2f7a43, num: 8, acc: 0x3fbf6f },
+  zhuge:     { skin: 0xf0cfa8, hair: 0x1a1612, head: 0x223a5e, trim: 0x5a8fbf, extra: 0xf4f1e8, num: 1, acc: 0x6fb0ff },
+  zhangfei:  { skin: 0x4a3426, hair: 0x0e0c0b, head: 0x14141a, trim: 0x2f7a43, num: 3, acc: 0xff5a3a },
+  zhaoyun:   { skin: 0xf2d2ad, hair: 0x1b1714, head: 0xf6f6f2, trim: 0xb9c4d2, num: 5, acc: 0xe8f0ff },
+  caocao:    { skin: 0xe9c7a0, hair: 0x1a1612, head: 0x111114, trim: 0x4060b0, extra: 0x5a1a22, num: 2, acc: 0xb070ff },
+  zhangliao: { skin: 0xe6c29b, hair: 0x1a1612, head: 0x8fa6c2, trim: 0x4060b0, extra: 0xc23a2b, num: 7, acc: 0x58a8ff },
+  dianwei:   { skin: 0xc99670, hair: 0x161210, head: 0x161210, trim: 0x4060b0, extra: 0x7a5230, num: 4, acc: 0xffa040 },
+  lubu:      { skin: 0xe9c39a, hair: 0x15110f, head: 0x2a1a3a, trim: 0x8a5ab0, extra: 0xb3261e, num: 6, acc: 0xff4f6a },
+};
+const FAC = { '蜀': '#2f7a43', '魏': '#3a5fb0', '吳': '#b8322a', '群': '#7a4bb0', '客串': '#c89a2a' };
+const STAT = ['速度', '中投', '三分', '切入', '傳球', '防守', '籃板'];
+const POS = { PG: '控球後衛', SG: '得分後衛', SF: '小前鋒', PF: '大前鋒', C: '中鋒' };
+const $ = (id) => document.getElementById(id);
+const hex = (c) => '#' + c.toString(16).padStart(6, '0');
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, k) => a + (b - a) * k;
+function lerpAng(a, b, k) { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return a + d * k; }
+
+let HEROES = [], HMAP = {};
+let touchMode = matchMedia('(pointer: coarse)').matches;
+document.body.classList.toggle('pc', !touchMode);
+
+// ───────── 3D 場景 ─────────
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, touchMode ? 1.6 : 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0e1424);
+scene.fog = new THREE.Fog(0x0e1424, 26, 48);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 120);
+camera.position.set(0, 6.8, 17.5);
+scene.add(new THREE.HemisphereLight(0xfff4e0, 0x2a3046, 0.95));
+const sun = new THREE.DirectionalLight(0xffffff, 0.55); sun.position.set(4, 12, 9); scene.add(sun);
+
+const matCache = {};
+function mat(c) { return matCache[c] || (matCache[c] = new THREE.MeshLambertMaterial({ color: c })); }
+function box(w, h, d, m) { return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); }
+function tex(cv, pixel) { const t = new THREE.CanvasTexture(cv); if (pixel) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; } t.encoding = THREE.sRGBEncoding; return t; }
+
+function buildCourt() {
+  const S = 64, W = 17, cv = document.createElement('canvas'); cv.width = cv.height = S * W;
+  const g = cv.getContext('2d');
+  const X = (x) => (x + 8.5) * S, Z = (z) => (z + 1.5) * S;
+  g.fillStyle = '#1b2233'; g.fillRect(0, 0, cv.width, cv.height);
+  // 木地板（界內）
+  for (let i = 0; i < 15 * 4; i++) {
+    const x0 = X(-7.5 + i * 0.25);
+    g.fillStyle = ['#c99361', '#c48c59', '#cf9a68', '#c28a57'][i % 4];
+    g.fillRect(x0, Z(0), 0.25 * S, 14 * S);
+    g.fillStyle = 'rgba(80,45,20,.25)';
+    for (let k = 0; k < 6; k++) { const zz = ((i * 37 + k * 211) % 1400) / 100; g.fillRect(x0, Z(zz), 0.25 * S, 2); }
+  }
+  // 禁區
+  g.fillStyle = 'rgba(150,30,22,.78)'; g.fillRect(X(-2.45), Z(0), 4.9 * S, 5.8 * S);
+  // 中圈
+  g.fillStyle = 'rgba(150,30,22,.6)'; g.beginPath(); g.arc(X(0), Z(14), 1.8 * S, Math.PI, 2 * Math.PI); g.fill();
+  g.strokeStyle = '#fbf6ea'; g.lineWidth = 0.05 * S;
+  const line = (pts) => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p[0]), Z(p[1])) : g.moveTo(X(p[0]), Z(p[1]))); g.stroke(); };
+  line([[-7.5, 0], [7.5, 0], [7.5, 14], [-7.5, 14], [-7.5, 0]]);
+  line([[-2.45, 0], [-2.45, 5.8], [2.45, 5.8], [2.45, 0]]);
+  g.beginPath(); g.arc(X(0), Z(5.8), 1.8 * S, 0, Math.PI); g.stroke();
+  g.setLineDash([0.3 * S, 0.25 * S]); g.beginPath(); g.arc(X(0), Z(5.8), 1.8 * S, Math.PI, 2 * Math.PI); g.stroke(); g.setLineDash([]);
+  g.beginPath(); g.arc(X(0), Z(14), 1.8 * S, Math.PI, 2 * Math.PI); g.stroke();
+  const cz = 1.575 + Math.sqrt(6.75 * 6.75 - 6.6 * 6.6), a0 = Math.atan2(cz - 1.575, 6.6);
+  line([[-6.6, 0], [-6.6, cz]]); line([[6.6, 0], [6.6, cz]]);
+  g.beginPath(); g.arc(X(0), Z(1.575), 6.75 * S, a0, Math.PI - a0); g.stroke();
+  g.beginPath(); g.arc(X(0), Z(1.575), 1.25 * S, 0, Math.PI); g.stroke();
+  // 場地字
+  g.save(); g.translate(X(0), Z(10.6)); g.fillStyle = 'rgba(120,30,20,.35)'; g.font = `900 ${1.25 * S}px "Noto Serif TC","PMingLiU","Songti TC",serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('長 坂 坡', 0, 0); g.restore();
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, W), new THREE.MeshLambertMaterial({ map: tex(cv) }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(0, 0, 7); scene.add(floor);
+  const outer = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), mat(0x151b29)); outer.rotation.x = -Math.PI / 2; outer.position.set(0, -0.01, 7); scene.add(outer);
+  // 籃架
+  const pole = box(0.18, 3.6, 0.18, mat(0x30343e)); pole.position.set(0, 1.8, -1.05); scene.add(pole);
+  const arm = box(0.12, 0.12, 2.2, mat(0x30343e)); arm.position.set(0, 3.55, 0.05); scene.add(arm);
+  const pad = box(0.9, 0.35, 0.5, mat(0x8a1d17)); pad.position.set(0, 0.17, -1.05); scene.add(pad);
+  const bcv = document.createElement('canvas'); bcv.width = 360; bcv.height = 210; const bg = bcv.getContext('2d');
+  bg.fillStyle = 'rgba(235,242,250,.9)'; bg.fillRect(0, 0, 360, 210); bg.strokeStyle = '#c0392b'; bg.lineWidth = 8; bg.strokeRect(4, 4, 352, 202); bg.strokeRect(120, 90, 120, 90);
+  const board = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.05, 0.05), new THREE.MeshLambertMaterial({ map: tex(bcv), transparent: true, opacity: 0.92 }));
+  board.position.set(0, (2.9 + 3.95) / 2, 1.2); scene.add(board);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.225, 0.022, 8, 28), mat(0xff6a1a)); rim.rotation.x = Math.PI / 2; rim.position.set(0, 3.05, 1.575); scene.add(rim);
+  const neck = box(0.06, 0.06, 0.15, mat(0xff6a1a)); neck.position.set(0, 3.05, 1.29); scene.add(neck);
+  const net = new THREE.Mesh(new THREE.CylinderGeometry(0.225, 0.14, 0.42, 14, 3, true), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.75 }));
+  net.position.set(0, 3.05 - 0.21, 1.575); scene.add(net);
+  // 看台（籃框後面與兩側）
+  const ccv = document.createElement('canvas'); ccv.width = 512; ccv.height = 64; const cg = ccv.getContext('2d');
+  cg.fillStyle = '#20263a'; cg.fillRect(0, 0, 512, 64);
+  const cols = ['#c0392b', '#e3b75a', '#3a5fb0', '#2f7a43', '#d9d4c4', '#7a4bb0', '#e07a3a'];
+  for (let i = 0; i < 260; i++) { cg.fillStyle = cols[i % 7]; const x = (i * 97) % 512, y = 8 + ((i * 53) % 44); cg.fillRect(x, y, 7, 9); cg.fillStyle = '#e8c9a0'; cg.fillRect(x + 1, y - 5, 5, 5); }
+  const crowd = tex(ccv); crowd.wrapS = THREE.RepeatWrapping; crowd.repeat.set(6, 1);
+  const crowdM = new THREE.MeshLambertMaterial({ map: crowd });
+  for (let i = 0; i < 6; i++) {
+    const st = new THREE.Mesh(new THREE.BoxGeometry(34, 0.9, 1.0), [mat(0x1a2030), mat(0x1a2030), mat(0x262c40), mat(0x1a2030), crowdM, mat(0x1a2030)]);
+    st.position.set(0, 0.45 + i * 0.75, -3.2 - i * 1.0); scene.add(st);
+  }
+  for (const sx of [-1, 1]) for (let i = 0; i < 5; i++) {
+    const st = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.9, 20), [mat(0x1a2030), mat(0x1a2030), mat(0x262c40), mat(0x1a2030), mat(0x1a2030), mat(0x1a2030)]);
+    st.material[sx > 0 ? 1 : 0] = crowdM;
+    st.position.set(sx * (10.5 + i * 1.0), 0.45 + i * 0.75, 7); scene.add(st);
+  }
+  // 橫幅
+  const ban = document.createElement('canvas'); ban.width = 1024; ban.height = 128; const bng = ban.getContext('2d');
+  bng.fillStyle = '#7d1a12'; bng.fillRect(0, 0, 1024, 128); bng.strokeStyle = '#e3b75a'; bng.lineWidth = 6; bng.strokeRect(6, 6, 1012, 116);
+  bng.fillStyle = '#ffe2a0'; bng.font = '900 76px "Noto Serif TC","PMingLiU",serif'; bng.textAlign = 'center'; bng.textBaseline = 'middle'; bng.fillText('籃 壇 三 國 ・ 長 坂 坡', 512, 66);
+  const bm = new THREE.Mesh(new THREE.PlaneGeometry(14, 1.75), new THREE.MeshBasicMaterial({ map: tex(ban) }));
+  bm.position.set(0, 6.2, -8.6); scene.add(bm);
+}
+
+// ───────── 方塊武將 ─────────
+function faceCanvas(id) {
+  const L = LOOK[id], cv = document.createElement('canvas'); cv.width = cv.height = 8; const g = cv.getContext('2d');
+  const px = (x, y, c, w = 1, h = 1) => { g.fillStyle = typeof c === 'number' ? hex(c) : c; g.fillRect(x, y, w, h); };
+  px(0, 0, L.skin, 8, 8);
+  px(0, 0, L.hair, 8, 2);
+  px(0, 2, L.hair, 1, 2); px(7, 2, L.hair, 1, 2);
+  // 眉毛、眼睛
+  const brow = id === 'zhangfei' || id === 'dianwei' ? '#0b0908' : '#1c1612';
+  px(1, 3, brow, 2, 1); px(5, 3, brow, 2, 1);
+  px(1, 4, '#ffffff'); px(2, 4, id === 'lubu' ? '#5a1010' : '#2a1d14'); px(6, 4, '#ffffff'); px(5, 4, id === 'lubu' ? '#5a1010' : '#2a1d14');
+  if (id === 'guanyu') { px(1, 3, '#0b0908', 2, 1); px(5, 3, '#0b0908', 2, 1); px(1, 4, '#0b0908'); px(6, 4, '#0b0908'); px(2, 4, '#f4e0c0'); px(5, 4, '#f4e0c0'); }
+  // 嘴、鬍子
+  if (id === 'guanyu') { px(1, 6, '#0d0b0a', 6, 2); px(3, 6, '#5a1a12', 2, 1); }
+  else if (id === 'zhangfei') { px(0, 5, '#0d0b0a', 8, 3); px(3, 6, '#6a1a14', 2, 1); px(0, 4, '#0d0b0a', 1, 1); px(7, 4, '#0d0b0a', 1, 1); }
+  else if (id === 'dianwei') { px(1, 6, '#2a1d14', 6, 2); px(3, 6, '#6a1a14', 2, 1); }
+  else if (id === 'caocao' || id === 'zhuge') { px(3, 6, '#5a2a1a', 2, 1); px(3, 7, '#1a1410', 2, 1); px(2, 6, '#1a1410'); px(5, 6, '#1a1410'); }
+  else { px(3, 6, '#8a3a2a', 2, 1); }
+  return cv;
+}
+function jerseyCanvas(id, team, back) {
+  const L = LOOK[id], h = HMAP[id] || {}, cv = document.createElement('canvas'); cv.width = 32; cv.height = 48; const g = cv.getContext('2d');
+  const base = team === 0 ? '#1d2740' : '#eeeee8', ink = team === 0 ? '#e3b75a' : '#b8322a';
+  g.fillStyle = base; g.fillRect(0, 0, 32, 48);
+  g.fillStyle = hex(L.trim); g.fillRect(0, 0, 32, 3); g.fillRect(0, 44, 32, 4);
+  g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (back) { g.font = '900 26px "Arial Black",Impact,sans-serif'; g.fillText(String(L.num), 16, 27); g.font = '700 7px sans-serif'; g.fillText(h.name || '', 16, 9); }
+  else { g.font = '900 17px "Noto Serif TC","PMingLiU",serif'; g.fillText(h.fac || '', 16, 22); }
+  return cv;
+}
+function buildRig(id, team) {
+  const L = LOOK[id] || LOOK.zhaoyun, h = HMAP[id] || {}, k = (h.scale || 1) * BODY;
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body); body.scale.setScalar(k);
+  const skin = mat(L.skin), shorts = mat(team === 0 ? 0x151c30 : 0xd9d9d0), shoe = mat(team === 0 ? 0x111111 : 0xf2f2f2), trim = mat(L.trim);
+  const leg = (sx) => {
+    const gp = new THREE.Group(); gp.position.set(sx * 2 * P, 12 * P, 0);
+    const m = box(3.9 * P, 12 * P, 3.9 * P, skin); m.position.y = -6 * P; gp.add(m);
+    const s = box(4.3 * P, 6 * P, 4.3 * P, shorts); s.position.y = -3 * P; gp.add(s);
+    const f = box(4.3 * P, 2 * P, 5.2 * P, shoe); f.position.set(0, -11 * P, 0.6 * P); gp.add(f);
+    body.add(gp); return gp;
+  };
+  const legL = leg(-1), legR = leg(1);
+  const torso = new THREE.Group(); torso.position.y = 12 * P; body.add(torso);
+  const jf = new THREE.MeshLambertMaterial({ map: tex(jerseyCanvas(id, team, false), true) });
+  const jb = new THREE.MeshLambertMaterial({ map: tex(jerseyCanvas(id, team, true), true) });
+  const jm = mat(team === 0 ? 0x1d2740 : 0xeeeee8);
+  const chest = new THREE.Mesh(new THREE.BoxGeometry(8 * P, 12 * P, 4 * P), [jm, jm, jm, jm, jf, jb]); chest.position.y = 6 * P; torso.add(chest);
+  const belt = box(8.3 * P, 1.2 * P, 4.3 * P, trim); belt.position.y = 0.6 * P; torso.add(belt);
+  const arm = (sx) => {
+    const gp = new THREE.Group(); gp.position.set(sx * 6 * P, 10 * P, 0);
+    const m = box(3.6 * P, 12 * P, 3.6 * P, skin); m.position.y = -4 * P; gp.add(m);
+    const pad = box(4.6 * P, 3 * P, 4.6 * P, trim); pad.position.y = 0.8 * P; gp.add(pad);
+    torso.add(gp); return gp;
+  };
+  const armL = arm(-1), armR = arm(1);
+  const head = new THREE.Group(); head.position.y = 12 * P; torso.add(head);
+  const hm = mat(L.hair);
+  const face = new THREE.MeshLambertMaterial({ map: tex(faceCanvas(id), true) });
+  const hd = new THREE.Mesh(new THREE.BoxGeometry(8 * P, 8 * P, 8 * P), [hm, hm, hm, skin, face, hm]); hd.position.y = 4 * P; head.add(hd);
+  const add = (w, hh, d, c, x, y, z, rx = 0, rz = 0) => { const m = box(w * P, hh * P, d * P, mat(c)); m.position.set(x * P, y * P, z * P); m.rotation.x = rx; m.rotation.z = rz; head.add(m); return m; };
+  switch (id) {
+    case 'guanyu': add(8.8, 3, 8.8, L.head, 0, 8.6, 0); add(4, 2, 2, L.head, 0, 10.6, -2); add(5.2, 9, 1.6, 0x0d0b0a, 0, -3.2, 4.4); break;
+    case 'zhuge': add(7.4, 4.4, 7.4, L.head, 0, 9.8, -0.4); add(5, 1.4, 1, L.head, 0, 8.6, -4.6); add(2, 3, 1, 0x1a1410, 0, -0.4, 4.3); break;
+    case 'zhangfei': add(8.8, 1.6, 8.8, L.head, 0, 6.2, 0); add(9.2, 4, 1.8, 0x0d0b0a, 0, 0.6, 4.3); add(1.4, 3, 6, 0x0d0b0a, -4.4, 2.4, 1.2); add(1.4, 3, 6, 0x0d0b0a, 4.4, 2.4, 1.2); break;
+    case 'zhaoyun': add(9, 3.4, 9, 0xdfe5ee, 0, 8.2, 0); add(1.4, 6, 1.4, 0xffffff, 0, 12, -1.5, -0.35); add(9.4, 1, 1, 0xb9c4d2, 0, 6.8, 4.4); break;
+    case 'caocao': add(6.4, 3, 6.4, L.head, 0, 9.3, 0); add(6.8, 0.8, 6.8, 0xd9a93a, 0, 8.1, 0); add(2.4, 2, 1, 0x1a1410, 0, -0.5, 4.3); break;
+    case 'zhangliao': add(9, 3.4, 9, L.head, 0, 8.2, 0); add(1.6, 4, 1.6, L.extra, 0, 11.4, 0); add(9.4, 1, 9.4, 0x5d7290, 0, 6.6, 0); break;
+    case 'dianwei': add(8.8, 1.6, 8.8, 0x7a5230, 0, 6.6, 0); add(8.6, 2.4, 1.4, 0x161210, 0, 0.4, 4.4); break;
+    case 'lubu': {
+      add(7.6, 3, 7.6, L.head, 0, 9.3, 0); add(8, 0.8, 8, 0xd9a93a, 0, 8.1, 0);
+      for (const s of [-1, 1]) { add(0.9, 0.9, 10, 0xd23a2a, s * 2.2, 13, -4, 0.9, s * 0.25); add(0.8, 0.8, 9, 0xe8b84a, s * 3.2, 19.5, -10.5, 1.45, s * 0.35); }
+      break;
+    }
+  }
+  // 名牌
+  const ncv = document.createElement('canvas'); ncv.width = 256; ncv.height = 64; const ng = ncv.getContext('2d');
+  ng.fillStyle = team === 0 ? 'rgba(29,39,64,.85)' : 'rgba(150,30,22,.85)'; ng.fillRect(28, 8, 200, 48);
+  ng.fillStyle = hex(L.acc); ng.fillRect(28, 8, 8, 48);
+  ng.fillStyle = '#fff'; ng.font = '800 34px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'; ng.textAlign = 'center'; ng.textBaseline = 'middle'; ng.fillText(h.name || id, 132, 33);
+  const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(ncv), depthTest: false, transparent: true }));
+  label.scale.set(1.15, 0.29, 1); label.position.y = 32 * P * k + 0.42; label.renderOrder = 10; root.add(label);
+  // 氣光（必殺時）
+  const aura = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.75, 2.2, 20, 1, true), new THREE.MeshBasicMaterial({ color: L.acc, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  aura.position.y = 1.05; root.add(aura);
+  scene.add(root);
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.34 * k / BODY, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
+  return { id, team, root, body, torso, head, legL, legR, armL, armR, label, aura, shadow, k, phase: Math.random() * 6, a: { la: 0, ra: 0, ll: 0, rl: 0, lz: 0, rz: 0, lean: 0, roll: 0, side: 0 }, face: 0 };
+}
+
+const ballTexCv = (() => { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 32; const g = cv.getContext('2d'); g.fillStyle = '#e8701e'; g.fillRect(0, 0, 64, 32); g.strokeStyle = '#2a1408'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 16); g.lineTo(64, 16); g.moveTo(16, 0); g.lineTo(16, 32); g.moveTo(48, 0); g.lineTo(48, 32); g.stroke(); return cv; })();
+const ball = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), new THREE.MeshLambertMaterial({ map: tex(ballTexCv) }));
+scene.add(ball);
+const ballShadow = new THREE.Mesh(new THREE.CircleGeometry(0.13, 14), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.3, depthWrite: false }));
+ballShadow.rotation.x = -Math.PI / 2; scene.add(ballShadow);
+function ring(color, r0, r1) { const m = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 36), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.visible = false; scene.add(m); return m; }
+const ringMe = ring(0xffd24a, 0.46, 0.56), ringMark = ring(0xff4a3a, 0.44, 0.5), ringHold = ring(0xff8a1a, 0.38, 0.43);
+buildCourt();
+
+// ───────── 比賽狀態 ─────────
+let rigs = [], prev = null, cur = null, acc = 0, running = false, paused = false, ended = false, endAt = 0;
+let setup = { hero: 'zhaoyun', diff: 1, minutes: 4 };
+let lastTeams = null, ultBanner = 0, toastsN = 0;
+const camS = { x: 0, y: 6.8, z: 17.5, tx: 0, ty: 0.9, tz: 4.2, fov: 45 };
+
+function pickTeams() {
+  const others = FREE.filter(h => h !== setup.hero).sort(() => Math.random() - 0.5);
+  return { home: [setup.hero, others[0], others[1]], away: [others[2], others[3], others[4]] };
+}
+
+function startMatch(teams) {
+  lastTeams = teams;
+  rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); });
+  const err = LT.start(teams.home.join(','), teams.away.join(','), 0, setup.diff, setup.minutes, (Math.random() * 2147483647) | 0);
+  if (err) { $('goBtn').textContent = '開賽失敗，請重新整理'; console.error(err); return; }
+  cur = JSON.parse(LT.step()); prev = cur; acc = 0;
+  rigs = cur.p.map(p => buildRig(p.h, p.tm));
+  $('toasts').innerHTML = ''; $('bubbles').innerHTML = '';
+  ended = false; paused = false; running = true;
+  show('hud');
+  const me = HMAP[setup.hero];
+  $('meHero').textContent = me.name; $('meRole').textContent = me.title + '・' + (POS[me.pos] || '');
+  const sig = me.skills.find(s => s[0] === 'SIGNATURE'), ult = me.skills.find(s => s[0] === 'ULTIMATE');
+  $('sigNm').textContent = sig ? sig[1] : ''; $('ultNm').textContent = ult ? ult[1] : '';
+  Object.assign(camS, { x: 0, y: 6.8, z: 17.5, tx: 0, ty: 0.9, tz: 4.2, fov: 45 });
+  resetInput();
+  $('keys').classList.remove('fade'); keysUntil = performance.now() + 15000;
+}
+let keysUntil = 0;
+
+function show(which) {
+  for (const id of ['hud', 'menu', 'pauseScr', 'endScr']) $(id).hidden = true;
+  if (which === 'hud') $('hud').hidden = false;
+  else if (which === 'pause') { $('hud').hidden = false; $('pauseScr').hidden = false; }
+  else $(which).hidden = false;
+}
+
+// ───────── 操作 ─────────
+const inp = { keys: {}, lmb: false, rmb: false, lmbL: false, rmbL: false, sprint: false, shift: false, f: false, frac: -1 };
+const joy = { id: null, ox: 0, oy: 0, vx: 0, vy: 0 };
+function resetInput() { Object.assign(inp, { keys: {}, lmb: false, rmb: false, lmbL: false, rmbL: false, sprint: false, shift: false, f: false, frac: -1 }); joy.id = null; joy.vx = joy.vy = 0; $('joy').hidden = true; document.querySelectorAll('.btn.down').forEach(b => b.classList.remove('down')); }
+const ACT = { JUMP: 0, CROSS: 1, SIG: 2, ULT: 3, FKEY: 4, PASS1: 5, PASS2: 6, CMD: 7, SWAP: 8, REACT: 9, TIMEOUT: 10 };
+function myP() { return cur && cur.me >= 0 ? cur.p[cur.me] : null; }
+function estTick() { return cur ? cur.t + acc / DT : 0; }
+function moveVec() {
+  if (joy.id !== null) return [joy.vx, joy.vy];
+  const K = inp.keys;
+  let x = (K.KeyD || K.ArrowRight ? 1 : 0) - (K.KeyA || K.ArrowLeft ? 1 : 0);
+  let z = (K.KeyS || K.ArrowDown ? 1 : 0) - (K.KeyW || K.ArrowUp ? 1 : 0);
+  const l = Math.hypot(x, z); if (l > 1) { x /= l; z /= l; }
+  return [x, z];
+}
+function shotFrac(trigger) {
+  const me = myP(); if (!me || me.ss == null || !(me.rise > 0)) return;
+  if ((me.tap ? 'down' : 'up') !== trigger) return;
+  inp.frac = clamp((estTick() - me.ss) / me.rise, 0, 1);
+}
+function lmbDown() { if (!inp.lmb) { inp.lmb = true; inp.lmbL = true; shotFrac('down'); } }
+function lmbUp() { if (inp.lmb) { inp.lmb = false; shotFrac('up'); } }
+function rmbDown() { if (!inp.rmb) { inp.rmb = true; inp.rmbL = true; } }
+function rmbUp() { inp.rmb = false; }
+function press(a, arg) { if (running && !paused) LT.press(a, arg || 0); }
+function jump() {
+  press(ACT.JUMP);
+  const c = cur && cur.cine;
+  if (c && c.tg === cur.me && c.t >= c.ra - 8 && c.t <= c.ra + 6) {
+    const off = Math.abs(c.t + acc / DT - c.ra);
+    press(ACT.REACT, off <= 1.5 ? 0 : off <= 3.5 ? 1 : 2);
+  }
+}
+function cross() { const [x] = moveVec(); press(ACT.CROSS, x > 0.2 ? 1 : x < -0.2 ? -1 : 0); }
+function pushInput() {
+  const [mx, mz] = moveVec();
+  let held = 0;
+  if (inp.lmb || inp.lmbL) held |= 1;
+  if (inp.rmb || inp.rmbL) held |= 2;
+  if (inp.sprint || (joy.id !== null && Math.hypot(joy.vx, joy.vy) > 0.94)) held |= 4;
+  if (inp.shift) held |= 8;
+  if (inp.f) held |= 16;
+  LT.input(mx, mz, held, inp.frac);
+  inp.frac = -1; inp.lmbL = false; inp.rmbL = false;
+}
+const KEYMAP = { KeyJ: 'shoot', KeyK: 'pass', Space: 'jump', KeyE: 'cross', KeyQ: 'sig', KeyR: 'ult', KeyF: 'f', KeyC: 'shift', ShiftLeft: 'sprint', ShiftRight: 'sprint', Digit1: 'p1', Digit2: 'p2', KeyV: 'swap' };
+function actDown(a) {
+  switch (a) {
+    case 'shoot': lmbDown(); break; case 'pass': rmbDown(); break; case 'jump': jump(); break; case 'cross': cross(); break;
+    case 'sig': press(ACT.SIG); break; case 'ult': press(ACT.ULT); break; case 'f': inp.f = true; press(ACT.FKEY); break;
+    case 'shift': inp.shift = true; break; case 'sprint': inp.sprint = true; break;
+    case 'p1': press(ACT.PASS1); break; case 'p2': press(ACT.PASS2); break; case 'swap': press(ACT.SWAP, -1); break;
+  }
+  const el = document.querySelector(`.btn[data-a="${a}"]`); if (el) el.classList.add('down');
+}
+function actUp(a) {
+  switch (a) { case 'shoot': lmbUp(); break; case 'pass': rmbUp(); break; case 'f': inp.f = false; break; case 'shift': inp.shift = false; break; case 'sprint': inp.sprint = false; break; }
+  const el = document.querySelector(`.btn[data-a="${a}"]`); if (el) el.classList.remove('down');
+}
+addEventListener('keydown', e => {
+  if (!running) return;
+  if (e.code === 'KeyP' || e.code === 'Escape') { togglePause(); e.preventDefault(); return; }
+  if (e.repeat) { if (KEYMAP[e.code] || e.code.startsWith('Arrow')) e.preventDefault(); return; }
+  inp.keys[e.code] = true;
+  const a = KEYMAP[e.code]; if (a) { actDown(a); e.preventDefault(); }
+  if (e.code.startsWith('Arrow')) e.preventDefault();
+  if (touchMode) setTouch(false);
+});
+addEventListener('keyup', e => { inp.keys[e.code] = false; const a = KEYMAP[e.code]; if (a) actUp(a); });
+canvas.addEventListener('mousedown', e => { if (!running || touchMode) return; if (e.button === 0) actDown('shoot'); if (e.button === 2) actDown('pass'); });
+addEventListener('mouseup', e => { if (e.button === 0) actUp('shoot'); if (e.button === 2) actUp('pass'); });
+addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('blur', () => { resetInput(); });
+function setTouch(on) { touchMode = on; document.body.classList.toggle('pc', !on); }
+addEventListener('touchstart', () => { if (!touchMode) setTouch(true); }, { passive: true });
+
+const pad = $('pad'), joyEl = $('joy'), knob = $('knob');
+pad.addEventListener('pointerdown', e => {
+  if (joy.id !== null) return;
+  joy.id = e.pointerId; joy.ox = e.clientX; joy.oy = e.clientY; joy.vx = joy.vy = 0;
+  try { pad.setPointerCapture(e.pointerId); } catch (_) {}
+  joyEl.style.left = e.clientX + 'px'; joyEl.style.top = e.clientY + 'px'; joyEl.hidden = false; knob.style.transform = '';
+  e.preventDefault();
+});
+pad.addEventListener('pointermove', e => {
+  if (e.pointerId !== joy.id) return;
+  const R = Math.min(innerWidth, innerHeight) * 0.11;
+  let dx = e.clientX - joy.ox, dy = e.clientY - joy.oy; const l = Math.hypot(dx, dy);
+  if (l > R) { dx *= R / l; dy *= R / l; }
+  joy.vx = dx / R; joy.vy = dy / R;
+  if (Math.hypot(joy.vx, joy.vy) < 0.12) joy.vx = joy.vy = 0;
+  knob.style.transform = `translate(${dx}px,${dy}px)`;
+  joyEl.classList.toggle('far', Math.hypot(joy.vx, joy.vy) > 0.94);
+});
+const joyEnd = e => { if (e.pointerId !== joy.id) return; joy.id = null; joy.vx = joy.vy = 0; joyEl.hidden = true; joyEl.classList.remove('far'); };
+pad.addEventListener('pointerup', joyEnd); pad.addEventListener('pointercancel', joyEnd);
+document.querySelectorAll('.btn').forEach(b => {
+  const a = b.dataset.a; let pid = null;
+  b.addEventListener('pointerdown', e => { if (pid !== null) return; pid = e.pointerId; try { b.setPointerCapture(pid); } catch (_) {} actDown(a); e.preventDefault(); });
+  const up = e => { if (e.pointerId !== pid) return; pid = null; actUp(a); };
+  b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+});
+$('bPause').addEventListener('click', () => togglePause());
+function togglePause(force) {
+  if (!running || ended) return;
+  paused = force === undefined ? !paused : force;
+  resetInput();
+  show(paused ? 'pause' : 'hud');
+}
+$('resumeBtn').addEventListener('click', () => togglePause(false));
+$('quitBtn').addEventListener('click', () => { running = false; paused = false; buildMenu(); show('menu'); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && running && !ended) togglePause(true); });
+
+// ───────── 事件與畫面文字 ─────────
+function nm(id) { const p = cur && cur.p[id]; return p ? (HMAP[p.h] || {}).name || p.h : ''; }
+function toast(text, cls) {
+  if (!text) return;
+  const box = $('toasts'), el = document.createElement('div');
+  el.className = 'toast' + (cls ? ' ' + cls : ''); el.textContent = text; box.appendChild(el);
+  while (box.children.length > 3) box.removeChild(box.firstChild);
+  setTimeout(() => el.remove(), cls === 'big' ? 1800 : 1400);
+}
+function banner(who, name) {
+  $('banWho').textContent = who; $('banName').textContent = name;
+  $('banner').classList.add('on'); ultBanner = performance.now() + 1500;
+}
+function handleEvents(s) {
+  for (const [type, a, b, n, text] of s.ev) {
+    const mine = a === s.me;
+    switch (type) {
+      case 'SCORE': toast(`${nm(a)} ${text || ''} +${n}`, s.p[a] && s.p[a].tm === 0 ? 'big' : 'bad'); break;
+      case 'MISS': if (n === 1) toast('籃外空心', 'bad'); break;
+      case 'BLOCK': toast(`${nm(a)}：${text || '火鍋！'}`, 'big'); break;
+      case 'STEAL': toast(`${nm(a)}：${text || '抄截！'}`, 'big'); break;
+      case 'ANKLE': if (text) toast(`${nm(a)}：${text}`, 'big'); break;
+      case 'ULT_START': banner(nm(a) + ' 必殺', text); break;
+      case 'SIG': toast(`${nm(a)}「${text}」`); break;
+      case 'TEXT': if (a < 0 || mine) toast(text, n === 3 ? 'bad' : ''); break;
+      case 'REACT_RESULT': if (mine) toast(text, 'big'); break;
+      case 'OVERTIME': if (n === 1) bigCenter('驟死賽！', '還是平手：先得分的贏'); else bigCenter('延長賽！', '延長 1 分鐘，時間到分數高的贏'); break;
+      case 'SHOT_CLOCK': case 'CLEAR': case 'TURNOVER': case 'TIMEOUT': case 'BOND': toast(text); break;
+      case 'END': toast(text, 'big'); break;
+    }
+  }
+}
+let centerUntil = 0;
+function bigCenter(t1, t2) { $('c1').textContent = t1; $('c2').textContent = t2; $('center').hidden = false; centerUntil = performance.now() + 2200; }
+function clockText(t) { const s = Math.ceil(t / 20); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+const hudCache = {};
+function setText(id, v) { if (hudCache[id] !== v) { hudCache[id] = v; $(id).textContent = v; } }
+function updateHud() {
+  const s = cur, me = myP();
+  setText('s0', String(s.s0)); setText('s1', String(s.s1));
+  const live = s.ph === 'LIVE' || s.ph === 'CINE';
+  setText('clock', s.sd ? '驟死' : clockText(s.clk)); $('clock').classList.toggle('ot', !!s.ot);
+  setText('shot', String(Math.max(0, Math.ceil(s.sc / 20))));
+  $('pos0').classList.toggle('on', s.off === 0); $('pos1').classList.toggle('on', s.off === 1);
+  setText('rule', s.sd ? '驟死：先得分的贏' : s.ot ? '延長賽：時間到分數高的贏' : '時間到分數高的贏'); $('rule').classList.toggle('ot', !!(s.ot || s.sd));
+  if (s.ph === 'INTRO') { $('center').hidden = false; setText('c1', '你的隊　VS　對手'); setText('c2', `${setup.minutes} 分鐘・時間到分數高的贏`); }
+  else if (performance.now() > centerUntil) $('center').hidden = true;
+  if (!me) return;
+  const g = Math.min(100, me.g);
+  $('gBar').firstElementChild.style.width = g + '%'; $('gBar').classList.toggle('full', !!me.ult);
+  setText('gNum', String(Math.floor(me.g)));
+  $('sBar').firstElementChild.style.width = clamp(me.sta, 0, 100) + '%'; setText('sNum', String(Math.round(me.sta)));
+  const myTeam = me.tm, offense = s.off === myTeam, hasBall = s.bh === s.me;
+  setText('shootTx', hasBall ? '投籃' : offense ? '投籃' : '抄截');
+  setText('passTx', offense ? '傳球' : '換防');
+  setText('jumpTx', s.bm === 'SHOT' || s.bm === 'LOOSE' ? '籃板' : offense ? '跳' : '封蓋');
+  setText('fTx', offense ? '擋拆' : '卡位');
+  setText('shiftTx', offense ? '背身' : '貼防');
+  const bu = $('bUlt'); bu.classList.toggle('ready', !!me.ult); bu.style.setProperty('--g', (me.ult ? 100 : g) + '%');
+  const bs = $('bSig'); bs.classList.toggle('off', !me.sigOk); bs.querySelector('.cd').style.setProperty('--p', (me.cdS > 0 ? me.cdS / me.cdSn * 100 : 0) + '%');
+  $('bCross').querySelector('.cd').style.setProperty('--p', (me.cdC > 0 ? Math.min(100, me.cdC / 20 * 100) : 0) + '%');
+  // 投籃時機條
+  const tm = $('timing');
+  if (me.ss != null && me.rise > 0 && live) {
+    tm.hidden = false;
+    const k = me.wm || 1, sw = me.sweet * 100;
+    const seg = (cls, w) => { const el = tm.querySelector(cls); el.style.left = clamp(sw - w * 100 * k, 0, 100) + '%'; el.style.width = (Math.min(100, sw + w * 100 * k) - clamp(sw - w * 100 * k, 0, 100)) + '%'; };
+    seg('.ok', 0.22); seg('.good', 0.12); seg('.perf', 0.05);
+    tm.querySelector('.cur').style.left = clamp((estTick() - me.ss) / me.rise, 0, 1) * 100 + '%';
+  } else tm.hidden = true;
+  // 必殺反應
+  const c = s.cine, rx = $('react');
+  if (c && c.tg === s.me && c.t <= c.ra + 6) {
+    rx.hidden = false;
+    const left = (c.ra - (c.t + acc / DT));
+    rx.querySelector('.ring').style.transform = `scale(${clamp(0.32 + left / 14, 0.3, 2.2)})`;
+    setText('reactTx', left > 4 ? '準備…' : '按「跳」！');
+  } else rx.hidden = true;
+}
+
+// ───────── 每一格與畫面 ─────────
+function stepOnce() {
+  pushInput();
+  const s = JSON.parse(LT.step());
+  prev = cur; cur = s;
+  handleEvents(s);
+  if (s.ph === 'END' && !ended) { ended = true; endAt = performance.now() + 2200; }
+}
+function interpP(i, a) {
+  const p = prev.p[i] || cur.p[i], q = cur.p[i];
+  return { x: lerp(p.x, q.x, a), y: lerp(p.y, q.y, a), z: lerp(p.z, q.z, a), f: lerpAng(p.f, q.f, a), spd: Math.hypot(q.x - p.x, q.z - p.z) / DT };
+}
+function animRig(r, q, ip, dt, time) {
+  const A = r.a, st = q.st, an = q.an || '';
+  const run = clamp(ip.spd / 4.6, 0, 1);
+  r.phase += dt * (4 + ip.spd * 2.1);
+  const sw = Math.sin(r.phase) * 0.95 * run;
+  let la = -sw * 0.85, ra = sw * 0.85, ll = sw, rl = -sw, lz = 0, rz = 0, lean = run * 0.12, roll = 0, side = 0;
+  const air = ip.y > 0.08;
+  const holder = cur.bh === q.id;
+  const def = cur.off !== q.tm && (cur.ph === 'LIVE');
+  if (holder && st === 'NORMAL') { ra = -0.7 + Math.abs(Math.sin(time * 9)) * 0.35; }
+  else if (def && st === 'NORMAL' && !air) { lz = -0.55; rz = 0.55; la = -0.25; ra = -0.25; lean = 0.18; }
+  switch (st) {
+    case 'GATHER': case 'SHOOT': la = ra = -2.95; lean = -0.05; break;
+    case 'LAYUP': ra = -2.95; la = -1.1; ll = -0.9; rl = 0.3; break;
+    case 'DUNK': ra = la = -3.05; ll = -0.6; rl = -0.2; break;
+    case 'JUMP': la = ra = -2.85; ll = -0.35; rl = 0.25; break;
+    case 'STEAL': ra = -1.55; la = -0.3; lean = 0.42; break;
+    case 'CROSS': lean = 0.38; side = Math.sin(time * 14) * 0.15; break;
+    case 'DASH': lean = 0.45; la = -0.7; ra = 0.5; break;
+    case 'PASS': la = ra = -1.45; break;
+    case 'FALLEN': roll = -1.45; la = ra = -2.6; ll = rl = 0; break;
+    case 'STUN': side = Math.sin(time * 13) * 0.2; la = ra = 0.2; break;
+    case 'SCREEN': case 'WALL': la = ra = -0.35; lz = -0.35; rz = 0.35; ll = 0.18; rl = -0.18; lean = 0.08; break;
+    case 'CELEBRATE': la = ra = -2.7 + Math.sin(time * 11) * 0.35; break;
+    case 'CINE': la = -1.2 + Math.sin(time * 9) * 0.5; ra = -2.3; lean = 0.25; break;
+  }
+  if (an.startsWith('block')) { la = ra = -3.0; }
+  if (an.startsWith('reb')) { la = ra = -2.8; }
+  if (air && st === 'NORMAL') { ll = -0.5; rl = 0.25; }
+  const k = clamp(dt * 16, 0, 1);
+  A.la = lerp(A.la, la, k); A.ra = lerp(A.ra, ra, k); A.ll = lerp(A.ll, ll, k); A.rl = lerp(A.rl, rl, k);
+  A.lz = lerp(A.lz, lz, k); A.rz = lerp(A.rz, rz, k); A.lean = lerp(A.lean, lean, k); A.roll = lerp(A.roll, roll, clamp(dt * 9, 0, 1)); A.side = lerp(A.side, side, k);
+  r.armL.rotation.set(A.la, 0, A.lz); r.armR.rotation.set(A.ra, 0, A.rz);
+  r.legL.rotation.x = A.ll; r.legR.rotation.x = A.rl;
+  r.torso.rotation.x = A.lean; r.body.rotation.set(A.roll, 0, A.side);
+  r.root.position.set(ip.x, ip.y, ip.z); r.root.rotation.y = ip.f;
+  r.shadow.position.set(ip.x, 0.012, ip.z); r.shadow.material.opacity = clamp(0.38 - ip.y * 0.1, 0.12, 0.38);
+  const ultOn = cur.cine && cur.cine.a === q.id;
+  r.aura.material.opacity = lerp(r.aura.material.opacity, ultOn ? 0.32 + Math.sin(time * 14) * 0.1 : 0, clamp(dt * 8, 0, 1));
+  r.aura.rotation.y += dt * 2;
+}
+function updateCamera(dt, a) {
+  const bx = lerp(prev.bx, cur.bx, a), by = lerp(prev.by, cur.by, a), bz = lerp(prev.bz, cur.bz, a);
+  let wx, wy, wz, tx, ty, tz, fov;
+  const c = cur.cine;
+  if (c && c.a >= 0) {
+    const ip = interpP(c.a, a);
+    const sx = ip.x > 0 ? -1 : 1;
+    wx = ip.x + sx * 3.4; wy = 2.6; wz = ip.z + 5.2; tx = ip.x; ty = 1.4; tz = ip.z - 0.6; fov = 50;
+  } else {
+    const pan = clamp(bx * 0.45, -3.2, 3.2), near = clamp((8.5 - bz) / 6.5, 0, 1);
+    wx = pan; wy = 6.8; wz = 17.5 - near * 1.6;
+    tx = clamp(bx * 0.6, -4, 4); ty = 0.9; tz = 4.2 + clamp((bz - 6) * 0.25, 0, 3);
+    fov = 45;
+    const me = myP();
+    const deep = clamp((Math.max(Math.min(bz, 14), me ? me.z : 0) - 9) / 3, 0, 1);
+    wz += deep * 2.5; wy += deep * 0.9; tz += deep * 2.2;
+    for (const p of cur.p) if (p.st === 'DUNK') { wx *= 0.5; wy = 5.0; wz = 9.5; tx = 0; ty = 2.6; tz = 1.8; fov = 42; break; }
+  }
+  // 手機直的或窄的畫面：視角放寬，讓整個半場塞得進去；手機橫拿（很寬）：拉近一點，人才不會太小
+  const asp = innerWidth / innerHeight;
+  if (asp < 1.55) fov = fov * (1 + (1.55 - asp) * 0.55);
+  else if (asp > 1.8 && !c) { const w = clamp((asp - 1.8) / 0.4, 0, 1); fov *= 1 - 0.05 * w; ty += 0.35 * w; }
+  const k = 1 - Math.exp(-dt * (c ? 6 : 3.2));
+  camS.x = lerp(camS.x, wx, k); camS.y = lerp(camS.y, wy, k); camS.z = lerp(camS.z, wz, k);
+  camS.tx = lerp(camS.tx, tx, k); camS.ty = lerp(camS.ty, ty, k); camS.tz = lerp(camS.tz, tz, k); camS.fov = lerp(camS.fov, fov, k);
+  camera.position.set(camS.x, camS.y, camS.z); camera.lookAt(camS.tx, camS.ty, camS.tz);
+  if (Math.abs(camera.fov - camS.fov) > 0.01) { camera.fov = camS.fov; camera.updateProjectionMatrix(); }
+}
+function updateScene(dt, time) {
+  const a = clamp(acc / DT, 0, 1);
+  const me = cur.me;
+  cur.p.forEach((q, i) => { const r = rigs[i]; if (!r) return; const ip = interpP(i, a); animRig(r, q, ip, dt, time); r.ip = ip; });
+  const bx = lerp(prev.bx, cur.bx, a), by = lerp(prev.by, cur.by, a), bz = lerp(prev.bz, cur.bz, a);
+  ball.position.set(bx, Math.max(0.12, by), bz); ball.rotation.x += dt * 8; ball.rotation.z += dt * 3;
+  ballShadow.position.set(bx, 0.011, bz);
+  const mr = me >= 0 && rigs[me];
+  ringMe.visible = !!mr; if (mr) ringMe.position.set(mr.ip.x, 0.02, mr.ip.z);
+  const mp = myP(), markR = mp && mp.mk >= 0 && cur.off !== mp.tm ? rigs[mp.mk] : null;
+  ringMark.visible = !!markR; if (markR) ringMark.position.set(markR.ip.x, 0.018, markR.ip.z);
+  const hr = cur.bh >= 0 && cur.bh !== me ? rigs[cur.bh] : null;
+  ringHold.visible = !!hr; if (hr) ringHold.position.set(hr.ip.x, 0.016, hr.ip.z);
+  updateCamera(dt, a);
+  // 對話泡泡
+  const bub = $('bubbles'); let html = '';
+  cur.p.forEach((q, i) => {
+    if (!q.say || !rigs[i]) return;
+    const v = new THREE.Vector3(rigs[i].ip.x, rigs[i].ip.y + 32 * P * rigs[i].k + 0.8, rigs[i].ip.z).project(camera);
+    if (v.z > 1) return;
+    html += `<div class="bubble" style="left:${(v.x + 1) / 2 * innerWidth}px;top:${(1 - v.y) / 2 * innerHeight}px">${q.say.replace(/[<&]/g, '')}</div>`;
+  });
+  if (bub.innerHTML !== html) bub.innerHTML = html;
+}
+function showEnd() {
+  running = false;
+  const s = cur, win = s.win === 0;
+  $('endBig').textContent = win ? '勝利！' : '惜敗'; $('endBig').classList.toggle('lose', !win);
+  $('endScore').textContent = `你的隊 ${s.s0} ： ${s.s1} 對手` + (s.ot ? '（延長）' : '');
+  $('endMvp').textContent = s.mvp >= 0 ? `全場最佳：${nm(s.mvp)}（${s.p[s.mvp].pts} 分）` : '';
+  let t = '<tr><th>武將</th><th>隊伍</th><th>得分</th><th>籃板</th><th>助攻</th><th>抄截</th><th>火鍋</th></tr>';
+  for (const p of s.p) t += `<tr class="${p.id === s.me ? 'me' : ''}"><td>${nm(p.id)}${p.id === s.me ? '（你）' : ''}</td><td>${p.tm === 0 ? '你的隊' : '對手'}</td><td>${p.pts}</td><td>${p.reb}</td><td>${p.ast}</td><td>${p.stl}</td><td>${p.blk}</td></tr>`;
+  $('endTbl').innerHTML = t;
+  show('endScr');
+}
+$('againBtn').addEventListener('click', () => startMatch(lastTeams));
+$('backBtn').addEventListener('click', () => { buildMenu(); show('menu'); });
+
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  resize();
+  if (running && cur) {
+    if (!paused) {
+      acc += dt;
+      let n = 0;
+      while (acc >= DT && n < 5) { stepOnce(); acc -= DT; n++; }
+      if (n === 5) acc = 0;
+    }
+    updateScene(paused ? 0 : dt, now / 1000);
+    updateHud();
+    if (ultBanner && now > ultBanner) { $('banner').classList.remove('on'); ultBanner = 0; }
+    if (ended && now > endAt) showEnd();
+    if (keysUntil && now > keysUntil) { $('keys').classList.add('fade'); keysUntil = 0; }
+  } else if (!running) {
+    // 選單後面慢慢轉的球場
+    const t = now / 1000;
+    camera.position.set(Math.sin(t * 0.15) * 9, 7.5, 7 + Math.cos(t * 0.15) * 11); camera.lookAt(0, 1.5, 3); camera.fov = 45; camera.updateProjectionMatrix();
+  }
+  renderer.render(scene, camera);
+  const portrait = touchMode && innerHeight > innerWidth * 1.05;
+  $('rotate').hidden = !(portrait && running);
+}
+let lw = 0, lh = 0;
+function resize() { const w = innerWidth, h = innerHeight; if (w === lw && h === lh) return; lw = w; lh = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+
+// ───────── 選單 ─────────
+function buildMenu() {
+  const grid = $('heroGrid'); grid.innerHTML = '';
+  for (const id of FREE) {
+    const h = HMAP[id]; if (!h) continue;
+    const b = document.createElement('button'); b.className = 'card' + (id === setup.hero ? ' sel' : '');
+    const cv = document.createElement('canvas'); cv.width = 8; cv.height = 8; cv.getContext('2d').drawImage(faceCanvas(id), 0, 0);
+    cv.style.boxShadow = `0 0 0 2px ${FAC[h.fac] || '#888'}`;
+    const tx = document.createElement('div'); tx.className = 'tx';
+    tx.innerHTML = `<div class="n">${h.name}</div><div class="t">${h.fac}・${h.title}・${POS[h.pos] || ''}</div><div class="st">${h.stats.map((v, i) => STAT[i].slice(0, 1) + v).join(' ')}</div>`;
+    b.append(cv, tx);
+    b.addEventListener('click', () => { setup.hero = id; buildMenu(); });
+    grid.appendChild(b);
+  }
+  const h = HMAP[setup.hero];
+  const sk = (kind) => h.skills.filter(s => s[0] === kind);
+  const line = (s) => `<b>${s[1]}</b>：${s[2]}`;
+  $('heroInfo').innerHTML = `<b style="font-size:1.2em">${h.name}・${h.title}</b>（${h.fac}・${POS[h.pos] || ''}）<br>` +
+    sk('SIGNATURE').map(line).join('<br>') + '<br>' + sk('ULTIMATE').map(line).join('<br>') +
+    '<br><span style="color:var(--dim)">動作技：' + sk('ACTION').map(s => s[1]).join('、') + '</span>';
+  const chips = (el, list, key) => { el.innerHTML = ''; list.forEach(([v, t]) => { const c = document.createElement('button'); c.className = 'chip' + (setup[key] === v ? ' sel' : ''); c.textContent = t; c.addEventListener('click', () => { setup[key] = v; buildMenu(); }); el.appendChild(c); }); };
+  chips($('diffs'), [[0, '新兵'], [1, '校尉'], [2, '將軍'], [3, '霸王']], 'diff');
+  chips($('mins'), [[2, '2 分鐘'], [3, '3 分鐘'], [4, '4 分鐘']], 'minutes');
+}
+$('goBtn').addEventListener('click', () => { startMatch(pickTeams()); });
+$('fsBtn').addEventListener('click', () => {
+  const el = document.documentElement;
+  const p = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null;
+  const no = () => { $('fsBtn').textContent = '這裡不能全螢幕'; };
+  if (p && p.then) p.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (_) {} }).catch(no); else no();
+});
+
+// ───────── 開始 ─────────
+window.LTDBG = { get cur() { return cur; }, get running() { return running; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, inp, joy, stepOnce, setup };
+window.onLtReady = function () {
+  HEROES = JSON.parse(LT.heroes());
+  HMAP = {}; HEROES.forEach(h => HMAP[h.id] = h);
+  $('loading').hidden = true;
+  buildMenu(); show('menu');
+};
+try { main([]); } catch (e) { $('loading').textContent = '載入失敗：' + e.message; }
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
