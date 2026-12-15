@@ -301,6 +301,29 @@ tr.me td{color:#ffe08a}
 .pside{border:1px solid rgba(255,255,255,.12);border-radius:1.2vmin;background:rgba(0,0,0,.28);padding:1.4vmin;display:flex;flex-direction:column;gap:1.2vmin;min-width:0}
 .pside h3{margin:0;font-size:clamp(14px,2.6vmin,18px);color:var(--gold)}
 .hint{font-size:clamp(11px,2vmin,14px);color:var(--dim);line-height:1.6}
+/* 連線對戰 */
+.nbox{display:flex;flex-direction:column;gap:1.6vmin;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:1.4vmin;padding:2vmin}
+.nbox h3{margin:.6vmin 0 0;font-size:clamp(14px,2.6vmin,19px);color:#ffe2a0}
+.nme{display:flex;align-items:center;gap:1.4vmin;font-size:clamp(13px,2.4vmin,17px)}
+.nme canvas{width:clamp(34px,6vmin,46px);height:clamp(34px,6vmin,46px);image-rendering:pixelated;border-radius:.6vmin}
+.ncodein{width:9em;padding:.8vmin 1.4vmin;border-radius:1vmin;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font-size:clamp(16px,3vmin,22px);letter-spacing:.3em;font-weight:900}
+.ncode{display:flex;align-items:baseline;gap:1.6vmin;flex-wrap:wrap}
+.ncode b{font-size:clamp(30px,7vmin,54px);letter-spacing:.18em;color:#ffd16a;font-weight:900}
+.nteams{display:grid;grid-template-columns:1fr 1fr;gap:1.6vmin}
+.nteam{display:flex;flex-direction:column;gap:1vmin;border-radius:1.2vmin;padding:1.4vmin;border:2px solid var(--tc);background:rgba(0,0,0,.25);min-width:0}
+.nteam.t0{--tc:#4a95ff}.nteam.t1{--tc:#e0533f}
+.nteam h3{margin:0;color:var(--tc)}
+.nply{display:flex;align-items:center;gap:1.2vmin;padding:.8vmin 1vmin;border-radius:1vmin;background:rgba(255,255,255,.06);min-height:clamp(38px,7vmin,54px);font-size:clamp(12px,2.2vmin,16px);min-width:0}
+.nply canvas{width:clamp(28px,5vmin,40px);height:clamp(28px,5vmin,40px);image-rendering:pixelated;border-radius:.5vmin;flex:none}
+.nply div{display:flex;flex-direction:column;min-width:0}
+.nply b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nply span{color:var(--dim);font-size:.85em}
+.nply.me{outline:2px solid #ffd16a}
+.nply.ai{color:var(--dim);justify-content:center;font-style:italic}
+.nply .crown{font-style:normal;font-size:.75em;color:#1b1208;background:#ffd16a;border-radius:.6vmin;padding:0 .5vmin;margin-left:.4vmin}
+.nheroes{display:flex;gap:1vmin;flex-wrap:wrap}
+.nheroes .htab:disabled{opacity:.35;cursor:default}
+@media (max-width:560px){.nteams{grid-template-columns:1fr}}
 .inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(118px,22vmin,170px),1fr));gap:1vmin}
 .item{display:flex;flex-direction:column;gap:.3vmin;padding:.8vmin 1vmin;border-radius:.8vmin;border:1px solid rgba(255,255,255,.14);border-left:.7vmin solid var(--pc);background:rgba(255,255,255,.05);font-size:clamp(11px,2vmin,14px);cursor:pointer;text-align:left;min-width:0}
 .item b{color:var(--pc)}
@@ -387,6 +410,7 @@ tr.me td{color:#ffe08a}
     <button class="side" data-go="roster"><i class="sic" data-ic="roster"></i><span>武將培養</span><em class="badge" id="rosBadge" hidden></em></button>
     <button class="side" data-go="pot"><i class="sic" data-ic="pot"></i><span>潛能</span><em class="badge" id="potBadge" hidden></em></button>
     <button class="side" data-go="gacha"><i class="sic" data-ic="gacha"></i><span>特質招募</span></button>
+    <button class="side" data-go="net"><i class="sic" data-ic="net"></i><span>連線對戰</span></button>
     <button class="side" data-go="help"><i class="sic" data-ic="help"></i><span>玩法說明</span></button>
   </nav>
   <div class="lb-hero">
@@ -448,6 +472,7 @@ tr.me td{color:#ffe08a}
       <div class="detail"><b>電腦</b>：WASD 移動、Shift 加速、滑鼠左鍵（或 J）投籃與抄截、右鍵（或 K）傳球、空白鍵封蓋與搶籃板、E 變向、Q 招牌、R 必殺、F 擋拆、C 背身或貼身防守。</div>
     </div>
     <div class="detail"><b>潛能</b>：每名武將有藍（進攻）、黃（技巧）、綠（防守）三色潛能格，各 4 格，隨球隊等級開放。每個潛能加兩項能力，最高 Lv8：Lv1～5 用「潛能材料」升級，Lv5～8 還要「潛能精華」；黃、綠潛能升到 Lv5 會多一條隨機能力，藍潛能則是主能力多加。潛能材料、精華從比賽、球隊升級和分解潛能拿到（分解會還一部分升級用掉的材料）。另外還有特質潛能，最多 3 個（球隊 Lv1、5、9 開放），用元寶招募、用特質材料升級。潛能會加在你隊上的武將身上，隊友也一樣。</div>
+    <div class="detail"><b>連線對戰</b>：大廳左邊「連線對戰」→ 建立房間，把五位數房號告訴朋友，朋友輸入房號加入。最多 6 人分藍、紅兩隊（3 對 3），人不夠的位置電腦補上；房主可以設定時間、電腦難度，以及「帶自己的養成」或「公平模式」。比賽在房主的手機上跑，房主要保持畫面開著；連線中按暫停只會開選單，比賽不會停。打完一樣拿獎勵。只有網站版能連線。</div>
     <div class="detail"><b>武將培養</b>：每名武將有自己的等級（最高 Lv30），每升一級全能力 +0.4。上場比賽會拿經驗，也可以用「軍糧」直接升級。等級到上限（一階 Lv10、二階 Lv20）要用「將印」進階才能繼續升，每進一階全能力 +2。Lv10、Lv20 各多一個動作技欄位。</div>
     <div class="detail"><b>技能升級</b>：必殺、招牌、被動和每個動作技都能升到 Lv5，每升一級成功率 +3%，Lv5 再解鎖特殊效果。升級用對應的技能書（投籃、切入、傳球、防守、籃板書；必殺和招牌用兵法書、被動用心得）加銅錢，Lv5 還要一本名將秘卷。動作技可以自己挑要帶哪幾個上場。</div>
     <div class="detail"><b>獎勵</b>：每場比賽拿球隊經驗、武將經驗、銅錢、元寶、潛能、技能書和軍糧；贏球、難度高、時間長拿得多。將軍、霸王贏球有機會拿將印和名將秘卷。球隊升級送元寶 50、將印 1。</div>
@@ -455,9 +480,17 @@ tr.me td{color:#ffe08a}
   </div>
 </section>
 
+<section id="netScr" class="screen" hidden>
+  <div class="wrap">
+    <div class="hdr"><button class="back" id="netBack">‹ 大廳</button><h1>連線對戰</h1></div>
+    <div id="netBody"></div>
+  </div>
+</section>
+
 <section id="pauseScr" class="screen" hidden style="background:rgba(8,10,18,.82)">
   <div class="wrap" style="align-items:center;justify-content:center;min-height:90%">
-    <div class="big" style="font-size:clamp(30px,8vmin,64px)">暫停</div>
+    <div class="big" style="font-size:clamp(30px,8vmin,64px)" id="pauseBig">暫停</div>
+    <div class="hint" id="pauseNet" hidden style="text-align:center">連線對戰中比賽不會停，其他人還在打</div>
     <div class="row" style="justify-content:center"><button class="go" id="resumeBtn">繼續比賽</button><button class="go sec" id="quitBtn">離開比賽</button></div>
   </div>
 </section>
@@ -627,7 +660,7 @@ function jerseyCanvas(id, team, back) {
   else { g.font = '900 17px "Noto Serif TC","PMingLiU",serif'; g.fillText(h.fac || '', 16, 22); }
   return cv;
 }
-function buildRig(id, team) {
+function buildRig(id, team, tag) {
   const L = LOOK[id] || LOOK.zhaoyun, h = HMAP[id] || {}, k = (h.scale || 1) * BODY;
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body); body.scale.setScalar(k);
   const skin = mat(L.skin), shorts = mat(team === 0 ? 0x151c30 : 0xd9d9d0), shoe = mat(team === 0 ? 0x111111 : 0xf2f2f2), trim = mat(L.trim);
@@ -675,7 +708,10 @@ function buildRig(id, team) {
   const ncv = document.createElement('canvas'); ncv.width = 256; ncv.height = 64; const ng = ncv.getContext('2d');
   ng.fillStyle = team === 0 ? 'rgba(29,39,64,.85)' : 'rgba(150,30,22,.85)'; ng.fillRect(28, 8, 200, 48);
   ng.fillStyle = hex(L.acc); ng.fillRect(28, 8, 8, 48);
-  ng.fillStyle = '#fff'; ng.font = '800 34px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'; ng.textAlign = 'center'; ng.textBaseline = 'middle'; ng.fillText(h.name || id, 132, 33);
+  // 連線對戰：真人玩家的名牌寫「玩家名・武將」，太長就縮小字
+  const ntx = tag ? `${tag}・${h.name || id}` : (h.name || id), nf = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  ng.font = `800 34px ${nf}`; const nw = ng.measureText(ntx).width;
+  ng.fillStyle = '#fff'; ng.font = `800 ${Math.max(16, Math.min(34, Math.floor(34 * 188 / Math.max(1, nw))))}px ${nf}`; ng.textAlign = 'center'; ng.textBaseline = 'middle'; ng.fillText(ntx, 132, 33);
   const label = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(ncv), depthTest: false, transparent: true }));
   label.scale.set(1.15, 0.29, 1); label.position.y = 32 * P * k + 0.42; label.renderOrder = 10; root.add(label);
   // 氣光（必殺時）
@@ -707,6 +743,8 @@ function pickTeams() {
   return { home: [setup.hero, others[0], others[1]], away: [others[2], others[3], others[4]] };
 }
 
+/** 這場的設定（獎勵照這個算）：難度、分鐘、是不是連線。 */
+let mcfg = { diff: 1, min: 4, net: false };
 function startMatch(teams) {
   lastTeams = teams;
   rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); });
@@ -716,18 +754,26 @@ function startMatch(teams) {
   const slots = teams.home.map(id => slotStr(id)).concat(teams.away.map(id => aiSlotStr(id))).join(';');
   const err = LT.start(teams.home.join(','), teams.away.join(','), 0, setup.diff, setup.minutes, (Math.random() * 2147483647) | 0, 1, pots, slots);
   if (err) { $('goSub').textContent = '開賽失敗，請重新整理'; console.error(err); return; }
+  mcfg = { diff: setup.diff, min: setup.minutes, net: false };
   hideLobbyRig(); rewarded = false; lastRw = null;
   cur = JSON.parse(LT.step()); prev = cur; acc = 0;
-  rigs = cur.p.map(p => buildRig(p.h, p.tm));
+  enterHud();
+}
+/** 比賽畫面開始（單機、連線房主、連線其他玩家共用）：cur 已經是第一格。 */
+function enterHud(tags) {
+  rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); });
+  rigs = cur.p.map(p => buildRig(p.h, p.tm, tags && p.cid ? tags[p.cid] : ''));
   $('toasts').innerHTML = ''; $('bubbles').innerHTML = '';
   ended = false; paused = false; running = true;
   show('hud');
-  const me = HMAP[setup.hero];
+  const myHero = cur.me >= 0 ? cur.p[cur.me].h : setup.hero;
+  $('n0').textContent = mcfg.net ? '藍隊' : '你的隊'; $('n1').textContent = mcfg.net ? '紅隊' : '對手';
+  const me = HMAP[myHero];
   $('meHero').textContent = me.name; $('meRole').textContent = me.title + '・' + (POS[me.pos] || '');
   const sig = me.skills.find(s => s[0] === 'SIGNATURE'), ult = me.skills.find(s => s[0] === 'ULTIMATE');
   $('sigNm').textContent = sig ? sig[1] : ''; $('ultNm').textContent = ult ? ult[1] : '';
   $('sigIc').innerHTML = ico('sig'); $('crossIc').innerHTML = ico('cross'); $('pauseIc').innerHTML = ico('pause');
-  faceTo($('ultPf'), setup.hero); hudCache.pf = setup.hero;
+  faceTo($('ultPf'), myHero); hudCache.pf = myHero;
   Object.assign(camS, { x: 0, y: 6.8, z: 17.5, tx: 0, ty: 0.9, tz: 4.2, fov: 45 });
   resetInput();
   $('keys').classList.remove('fade'); keysUntil = performance.now() + 15000;
@@ -735,7 +781,7 @@ function startMatch(teams) {
 let keysUntil = 0;
 
 function show(which) {
-  for (const id of ['hud', 'lobby', 'roster', 'potScr', 'gacha', 'helpScr', 'pauseScr', 'endScr']) $(id).hidden = true;
+  for (const id of ['hud', 'lobby', 'roster', 'potScr', 'gacha', 'helpScr', 'netScr', 'pauseScr', 'endScr']) $(id).hidden = true;
   if (which === 'hud') $('hud').hidden = false;
   else if (which === 'pause') { $('hud').hidden = false; $('pauseScr').hidden = false; }
   else $(which).hidden = false;
@@ -761,7 +807,11 @@ function lmbDown() { if (!inp.lmb) { inp.lmb = true; inp.lmbL = true; } }
 function lmbUp() { inp.lmb = false; }
 function rmbDown() { if (!inp.rmb) { inp.rmb = true; inp.rmbL = true; } }
 function rmbUp() { inp.rmb = false; }
-function press(a, arg) { if (running && !paused) LT.press(a, arg || 0); }
+function press(a, arg) {
+  if (!running || paused) return;
+  if (NET && !NET.host) { netPress(a, arg || 0); return; }   // 連線的其他玩家：送給房主
+  LT.press(a, arg || 0);
+}
 function jump() {
   press(ACT.JUMP);
   const c = cur && cur.cine;
@@ -842,16 +892,25 @@ document.querySelectorAll('.btn').forEach(b => {
 $('bPause').addEventListener('click', () => togglePause());
 function togglePause(force) {
   if (!running || ended) return;
+  if (mcfg.net) {
+    // 連線對戰：只開選單，比賽照跑
+    const open = force === undefined ? $('pauseScr').hidden : force;
+    resetInput(); $('pauseBig').textContent = '選單'; $('pauseNet').hidden = false;
+    show(open ? 'pause' : 'hud'); return;
+  }
+  $('pauseBig').textContent = '暫停'; $('pauseNet').hidden = true;
   paused = force === undefined ? !paused : force;
   resetInput();
   show(paused ? 'pause' : 'hud');
 }
 $('resumeBtn').addEventListener('click', () => togglePause(false));
-$('quitBtn').addEventListener('click', () => openLobby());
-document.addEventListener('visibilitychange', () => { if (document.hidden && running && !ended) togglePause(true); });
+$('quitBtn').addEventListener('click', () => { if (NET) netLeave(); openLobby(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && running && !ended && !mcfg.net) togglePause(true); });
 
 // ───────── 事件與畫面文字 ─────────
 function nm(id) { const p = cur && cur.p[id]; return p ? (HMAP[p.h] || {}).name || p.h : ''; }
+/** 自己是哪一隊（單機一定是 0；連線看自己操作的球員）。 */
+function myTm(s) { return s && s.me >= 0 && s.p[s.me] ? s.p[s.me].tm : 0; }
 function toast(text, cls) {
   if (!text) return;
   const box = $('toasts'), el = document.createElement('div');
@@ -867,7 +926,7 @@ function handleEvents(s) {
   for (const [type, a, b, n, text] of s.ev) {
     const mine = a === s.me;
     switch (type) {
-      case 'SCORE': toast(`${nm(a)} ${text || ''} +${n}`, s.p[a] && s.p[a].tm === 0 ? 'big' : 'bad'); break;
+      case 'SCORE': toast(`${nm(a)} ${text || ''} +${n}`, s.p[a] && s.p[a].tm === myTm(s) ? 'big' : 'bad'); break;
       case 'MISS': if (n === 1) toast('籃外空心', 'bad'); break;
       case 'BLOCK': toast(`${nm(a)}：${text || '火鍋！'}`, 'big'); break;
       case 'STEAL': toast(`${nm(a)}：${text || '抄截！'}`, 'big'); break;
@@ -896,7 +955,7 @@ function updateHud() {
   setText('shot', String(Math.max(0, Math.ceil(s.sc / 20))));
   $('pos0').classList.toggle('on', s.off === 0); $('pos1').classList.toggle('on', s.off === 1);
   setText('rule', s.sd ? '驟死：先得分的贏' : s.ot ? '延長賽：時間到分數高的贏' : '時間到分數高的贏'); $('rule').classList.toggle('ot', !!(s.ot || s.sd));
-  if (s.ph === 'INTRO') { $('center').hidden = false; setText('c1', '你的隊　VS　對手'); setText('c2', `${setup.minutes} 分鐘・時間到分數高的贏`); }
+  if (s.ph === 'INTRO') { $('center').hidden = false; setText('c1', mcfg.net ? '藍隊　VS　紅隊' : '你的隊　VS　對手'); setText('c2', `${mcfg.min} 分鐘・時間到分數高的贏${mcfg.net ? `・你在${myTm(s) ? '紅隊' : '藍隊'}` : ''}`); }
   else if (performance.now() > centerUntil) $('center').hidden = true;
   if (!me) return;
   const g = Math.min(100, me.g);
@@ -926,10 +985,12 @@ function updateHud() {
 
 // ───────── 每一格與畫面 ─────────
 function stepOnce() {
+  if (NET && NET.host) netHostInputs();
   pushInput();
   const s = JSON.parse(LT.step());
   prev = cur; cur = s;
   handleEvents(s);
+  if (NET && NET.host) netHostPublish(s);
   if (s.ph === 'END' && !ended) { ended = true; endAt = performance.now() + 2200; }
 }
 function interpP(i, a) {
@@ -1059,7 +1120,8 @@ function updateScene(dt, time) {
 }
 function showEnd() {
   running = false;
-  const s = cur, win = s.win === 0;
+  const s = cur, win = s.win === myTm(s);
+  $('againBtn').textContent = mcfg.net ? '回到房間' : '再來一場';
   if (!rewarded) { rewarded = true; lastRw = grantRewards(s); }
   const r = lastRw;
   $('endRw').innerHTML = r ? `<span class="pill">經驗 +${r.exp}</span><span class="pill"><i class="ic coin"></i>+${r.coin}</span><span class="pill"><i class="ic gem"></i>+${r.gem}</span>` +
@@ -1072,15 +1134,15 @@ function showEnd() {
     `<div class="hxp">${(r.heroes || []).map(x => `<span class="pill">${HMAP[x.id].name} 經驗 +${x.e}${x.to > x.from ? `<b class="up">升到 Lv${x.to}！</b>` : ''}${x.cap ? '<b class="capw">已到上限，要進階</b>' : ''}</span>`).join('')}</div>` +
     (r.lvUp ? `<div class="lvup">球隊升到 Lv${save.lv}！元寶 +${50 * r.lvUp}、將印 +${r.lvUp}、潛能材料 +${300 * r.lvUp}、精華 +${30 * r.lvUp}${r.newSlot ? '・' + r.newSlot : ''}</div>` : '') : '';
   $('endBig').textContent = win ? '勝利！' : '惜敗'; $('endBig').classList.toggle('lose', !win);
-  $('endScore').textContent = `你的隊 ${s.s0} ： ${s.s1} 對手` + (s.ot ? '（延長）' : '');
+  $('endScore').textContent = (mcfg.net ? `藍隊 ${s.s0} ： ${s.s1} 紅隊` : `你的隊 ${s.s0} ： ${s.s1} 對手`) + (s.ot ? '（延長）' : '');
   $('endMvp').textContent = s.mvp >= 0 ? `全場最佳：${nm(s.mvp)}（${s.p[s.mvp].pts} 分）` : '';
   let t = '<tr><th>武將</th><th>隊伍</th><th>得分</th><th>籃板</th><th>助攻</th><th>抄截</th><th>火鍋</th></tr>';
-  for (const p of s.p) t += `<tr class="${p.id === s.me ? 'me' : ''}"><td>${nm(p.id)}${p.id === s.me ? '（你）' : ''}</td><td>${p.tm === 0 ? '你的隊' : '對手'}</td><td>${p.pts}</td><td>${p.reb}</td><td>${p.ast}</td><td>${p.stl}</td><td>${p.blk}</td></tr>`;
+  for (const p of s.p) t += `<tr class="${p.id === s.me ? 'me' : ''}"><td>${nm(p.id)}${p.id === s.me ? '（你）' : mcfg.net && p.cid && mcfg.tags[p.cid] ? `（${esc(mcfg.tags[p.cid])}）` : ''}</td><td>${mcfg.net ? (p.tm ? '紅隊' : '藍隊') : p.tm === 0 ? '你的隊' : '對手'}</td><td>${p.pts}</td><td>${p.reb}</td><td>${p.ast}</td><td>${p.stl}</td><td>${p.blk}</td></tr>`;
   $('endTbl').innerHTML = t;
   show('endScr');
 }
-$('againBtn').addEventListener('click', () => startMatch(lastTeams && lastTeams.home[0] === save.main ? lastTeams : pickTeams()));
-$('backBtn').addEventListener('click', () => openLobby());
+$('againBtn').addEventListener('click', () => { if (mcfg.net) { netBackToRoom(); return; } startMatch(lastTeams && lastTeams.home[0] === save.main ? lastTeams : pickTeams()); });
+$('backBtn').addEventListener('click', () => { if (NET) netLeave(); openLobby(); });
 
 let last = performance.now();
 function frame(now) {
@@ -1088,7 +1150,8 @@ function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   resize();
   if (running && cur) {
-    if (!paused) {
+    if (NET && !NET.host) netClientFrame(now);   // 連線的其他玩家：不跑比賽，只送操作、在兩張快照之間補間
+    else if (!paused) {
       acc += dt;
       let n = 0;
       while (acc >= DT && n < 5) { stepOnce(); acc -= DT; n++; }
@@ -1145,6 +1208,7 @@ const ICO = {
   roster: '<path d="M10 29c0-10 6-17 14-17s14 7 14 17v8l-6 5v-9H16v9l-6-5z" class="fa"/><path d="M10 29c0-10 6-17 14-17s14 7 14 17v8l-6 5v-9H16v9l-6-5zM10 28h28M24 12v16"/><path d="M24 12c0-5 3-8 9-9-2 3-3 6-2 10"/>',
   pot: '<path d="M24 4l17 10v20L24 44 7 34V14z" class="fa"/><path d="M24 4l17 10v20L24 44 7 34V14z"/><path class="t" d="M24 4v40M7 14l17 10 17-10M7 34l17-10 17 10"/>',
   gacha: '<rect x="8" y="8" width="21" height="30" rx="3" class="fa" transform="rotate(-12 18 23)"/><rect x="18" y="10" width="22" height="31" rx="3"/><path class="t" d="M29 17l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>',
+  net: '<circle cx="13" cy="24" r="6.5" class="fa"/><circle cx="35" cy="12" r="6"/><circle cx="35" cy="36" r="6"/><path d="M19 21l10-6M19 27l10 6"/>',
   help: '<circle cx="24" cy="24" r="18"/><path d="M18 19a6 6 0 1112 0c0 4-6 5-6 10"/><circle cx="24" cy="35" r="2" class="f"/>',
   full: '<path d="M7 17V7h10M31 7h10v10M41 31v10H31M17 41H7V31"/>',
   lvup: '<path d="M24 5l14 14h-8v11H18V19h-8z" class="fa"/><path d="M24 5l14 14h-8v11H18V19h-8z"/><path d="M14 37h20M17 43h14"/>',
@@ -1258,7 +1322,8 @@ function slotStr(id) {
   const h = hs(id);
   return `${h.lv}|${HMAP[id].skills.map(s => s[3] + '=' + skLv(id, s[3])).join(',')}|${equipped(id).join(',')}`;
 }
-function aiSlotStr(id) { return `${AI_LV[save.diff]}|${HMAP[id].skills.map(s => s[3] + '=' + AI_SK[save.diff]).join(',')}|`; }
+function aiSlotStr(id) { return aiSlot(id, save.diff); }
+function aiSlot(id, d) { return `${AI_LV[d]}|${HMAP[id].skills.map(s => s[3] + '=' + AI_SK[d]).join(',')}|`; }
 function giveStarter(s) { s.books = {}; for (const b of BOOKS) s.books[b] = b === 'SCROLL' ? 0 : b === 'MIND' ? 2 : 4; s.food = 30; s.seal = 3; }
 
 function rollItem(s, c, lv) {
@@ -1352,12 +1417,12 @@ function power(id) {
   return Math.round(p);
 }
 function grantRewards(s) {
-  const win = s.win === 0, k = [0.7, 1, 1.4, 1.9][save.diff] * (0.5 + save.minutes / 8);
+  const dif = mcfg.diff, win = s.win === myTm(s), k = [0.7, 1, 1.4, 1.9][dif] * (0.5 + mcfg.min / 8);
   const r = { exp: Math.round((win ? 100 : 50) * k), coin: Math.round((win ? 300 : 150) * k), gem: Math.round((win ? 40 : 15) * k), items: [], lvUp: 0, sold: 0, newSlot: '' };
   if (s.mvp >= 0 && s.mvp === s.me) r.gem += 10;
-  for (let i = 0; i < (win ? 2 : 1); i++) r.items.push(rollItem(save, PCK[Math.random() * 3 | 0], save.diff >= 3 && Math.random() < 0.35 ? 2 : 1));
+  for (let i = 0; i < (win ? 2 : 1); i++) r.items.push(rollItem(save, PCK[Math.random() * 3 | 0], dif >= 3 && Math.random() < 0.35 ? 2 : 1));
   // 武將經驗（上場的三名都拿，你操作的多 30%）、軍糧、技能書、將印、名將秘卷
-  const home = lastTeams ? lastTeams.home : [save.main];
+  const home = mcfg.net ? [mcfg.hero] : lastTeams ? lastTeams.home : [save.main];
   r.heroes = home.map((id, i) => {
     const h = hs(id), from = h.lv, e = Math.round((win ? 120 : 60) * k * (i === 0 ? 1.3 : 1));
     const ups = addHeroExp(id, e);
@@ -1365,12 +1430,12 @@ function grantRewards(s) {
   });
   r.food = Math.max(1, Math.round((win ? 3 : 1) * k));
   r.books = {};
-  const pool = actions(save.main).map(sd => sd[4]); if (!pool.length) pool.push('SHOOT');
-  const nb = 2 + (win ? 2 : 0) + (s.mvp >= 0 && s.mvp === s.me ? 1 : 0) + (save.diff >= 2 ? 1 : 0);
+  const pool = actions(mcfg.net ? mcfg.hero : save.main).map(sd => sd[4]); if (!pool.length) pool.push('SHOOT');
+  const nb = 2 + (win ? 2 : 0) + (s.mvp >= 0 && s.mvp === s.me ? 1 : 0) + (dif >= 2 ? 1 : 0);
   for (let i = 0; i < nb; i++) { const b = Math.random() < 0.2 ? 'MIND' : pool[Math.random() * pool.length | 0]; r.books[b] = (r.books[b] || 0) + 1; }
   if (win) r.books.TACTIC = (r.books.TACTIC || 0) + 1;
-  if (win && Math.random() < [0, 0.08, 0.2][Math.max(0, save.diff - 1)] ) r.books.SCROLL = 1;
-  r.seal = win && Math.random() < [0, 0.25, 0.6, 1][save.diff] ? 1 : 0;
+  if (win && Math.random() < [0, 0.08, 0.2][Math.max(0, dif - 1)] ) r.books.SCROLL = 1;
+  r.seal = win && Math.random() < [0, 0.25, 0.6, 1][dif] ? 1 : 0;
   r.pmat = Math.round((win ? 160 : 80) * k); r.pess = Math.max(1, Math.round((win ? 12 : 4) * k));
   save.food += r.food; save.seal += r.seal; save.pmat = (save.pmat || 0) + r.pmat; save.pess = (save.pess || 0) + r.pess;
   for (const b in r.books) save.books[b] = (save.books[b] || 0) + r.books[b];
@@ -1752,7 +1817,301 @@ function doGacha(n) {
   save.gem -= cost; const res = drawTraits(n); persist(); renderGacha(res);
 }
 
+// ───────── 連線對戰（房主的瀏覽器跑比賽；雲端資料庫只轉送操作和畫面快照） ─────────
+// 資料放在 lt/rooms/<五位數房號>：meta（房主、狀態、設定）、pl/<玩家>（名字、武將、隊伍、養成）、go（開賽設定）、sn（房主每 0.1 秒的畫面）、in/<玩家>（操作）
+const FB_CFG = { apiKey: 'AIzaSyDrPZ0r5FVY8rkQP6fX7DBvenk-zR_5uoM', authDomain: 'play-room-51cba.firebaseapp.com', databaseURL: 'https://play-room-51cba-default-rtdb.asia-southeast1.firebasedatabase.app', projectId: 'play-room-51cba', storageBucket: 'play-room-51cba.firebasestorage.app', messagingSenderId: '605908523236', appId: '1:605908523236:web:c69c69478be4d1500b74f1' };
+const FB_V = '10.12.2', NET_MAX = 6, SITE_URL = 'https://931203cody-commits.github.io/play-room/';
+const DIFF_NM = ['新兵', '校尉', '將軍', '霸王'];
+let NET = null, netDb = null, netUid = null, netMsgTx = '', netIniting = null, netBusy = false;
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), ms))]);
+function loadJs(src) { return new Promise((ok, no) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = () => no(new Error('load')); document.head.appendChild(el); }); }
+function netInit() {
+  if (netDb) return Promise.resolve();
+  if (netIniting) return netIniting;
+  netIniting = (async () => {
+    if (!window.firebase) for (const n of ['app', 'auth', 'database']) await loadJs(`https://www.gstatic.com/firebasejs/${FB_V}/firebase-${n}-compat.js`);
+    if (!firebase.apps.length) firebase.initializeApp(FB_CFG);
+    const auth = firebase.auth();
+    // 測試用：網址加 ?netmem 時登入只放記憶體，同一個瀏覽器的兩個畫面會是兩個不同玩家
+    if (/[?&]netmem/.test(location.search)) await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+    let u = await new Promise(r => { const off = auth.onAuthStateChanged(x => { off(); r(x); }); });
+    if (!u) u = (await auth.signInAnonymously()).user;
+    netUid = u.uid; netDb = firebase.database();
+  })();
+  netIniting.catch(() => { netIniting = null; });
+  return netIniting;
+}
+function openNet() {
+  show('netScr'); netMsgTx = ''; renderNet();
+  if (!netDb) { netMsgTx = '連線中…'; renderNet(); withTimeout(netInit(), 15000).then(() => { netMsg(''); }).catch(() => { netMsg('fail'); }); }
+}
+function netMsg(t) { netMsgTx = t; if (!$('netScr').hidden) renderNet(); }
+function myPl(tm, h) { return { n: String(save.name || '玩家').slice(0, 12), h, tm, p: potStr(h), s: slotStr(h), ts: Date.now() }; }
+
+function renderNet() {
+  const body = $('netBody');
+  if (!NET) {
+    const h = HMAP[save.main];
+    let html = `<div class="nbox"><div class="nme"><canvas data-face="${save.main}" width="8" height="8"></canvas><div><b>${esc(save.name)}</b>・${h.name}<div class="hint">名字在大廳左上角點一下可以改；武將進房間後可以換</div></div></div>`;
+    if (netMsgTx === 'fail') html += `<div class="sum">這裡連不到連線對戰的伺服器。<br>連線對戰請用手機或電腦的瀏覽器打開網站版：<b>${SITE_URL}</b></div>`;
+    else {
+      const dis = !netDb || netBusy ? ' disabled' : '';
+      html += `<div class="btnrow"><button class="sbtn" id="nCreate"${dis}>建立房間</button></div>`;
+      html += `<h3>加入朋友的房間</h3><div class="btnrow"><input class="ncodein" id="nCode" inputmode="numeric" maxlength="5" placeholder="房號" autocomplete="off"><button class="sbtn" id="nJoin"${dis}>加入</button></div>`;
+      if (netMsgTx) html += `<div class="hint" style="color:#ffd16a">${esc(netMsgTx)}</div>`;
+    }
+    html += '<div class="hint">建立房間後把五位數房號告訴朋友。最多 6 人（3 對 3），人不夠的位置由電腦補上。<br>比賽在房主的手機上跑，房主要保持畫面開著；其他人的畫面大約慢 0.2～0.4 秒。</div></div>';
+    body.innerHTML = html;
+    const c = $('nCreate'), j = $('nJoin'), ci = $('nCode');
+    if (c) c.addEventListener('click', netCreate);
+    if (j) j.addEventListener('click', () => netJoin(ci.value.trim()));
+    if (ci) ci.addEventListener('keydown', e => { if (e.key === 'Enter') netJoin(ci.value.trim()); });
+  } else {
+    body.innerHTML = netRoomHtml();
+    const on = (sel, fn) => body.querySelectorAll(sel).forEach(b => b.addEventListener('click', () => fn(b)));
+    on('[data-ntm]', b => netSetMe({ tm: +b.dataset.ntm }));
+    on('[data-nh]', b => { const h = b.dataset.nh; netSetMe({ h, p: potStr(h), s: slotStr(h) }); });
+    on('[data-nmin]', b => NET.ref.child('meta').update({ min: +b.dataset.nmin }));
+    on('[data-ndiff]', b => NET.ref.child('meta').update({ diff: +b.dataset.ndiff }));
+    on('[data-nfair]', b => NET.ref.child('meta').update({ fair: +b.dataset.nfair }));
+    on('#nStart', netStart);
+    on('#nLeave', () => { netLeave(); renderNet(); });
+  }
+  body.querySelectorAll('canvas[data-face]').forEach(cv => { if (HMAP[cv.dataset.face]) faceTo(cv, cv.dataset.face); });
+}
+function netRoomHtml() {
+  const m = NET.meta || {}, pl = NET.pl, mine = pl[netUid] || {};
+  const list = Object.entries(pl).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+  const team = t => list.filter(([, p]) => p.tm === t);
+  const card = ([u, p]) => `<div class="nply${u === netUid ? ' me' : ''}"><canvas data-face="${esc(p.h)}" width="8" height="8"></canvas><div><b>${esc(p.n)}${u === m.host ? '<i class="crown">房主</i>' : ''}</b><span>${HMAP[p.h] ? HMAP[p.h].name : ''}${u === netUid ? '・你' : ''}</span></div></div>`;
+  const col = t => {
+    const ps = team(t);
+    return `<div class="nteam t${t}"><h3>${t ? '紅隊' : '藍隊'}（${ps.length}／3）</h3>${ps.map(card).join('')}${'<div class="nply ai">電腦補位</div>'.repeat(Math.max(0, 3 - ps.length))}` +
+      (mine.tm !== t && ps.length < 3 ? `<button class="sbtn sec" data-ntm="${t}">換到${t ? '紅隊' : '藍隊'}</button>` : '') + '</div>';
+  };
+  let html = `<div class="nbox"><div class="ncode"><span>房號</span><b>${NET.code}</b><span class="hint">把房號告訴朋友，在「連線對戰」輸入就能加入</span></div>`;
+  html += `<div class="nteams">${col(0)}${col(1)}</div>`;
+  const used = new Set(list.filter(([u]) => u !== netUid).map(([, p]) => p.h));
+  html += `<h3>你的武將</h3><div class="nheroes">${FREE.map(id => `<button class="htab${mine.h === id ? ' sel' : ''}" data-nh="${id}"${used.has(id) ? ' disabled' : ''}><canvas data-face="${id}" width="8" height="8"></canvas><span>${HMAP[id].name}</span></button>`).join('')}</div>`;
+  if (NET.host) {
+    html += '<h3>比賽設定</h3>';
+    html += `<div class="btnrow"><span class="hint">時間</span>${[3, 4, 6].map(v => `<button class="chip${m.min === v ? ' sel' : ''}" data-nmin="${v}">${v} 分</button>`).join('')}</div>`;
+    html += `<div class="btnrow"><span class="hint">電腦補位</span>${DIFF_NM.map((t, i) => `<button class="chip${m.diff === i ? ' sel' : ''}" data-ndiff="${i}">${t}</button>`).join('')}</div>`;
+    html += `<div class="btnrow"><span class="hint">養成</span><button class="chip${!m.fair ? ' sel' : ''}" data-nfair="0">帶自己的養成</button><button class="chip${m.fair ? ' sel' : ''}" data-nfair="1">公平模式</button></div>`;
+    html += `<div class="hint">${m.fair ? '公平模式：全員 Lv15、技能 Lv3、不算潛能。' : '帶自己的養成：每個人帶自己的武將等級、技能和潛能。'}</div>`;
+    html += '<div class="btnrow"><button class="sbtn" id="nStart">開始比賽</button><button class="sbtn sec" id="nLeave">解散房間</button></div>';
+    if (list.length < 2) html += '<div class="hint">還沒有其他人加入：現在開始就是你和電腦打。</div>';
+  } else {
+    html += `<div class="sum">時間 <b>${m.min} 分鐘</b>・電腦補位 <b>${DIFF_NM[m.diff] || ''}</b>・${m.fair ? '公平模式（全員 Lv15、技能 Lv3、不算潛能）' : '帶自己的養成'}<br>${m.st === 'play' ? '比賽進行中…' : '等房主按「開始比賽」'}</div>`;
+    html += '<div class="btnrow"><button class="sbtn sec" id="nLeave">離開房間</button></div>';
+  }
+  return html + '</div>';
+}
+function netSetMe(o) { if (NET) NET.ref.child('pl/' + netUid).update(o).catch(() => ltoast('沒有改成功，再試一次')); }
+
+async function netCreate() {
+  if (netBusy) return; netBusy = true; netMsg('建立房間中…');
+  try {
+    await withTimeout(netInit(), 15000);
+    for (let i = 0; i < 8; i++) {
+      const code = String(10000 + Math.floor(Math.random() * 90000)), ref = netDb.ref('lt/rooms/' + code);
+      const snap = await withTimeout(ref.child('meta').get(), 8000);
+      if (snap.exists()) continue;
+      try {
+        await withTimeout(ref.set({ meta: { host: netUid, ts: Date.now(), st: 'wait', min: save.minutes, diff: save.diff, fair: 0 }, pl: { [netUid]: myPl(0, save.main) } }), 8000);
+      } catch (e) { continue; }   // 房號剛好被別人用走：換一個
+      ref.onDisconnect().remove();
+      netBusy = false; netEnter(code, ref, true); return;
+    }
+    netMsg('建立房間失敗，請再試一次');
+  } catch (e) { netMsg('連線失敗，請檢查網路後再試'); }
+  finally { netBusy = false; }
+}
+async function netJoin(code) {
+  if (!/^\d{5}$/.test(code)) { netMsg('房號是五位數字'); return; }
+  if (netBusy) return; netBusy = true; netMsg('加入中…');
+  try {
+    await withTimeout(netInit(), 15000);
+    const ref = netDb.ref('lt/rooms/' + code);
+    const [ms, ps] = await withTimeout(Promise.all([ref.child('meta').get(), ref.child('pl').get()]), 8000);
+    const meta = ms.val(), pl = ps.val() || {};
+    if (!meta) { netMsg('找不到這個房間，確認一下房號'); return; }
+    if (meta.st === 'play') { netMsg('這個房間正在比賽，等這場打完再加入'); return; }
+    const list = Object.entries(pl).filter(([u]) => u !== netUid);
+    if (list.length >= NET_MAX) { netMsg('房間滿了（最多 6 人）'); return; }
+    const n0 = list.filter(([, p]) => p.tm === 0).length, n1 = list.length - n0;
+    const tm = n0 >= 3 ? 1 : n1 >= 3 ? 0 : n0 <= n1 ? 0 : 1;
+    const used = new Set(list.map(([, p]) => p.h));
+    const h = !used.has(save.main) ? save.main : FREE.find(x => !used.has(x)) || save.main;
+    const me = ref.child('pl/' + netUid);
+    await withTimeout(me.set(myPl(tm, h)), 8000);
+    me.onDisconnect().remove(); ref.child('in/' + netUid).onDisconnect().remove();
+    netBusy = false; netEnter(code, ref, false);
+  } catch (e) { netMsg('加入失敗，請再試一次'); }
+  finally { netBusy = false; }
+}
+function netEnter(code, ref, host) {
+  NET = { code, ref, host, meta: null, pl: {}, offs: [], ins: {}, evBuf: [], tk: 0, presses: [], pseq: 0, hb: 0, sentAt: 0, lastKey: '', latch: 0, pDirty: false, snapAt: 0, lastSn: 0, gap: 100 };
+  const on = (path, ev, fn) => { const r = ref.child(path); r.on(ev, fn, () => {}); NET.offs.push(() => r.off(ev, fn)); };
+  on('meta', 'value', s => netOnMeta(s.val()));
+  on('pl', 'value', s => netOnPl(s.val() || {}));
+  if (!host) on('sn', 'value', s => netOnSn(s.val()));
+  netMsgTx = ''; renderNet();
+}
+function netOnMeta(m) {
+  if (!NET) return;
+  if (!m) { netGone(NET.host ? '' : '房主離開了，房間已經關閉'); return; }
+  NET.meta = m;
+  if (!running && !$('netScr').hidden) renderNet();
+}
+function netOnPl(pl) {
+  if (!NET) return;
+  const before = NET.pl; NET.pl = pl;
+  if (!pl[netUid] && !NET.host) { netGone('你已經不在這個房間了'); return; }
+  if (NET.host && running && mcfg.net) for (const u in before) if (!pl[u] && NET.ins[u] && NET.ins[u].live) {
+    NET.ins[u].live = false; LT.drop(u); toast(`${before[u].n} 離開了，由電腦接手`);
+  }
+  if (!running && !$('netScr').hidden) renderNet();
+}
+function netCleanup() { if (!NET) return null; const n = NET; NET = null; n.offs.forEach(f => { try { f(); } catch (_) {} }); return n; }
+function netLeave() {
+  const n = netCleanup(); if (!n) return;
+  if (n.host) { try { n.ref.onDisconnect().cancel(); } catch (_) {} n.ref.remove().catch(() => {}); }
+  else { n.ref.child('pl/' + netUid).remove().catch(() => {}); n.ref.child('in/' + netUid).remove().catch(() => {}); }
+}
+function netGone(msg) {
+  netCleanup();
+  if (running || $('lobby').hidden) openLobby();
+  if (msg) modal(`<h2>連線對戰</h2><div class="sum">${esc(msg)}</div>`, [['好', null]]);
+}
+function netBackToRoom() {
+  if (!NET) { openLobby(); return; }
+  if (NET.host) NET.ref.update({ 'meta/st': 'wait', 'meta/ts': Date.now(), sn: null, go: null, in: null }).catch(() => {});
+  running = false; clearMatchRigs(); show('netScr'); renderNet();
+}
+
+// 房主：照房間的人排隊伍，空位電腦補；開賽後每格先套用其他人的操作，每 2 格把畫面送出去
+function netStart() {
+  const m = NET.meta, list = Object.entries(NET.pl).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
+  const used = new Set(), pick = [];
+  for (const [u, p] of list) { const h = HMAP[p.h] && FREE.includes(p.h) && !used.has(p.h) ? p.h : FREE.find(x => !used.has(x)); used.add(h); pick.push([u, p, h]); }
+  const pool = FREE.filter(h => !used.has(h)).sort(() => Math.random() - 0.5);
+  const side = t => {
+    const r = { ids: [], cs: [], po: [], sl: [] };
+    for (const [u, p, h] of pick.filter(([, p]) => p.tm === t).slice(0, 3)) {
+      const own = h === p.h;   // 武將撞到別人、被換掉的就不帶養成
+      r.ids.push(h); r.cs.push(u); r.po.push(m.fair || !own ? '' : p.p || ''); r.sl.push(own ? p.s || '' : aiSlot(h, 2));
+    }
+    while (r.ids.length < 3) { const h = pool.shift(); r.ids.push(h); r.cs.push(''); r.po.push(''); r.sl.push(aiSlot(h, m.diff | 0)); }
+    return r;
+  };
+  const A = side(0), B = side(1);
+  const g = { home: A.ids, away: B.ids, ctrl: A.cs.concat(B.cs), pots: A.po.concat(B.po).join(';'), slots: m.fair ? '' : A.sl.concat(B.sl).join(';'), diff: m.diff | 0, min: m.min || 4, seed: (Math.random() * 2147483647) | 0, tags: {} };
+  for (const [u, p] of list) g.tags[u] = String(p.n || '').slice(0, 12);
+  let str = JSON.stringify(g); if (str.length >= 4000) str = JSON.stringify(Object.assign({}, g, { pots: '', slots: '' }));
+  NET.ref.update({ go: str, sn: null, in: null, 'meta/st': 'play', 'meta/ts': Date.now() }).catch(e => console.error(e));
+  netBeginHost(g);
+}
+function netBeginHost(g) {
+  rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); });
+  const err = LT.startNet(g.home.join(','), g.away.join(','), g.ctrl.join(','), netUid, g.diff, g.min, g.seed, 1, g.pots, g.slots);
+  if (err) { ltoast('開賽失敗，請再試一次'); console.error(err); return; }
+  const k = g.ctrl.indexOf(netUid);
+  mcfg = { diff: g.diff, min: g.min, net: true, tags: g.tags, hero: k < 0 ? save.main : k < 3 ? g.home[k] : g.away[k - 3] };
+  NET.ins = {}; NET.evBuf = []; NET.tk = 0;
+  for (const u of g.ctrl) if (u && u !== netUid) NET.ins[u] = { mx: 0, mz: 0, held: 0, latch: 0, pid: 0, seen: performance.now(), live: true };
+  if (!NET.inOn) {
+    NET.inOn = true;
+    const r = NET.ref.child('in'), f = s => netHostIn(s.key, s.val());
+    r.on('child_added', f); r.on('child_changed', f);
+    NET.offs.push(() => { r.off('child_added', f); r.off('child_changed', f); });
+  }
+  lastTeams = null; hideLobbyRig(); rewarded = false; lastRw = null;
+  cur = JSON.parse(LT.step()); prev = cur; acc = 0;
+  enterHud(g.tags);
+}
+function netHostIn(u, v) {
+  if (!NET || !running || u === netUid || typeof v !== 'string') return;
+  const st = NET.ins[u]; if (!st || !st.live) return;
+  const [a, b] = v.split('|'), q = a.split(',');
+  st.mx = clamp(+q[0] || 0, -1, 1); st.mz = clamp(+q[1] || 0, -1, 1); st.held = (+q[2] | 0) & 31; st.latch |= st.held & 3; st.seen = performance.now();
+  if (b) for (const it of b.split(',')) {
+    const [id, act, arg] = it.split(':').map(Number);
+    if (id > st.pid) { st.pid = id; if (act >= 0 && act <= 10 && act !== ACT.SWAP) LT.pressAs(u, act, arg | 0); }
+  }
+}
+function netHostInputs() {
+  const now = performance.now();
+  for (const u in NET.ins) {
+    const st = NET.ins[u]; if (!st.live) continue;
+    if (now - st.seen > 10000) { st.live = false; LT.drop(u); toast(`${(mcfg.tags || {})[u] || '有玩家'} 斷線了，由電腦接手`); continue; }
+    // 點一下的投籃、傳球至少讓核心看到一格
+    LT.inputAs(u, st.mx, st.mz, st.held | st.latch, -1); st.latch = 0;
+  }
+}
+function netHostPublish(s) {
+  if (s.ev.length) NET.evBuf.push(...s.ev);
+  if (++NET.tk % 2) return;
+  const o = Object.assign({}, s, { ev: NET.evBuf }); delete o.me;
+  let str = JSON.stringify(o);
+  if (str.length >= 24000) { o.ev = []; str = JSON.stringify(o); }
+  NET.evBuf = [];
+  if (str.length < 24000) NET.ref.child('sn').set(str).catch(() => {});
+}
+
+// 其他玩家：收房主的畫面快照、在兩張之間補間；操作每 0.05 秒最多送一次（按鍵立刻送）
+function netOnSn(v) {
+  if (!NET || NET.host || !v) return;
+  let s; try { s = JSON.parse(v); } catch (_) { return; }
+  const mine = s.p.find(p => p.cid === netUid); s.me = mine ? mine.id : -1;
+  const now = performance.now();
+  if (!running) { if (s.ph !== 'END' && NET.meta && NET.meta.st === 'play') netBeginClient(s); return; }
+  if (!mcfg.net || (cur && s.t <= cur.t)) return;
+  if (NET.snapAt) NET.gap = clamp(NET.gap * 0.85 + (now - NET.snapAt) * 0.15, 60, 260);
+  prev = cur; cur = s; NET.snapAt = NET.lastSn = now;
+  handleEvents(s);
+  if (s.ph === 'END' && !ended) { ended = true; endAt = now + 2200; }
+}
+function netBeginClient(s) {
+  const tags = {}; for (const u in NET.pl) tags[u] = NET.pl[u].n;
+  const mine = s.me >= 0 ? s.p[s.me] : null;
+  mcfg = { diff: NET.meta.diff | 0, min: NET.meta.min || 4, net: true, tags, hero: mine ? mine.h : save.main };
+  lastTeams = null; hideLobbyRig(); rewarded = false; lastRw = null;
+  cur = prev = s; acc = 0;
+  const now = performance.now();
+  Object.assign(NET, { snapAt: now, lastSn: now, gap: 100, presses: [], pDirty: false, latch: 0, lastKey: '', sentAt: 0 });
+  enterHud(tags);
+  handleEvents(s);
+}
+function netClientFrame(now) {
+  acc = clamp((now - NET.snapAt) / NET.gap, 0, 1) * DT;
+  if (!ended && now - NET.lastSn > 8000) { netGone('收不到房主的畫面（房主可能斷線或切到背景），這場比賽中止。'); return; }
+  netSendInput(now);
+}
+function netSendInput(now) {
+  const [mx, mz] = moveVec();
+  let held = 0;
+  if (inp.lmb || inp.lmbL) held |= 1;
+  if (inp.rmb || inp.rmbL) held |= 2;
+  if (inp.sprint || (joy.id !== null && Math.hypot(joy.vx, joy.vy) > 0.94)) held |= 4;
+  if (inp.shift) held |= 8;
+  if (inp.f) held |= 16;
+  inp.lmbL = inp.rmbL = false; inp.frac = -1;
+  NET.latch |= held & 3;
+  const key = `${mx.toFixed(2)},${mz.toFixed(2)},${held | NET.latch}`, due = now - NET.sentAt;
+  if (!(NET.pDirty || (key !== NET.lastKey && due >= 50) || due > 1500)) return;
+  NET.lastKey = key; NET.sentAt = now; NET.latch = 0; NET.pDirty = false;
+  NET.ref.child('in/' + netUid).set(`${key},${++NET.hb}|${NET.presses.map(p => p.join(':')).join(',')}`).catch(() => {});
+}
+function netPress(a, arg) {
+  if (a === ACT.SWAP) return;
+  NET.presses.push([++NET.pseq, a, arg | 0]); if (NET.presses.length > 12) NET.presses.shift();
+  NET.pDirty = true;
+}
+
 // ───────── 按鈕 ─────────
+$('netBack').addEventListener('click', () => { if (NET) netLeave(); openLobby(); });
 $('goBtn').addEventListener('click', () => { startMatch(pickTeams()); });
 $('fsBtn').addEventListener('click', () => {
   const el = document.documentElement;
@@ -1769,6 +2128,7 @@ document.querySelectorAll('.side[data-go]').forEach(b => b.addEventListener('cli
   if (g === 'roster') { rosterSel = save.main; rosterTab = 'grow'; show('roster'); renderRoster(); }
   else if (g === 'pot') openPot(save.main);
   else if (g === 'gacha') { show('gacha'); renderGacha(); }
+  else if (g === 'net') openNet();
   else show('helpScr');
 }));
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => openLobby()));
@@ -1780,7 +2140,7 @@ $('g1').addEventListener('click', () => doGacha(1));
 $('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
-window.LTDBG = { get cur() { return cur; }, get running() { return running; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot };
+window.LTDBG = { get cur() { return cur; }, get running() { return running; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate };
 window.onLtReady = function () {
   HEROES = JSON.parse(LT.heroes());
   HMAP = {}; HEROES.forEach(h => HMAP[h.id] = h);
