@@ -166,6 +166,12 @@ tr.me td{color:#ffe08a}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--dim);background:var(--bg);z-index:60}
 .bubble{position:fixed;transform:translate(-50%,-100%);padding:.4vmin 1.4vmin;border-radius:1.4vmin;background:#fff;color:#222;font-size:2.4vmin;font-weight:700;white-space:nowrap;pointer-events:none}
+.bubble.rbgo{background:#1f7a3e;color:#d8ffe2;font-weight:900;font-size:2.8vmin;border:2px solid #6cf08a;box-shadow:0 0 2vmin rgba(108,240,138,.7);animation:rbp .35s ease-in-out infinite alternate}
+@keyframes rbp{from{transform:translate(-50%,-100%) scale(1)}to{transform:translate(-50%,-100%) scale(1.12)}}
+/* 籃板提示：大按鈕、跳躍鈕外圈發光（綠＝現在按搶得到、黃＝已經按了在等） */
+.btn.rbgo{box-shadow:0 0 0 .7vmin rgba(108,240,138,.9),0 0 3.5vmin rgba(108,240,138,.85)!important;animation:rbg .3s ease-in-out infinite alternate}
+.btn.rbwait{box-shadow:0 0 0 .6vmin rgba(255,210,74,.85),0 0 2.6vmin rgba(255,210,74,.6)!important}
+@keyframes rbg{from{filter:brightness(1)}to{filter:brightness(1.35)}}
 
 /* ── 大廳（手遊風格：3D 主將站中間，選單圍在旁邊） ── */
 .lobby{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,8,16,.6),transparent 26%,transparent 58%,rgba(6,8,16,.72)),linear-gradient(0deg,rgba(6,8,16,.8),transparent 30%),linear-gradient(180deg,rgba(6,8,16,.55),transparent 22%)}
@@ -1846,6 +1852,8 @@ function updateHud() {
   setText('shootTx', rx0 ? '跳' : rb ? '籃板' : hasBall || offense ? '投籃' : '封蓋'); setIco('shootIc', rx0 ? 'jump' : rb ? 'rebound' : hasBall || offense ? 'shoot' : 'block');
   setText('passTx', offense ? '傳球' : '換防'); setIco('passIc', offense ? 'pass' : 'sw');
   setText('jumpTx', rx0 ? '跳' : rb ? '籃板' : offense ? '跳' : '抄截'); setIco('jumpIc', rx0 ? 'jump' : rb ? 'rebound' : offense ? 'jump' : 'steal');
+  // 籃板提示：綠光＝現在按搶得到；黃光＝已經按了，時間到會自己跑過去跳
+  for (const id of ['bShoot', 'bJump']) { const el = $(id); el.classList.toggle('rbgo', me.rh === 1); el.classList.toggle('rbwait', me.rh === 2); }
   setText('fTx', offense ? '擋拆' : '卡位'); setIco('fIc', offense ? 'screen' : 'boxout');
   setText('shiftTx', offense ? '背身' : '貼防'); setIco('shiftIc', offense ? 'post' : 'deny');
   if (me.h && hudCache.pf !== me.h) { hudCache.pf = me.h; faceTo($('ultPf'), me.h); }
@@ -1897,6 +1905,77 @@ function updateFx(now) {
     const s = f.size * (f.ring ? 0.35 + 0.65 * (1 - (1 - k) * (1 - k)) : 0.5 + 0.7 * k);
     f.m.scale.set(s, s, s); f.m.material.opacity = (1 - k) * (f.ring ? 0.85 : 1);
   }
+}
+
+// ───────── 地上的提示：籃板落點圈、防守干擾扇形（照 Minecraft 版 WhRender.dropMark、ContestFan）─────────
+const GM_MAT = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+function gmFlat(geo, mat, y, parent) { const m = new THREE.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.position.y = y; m.layers.set(1); m.renderOrder = 2; parent.add(m); return m; }
+// 籃板落點圈：球彈出框後畫在球會掉下來的地方，外圈隨著球落下縮小；綠＝現在按搶得到、黃＝已經按了在等、白＝還搆不到
+const DROP = (() => {
+  const g = new THREE.Group(); g.visible = false; scene.add(g);
+  const glow = gmFlat(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial({ map: FX_GLOW, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.6 }), 0.04, g);
+  const inner = gmFlat(new THREE.RingGeometry(0.3, 0.4, 40), GM_MAT(0xffffff, 0.95), 0.043, g);
+  const outer = gmFlat(new THREE.RingGeometry(0.92, 1, 48), GM_MAT(0xffffff, 0.65), 0.044, g);
+  const dot = gmFlat(new THREE.CircleGeometry(0.07, 16), GM_MAT(0xffffff, 0.9), 0.045, g);
+  return { g, glow, inner, outer, dot };
+})();
+// 防守干擾扇形：盯的人腳下朝籃框，範圍跟核心 Shots.contest 一樣（cos ≥ −0.2，左右各約 101°；內層 0.85 格強干擾、外層 1.7 格輕干擾）
+const FAN_HALF = Math.acos(-0.2), FAN_R1 = 1.0 * BODY, FAN_R2 = 2.0 * BODY, RIM_X = 0, RIM_Z = 1.575;
+const FAN = (() => {
+  const g = new THREE.Group(); g.visible = false; scene.add(g);
+  const sec = (r0, r1, o, y) => gmFlat(new THREE.RingGeometry(r0, r1, 28, 1, -FAN_HALF, 2 * FAN_HALF), GM_MAT(0xffffff, o), y, g);
+  const inn = sec(0.001, FAN_R1, 0.5, 0.022), out = sec(FAN_R1, FAN_R2, 0.42, 0.022);
+  const edge = sec(FAN_R2 - 0.05, FAN_R2, 0.95, 0.024), mid = sec(FAN_R1 - 0.02, FAN_R1 + 0.02, 0.55, 0.024), shift = sec(FAN_R2, FAN_R2 + 0.1, 0.6, 0.024);
+  mid.material.color.set(0xffffff); shift.material.color.set(0xffffff);
+  const side = (a) => { const m = gmFlat(new THREE.PlaneGeometry(FAN_R2, 0.05), GM_MAT(0xffffff, 0.95), 0.024, g); m.geometry.translate(FAN_R2 / 2, 0, 0); m.rotation.z = a; return m; };
+  return { g, inn, out, edge, mid, shift, sides: [side(FAN_HALF), side(-FAN_HALF)], fade: 0, zone: 0, target: -1 };
+})();
+const FAN_COL = [0xff5a2a, 0xc4ec4a, 0x3cf27c];
+const brighten = (c) => { const r = (c >> 16) & 255, gg = (c >> 8) & 255, b = c & 255; return ((r + (255 - r) / 3 | 0) << 16) | ((gg + (255 - gg) / 3 | 0) << 8) | (b + (255 - b) / 3 | 0); };
+function updateGroundMarks(dt) {
+  const s = cur, me = myP(), now = performance.now() / 1000;
+  // 籃板落點圈
+  const dp = s && s.dp, mi = s ? s.me : -1;
+  DROP.g.visible = !!(dp && me && running);
+  if (DROP.g.visible) {
+    const rh = me.rh || 0, col = rh === 1 ? 0x6cf08a : rh === 2 ? 0xffd24a : 0xffffff, pulse = 0.94 + 0.06 * Math.sin(now * 12), far = Math.min(1, (dp[2] - 1) / 14);
+    DROP.g.position.set(dp[0], 0, dp[1]);
+    DROP.glow.material.color.set(col); DROP.glow.material.opacity = (rh ? 0.75 : 0.35) * pulse; DROP.glow.scale.setScalar(pulse);
+    for (const m of [DROP.inner, DROP.outer, DROP.dot]) m.material.color.set(col);
+    DROP.outer.scale.setScalar(0.45 + 0.75 * far);
+  }
+  // 防守干擾扇形：自己防守時、比賽進行中、不是必殺特寫
+  let t = null;
+  const show = !!(me && s && s.ph === 'LIVE' && !s.cine && s.off !== me.tm && running);
+  if (show) {
+    t = me.mk >= 0 && s.p[me.mk] && s.p[me.mk].tm !== me.tm ? me.mk : -1;
+    if (t < 0 && rigs[mi]) { let bd = 1e9; s.p.forEach((q, i) => { if (q.tm === me.tm || !rigs[i]) return; const d = Math.hypot(rigs[i].ip.x - rigs[mi].ip.x, rigs[i].ip.z - rigs[mi].ip.z); if (d < bd) { bd = d; t = i; } }); }
+  }
+  const on = show && t >= 0 && rigs[t] && rigs[mi];
+  FAN.fade = clamp(FAN.fade + (on ? 1 : -1) * dt * 7, 0, 1);
+  FAN.g.visible = FAN.fade > 0.01;
+  if (on) {
+    const tp = rigs[t].ip, mp = rigs[mi].ip, dirA = Math.atan2(RIM_Z - tp.z, RIM_X - tp.x);
+    const ox = mp.x - tp.x, oz = mp.z - tp.z, od = Math.hypot(ox, oz);
+    const inFan = od < 0.01 || (ox * Math.cos(dirA) + oz * Math.sin(dirA)) / od >= -0.2;
+    FAN.zone = !inFan || od > FAN_R2 ? 0 : od <= FAN_R1 ? 2 : 1; FAN.target = t;
+    FAN.g.position.set(tp.x, 0, tp.z); FAN.g.rotation.y = -dirA;
+  } else FAN.target = -1;
+  if (!FAN.g.visible) return;
+  let k = FAN.fade;
+  const ts = FAN.target >= 0 && s.p[FAN.target] ? s.p[FAN.target].st : '';
+  // 對手起跳出手：閃；灌籃、上籃本來就難干擾，變淡
+  if (ts === 'GATHER' || ts === 'SHOOT' || ts === 'LAYUP' || ts === 'DUNK') { k *= 1 + 0.6 * (0.5 + 0.5 * Math.sin(now * 22)); if (ts === 'DUNK') k *= 0.45; else if (ts === 'LAYUP') k *= 0.75; }
+  const z = FAN.zone, col = FAN_COL[z], br = brighten(col);
+  // 自己站的那一層亮、另一層暗：一眼看出「再靠近一點就是強干擾」
+  // 網頁版地板比較亮：透明度比 Minecraft 版高一點才看得清楚
+  FAN.inn.material.color.set(col); FAN.inn.material.opacity = Math.min(0.92, (z === 0 ? 0.62 : z === 1 ? 0.45 : 0.85) * k);
+  FAN.out.material.color.set(col); FAN.out.material.opacity = Math.min(0.92, (z === 0 ? 0.55 : z === 1 ? 0.8 : 0.55) * k);
+  FAN.edge.material.color.set(br); FAN.edge.material.opacity = 0.95 * k;
+  for (const m of FAN.sides) { m.material.color.set(br); m.material.opacity = 0.95 * k; }
+  FAN.mid.material.opacity = 0.55 * k;
+  // 按住貼防（防守姿勢）而且站在扇形裡：外緣多一圈白光
+  FAN.shift.visible = !!(me && me.sh && z > 0); FAN.shift.material.opacity = (0.55 + 0.25 * Math.sin(now * 8)) * k;
 }
 
 // ───────── 搶到籃板的動作（照 Minecraft 版 0.13.6）─────────
@@ -2152,6 +2231,7 @@ function updateScene(dt, time) {
   ringMark.visible = !!markR; if (markR) ringMark.position.set(markR.ip.x, 0.018, markR.ip.z);
   const hr = cur.bh >= 0 && cur.bh !== me ? rigs[cur.bh] : null;
   ringHold.visible = !!hr; if (hr) ringHold.position.set(hr.ip.x, 0.016, hr.ip.z);
+  updateGroundMarks(dt);
   updateCamera(dt, a);
   updateFx(performance.now());
   // 對話泡泡
@@ -2162,6 +2242,12 @@ function updateScene(dt, time) {
     if (v.z > 1) return;
     html += `<div class="bubble" style="left:${(v.x + 1) / 2 * innerWidth}px;top:${(1 - v.y) / 2 * innerHeight}px">${q.say.replace(/[<&]/g, '')}</div>`;
   });
+  // 籃板：現在按搶得到 → 自己頭上提示（放頭上才不會被身體擋住）
+  const mq = myP();
+  if (mq && mq.rh === 1 && !mq.say && rigs[cur.me]) {
+    const r = rigs[cur.me], v = new THREE.Vector3(r.ip.x, r.ip.y + 32 * P * r.k + 0.8, r.ip.z).project(camera);
+    if (v.z <= 1) html += `<div class="bubble rbgo" style="left:${(v.x + 1) / 2 * innerWidth}px;top:${(1 - v.y) / 2 * innerHeight}px">按籃板！</div>`;
+  }
   if (bub.innerHTML !== html) bub.innerHTML = html;
 }
 function showEnd() {
