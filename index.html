@@ -738,7 +738,7 @@ tr.me td{color:#ffe08a}
       <div class="detail"><b>手機</b>：橫拿手機。左半邊任何地方按住拖動＝移動（推到最外圈自動加速）。右下大鈕「投籃」按一下就出手，沒有時機條；命中率看武將能力、出手距離和有沒有人干擾，空檔出手最準。防守時變「封蓋」，球投出去或彈出來沒人拿時變「籃板」，同一顆按鈕就能投、蓋、搶。旁邊的「跳」防守時變「抄截」。「傳球」朝搖桿方向的隊友傳，按久一點是高吊球。氣勢滿 100 時「必殺」會發光。</div>
       <div class="detail"><b>電腦</b>：WASD 移動、Shift 加速、滑鼠左鍵（或 J）投籃、封蓋、搶籃板，右鍵（或 K）傳球、空白鍵跳與抄截、E 變向、Q 招牌、R 必殺、F 擋拆、C 背身或貼身防守。</div>
     <div class="detail"><b>必殺（即時）</b>：開必殺時比賽不會停，其他人照常能動。自己開的會拉近特寫（大廳「必殺特寫」可以關掉）；別人開的只在上方跳小橫幅，地上畫出路線和出手點（紅＝對手、金＝隊友）。對手突破型的必殺可以站到路線正面卡位逼停、跳起來封蓋，諸葛亮的長傳可以站在路線上攔截，曹操撲過來時先把球傳掉或背身護球。張飛的必殺要在他 3 格內出手才會被吼到。</div>
-    <div class="detail"><b>動作技</b>：大部分動作技會自己出，持球時投籃鈕上寫的就是現在會出的招。背身招（關羽單刀赴會、呂布虎牢關單打、典韋惡來勾手、張飛長坂強打）＝投籃鈕往下滑；曹操割髮代首＝投籃鈕往上滑做投籃假動作（電腦按 G）。投籃鈕下面會寫「↓招名」「↑招名」提醒。按住傳球鈕 0.25 秒，按鈕變「高吊」再放開＝高吊球（諸葛亮是錦囊高吊）。</div>
+    <div class="detail"><b>動作技</b>：大部分動作技會自己出，按鈕上寫的就是這一下會出的招（投籃、變向、傳球、封蓋、抄截、籃板、擋拆、卡位、貼防都會換字；沒帶上場的招不會出現）。背身招（關羽單刀赴會、呂布虎牢關單打、典韋惡來勾手、張飛長坂強打）＝投籃鈕往下滑；曹操割髮代首＝投籃鈕往上滑做投籃假動作（電腦按 G）。投籃鈕下面會寫「↓招名」「↑招名」提醒。按住傳球鈕 0.25 秒，按鈕變「高吊」再放開＝高吊球（諸葛亮是錦囊高吊）。</div>
     </div>
     <div class="detail"><b>潛能</b>：每名武將有藍（進攻）、黃（技巧）、綠（防守）三色潛能格，各 4 格，隨球隊等級開放。每個潛能加兩項能力，最高 Lv8：Lv1～5 用「潛能材料」升級，Lv5～8 還要「潛能精華」；黃、綠潛能升到 Lv5 會多一條隨機能力，藍潛能則是主能力多加。潛能材料、精華從比賽、球隊升級和分解潛能拿到（分解會還一部分升級用掉的材料）。另外還有特質潛能，最多 3 個（球隊 Lv1、5、9 開放），用元寶招募、用特質材料升級。潛能會加在你隊上的武將身上，隊友也一樣。</div>
     <div class="detail"><b>連線對戰</b>：大廳左邊「連線對戰」→ 建立房間，把五位數房號告訴朋友，朋友輸入房號加入。最多 6 人分藍、紅兩隊（3 對 3），人不夠的位置電腦補上；房主可以設定時間、電腦難度，以及「帶自己的養成」或「公平模式」。比賽在房主的手機上跑，房主要保持畫面開著；連線中按暫停只會開選單，比賽不會停。打完一樣拿獎勵。只有網站版能連線。</div>
@@ -2388,6 +2388,10 @@ function updateHud() {
     if (offense && lb[5]) setText('passTx', lb[5]);
     if (offense && !rx0 && !rb && lb[4]) setText('jumpTx', lb[4]);
     if (lb[6]) setText('fTx', lb[6]);
+    // 原本八名的防守、籃板招：大鈕＝封蓋、跳鈕＝抄截，球在空中兩顆都是籃板
+    if (!offense && !rx0 && !rb && lb[10]) setText('shootTx', lb[10]);
+    if (!offense && !rx0 && !rb && lb[11]) setText('jumpTx', lb[11]);
+    if (rb && !rx0 && lb[12]) { setText('shootTx', lb[12]); setText('jumpTx', lb[12]); }
   }
   setText('crossTx', (lb && lb[3]) || '變向');
   setText('sigNm', (lb && lb[8]) || sigBase);
@@ -2397,7 +2401,7 @@ function updateHud() {
   const fl = lb && lb[7] ? '搖桿推到底：' + lb[7] : '';
   setText('flowTip', fl); $('flowTip').hidden = !fl;
   lgHud(me);
-  setText('shiftTx', offense ? '背身' : '貼防'); setIco('shiftIc', offense ? 'post' : 'deny');
+  setText('shiftTx', (!offense && lb && lb[13]) || (offense ? '背身' : '貼防')); setIco('shiftIc', offense ? 'post' : 'deny');
   if (me.h && hudCache.pf !== me.h) { hudCache.pf = me.h; faceTo($('ultPf'), me.h); }
   const bu = $('bUlt'); bu.classList.toggle('ready', !!me.ult); bu.style.setProperty('--g', (me.ult ? 100 : g) + '%');
   const bs = $('bSig'); bs.classList.toggle('off', !me.sigOk); bs.querySelector('.cd').style.setProperty('--p', (me.cdS > 0 ? me.cdS / me.cdSn * 100 : 0) + '%');
