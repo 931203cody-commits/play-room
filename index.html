@@ -234,6 +234,56 @@ tr.me td{color:#ffe08a}
 .cost .ici{width:2.4vmin;height:2.4vmin;min-width:14px;min-height:14px}
 .why{font-size:clamp(10px,1.8vmin,12px);color:#ff9c8a;text-align:center;max-width:16em}
 @media (max-width:720px){.skrow{grid-template-columns:auto minmax(0,1fr)}.skb{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
+/* 技能天賦（照灌籃高手手遊）：左邊技能清單、右邊天賦線 */
+.tal{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:1.2vmin;align-items:start}
+.tsk{display:flex;flex-direction:column;gap:.6vmin}
+.tsk .skg{margin-top:.2vmin}
+.tsi{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8vmin;align-items:center;padding:.6vmin .8vmin;border-radius:1vmin;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;text-align:left;cursor:pointer;font:inherit}
+.tsi.sel{background:linear-gradient(90deg,rgba(255,200,90,.2),rgba(255,200,90,.04));border-color:rgba(255,215,120,.75);box-shadow:inset .6vmin 0 0 var(--c)}
+.tsi.lock{opacity:.5}
+.tsi .skic{width:clamp(26px,5.6vmin,40px);height:clamp(26px,5.6vmin,40px);padding:.4vmin}
+.tsn{min-width:0;display:flex;flex-direction:column;gap:.5vmin}
+.tsn b{font-size:clamp(11px,2.1vmin,15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsn .tag{font-size:.7em;margin-left:.4em;background:#2f7a4a}
+.tbar{display:flex;gap:2px}
+.tbar i{flex:1;height:.8vmin;min-height:3px;border-radius:2px;background:rgba(255,255,255,.14)}
+.tbar i.on{background:var(--c)}
+.tbar i.cd{flex:1.6}
+.tbar i.cd.on{background:linear-gradient(90deg,#ffe9a0,#ffb52a)}
+.rdot{position:absolute;top:.5vmin;right:.5vmin;width:1.3vmin;height:1.3vmin;min-width:7px;min-height:7px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px rgba(0,0,0,.45)}
+.tmain{position:sticky;top:0;display:flex;flex-direction:column;gap:1vmin;padding:1.2vmin;border-radius:1.2vmin;background:radial-gradient(ellipse at 50% 0,rgba(255,200,90,.14),transparent 65%),rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12)}
+.thead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1vmin;align-items:center}
+.thead .tag{font-size:.7em;margin-left:.4em}
+.tpath{--ns:clamp(30px,7vmin,50px);position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4vmin;align-items:start;padding-top:.6vmin}
+.tpath::before,.tpath::after{content:"";position:absolute;left:8.33%;top:calc(.6vmin + var(--ns) / 2 - .35vmin);height:.7vmin;min-height:3px;border-radius:1vmin;z-index:0}
+.tpath::before{right:8.33%;background:rgba(255,255,255,.12)}
+.tpath::after{width:calc(83.33% * var(--pf));background:linear-gradient(90deg,var(--c),#ffd24a);box-shadow:0 0 1vmin var(--c)}
+.tn{position:relative;z-index:1;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:.3vmin;background:none;border:none;padding:0;color:#fff;cursor:pointer;font:inherit}
+.tni{width:var(--ns);height:var(--ns);border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#323b5c,#0c1020);border:2px solid rgba(255,255,255,.22);box-sizing:border-box}
+.tnl{display:flex;flex-direction:column;align-items:center;line-height:1.05;font-weight:900;font-size:clamp(9px,1.8vmin,13px);text-shadow:0 1px 2px #000}
+.tnl b{font-size:1.05em}
+.tn.card .tni{border-radius:1.2vmin;transform:rotate(45deg) scale(.86);border-color:#c9a24a}
+.tn.card .tnl{transform:rotate(-45deg);font-size:clamp(9px,1.7vmin,12px)}
+.tn.lit .tni{background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.75),var(--c) 55%,rgba(0,0,0,.55));border-color:#fff}
+.tn.lit.card .tni{background:radial-gradient(circle at 50% 28%,#fff6d0,#ffc83a 50%,#9a5208);border-color:#fff3c4}
+.tn.lit.card .tnl{color:#3a1a04;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.tn.next .tni{border-color:#ffd24a;animation:tpulse 1.1s ease-in-out infinite alternate}
+.tn.off .tni{opacity:.7}
+.tn.sel .tni{outline:2px solid #fff;outline-offset:2px}
+.tn.pop .tni{animation:tlit .6s ease-out}
+.tn small{min-height:1.2em;font-size:clamp(9px,1.6vmin,11px);color:#ff9c8a;white-space:nowrap}
+@keyframes tpulse{from{box-shadow:0 0 .4vmin #ffb53a}to{box-shadow:0 0 2.6vmin #ffd84a}}
+@keyframes tlit{0%{filter:brightness(2.4);box-shadow:0 0 4vmin #fff}100%{filter:none;box-shadow:none}}
+.tnow{font-size:clamp(11px,2vmin,14px);color:#7fe0a4;font-weight:700}
+.tdet{display:flex;flex-direction:column;gap:.8vmin;padding:1vmin 1.2vmin;border-radius:1vmin;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1)}
+.tdet .tt{font-weight:900;color:#ffe2a0;font-size:clamp(12px,2.2vmin,15px)}
+.tdet .tt span{color:#fff}
+.tdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.tdesc.open{display:block}
+.tdet .gbtn{padding:.6vmin 2.6vmin}
+.tdet .tok{color:#7fe0a4;font-weight:900}
+.tdet .btnrow{margin:0}
+@media (max-width:720px){.tal{grid-template-columns:1fr}.tmain{position:static;order:-1}}
 /* 武將培養、潛能：手遊式版面（左邊頭像列、中間 3D 武將站在光圈上、右邊面板） */
 .screen.stage{background:linear-gradient(90deg,rgba(6,8,16,.82),rgba(6,8,16,.2) 26%,rgba(6,8,16,.12) 45%,rgba(6,8,16,.62) 62%,rgba(6,8,16,.8));padding:0;overflow:hidden}
 .sg{position:absolute;inset:0;display:flex;flex-direction:column;gap:1.2vmin;padding:max(1.6vmin,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(1.6vmin,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -610,7 +660,7 @@ tr.me td{color:#ffe08a}
     <div class="detail"><b>潛能</b>：每名武將有藍（進攻）、黃（技巧）、綠（防守）三色潛能格，各 4 格，隨球隊等級開放。每個潛能加兩項能力，最高 Lv8：Lv1～5 用「潛能材料」升級，Lv5～8 還要「潛能精華」；黃、綠潛能升到 Lv5 會多一條隨機能力，藍潛能則是主能力多加。潛能材料、精華從比賽、球隊升級和分解潛能拿到（分解會還一部分升級用掉的材料）。另外還有特質潛能，最多 3 個（球隊 Lv1、5、9 開放），用元寶招募、用特質材料升級。潛能會加在你隊上的武將身上，隊友也一樣。</div>
     <div class="detail"><b>連線對戰</b>：大廳左邊「連線對戰」→ 建立房間，把五位數房號告訴朋友，朋友輸入房號加入。最多 6 人分藍、紅兩隊（3 對 3），人不夠的位置電腦補上；房主可以設定時間、電腦難度，以及「帶自己的養成」或「公平模式」。比賽在房主的手機上跑，房主要保持畫面開著；連線中按暫停只會開選單，比賽不會停。打完一樣拿獎勵。只有網站版能連線。</div>
     <div class="detail"><b>武將培養</b>：每名武將有自己的等級（最高 Lv30），每升一級全能力 +0.4。上場比賽會拿經驗，也可以用「軍糧」直接升級。等級到上限（一階 Lv10、二階 Lv20）要用「將印」進階才能繼續升，每進一階全能力 +2。Lv10、Lv20 各多一個動作技欄位。</div>
-    <div class="detail"><b>技能升級</b>：必殺、招牌、被動和每個動作技都能升到 Lv5，每升一級成功率 +3%，Lv5 再解鎖特殊效果。升級用對應的技能書（投籃、切入、傳球、防守、籃板書；必殺和招牌用兵法書、被動用心得）加銅錢，Lv5 還要一本名將秘卷。動作技可以自己挑要帶哪幾個上場。</div>
+    <div class="detail"><b>技能天賦</b>：必殺、招牌、被動和每個動作技都有一條 6 格的天賦線，自己挑先點哪個技能。三格「成功率 +3%」（招牌還會縮短冷卻）、兩格「能力 +1」（照技能種類加，例如投籃技加中投、三分），最後一格「技能卡」解鎖這招的特殊效果。點亮用對應的技能書（投籃、切入、傳球、防守、籃板書；必殺和招牌用兵法書、被動用心得）加銅錢，後面幾格要武將等級，技能卡要武將 Lv25 和一本名將秘卷。動作技可以自己挑要帶哪幾個上場。</div>
     <div class="detail"><b>獎勵</b>：每場比賽拿球隊經驗、武將經驗、銅錢、元寶、潛能、技能書和軍糧；贏球、難度高、時間長拿得多。將軍、霸王贏球有機會拿將印和名將秘卷。球隊升級送元寶 50、將印 1。</div>
     <div class="detail">規則：3 對 3 半場，時間到分數高的贏，平手延長 1 分鐘，再平手驟死。隊友與對手隨機。</div>
   </div>
@@ -2265,13 +2315,48 @@ const HLV_MAX = 30, ADV_CAP = [0, 10, 20, 30], ADV_NM = ['', '一階', '二階',
 const ADV_COST = [null, { seal: 3, coin: 3000 }, { seal: 8, coin: 15000 }], ADV_STAT = 2, FOOD_EXP = 100;
 const BOOKS = ['SHOOT', 'DRIVE', 'PASS', 'DEFENSE', 'REBOUND', 'TACTIC', 'MIND', 'SCROLL'];
 const BOOK = { SHOOT: ['投籃書', '#ff9c4a'], DRIVE: ['切入書', '#ff6b5b'], PASS: ['傳球書', '#4ad1ff'], DEFENSE: ['防守書', '#6ad46a'], REBOUND: ['籃板書', '#c48aff'], TACTIC: ['兵法書', '#ffd24a'], MIND: ['心得', '#ff8ad9'], SCROLL: ['名將秘卷', '#ffe9a0'] };
-const SK_BOOKS = [0, 0, 2, 5, 10, 20], SK_COIN = [0, 0, 500, 1500, 4000, 10000], SK_HLV = [0, 0, 1, 10, 20, 25];
+// 技能天賦（照灌籃高手手遊：技能沒有等級，每個技能有一條天賦線，自己挑先點哪個技能；
+// 屬性天賦加成功率或能力，最後一格「技能卡」解鎖特殊效果）。費用加起來跟舊版升到 Lv5 一樣。
+// k：lv＝成功率 +3%（核心的技能等級 +1）、st＝能力 +1（n＝這個技能的第幾項相關能力）、card＝技能卡（核心 Lv5 特殊效果）
+const TAL = [
+  { k: 'lv', hl: 1, bk: 2, coin: 500 },
+  { k: 'st', n: 0, hl: 1, bk: 2, coin: 500 },
+  { k: 'lv', hl: 10, bk: 4, coin: 1000 },
+  { k: 'st', n: 1, hl: 15, bk: 5, coin: 1500 },
+  { k: 'lv', hl: 20, bk: 8, coin: 3000 },
+  { k: 'card', hl: 25, bk: 16, coin: 9500, scroll: 1 },
+];
+const TAL_LV = [1, 2, 2, 3, 3, 4, 5];       // 點了幾格天賦 → 交給核心的技能等級
+const LV_TAL = [0, 0, 1, 3, 5, 6];          // 舊存檔的技能等級 → 天賦格數
+// 各類技能的屬性天賦加哪兩項能力（0 速度、1 中投、2 三分、3 切入、4 傳球、5 防守、6 籃板）；兵法、心得類加武將最強的兩項
+const CAT_ST = { SHOOT: [1, 2], DRIVE: [3, 0], PASS: [4, 0], DEFENSE: [5, 0], REBOUND: [6, 5] };
 const SKIND = { ULTIMATE: '必殺', SIGNATURE: '招牌', PASSIVE: '被動', ACTION: '動作技' };
 // 對手（人機）照難度的等級與技能等級
 const AI_LV = [1, 6, 15, 25], AI_SK = [1, 2, 3, 4];
 function hExpNeed(lv) { return 60 + lv * 40; }
 function hCap(id) { return ADV_CAP[hs(id).adv]; }
-function skLv(id, sid) { return Math.max(1, Math.min(5, hs(id).sk[sid] || 1)); }
+/** 這個技能點了幾格天賦（0～6）。 */
+function skT(id, sid) { return Math.max(0, Math.min(TAL.length, hs(id).tl[sid] || 0)); }
+function skLv(id, sid) { return TAL_LV[skT(id, sid)]; }
+/** 屬性天賦加的兩項能力。 */
+function talStats(id, sd) {
+  const m = CAT_ST[sd[4]]; if (m) return m;
+  const h = HMAP[id], n = h.num || h.stats.map(l => LET[l] || 65), o = [0, 1, 2, 3, 4, 5, 6].sort((a, b) => n[b] - n[a]);
+  return [o[0], o[1]];
+}
+/** 所有技能天賦加起來的能力（七項）。 */
+function talBonus(id) {
+  const st = [0, 0, 0, 0, 0, 0, 0];
+  for (const sd of HMAP[id].skills) { const t = skT(id, sd[3]); TAL.forEach((nd, k) => { if (k < t && nd.k === 'st') st[talStats(id, sd)[nd.n]] += 1; }); }
+  return st;
+}
+/** 天賦格的效果文字。 */
+function talText(id, sd, k) {
+  const nd = TAL[k];
+  if (nd.k === 'st') return `${STAT[talStats(id, sd)[nd.n]]} +1`;
+  if (nd.k === 'card') return sd[6] || '成功率 +3%';
+  return sd[0] === 'SIGNATURE' ? '成功率 +3%、冷卻 −0.5 秒' : '成功率 +3%';
+}
 function slotsN(id) { const lv = hs(id).lv; return lv >= 20 ? 5 : lv >= 10 ? 4 : 3; }
 function actions(id) { return HMAP[id].skills.filter(s => s[0] === 'ACTION'); }
 function equipped(id) {
@@ -2305,21 +2390,25 @@ function advBlock(id) {
   return null;
 }
 function skBook(sd) { return sd[0] === 'ACTION' ? sd[4] : sd[0] === 'PASSIVE' ? 'MIND' : 'TACTIC'; }
+/** 武將等級要求的文字（等級上限不夠時順便說要進階到幾階）。 */
+function talNeedTxt(id, hl) { const a = ADV_CAP.findIndex((c, i) => i > 0 && c >= hl); return `武將要 Lv${hl}${a > hs(id).adv ? `（先進階到${ADV_NM[a]}）` : ''}`; }
+/** 下一格天賦點不了的原因；可以點就回 null。 */
 function skBlock(id, sd) {
-  const h = hs(id), cur = skLv(id, sd[3]), to = cur + 1, bk = skBook(sd);
+  const h = hs(id), t = skT(id, sd[3]), nd = TAL[t], bk = skBook(sd);
   if (sd[0] === 'PASSIVE' && h.lv < sd[5]) return `武將 Lv${sd[5]} 解鎖`;
-  if (cur >= 5) return '已經滿級';
-  if (h.lv < SK_HLV[to]) return `武將要 Lv${SK_HLV[to]}`;
-  if ((save.books[bk] || 0) < SK_BOOKS[to]) return `${BOOK[bk][0]}不夠`;
-  if (to === 5 && (save.books.SCROLL || 0) < 1) return '要 1 本名將秘卷';
-  if (save.coin < SK_COIN[to]) return '銅錢不夠';
+  if (!nd) return '天賦已經全部點亮';
+  if (h.lv < nd.hl) return talNeedTxt(id, nd.hl);
+  if ((save.books[bk] || 0) < nd.bk) return `${BOOK[bk][0]}不夠`;
+  if (nd.scroll && (save.books.SCROLL || 0) < nd.scroll) return '要 1 本名將秘卷';
+  if (save.coin < nd.coin) return '銅錢不夠';
   return null;
 }
+/** 點亮下一格天賦。 */
 function upSkill(id, sd) {
   if (skBlock(id, sd)) return false;
-  const to = skLv(id, sd[3]) + 1, bk = skBook(sd);
-  save.books[bk] -= SK_BOOKS[to]; if (to === 5) save.books.SCROLL--; save.coin -= SK_COIN[to];
-  hs(id).sk[sd[3]] = to; persist(); return true;
+  const d = hs(id), t = skT(id, sd[3]), nd = TAL[t], bk = skBook(sd);
+  save.books[bk] -= nd.bk; if (nd.scroll) save.books.SCROLL -= nd.scroll; save.coin -= nd.coin;
+  d.tl[sd[3]] = t + 1; d.sk[sd[3]] = TAL_LV[t + 1]; persist(); return true;
 }
 /** 交給比賽核心的養成字串：等級|技能=等級,…|帶上場的動作技。 */
 function slotStr(id) {
@@ -2342,6 +2431,7 @@ function loadSave() {
       if (!FREE.includes(s.main)) s.main = 'zhaoyun';
       if (!s.books) { giveStarter(s); s.progNew = true; }   // 舊存檔：武將培養開放時補發新手材料
       if (!s.potV2) { s.potV2 = 1; s.pmat = (s.pmat || 0) + 1000; s.pess = (s.pess || 0) + 50; if (!s.welcome) s.potNew = true; }   // 潛能升級改版：補發材料
+      if (!s.talV1) { s.talV1 = 1; if (!s.welcome) s.talNew = true; }   // 技能改天賦：已經升過的技能自動換成天賦格（在 hs() 裡換）
       for (const it of s.inv) if (it.lv >= 5 && it.c !== 'b' && it.d == null) rollThird(it);
       return s;
     }
@@ -2355,6 +2445,8 @@ function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save));
 function hs(id) {
   const h = save.heroes[id] || (save.heroes[id] = { s: { b: [null, null, null, null], y: [null, null, null, null], g: [null, null, null, null] }, t: [null, null, null] });
   if (!h.lv) { h.lv = 1; h.exp = 0; h.adv = 1; h.sk = {}; h.eq = []; }
+  // 技能改天賦：舊存檔的技能等級換成天賦格數（Lv2＝1 格、Lv3＝3 格、Lv4＝5 格、Lv5＝全亮）
+  if (!h.tl) { h.tl = {}; for (const k in h.sk) h.tl[k] = LV_TAL[Math.max(1, Math.min(5, h.sk[k] || 1))]; }
   return h;
 }
 function item(iid) { return save.inv.find(it => it.id === iid); }
@@ -2403,7 +2495,7 @@ function heroBonus(id) {
 /** 交給比賽核心的潛能字串：七項能力加值、中投、三分、切入、抗干擾、干擾、開場氣勢、氣勢累積、接傳球出手。 */
 function potStr(id) {
   if (!HMAP[id]) return '';
-  const { st, e } = heroBonus(id), adv = (hs(id).adv - 1) * ADV_STAT;
+  const { st, e } = heroBonus(id), adv = (hs(id).adv - 1) * ADV_STAT, tb = talBonus(id); tb.forEach((v, i) => st[i] += v);
   return [...st.map(v => v + adv), e.mid / 100, e.three / 100, e.in / 100, e.resist / 100, e.defc / 100, e.g0, e.gmul / 100, e.catch / 100].join(',');
 }
 /** 武將本身的能力（含等級與進階，不含潛能）：核心是原始數值＋(等級−1)×0.4 四捨五入。 */
@@ -2412,9 +2504,9 @@ function baseStats(id) {
   return num.map(v => Math.round(v + (d.lv - 1) * 0.4) + (d.adv - 1) * ADV_STAT);
 }
 function power(id) {
-  const b = baseStats(id), { st } = heroBonus(id), h = hs(id), topen = traitsOpen();
+  const b = baseStats(id), { st } = heroBonus(id), tb = talBonus(id), h = hs(id), topen = traitsOpen();
   let p = 0;
-  for (let i = 0; i < 7; i++) p += (b[i] + st[i]) * 10;
+  for (let i = 0; i < 7; i++) p += (b[i] + st[i] + tb[i]) * 10;
   h.t.forEach((tid, k) => { if (tid && k < topen && save.traits[tid]) p += (TMAP[tid].r === 5 ? 160 : 110) * save.traits[tid]; });
   const eq = equipped(id);
   for (const s of HMAP[id].skills) if (s[0] !== 'ACTION' || eq.includes(s[3])) if (s[0] !== 'PASSIVE' || h.lv >= s[5]) p += 40 * skLv(id, s[3]);
@@ -2570,6 +2662,9 @@ function openLobby() {
   } else if (save.potNew) {
     delete save.potNew; persist();
     modal('<h2>潛能升級改版！</h2><div class="sum">潛能現在最高 <b>Lv8</b>：Lv1～5 用「潛能材料」升級，Lv5～8 還要「潛能精華」。<br>黃、綠潛能升到 Lv5 會多一條隨機能力；藍潛能 Lv5、Lv7 主能力多加。<br>潛能材料、精華從比賽、球隊升級拿，不要的潛能可以分解（還會退一部分升級用掉的材料），背包有「一鍵分解」。<br>已補發：<b>潛能材料 1000</b>、<b>潛能精華 50</b>。</div>', [['去看看', () => { openPot(save.main); }], ['好', null, true]]);
+  } else if (save.talNew) {
+    delete save.talNew; persist();
+    modal('<h2>技能改成天賦！</h2><div class="sum">照灌籃高手手遊，技能升級改成<b>天賦</b>：每個技能一條 6 格天賦線，自己挑先點哪個技能。<br>三格「成功率 +3%」、兩格「能力 +1」，最後一格「技能卡」解鎖特殊效果（要武將 Lv25 和名將秘卷）。<br>已經升過的技能自動換成天賦，還多送了能力天賦：Lv2＝1 格、Lv3＝3 格、Lv4＝5 格、Lv5＝全部點亮。</div>', [['去看看', () => { rosterSel = save.main; rosterTab = 'skill'; show('roster'); renderRoster(); }], ['好', null, true]]);
   }
 }
 function renderLobby() {
@@ -2637,17 +2732,27 @@ function renderRoster() {
     modal(`<h2>${h.name}進階成功！</h2><div class="sum">${ADV_NM[d.adv]}：等級上限 Lv${hCap(id)}、全能力 +${ADV_STAT}</div>`, [['好', null]]);
     renderRoster();
   });
-  $('rosterInfo').querySelectorAll('[data-up]').forEach(b => b.addEventListener('click', () => {
-    const sd = h.skills.find(s => s[3] === b.dataset.up); if (!sd) return;
-    const why = skBlock(id, sd); if (why) { ltoast(why); return; }
-    upSkill(id, sd); ltoast(`${sd[1]} 升到 Lv${skLv(id, sd[3])}${skLv(id, sd[3]) === 5 ? '，解鎖特殊效果！' : ''}`); renderRoster();
+  // 技能天賦：換技能、點格子看說明、點亮下一格（重畫時保留捲動位置）
+  const reKeep = () => { const el = $('rosterInfo'), y = el.scrollTop; renderRoster(); $('rosterInfo').scrollTop = y; };
+  $('rosterInfo').querySelectorAll('[data-sk]').forEach(b => b.addEventListener('click', () => {
+    talSk = b.dataset.sk; talPick = -1; talFlash = null; reKeep();
+    // 直拿手機時天賦線在清單上面：換技能後捲回去看
+    if (matchMedia('(max-width:720px)').matches) { const m = $('rosterInfo').querySelector('.tmain'); if (m) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   }));
+  $('rosterInfo').querySelectorAll('[data-tn]').forEach(b => b.addEventListener('click', () => { talPick = +b.dataset.tn; talFlash = null; reKeep(); }));
+  on('talUp', () => {
+    const sd = h.skills.find(s => s[3] === talSk); if (!sd) return;
+    const why = skBlock(id, sd); if (why) { ltoast(why); return; }
+    const k = skT(id, sd[3]); upSkill(id, sd);
+    ltoast(TAL[k].k === 'card' ? `${sd[1]}：技能卡解鎖！${sd[6] || ''}` : `${sd[1]}：點亮天賦「${talText(id, sd, k)}」`);
+    talPick = -1; talFlash = { sid: sd[3], k }; reKeep();
+  });
   $('rosterInfo').querySelectorAll('[data-eq]').forEach(b => b.addEventListener('click', () => {
     const d = hs(id), sid = b.dataset.eq, eq = equipped(id), n = slotsN(id);
     if (eq.includes(sid)) d.eq = eq.filter(x => x !== sid);
     else if (eq.length >= n) { ltoast(`最多帶 ${n} 個動作技，先取下一個`); return; }
     else d.eq = eq.concat(sid);
-    d.eqSet = true; persist(); renderRoster();
+    d.eqSet = true; persist(); reKeep();
   }));
   on('mkMind', () => {
     const k = ['SHOOT', 'DRIVE', 'PASS', 'DEFENSE', 'REBOUND'].sort((a, b) => (save.books[b] || 0) - (save.books[a] || 0))[0];
@@ -2687,8 +2792,8 @@ function growHtml(id) {
       `<div class="btnrow"><span class="mtile${save.seal < c.seal ? ' short' : ''}">${icoI('seal')}將印 <b>${save.seal}</b>／${c.seal}</span><span class="mtile${save.coin < c.coin ? ' short' : ''}"><i class="ic coin"></i><b>${fmt(save.coin)}</b>／${fmt(c.coin)}</span></div>` +
       `<div class="btnrow"><button class="gbtn" id="advBtn"${why ? ' disabled' : ''}>進階</button>${why ? `<span class="why">${why}</span>` : ''}</div></div>`
     : `<div class="advcard"><div class="ah"><span class="stars">${advStars(3)}</span>已經是三階（最高階）</div></div>`;
-  return `<div class="gw"><div><div class="sec-t">能力</div>${radarSvg(base, st)}` +
-    `<div class="hint" style="text-align:center"><span style="color:#ffcf5c">■</span> 武將本身　<span style="color:#4fe08a">■</span> 加上潛能</div></div>` +
+  return `<div class="gw"><div><div class="sec-t">能力</div>${radarSvg(base, st.map((v, i) => v + talBonus(id)[i]))}` +
+    `<div class="hint" style="text-align:center"><span style="color:#ffcf5c">■</span> 武將本身　<span style="color:#4fe08a">■</span> 加上潛能、天賦</div></div>` +
     `<div><div class="sec-t">升級</div><div class="lvwrap">${ring}<div class="lvinfo">` +
     `<div>${max ? '已經滿級' : atCap ? '已到等級上限，進階後才能再升' : `經驗 <b>${d.exp}</b> / ${need}`}</div>` +
     `<span class="mtile${save.food < 1 ? ' short' : ''}">${icoI('food')}軍糧 <b>${save.food}</b></span>` +
@@ -2698,28 +2803,62 @@ function growHtml(id) {
     `<button class="sbtn sec" id="fdMax"${atCap || save.food < 1 ? ' disabled' : ''}>一直吃到 Lv${cap}</button></div>` +
     `<div class="sec-t">進階</div>${adv}</div></div>`;
 }
+// 技能分頁（照灌籃高手手遊的天賦畫面）：左邊挑技能、右邊這個技能的天賦線，點格子看效果與費用
+let talSk = null, talPick = -1, talFlash = null;   // 選中的技能、選中的天賦格（-1＝下一格）、剛點亮的格子（播動畫）
 function skillHtml(id) {
   const h = HMAP[id], d = hs(id), eq = equipped(id), n = slotsN(id);
-  let html = `<div class="bkrow" style="margin:1vmin 0">${BOOKS.map(b => `<span class="bk">${icoI(b)}${BOOK[b][0]} <b>${save.books[b] || 0}</b></span>`).join('')}<button class="sbtn sec" id="mkMind">3 本動作技能書換 1 本心得</button></div>`;
-  html += `<div class="hint">每升一級成功率 +3%，升到 Lv5 再解鎖特殊效果。Lv2：書 2 本、銅錢 500；Lv3：書 5 本、銅錢 1500（武將 Lv10）；Lv4：書 10 本、銅錢 4000（武將 Lv20）；Lv5：書 20 本、銅錢 10000、名將秘卷 1（武將 Lv25）。</div>`;
-  html += '<div class="sklist">';
-  for (const [k, title] of [['ULTIMATE', '必殺'], ['SIGNATURE', '招牌'], ['PASSIVE', '被動'], ['ACTION', `動作技（帶上場 ${eq.length}／${n}）`]]) {
-    const list = h.skills.filter(s => s[0] === k); if (!list.length) continue;
-    html += `<div class="skg">${title}</div>`;
-    for (const sd of list) {
-      const lv = skLv(id, sd[3]), bk = skBook(sd), why = skBlock(id, sd), to = lv + 1;
-      const locked = k === 'PASSIVE' && d.lv < sd[5], on = k === 'ACTION' && eq.includes(sd[3]);
-      const icn = k === 'ULTIMATE' ? 'ult' : k === 'SIGNATURE' ? 'sig' : bk, col = k === 'ULTIMATE' ? '#ff8a4a' : BOOK[bk][1];
-      const up = lv < 5 && !locked
-        ? `<button class="sbtn" data-up="${sd[3]}"${why ? ' disabled' : ''}>升到 Lv${to}　<span class="cost">${icoI(bk)}${SK_BOOKS[to]}</span>${to === 5 ? `<span class="cost">${icoI('SCROLL')}1</span>` : ''}<span class="cost"><i class="ic coin"></i>${SK_COIN[to]}</span></button>${why ? `<span class="why">${why}</span>` : ''}`
-        : lv >= 5 ? '<span class="why" style="color:#7fe0a4">已經滿級</span>' : '';
-      html += `<div class="skrow${on ? ' on' : ''}${locked ? ' lock' : ''}" style="--c:${col}"><div class="skic" style="--c:${col}">${ico(icn, col)}</div>` +
-        `<div style="min-width:0"><div class="skn">${sd[1]}${lvDots(lv)}<span style="font-size:.7em;color:var(--dim);margin-left:.4em">Lv${lv}</span>${on ? '<span class="tag" style="background:#2f7a4a">上場</span>' : ''}</div>` +
-        `<div class="skd">${sd[2]}</div><div class="skd"><em>${lv > 1 ? `成功率 +${(lv - 1) * 3}%` : '每升一級成功率 +3%'}</em>${sd[6] ? `　Lv5：${sd[6]}` : ''}${locked ? `　（武將 Lv${sd[5]} 解鎖）` : ''}</div></div>` +
-        `<div class="skb">${up}${k === 'ACTION' ? `<button class="sbtn sec" data-eq="${sd[3]}">${on ? '取下' : '帶上場'}</button>` : ''}</div></div>`;
+  if (!h.skills.some(s => s[3] === talSk)) { const u = h.skills.find(s => s[0] === 'ULTIMATE') || h.skills[0]; talSk = u[3]; talPick = -1; }
+  let html = `<div class="bkrow">${BOOKS.map(b => `<span class="bk">${icoI(b)}${BOOK[b][0]} <b>${save.books[b] || 0}</b></span>`).join('')}<button class="sbtn sec" id="mkMind">3 本動作技能書換 1 本心得</button></div>`;
+  const colOf = (sd) => sd[0] === 'ULTIMATE' ? '#ff8a4a' : BOOK[skBook(sd)][1];
+  const icnOf = (sd) => sd[0] === 'ULTIMATE' ? 'ult' : sd[0] === 'SIGNATURE' ? 'sig' : skBook(sd);
+  // 左邊：技能清單（天賦進度條、能點的紅點）
+  let list = '';
+  for (const [k, title] of [['ULTIMATE', '必殺'], ['SIGNATURE', '招牌'], ['ACTION', `動作技（帶上場 ${eq.length}／${n}）`], ['PASSIVE', '被動']]) {
+    const ss = h.skills.filter(s => s[0] === k); if (!ss.length) continue;
+    list += `<div class="skg">${title}</div>`;
+    for (const sd of ss) {
+      const t = skT(id, sd[3]), col = colOf(sd), locked = k === 'PASSIVE' && d.lv < sd[5], on = k === 'ACTION' && eq.includes(sd[3]);
+      list += `<button class="tsi${sd[3] === talSk ? ' sel' : ''}${locked ? ' lock' : ''}" data-sk="${sd[3]}" style="--c:${col}">` +
+        `<span class="skic" style="--c:${col}">${ico(icnOf(sd), col)}</span>` +
+        `<span class="tsn"><b>${sd[1]}${on ? '<span class="tag">上場</span>' : ''}</b>` +
+        `<span class="tbar">${TAL.map((nd, i) => `<i class="${i < t ? 'on' : ''}${nd.k === 'card' ? ' cd' : ''}"></i>`).join('')}</span></span>` +
+        `${!skBlock(id, sd) ? '<i class="rdot"></i>' : ''}</button>`;
     }
   }
-  return html + '</div>';
+  // 右邊：選中的技能
+  const sd = h.skills.find(s => s[3] === talSk), k = sd[0], t = skT(id, sd[3]), col = colOf(sd), bk = skBook(sd);
+  const locked = k === 'PASSIVE' && d.lv < sd[5], on = k === 'ACTION' && eq.includes(sd[3]);
+  const pk = talPick >= 0 ? talPick : Math.min(t, TAL.length - 1), nd = TAL[pk];
+  const lab = (nd2, i) => nd2.k === 'card' ? '<span>技能卡</span>' : nd2.k === 'lv' ? '<b>+3%</b>' : `<span>${STAT[talStats(id, sd)[nd2.n]]}</span><b>+1</b>`;
+  const path = TAL.map((nd2, i) => {
+    const st = i < t ? 'lit' : i === t && !locked ? 'next' : 'off', need = i >= t && d.lv < nd2.hl ? `Lv${nd2.hl}` : '';
+    const fl = talFlash && talFlash.sid === sd[3] && talFlash.k === i ? ' pop' : '';
+    return `<button class="tn ${nd2.k} ${st}${i === pk ? ' sel' : ''}${fl}" data-tn="${i}"><span class="tni"><span class="tnl">${lab(nd2, i)}</span></span><small>${need}</small></button>`;
+  }).join('');
+  // 已點亮的效果加總
+  const lvN = TAL.filter((x, i) => i < t && x.k === 'lv').length, sts = {};
+  TAL.forEach((x, i) => { if (i < t && x.k === 'st') { const s = STAT[talStats(id, sd)[x.n]]; sts[s] = (sts[s] || 0) + 1; } });
+  const now = [lvN ? `成功率 +${lvN * 3}%${k === 'SIGNATURE' ? `、冷卻 −${(lvN * 0.5).toFixed(1)} 秒` : ''}` : '', ...Object.keys(sts).map(s => `${s} +${sts[s]}`), t >= TAL.length ? '技能卡' : ''].filter(Boolean);
+  // 選中格子的說明＋點亮按鈕
+  let det = `<div class="tt">${nd.k === 'card' ? '技能卡' : '屬性天賦'}・第 ${pk + 1} 格／${TAL.length}：<span>${talText(id, sd, pk)}</span></div>`;
+  if (pk < t) det += '<div class="tok">✔ 已點亮</div>';
+  else if (locked) det += `<div class="why" style="text-align:left">武將 Lv${sd[5]} 才解鎖這個被動技</div>`;
+  else if (pk > t) det += `<div class="hint">要先點亮前面的天賦${d.lv < nd.hl ? `；${talNeedTxt(id, nd.hl)}` : ''}</div>`;
+  else {
+    const why = skBlock(id, sd), sh = (a, b) => a < b ? ' short' : '';
+    det += `<div class="btnrow"><span class="mtile${sh(save.books[bk] || 0, nd.bk)}">${icoI(bk)}${BOOK[bk][0]} <b>${save.books[bk] || 0}</b>／${nd.bk}</span>` +
+      (nd.scroll ? `<span class="mtile${sh(save.books.SCROLL || 0, nd.scroll)}">${icoI('SCROLL')}名將秘卷 <b>${save.books.SCROLL || 0}</b>／${nd.scroll}</span>` : '') +
+      `<span class="mtile${sh(save.coin, nd.coin)}"><i class="ic coin"></i><b>${fmt(save.coin)}</b>／${fmt(nd.coin)}</span>` +
+      `<button class="gbtn" id="talUp"${why ? ' disabled' : ''}>點亮</button>${why ? `<span class="why">${why}</span>` : ''}</div>`;
+  }
+  const main = `<div class="tmain" style="--c:${col}">` +
+    `<div class="thead"><span class="skic" style="--c:${col}">${ico(icnOf(sd), col)}</span><div style="min-width:0"><div class="skn">${sd[1]}<span class="tag" style="background:rgba(0,0,0,.45)">${SKIND[k]}</span>${on ? '<span class="tag" style="background:#2f7a4a">上場</span>' : ''}</div>` +
+    `<div class="skd tdesc" onclick="this.classList.toggle('open')">${sd[2]}</div></div>${k === 'ACTION' ? `<button class="sbtn sec" data-eq="${sd[3]}">${on ? '取下' : '帶上場'}</button>` : ''}</div>` +
+    `<div class="tpath" style="--pf:${t > 1 ? (t - 1) / (TAL.length - 1) : 0}">${path}</div>` +
+    `<div class="tnow">${now.length ? `已點亮：${now.join('、')}` : '還沒點亮天賦'}　<span style="color:var(--dim)">天賦 ${t}／${TAL.length}</span></div>` +
+    `<div class="tdet">${det}</div></div>`;
+  return html + `<div class="tal"><div class="tsk">${list}</div>${main}</div>` +
+    '<div class="hint">照灌籃高手手遊的天賦：每個技能一條 6 格天賦線，自己挑先點哪個技能。成功率、能力天賦隨時加在武將身上；最後一格「技能卡」要武將 Lv25（三階）和名將秘卷，解鎖這招的特殊效果。</div>';
 }
 
 // ───────── 潛能 ─────────
