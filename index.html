@@ -234,6 +234,132 @@ tr.me td{color:#ffe08a}
 .cost .ici{width:2.4vmin;height:2.4vmin;min-width:14px;min-height:14px}
 .why{font-size:clamp(10px,1.8vmin,12px);color:#ff9c8a;text-align:center;max-width:16em}
 @media (max-width:720px){.skrow{grid-template-columns:auto minmax(0,1fr)}.skb{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
+/* 武將培養、潛能：手遊式版面（左邊頭像列、中間 3D 武將站在光圈上、右邊面板） */
+.screen.stage{background:linear-gradient(90deg,rgba(6,8,16,.82),rgba(6,8,16,.2) 26%,rgba(6,8,16,.12) 45%,rgba(6,8,16,.62) 62%,rgba(6,8,16,.8));padding:0;overflow:hidden}
+.sg{position:absolute;inset:0;display:flex;flex-direction:column;gap:1.2vmin;padding:max(1.6vmin,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(1.6vmin,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sg>.hdr{flex:none;padding-bottom:1vmin}
+.sgbody{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(140px,.82fr) minmax(0,1.25fr);gap:1.6vmin}
+.hlist{display:flex;flex-direction:column;gap:1.2vmin;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;padding:.6vmin 1.4vmin .6vmin .2vmin;scrollbar-width:none}
+.hlist::-webkit-scrollbar{display:none}
+.hl{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:.9vmin;padding:.8vmin .8vmin .6vmin;width:clamp(62px,12vmin,92px);border-radius:1vmin;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(32,38,62,.94),rgba(14,18,32,.94));cursor:pointer;font-size:clamp(10px,1.9vmin,13px);color:#d8cfb8}
+.hf{position:relative;display:block;line-height:0}
+.hf canvas{width:clamp(38px,8.6vmin,62px);height:clamp(38px,8.6vmin,62px);image-rendering:pixelated;border-radius:.7vmin;border:2px solid var(--fc);background:#000}
+.hf .hlv{position:absolute;left:50%;bottom:-.55em;transform:translateX(-50%);padding:.15em .4em;border-radius:.4em;background:rgba(0,0,0,.85);border:1px solid rgba(255,226,160,.4);color:#ffe2a0;font-weight:800;font-size:.85em;line-height:1;white-space:nowrap}
+.hl .hn{font-weight:800;white-space:nowrap}
+.hl.sel{border-color:#ffd16a;background:linear-gradient(180deg,rgba(132,92,30,.96),rgba(44,30,12,.96));color:#fff;box-shadow:0 0 1.8vmin rgba(255,200,90,.5)}
+.hl.sel::after{content:"";position:absolute;right:-1.3vmin;top:50%;margin-top:-1.1vmin;border:1.1vmin solid transparent;border-left-color:#ffd16a}
+.hl .rd{position:absolute;top:.3vmin;right:.3vmin;width:1.6vmin;height:1.6vmin;min-width:9px;min-height:9px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px rgba(20,10,10,.9)}
+.hl .mk{position:absolute;top:.2vmin;left:.2vmin;padding:.05em .3em;border-radius:.3em;background:#c4412e;color:#fff;font-size:.78em;font-style:normal;font-weight:900}
+.stagebox{position:relative;min-width:0;min-height:0;touch-action:pan-y;cursor:grab;background:radial-gradient(ellipse 58% 20% at 50% 90%,rgba(255,196,96,.24),rgba(255,196,96,0) 70%)}
+.stagebox:active{cursor:grabbing}
+.st-top{position:absolute;left:0;top:0;right:0;display:flex;align-items:center;gap:1.2vmin;pointer-events:none}
+.st-fac{width:clamp(30px,7vmin,48px);height:clamp(30px,7vmin,48px);flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 clamp(15px,3.6vmin,24px) "Noto Serif TC","PMingLiU",serif;color:#fff;border:2px solid rgba(255,255,255,.7);box-shadow:0 0 1.4vmin rgba(0,0,0,.6)}
+.st-nm{min-width:0}
+.st-nm b{display:block;font-size:clamp(20px,5vmin,36px);font-weight:900;color:#fff;line-height:1.05;letter-spacing:.3vmin;text-shadow:0 .3vmin 0 rgba(0,0,0,.7),0 0 2vmin rgba(0,0,0,.6);white-space:nowrap}
+.st-nm span{font-size:clamp(11px,2.1vmin,15px);color:#ffe2a0;text-shadow:0 1px 2px #000;white-space:nowrap}
+.st-tags{position:absolute;left:0;top:clamp(46px,10.5vmin,74px);display:flex;flex-direction:column;align-items:flex-start;gap:.6vmin;pointer-events:none;font-size:clamp(11px,2vmin,14px)}
+.st-pos{padding:.2vmin 1vmin;border-radius:.5vmin;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.25)}
+.st-lv{color:#d9ceb2;text-shadow:0 1px 2px #000}
+.stars{font-size:clamp(14px,3vmin,20px);letter-spacing:.08em;color:rgba(255,255,255,.22);text-shadow:0 1px 2px #000;line-height:1}
+.stars i{font-style:normal;color:var(--sc);text-shadow:0 0 1vmin var(--sc),0 1px 2px #000}
+.st-foot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:1vmin;pointer-events:none}
+.st-pow{display:flex;flex-direction:column;line-height:1.05;font-size:clamp(11px,2vmin,14px);color:#d9ceb2;text-shadow:0 1px 2px #000}
+.st-pow b{font-size:clamp(22px,5.4vmin,40px);color:#ffd24a;font-style:italic;font-weight:900;text-shadow:0 0 1.6vmin rgba(255,170,30,.6),0 .3vmin 0 rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
+.st-foot button{pointer-events:auto}
+.spanel{min-width:0;min-height:0;display:flex;flex-direction:column}
+.spbody{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:1.2vmin;background:linear-gradient(180deg,rgba(18,22,40,.95),rgba(10,13,24,.95));border:1px solid rgba(227,183,90,.45);border-radius:0 1.2vmin 1.2vmin 1.2vmin;padding:1.4vmin 1.6vmin;box-shadow:0 1vmin 3vmin rgba(0,0,0,.45)}
+.spanel .rtabs{flex-wrap:nowrap;gap:.6vmin}
+.spanel .rtab{background:rgba(14,18,32,.9);padding:.7vmin 2vmin;white-space:nowrap}
+.spanel .rtab.sel{background:linear-gradient(180deg,#ffd36a,#d98a1c);border-color:#ffe08a;color:#2a1606}
+.sec-t{display:flex;align-items:center;gap:.8vmin;font-weight:900;color:#ffe2a0;font-size:clamp(13px,2.4vmin,16px);border-left:.6vmin solid #ffcf5c;padding-left:.9vmin;line-height:1.2}
+.gw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.8vmin;align-items:start}
+.gw>div{display:flex;flex-direction:column;gap:1.1vmin;min-width:0}
+.radar{width:100%;max-width:320px;display:block;margin:0 auto}
+.radar .rg{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.13)}
+.radar .rs{stroke:rgba(255,255,255,.1)}
+.radar .pt{fill:rgba(79,224,138,.22);stroke:#4fe08a;stroke-width:1.6}
+.radar .pb{fill:rgba(255,190,70,.38);stroke:#ffcf5c;stroke-width:2;stroke-linejoin:round}
+.radar text{font-size:17px;fill:#cfc3a3;text-anchor:middle}
+.radar .rv{font-size:19px;font-weight:800;fill:#fff}
+.radar .gr{font-weight:900;font-style:italic}
+.lvwrap{display:flex;align-items:center;gap:1.4vmin}
+.lvring{width:clamp(70px,15vmin,104px);flex:none}
+.lvring .bg{fill:rgba(0,0,0,.4);stroke:rgba(255,255,255,.1);stroke-width:9}
+.lvring .fg{fill:none;stroke:#5ab0ff;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 3px #5ab0ff)}
+.lvring text{text-anchor:middle;fill:#b9ab8b}
+.lvring .a{font-size:14px}
+.lvring .n{font-size:40px;font-weight:900;font-style:italic;fill:#fff}
+.lvring .c{font-size:14px}
+.lvinfo{display:flex;flex-direction:column;align-items:flex-start;gap:.8vmin;min-width:0;font-size:clamp(12px,2.2vmin,15px)}
+.lvinfo b{color:#fff}
+.mtile{display:inline-flex;align-items:center;gap:.6vmin;padding:.4vmin 1.2vmin .4vmin .6vmin;border-radius:.8vmin;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.14);font-variant-numeric:tabular-nums;font-size:clamp(12px,2.2vmin,15px);white-space:nowrap}
+.mtile b{color:#fff}
+.mtile.short b{color:#ff8a7a}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:.6vmin;padding:.9vmin 2.4vmin;border:none;border-radius:.8vmin;background:linear-gradient(180deg,#ffc14d,#ec7a1c 60%,#c4500c);box-shadow:0 .5vmin 0 #74280a,inset 0 .3vmin 0 rgba(255,255,255,.45);color:#fff;font-weight:900;font-size:clamp(13px,2.4vmin,17px);text-shadow:0 .2vmin 0 #8a2e06;cursor:pointer;white-space:nowrap}
+.gbtn:active{transform:translateY(.4vmin);box-shadow:0 .1vmin 0 #74280a}
+.gbtn:disabled{filter:grayscale(.85) brightness(.7);cursor:default;transform:none}
+.stage .sbtn:not(.sec){border:none;background:linear-gradient(180deg,#ffc14d,#ec7a1c 60%,#c4500c);box-shadow:0 .4vmin 0 #74280a,inset 0 .3vmin 0 rgba(255,255,255,.4);text-shadow:0 .2vmin 0 #8a2e06}
+.stage .sbtn.sec{background:linear-gradient(180deg,rgba(60,68,96,.9),rgba(30,36,56,.9));border-color:rgba(255,255,255,.28)}
+.advcard{border-radius:1vmin;padding:1.2vmin;background:linear-gradient(135deg,rgba(255,200,90,.15),rgba(255,200,90,.03));border:1px solid rgba(255,209,106,.45);display:flex;flex-direction:column;gap:.9vmin}
+.advcard .ah{display:flex;align-items:center;gap:1vmin;font-weight:900;color:#ffe2a0}
+.stage .skrow{background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-left:.6vmin solid var(--c,#888)}
+.stage .skic{background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.18),rgba(0,0,0,.55));box-shadow:0 0 1.2vmin rgba(0,0,0,.5),inset 0 0 1vmin rgba(255,255,255,.08)}
+.pbh{display:flex;align-items:center;gap:1vmin;flex-wrap:wrap}
+.prow2{display:flex;align-items:center;gap:1.1vmin}
+.plab2{flex:none;width:clamp(36px,7vmin,54px);padding:.4vmin 0;text-align:center;border-radius:.6vmin;font-weight:900;font-size:clamp(12px,2.2vmin,15px);color:#0c1120;background:var(--pc)}
+.hex{--s:clamp(46px,12.5vmin,74px);position:relative;width:var(--s);height:calc(var(--s) * 1.12);flex:none;border:none;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;color:#fff;font-size:clamp(10px,1.9vmin,13px);filter:drop-shadow(0 .4vmin .5vmin rgba(0,0,0,.55))}
+.hex::before,.hex::after,.tbad::before,.tbad::after{content:"";position:absolute;inset:0;z-index:0}
+.hex::before,.hex::after{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hex::before{background:var(--pc)}
+.hex::after{inset:3px;background:radial-gradient(circle at 50% 35%,rgba(40,48,76,.95),rgba(10,13,24,.96))}
+.hex.on::after{background:radial-gradient(circle at 50% 28%,var(--pl),var(--pc) 48%,var(--pd))}
+.hex>*{position:relative;z-index:1}
+.hex b,.hex span{font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.hex span{font-size:1.3em}
+.hex small{font-size:.85em;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.hex .pl{font-size:2em;font-weight:300;color:var(--pc);text-shadow:none}
+.hex .p3{font-style:normal;color:#ffe27a}
+.hex.lock{cursor:default;color:#8c8a86}
+.hex.lock::before{background:rgba(255,255,255,.2)}
+.hex.lock small{text-shadow:none;line-height:1.2;text-align:center}
+.hex.sel{filter:drop-shadow(0 0 .7vmin #ffd16a) drop-shadow(0 0 .25vmin #ffd16a)}
+.hex.sel::before{background:#fff2b8}
+.tbad{flex:1;min-width:0;height:clamp(42px,9.5vmin,62px);position:relative;border:none;background:none;padding:0 1.6vmin;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:clamp(11px,2vmin,14px);line-height:1.2;filter:drop-shadow(0 .4vmin .5vmin rgba(0,0,0,.5))}
+.tbad::before,.tbad::after{clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)}
+.tbad::before{background:var(--tc,rgba(255,255,255,.35))}
+.tbad::after{inset:2px;background:linear-gradient(180deg,rgba(30,34,56,.97),rgba(12,14,26,.97))}
+.tbad.on::after{background:linear-gradient(180deg,rgba(70,54,24,.97),rgba(22,16,8,.97))}
+.tbad>*{position:relative;z-index:1}
+.tbad b{color:var(--tc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tbad small{color:var(--dim)}
+.tbad .pl{color:#ffc83a;font-weight:800}
+.tbad.lock{cursor:default;color:#8c8a86}
+.tbad.sel{filter:drop-shadow(0 0 .7vmin #ffd16a)}
+.tbad.sel::before{background:#fff2b8}
+.bchips{display:flex;flex-wrap:wrap;gap:.7vmin}
+.bchip{padding:.25vmin 1vmin;border-radius:.6vmin;background:rgba(79,224,138,.12);border:1px solid rgba(79,224,138,.42);font-size:clamp(11px,2vmin,14px);white-space:nowrap}
+.bchip b{color:#7fe0a4}
+.pdrawer{min-width:0;min-height:0;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:1.1vmin;background:#10142a linear-gradient(180deg,#161b33,#0b0e1b);border:1px solid rgba(227,183,90,.5);border-radius:1.2vmin;padding:1.4vmin 1.6vmin}
+.pdrawer h3{margin:.4vmin 0 0;font-size:clamp(13px,2.4vmin,16px);color:#ffe2a0}
+.pdx{align-self:flex-end}
+@media (min-width:1100px){#potScr .sgbody{grid-template-columns:auto minmax(180px,.75fr) minmax(0,1fr) minmax(0,.95fr)}.pdx{display:none!important}}
+@media (max-width:1099px){.pdrawer{position:absolute;top:0;right:0;bottom:0;width:min(420px,60%);z-index:3;box-shadow:-1vmin 0 4vmin rgba(0,0,0,.65);transform:translateX(112%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}.pdrawer.open{transform:none;visibility:visible;transition:transform .22s ease}}
+.stage .item.gi{flex-direction:row;align-items:center;gap:1vmin;border-left:1px solid rgba(255,255,255,.14);background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}
+.item .gm{flex:none;width:clamp(28px,6vmin,40px);height:clamp(31px,6.7vmin,45px);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 50% 28%,var(--pl),var(--pc) 50%,var(--pd));display:flex;align-items:center;justify-content:center}
+.item .gm em{font-style:normal;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.item .itx{display:flex;flex-direction:column;min-width:0}
+@media (max-aspect-ratio:1/1){
+  .screen.stage{overflow:auto;background:rgba(6,8,16,.55)}
+  .sg{position:relative;inset:auto;min-height:100%}
+  .sgbody{display:flex;flex-direction:column}
+  .hlist{flex-direction:row;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;padding:.6vmin .2vmin 1.6vmin}
+  .hl.sel::after{display:none}
+  .stagebox{height:42vh;flex:none}
+  .spbody{overflow:visible}
+  .gw{grid-template-columns:1fr}
+  .pdrawer{position:static;width:auto;transform:none;visibility:visible;transition:none}
+  .pdx{display:none!important}
+}
 .badge{position:absolute;top:-1.2vmin;right:-1vmin;min-width:3.6vmin;height:3.6vmin;min-height:18px;padding:0 .8vmin;border-radius:2vmin;background:#e0402c;color:#fff;font-size:clamp(10px,2vmin,13px);font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #1a2038}
 .lb-hero{position:absolute;left:max(2vmin,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 3vmin);display:flex;align-items:center;gap:1.8vmin;padding:1.2vmin 5vmin 1.2vmin 1.4vmin;background:linear-gradient(90deg,rgba(12,16,30,.96),rgba(12,16,30,.5));border-left:.8vmin solid var(--gold);clip-path:polygon(0 0,100% 0,calc(100% - 3.4vmin) 100%,0 100%)}
 .lb-fac{width:7.5vmin;height:7.5vmin;min-width:34px;min-height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 clamp(16px,4vmin,28px) "Noto Serif TC","PMingLiU",serif;color:#fff;border:2px solid rgba(255,255,255,.65)}
@@ -427,24 +553,33 @@ tr.me td{color:#ffe08a}
   </div>
 </section>
 
-<section id="roster" class="screen" hidden>
-  <div class="wrap">
+<section id="roster" class="screen stage" hidden>
+  <div class="sg">
     <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>武將培養</h1>
       <div class="lb-cur"><span class="pill"><i class="ic coin"></i><b data-cur="coin">0</b></span><span class="pill"><i class="ici" data-ic="food"></i><b data-cur="food">0</b></span><span class="pill"><i class="ici" data-ic="seal"></i><b data-cur="seal">0</b></span></div></div>
-    <div class="grid" id="rosterGrid"></div>
-    <div class="rtabs" id="rosterTabs"><button class="rtab" data-tab="grow"><i class="ici" data-ic="lvup"></i>等級・進階</button><button class="rtab" data-tab="skill"><i class="ici" data-ic="skill"></i>技能</button><button class="rtab" data-tab="pot"><i class="ici" data-ic="pot"></i>潛能</button></div>
-    <div class="detail" id="rosterInfo"></div>
+    <div class="sgbody">
+      <div class="hlist" id="rosterList"></div>
+      <div class="stagebox" id="rosterStage"></div>
+      <div class="spanel">
+        <div class="rtabs" id="rosterTabs"><button class="rtab" data-tab="grow"><i class="ici" data-ic="lvup"></i>等級・進階</button><button class="rtab" data-tab="skill"><i class="ici" data-ic="skill"></i>技能</button><button class="rtab" data-tab="pot"><i class="ici" data-ic="pot"></i>潛能</button></div>
+        <div class="spbody" id="rosterInfo"></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="potScr" class="screen" hidden>
-  <div class="wrap">
+<section id="potScr" class="screen stage" hidden>
+  <div class="sg">
     <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>潛能</h1>
       <div class="lb-cur"><span class="pill" title="潛能材料"><i class="ic pmat"></i><b data-cur="pmat">0</b></span><span class="pill" title="潛能精華"><i class="ic pess"></i><b data-cur="pess">0</b></span><span class="pill" title="特質材料"><i class="ic mat"></i><b data-cur="mat">0</b></span><span class="pill" title="銅錢"><i class="ic coin"></i><b data-cur="coin">0</b></span></div></div>
-    <div class="htabs" id="potTabs"></div>
-    <div class="potwrap">
-      <div class="pmain" id="potMain"></div>
-      <div class="pside" id="potSide"></div>
+    <div class="sgbody">
+      <div class="hlist" id="potTabs"></div>
+      <div class="stagebox" id="potStage"></div>
+      <div class="spanel">
+        <div class="rtabs" id="potRtabs"><button class="rtab" data-tab="grow"><i class="ici" data-ic="lvup"></i>等級・進階</button><button class="rtab" data-tab="skill"><i class="ici" data-ic="skill"></i>技能</button><button class="rtab sel" data-tab="pot"><i class="ici" data-ic="pot"></i>潛能</button></div>
+        <div class="spbody" id="potMain"></div>
+      </div>
+      <div class="pdrawer" id="potSide"></div>
     </div>
   </div>
 </section>
@@ -1149,6 +1284,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   resize();
+  let vo = false;   // 這一格有沒有用 setViewOffset（培養畫面把武將移到畫面某一塊）
   if (running && cur) {
     if (NET && !NET.host) netClientFrame(now);   // 連線的其他玩家：不跑比賽，只送操作、在兩張快照之間補間
     else if (!paused) {
@@ -1165,11 +1301,14 @@ function frame(now) {
   } else if (!running) {
     const t = now / 1000;
     if (!$('lobby').hidden && lobbyRig) lobbyFrame(t, dt);
+    else if (!$('roster').hidden && rosterSel) { showcaseFrame(t, dt, $('rosterStage'), rosterSel); vo = true; }
+    else if (!$('potScr').hidden && HMAP[potHero]) { showcaseFrame(t, dt, $('potStage'), potHero); vo = true; }
     else {
       // 其他選單後面慢慢轉的球場
       camera.position.set(Math.sin(t * 0.15) * 9, 7.5, 7 + Math.cos(t * 0.15) * 11); camera.lookAt(0, 1.5, 3); camera.fov = 45; camera.updateProjectionMatrix();
     }
   }
+  if (!vo && camera.view && camera.view.enabled) camera.clearViewOffset();
   renderer.render(scene, camera);
   const portrait = touchMode && innerHeight > innerWidth * 1.05;
   $('rotate').hidden = !(portrait && running);
@@ -1225,9 +1364,9 @@ const ICOL = { food: '#f0b45a', seal: '#ff6a4a', lvup: '#7fd0ff', skill: '#ffd24
 // ───────── 存檔與養成（潛能、特質、獎勵；存在這台裝置的瀏覽器） ─────────
 const SAVE_KEY = 'lt_save_v1', MAXLV = 30;
 const PC = {
-  b: { nm: '進攻', col: '#4a95ff', bg: 'rgba(74,149,255,.18)', main: [1, 2, 3] },
-  y: { nm: '技巧', col: '#f2c230', bg: 'rgba(242,194,48,.18)', main: [0, 4] },
-  g: { nm: '防守', col: '#3fc07a', bg: 'rgba(63,192,122,.18)', main: [5, 6] },
+  b: { nm: '進攻', col: '#4a95ff', bg: 'rgba(74,149,255,.18)', lt: '#b4d6ff', dk: '#143670', main: [1, 2, 3] },
+  y: { nm: '技巧', col: '#f2c230', bg: 'rgba(242,194,48,.18)', lt: '#fff0b0', dk: '#7a5408', main: [0, 4] },
+  g: { nm: '防守', col: '#3fc07a', bg: 'rgba(63,192,122,.18)', lt: '#b4f5cf', dk: '#0f5530', main: [5, 6] },
 };
 const PCK = ['b', 'y', 'g'];
 const SLOT_LV = [1, 3, 6, 10], TRAIT_LV = [1, 5, 9];
@@ -1505,18 +1644,43 @@ const lobbyPlate = (() => {
   m.rotation.x = -Math.PI / 2; m.visible = false; scene.add(m); return m;
 })();
 const lobbyLight = new THREE.PointLight(0xffd29a, 0, 10); lobbyLight.position.set(1.4, 2.8, 11.8); scene.add(lobbyLight);
-function ensureLobbyRig() {
-  if (!lobbyRig || lobbyId !== save.main) {
+function ensureLobbyRig(id = save.main) {
+  if (!lobbyRig || lobbyId !== id) {
     if (lobbyRig) { scene.remove(lobbyRig.root); scene.remove(lobbyRig.shadow); }
-    lobbyRig = buildRig(save.main, 0); lobbyId = save.main; lobbyRig.label.visible = false;
+    lobbyRig = buildRig(id, 0); lobbyId = id; lobbyRig.label.visible = false;
   }
   lobbyRig.root.visible = lobbyRig.shadow.visible = true; lobbyPlate.visible = true; lobbyLight.intensity = 0.9;
 }
 function hideLobbyRig() { if (lobbyRig) lobbyRig.root.visible = lobbyRig.shadow.visible = false; lobbyPlate.visible = false; lobbyLight.intensity = 0; }
 function clearMatchRigs() { rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); }); rigs = []; ringMe.visible = ringMark.visible = ringHold.visible = false; $('bubbles').innerHTML = ''; }
+/** 武將培養、潛能畫面：武將畫在 el 這塊區域正中間（setViewOffset 只平移畫面、不改相機方向），可以拖曳轉身。 */
+let showRy = -0.3;
+function showcaseFrame(t, dt, el, id) {
+  ensureLobbyRig(id);
+  posePlayer(t, dt, showRy + Math.sin(t * 0.5) * 0.05);
+  const rc = el.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+  const fov = 30, fill = clamp(Math.min(rc.height, rc.width * 1.5) / H, 0.2, 1) * 0.68;
+  const d = 1.95 / fill / (2 * Math.tan(fov * Math.PI / 360));
+  if (Math.abs(camera.fov - fov) > 0.01) camera.fov = fov;
+  camera.position.set(0, 1.05, 9.4 + d); camera.lookAt(0, 0.92, 9.4);
+  camera.setViewOffset(W, H, W / 2 - (rc.left + rc.width / 2), H / 2 - (rc.top + rc.height * 0.56), W, H);
+}
+function stageDrag(el) {
+  let px = null;
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; px = e.clientX; try { el.setPointerCapture(e.pointerId); } catch (_) {} });
+  el.addEventListener('pointermove', e => { if (px == null) return; showRy += (e.clientX - px) * 0.012; px = e.clientX; });
+  const up = () => { px = null; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+}
 function lobbyFrame(t, dt) {
+  posePlayer(t, dt, -0.32 + Math.sin(t * 0.5) * 0.06);
+  const X = 0, Z = 9.4;
+  const wide = innerWidth / innerHeight > 1.25, off = wide ? 0.85 : 0, fov = wide ? 32 : 48, dist = wide ? 4.9 : 6.4;
+  camera.position.set(X + off, 1.3, Z + dist); camera.lookAt(X + off, 0.92, Z);
+  if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+}
+/** 大廳和培養畫面共用：武將原地運球的動作。 */
+function posePlayer(t, dt, ry) {
   const r = lobbyRig, X = 0, Z = 9.4, k = r.k;
-  const ry = -0.32 + Math.sin(t * 0.5) * 0.06;
   r.root.position.set(X, 0, Z); r.root.rotation.y = ry;
   const ph = (t * 1.8) % 1, up = 1 - Math.abs(ph * 2 - 1);      // 0＝球在地上、1＝球回到手上
   r.armR.rotation.set(-0.3 - up * 0.3, 0, 0.12); r.armL.rotation.set(-0.15 + Math.sin(t * 2) * 0.04, 0, -0.14);
@@ -1528,9 +1692,6 @@ function lobbyFrame(t, dt) {
   ballShadow.position.set(wx, 0.011, wz);
   r.shadow.position.set(X, 0.012, Z);
   lobbyPlate.position.set(X, 0.015, Z); lobbyPlate.rotation.z += dt * 0.35;
-  const wide = innerWidth / innerHeight > 1.25, off = wide ? 0.85 : 0, fov = wide ? 32 : 48, dist = wide ? 4.9 : 6.4;
-  camera.position.set(X + off, 1.3, Z + dist); camera.lookAt(X + off, 0.92, Z);
-  if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
 }
 function openLobby() {
   running = false; paused = false; ended = false;
@@ -1564,23 +1725,38 @@ function renderLobby() {
 // ───────── 武將 ─────────
 let rosterSel = null, rosterTab = 'grow';
 function canGrow(id) { const d = hs(id); return (save.food > 0 && d.lv < hCap(id)) || !advBlock(id) || HMAP[id].skills.some(s => !skBlock(id, s)); }
-function renderRoster() {
-  const grid = $('rosterGrid'); grid.innerHTML = '';
-  if (!rosterSel) rosterSel = save.main;
+/** 左邊直排的武將頭像（培養、潛能共用）：等級、主將標記、能升級的紅點。 */
+function heroList(el, selId, onPick, dot) {
+  el.innerHTML = '';
   for (const id of FREE) {
-    const h = HMAP[id]; if (!h) continue; const d = hs(id);
-    const b = document.createElement('button'); b.className = 'card' + (id === rosterSel ? ' sel' : '');
-    const cv = faceEl(id); cv.style.boxShadow = `0 0 0 2px ${FAC[h.fac] || '#888'}`;
-    const tx = document.createElement('div'); tx.className = 'tx';
-    tx.innerHTML = `<div class="n">${h.name}<span class="lvb">Lv${d.lv}</span>${id === save.main ? '<span class="tag">主將</span>' : ''}</div><div class="t"><span class="adv" style="--ac:${ADV_COL[d.adv]}">${ADV_NM[d.adv]}</span> ${h.fac}・${POS[h.pos] || ''}</div><div class="pw">戰力 <b>${power(id)}</b></div>`;
-    b.append(cv, tx); b.addEventListener('click', () => { rosterSel = id; renderRoster(); }); grid.appendChild(b);
+    const h = HMAP[id]; if (!h) continue;
+    const b = document.createElement('button'); b.className = 'hl' + (id === selId ? ' sel' : '');
+    const f = document.createElement('span'); f.className = 'hf'; f.style.setProperty('--fc', FAC[h.fac] || '#888');
+    const lv = document.createElement('b'); lv.className = 'hlv'; lv.textContent = 'Lv' + hs(id).lv;
+    f.append(faceEl(id), lv);
+    const n = document.createElement('span'); n.className = 'hn'; n.textContent = h.name;
+    b.append(f, n);
+    if (id === save.main) { const m = document.createElement('i'); m.className = 'mk'; m.textContent = '主將'; b.appendChild(m); }
+    if (dot && dot(id)) { const r = document.createElement('i'); r.className = 'rd'; b.appendChild(r); }
+    b.addEventListener('click', () => onPick(id)); el.appendChild(b);
   }
+}
+const advStars = (n) => [1, 2, 3].map(i => i <= n ? `<i style="--sc:${ADV_COL[n]}">★</i>` : '★').join('');
+/** 3D 武將上面疊的字：陣營、名字、稱號、位置、階級星星、戰力。 */
+function stageInfo(id, foot) {
+  const h = HMAP[id], d = hs(id);
+  return `<div class="st-top"><div class="st-fac" style="background:${FAC[h.fac] || '#888'}">${h.fac[0]}</div><div class="st-nm"><b>${h.name}</b><span>${h.title}</span></div></div>` +
+    `<div class="st-tags"><span class="st-pos">${POS[h.pos] || ''}</span><span class="stars">${advStars(d.adv)}</span><span class="st-lv">${ADV_NM[d.adv]}・Lv${d.lv}</span></div>` +
+    `<div class="st-foot"><div class="st-pow"><span>戰力</span><b>${power(id)}</b></div>${foot || ''}</div>`;
+}
+function renderRoster() {
+  if (!rosterSel) rosterSel = save.main;
+  heroList($('rosterList'), rosterSel, id => { rosterSel = id; renderRoster(); }, canGrow);
   curPills();
   document.querySelectorAll('#rosterTabs .rtab').forEach(t => t.classList.toggle('sel', t.dataset.tab === rosterTab));
   const id = rosterSel, h = HMAP[id];
-  $('rosterInfo').innerHTML = `<div class="lvbox"><div><b style="font-size:1.3em">${h.name}・${h.title}</b>（${h.fac}・${POS[h.pos] || ''}）　戰力 <b class="powv">${power(id)}</b></div>` +
-    `<div class="btnrow" style="margin-left:auto"><button class="sbtn sec" id="rsMain"${id === save.main ? ' disabled' : ''}>${id === save.main ? '已是主將' : '設為主將'}</button></div></div>` +
-    (rosterTab === 'skill' ? skillHtml(id) : growHtml(id));
+  $('rosterStage').innerHTML = stageInfo(id, `<button class="sbtn sec" id="rsMain"${id === save.main ? ' disabled' : ''}>${id === save.main ? '已是主將' : '設為主將'}</button>`);
+  $('rosterInfo').innerHTML = rosterTab === 'skill' ? skillHtml(id) : growHtml(id);
   const on = (k, fn) => { const el = $(k); if (el) el.addEventListener('click', fn); };
   on('rsMain', () => { save.main = id; persist(); renderRoster(); ltoast(`${h.name} 成為主將`); });
   const feed = (n) => { const r = feedHero(id, n); if (!r.used) { ltoast(save.food ? '已經到等級上限' : '軍糧不夠，打比賽可以拿'); return; } persist(); ltoast(r.ups ? `${h.name} 升到 Lv${hs(id).lv}！` : `經驗 +${r.used * FOOD_EXP}`); renderRoster(); };
@@ -1613,27 +1789,47 @@ function renderRoster() {
   });
 }
 const icoI = (name, col) => `<i class="ici">${ico(name, col || ICOL[name] || (BOOK[name] && BOOK[name][1]))}</i>`;
+// 能力評級照武將資料的字母（SSS 101、SS 98、S 95、A+ 90、A 85、B 75）
+const GRADES = [['SSS', 101, '#ff5a7a'], ['SS', 98, '#ff8a3a'], ['S', 95, '#ffc83a'], ['A+', 90, '#d69bff'], ['A', 85, '#b98aff'], ['B', 75, '#5ab0ff'], ['C', 0, '#9aaabb']];
+const grade = (v) => GRADES.find(g => v >= g[1]);
+/** 七項能力雷達圖：金色＝武將本身，綠色＝加上潛能；外圈寫評級和數值。 */
+function radarSvg(base, add) {
+  const N = 7, cx = 150, cy = 122, R = 62, A = i => -Math.PI / 2 + i * 2 * Math.PI / N;
+  const xy = (i, f) => [cx + R * f * Math.cos(A(i)), cy + R * f * Math.sin(A(i))];
+  const P = (i, f) => xy(i, f).map(n => n.toFixed(1)).join(',');
+  const F = v => clamp((v - 40) / 75, 0.06, 1);
+  let s = '<svg class="radar" viewBox="0 0 300 240" aria-hidden="true">';
+  for (const f of [0.25, 0.5, 0.75, 1]) s += `<polygon class="rg" points="${[...Array(N)].map((_, i) => P(i, f)).join(' ')}"/>`;
+  for (let i = 0; i < N; i++) { const [x, y] = xy(i, 1); s += `<line class="rs" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }
+  s += `<polygon class="pt" points="${base.map((v, i) => P(i, F(v + add[i]))).join(' ')}"/>`;
+  s += `<polygon class="pb" points="${base.map((v, i) => P(i, F(v))).join(' ')}"/>`;
+  for (let i = 0; i < N; i++) {
+    const v = base[i] + add[i], g = grade(v), x = (cx + (R + 40) * Math.cos(A(i))).toFixed(1), y = cy + (R + 31) * Math.sin(A(i));
+    s += `<text x="${x}" y="${(y - 7).toFixed(1)}">${STAT[i]}</text><text class="rv" x="${x}" y="${(y + 13).toFixed(1)}"><tspan class="gr" fill="${g[2]}">${g[0]}</tspan> ${v}</text>`;
+  }
+  return s + '</svg>';
+}
 function growHtml(id) {
   const d = hs(id), cap = hCap(id), base = baseStats(id), { st } = heroBonus(id), need = hExpNeed(d.lv);
-  const atCap = d.lv >= cap, max = d.lv >= HLV_MAX, nf = foodToNext(id);
-  let bars = '';
-  for (let i = 0; i < 7; i++) {
-    const b0 = base[i], a = st[i];
-    bars += `<div class="sbar"><span>${STAT[i]}</span><i><em style="width:${clamp(b0 / 125 * 100, 0, 100)}%"></em><u style="width:${clamp(a / 125 * 100, 0, 40)}%"></u></i><b>${b0}${a ? `<small>+${a}</small>` : ''}</b></div>`;
-  }
+  const atCap = d.lv >= cap, max = d.lv >= HLV_MAX, nf = foodToNext(id), frac = max ? 1 : clamp(d.exp / need, 0, 1);
+  const ring = `<svg class="lvring" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="${(326.7 * frac).toFixed(1)} 400" transform="rotate(-90 60 60)"/><text class="a" x="60" y="37">等級</text><text class="n" x="60" y="75">${d.lv}</text><text class="c" x="60" y="95">/ ${cap}</text></svg>`;
   const c = ADV_COST[d.adv], why = advBlock(id);
   const adv = c
-    ? `<div class="advbox"><div><b>進階到${ADV_NM[d.adv + 1]}</b>：等級上限 Lv${cap} → Lv${ADV_CAP[d.adv + 1]}、全能力 +${ADV_STAT}</div>` +
-      `<div class="btnrow"><button class="sbtn" id="advBtn"${why ? ' disabled' : ''}>進階　<span class="cost">${icoI('seal')}${c.seal}</span><span class="cost"><i class="ic coin"></i>${c.coin}</span></button>${why ? `<span class="why">${why}</span>` : ''}</div></div>`
-    : `<div class="advbox"><b>已經是三階（最高階）</b></div>`;
-  return `<div class="rbody"><div style="display:flex;flex-direction:column;gap:1.2vmin">` +
-    `<div class="lvbox"><div class="lvbig">Lv${d.lv}<small>/ ${cap}</small></div><span class="adv" style="--ac:${ADV_COL[d.adv]}">${ADV_NM[d.adv]}</span>` +
-    `<div class="xpb"><i><em style="width:${max ? 100 : clamp(d.exp / need * 100, 0, 100)}%"></em></i><span>${max ? '已經滿級' : atCap ? '已到等級上限，進階後才能再升' : `經驗 ${d.exp} / ${need}`}</span></div></div>` +
-    `<div class="hint">每升一級全能力 +0.4；Lv10、Lv20 各多一個動作技欄位（現在 ${slotsN(id)} 個）。上場比賽也會拿經驗。</div>` +
-    `<div class="btnrow"><button class="sbtn" id="fd1"${atCap || save.food < 1 ? ' disabled' : ''}>${icoI('food')}吃 1 個（經驗 +${FOOD_EXP}）</button>` +
-    (atCap ? '' : `<button class="sbtn" id="fdN"${save.food < nf ? ' disabled' : ''}>升到 Lv${d.lv + 1}（${icoI('food')}${nf}）</button>`) +
+    ? `<div class="advcard"><div class="ah"><span class="stars">${advStars(d.adv)}</span>進階到${ADV_NM[d.adv + 1]}</div>` +
+      `<div class="hint">等級上限 Lv${cap} → <b style="color:#fff">Lv${ADV_CAP[d.adv + 1]}</b>、全能力 <b style="color:#7fe0a4">+${ADV_STAT}</b></div>` +
+      `<div class="btnrow"><span class="mtile${save.seal < c.seal ? ' short' : ''}">${icoI('seal')}將印 <b>${save.seal}</b>／${c.seal}</span><span class="mtile${save.coin < c.coin ? ' short' : ''}"><i class="ic coin"></i><b>${fmt(save.coin)}</b>／${fmt(c.coin)}</span></div>` +
+      `<div class="btnrow"><button class="gbtn" id="advBtn"${why ? ' disabled' : ''}>進階</button>${why ? `<span class="why">${why}</span>` : ''}</div></div>`
+    : `<div class="advcard"><div class="ah"><span class="stars">${advStars(3)}</span>已經是三階（最高階）</div></div>`;
+  return `<div class="gw"><div><div class="sec-t">能力</div>${radarSvg(base, st)}` +
+    `<div class="hint" style="text-align:center"><span style="color:#ffcf5c">■</span> 武將本身　<span style="color:#4fe08a">■</span> 加上潛能</div></div>` +
+    `<div><div class="sec-t">升級</div><div class="lvwrap">${ring}<div class="lvinfo">` +
+    `<div>${max ? '已經滿級' : atCap ? '已到等級上限，進階後才能再升' : `經驗 <b>${d.exp}</b> / ${need}`}</div>` +
+    `<span class="mtile${save.food < 1 ? ' short' : ''}">${icoI('food')}軍糧 <b>${save.food}</b></span>` +
+    `<div class="hint">一個軍糧經驗 +${FOOD_EXP}。每升一級全能力 +0.4；Lv10、Lv20 各多一個動作技欄位（現在 ${slotsN(id)} 個）。</div></div></div>` +
+    `<div class="btnrow">${atCap ? '' : `<button class="gbtn" id="fdN"${save.food < nf ? ' disabled' : ''}>升到 Lv${d.lv + 1}（${icoI('food')}${nf}）</button>`}` +
+    `<button class="sbtn sec" id="fd1"${atCap || save.food < 1 ? ' disabled' : ''}>吃 1 個</button>` +
     `<button class="sbtn sec" id="fdMax"${atCap || save.food < 1 ? ' disabled' : ''}>一直吃到 Lv${cap}</button></div>` +
-    adv + `</div><div>${bars}<div class="hint">金色＝武將本身（含等級、進階），綠色＝潛能加成。</div></div></div>`;
+    `<div class="sec-t">進階</div>${adv}</div></div>`;
 }
 function skillHtml(id) {
   const h = HMAP[id], d = hs(id), eq = equipped(id), n = slotsN(id);
@@ -1650,7 +1846,7 @@ function skillHtml(id) {
       const up = lv < 5 && !locked
         ? `<button class="sbtn" data-up="${sd[3]}"${why ? ' disabled' : ''}>升到 Lv${to}　<span class="cost">${icoI(bk)}${SK_BOOKS[to]}</span>${to === 5 ? `<span class="cost">${icoI('SCROLL')}1</span>` : ''}<span class="cost"><i class="ic coin"></i>${SK_COIN[to]}</span></button>${why ? `<span class="why">${why}</span>` : ''}`
         : lv >= 5 ? '<span class="why" style="color:#7fe0a4">已經滿級</span>' : '';
-      html += `<div class="skrow${on ? ' on' : ''}${locked ? ' lock' : ''}"><div class="skic" style="--c:${col}">${ico(icn, col)}</div>` +
+      html += `<div class="skrow${on ? ' on' : ''}${locked ? ' lock' : ''}" style="--c:${col}"><div class="skic" style="--c:${col}">${ico(icn, col)}</div>` +
         `<div style="min-width:0"><div class="skn">${sd[1]}${lvDots(lv)}<span style="font-size:.7em;color:var(--dim);margin-left:.4em">Lv${lv}</span>${on ? '<span class="tag" style="background:#2f7a4a">上場</span>' : ''}</div>` +
         `<div class="skd">${sd[2]}</div><div class="skd"><em>${lv > 1 ? `成功率 +${(lv - 1) * 3}%` : '每升一級成功率 +3%'}</em>${sd[6] ? `　Lv5：${sd[6]}` : ''}${locked ? `　（武將 Lv${sd[5]} 解鎖）` : ''}</div></div>` +
         `<div class="skb">${up}${k === 'ACTION' ? `<button class="sbtn sec" data-eq="${sd[3]}">${on ? '取下' : '帶上場'}</button>` : ''}</div></div>`;
@@ -1672,7 +1868,7 @@ function itemDetail(it) {
   const gate = it.lv < 5 ? (it.c === 'b' ? 'Lv5、Lv7 主能力多 +1' : 'Lv5 多一條隨機能力') : it.lv < PLV_MAX ? 'Lv5 以上要潛能精華' : '';
   return `<div class="idet" style="--pc:${PC[it.c].col}"><div class="it1">${PC[it.c].nm}潛能 Lv${it.lv}／${PLV_MAX} ${lvDots(it.lv, PLV_MAX)}</div><div>${itemLabel(it)}</div><div class="hint">${nxt}${gate ? `<br>${gate}` : ''}</div></div>`;
 }
-const itemBtn = (it, tag) => `<button class="item" style="--pc:${PC[it.c].col}" data-${tag}="${it.id}"><b>${PC[it.c].nm} Lv${it.lv}</b><span>${itemLabel(it)}</span></button>`;
+const itemBtn = (it, tag) => `<button class="item gi" style="--pc:${PC[it.c].col};--pl:${PC[it.c].lt};--pd:${PC[it.c].dk}" data-${tag}="${it.id}"><i class="gm"><em>${it.lv}</em></i><span class="itx"><b>${PC[it.c].nm} Lv${it.lv}</b><span>${itemLabel(it)}</span></span></button>`;
 /** 升級按鈕：材料（Lv5 以上加精華），不夠時寫原因。 */
 function pUpBtns(it) {
   if (it.lv >= PLV_MAX) return '';
@@ -1700,46 +1896,50 @@ function dismantle(list) {
   let m = 0, e = 0;
   for (const it of list) { const g = salvage(it); m += g.m; e += g.e; save.inv.splice(save.inv.indexOf(it), 1); }
   save.pmat = (save.pmat || 0) + m; save.pess = (save.pess || 0) + e;
-  potSel = null; persist(); renderPot(); ltoast(`分解 ${list.length} 個：潛能材料 +${m}、精華 +${e}`);
+  potSel = { kind: 'inv' }; persist(); renderPot(); ltoast(`分解 ${list.length} 個：潛能材料 +${m}、精華 +${e}`);
 }
+/** 有空的潛能格、背包又有同色潛能可以裝時，頭像打紅點。 */
+function potDot(id) {
+  const hd = hs(id), open = slotsOpen();
+  return PCK.some(c => freeItems(c).length && [0, 1, 2, 3].slice(0, open).some(k => hd.s[c][k] == null));
+}
+const gemVars = (c) => `--pc:${PC[c].col};--pl:${PC[c].lt};--pd:${PC[c].dk}`;
 function renderPot() {
   curPills();
-  const tabs = $('potTabs'); tabs.innerHTML = '';
-  for (const id of FREE) {
-    const b = document.createElement('button'); b.className = 'htab' + (id === potHero ? ' sel' : '');
-    const s = document.createElement('span'); s.textContent = HMAP[id].name; b.append(faceEl(id), s);
-    b.addEventListener('click', () => { potHero = id; potSel = null; renderPot(); }); tabs.appendChild(b);
-  }
+  heroList($('potTabs'), potHero, id => { potHero = id; potSel = null; renderPot(); }, potDot);
   const hd = hs(potHero), h = HMAP[potHero], open = slotsOpen(), topen = traitsOpen();
-  let html = `<div class="phead"><b>${h.name}</b><span>${POS[h.pos] || ''}</span><span class="pw">戰力 <b>${power(potHero)}</b></span></div>`;
+  $('potStage').innerHTML = stageInfo(potHero, '');
+  let html = `<div class="pbh"><div class="sec-t">潛能寶石</div><button class="sbtn sec" id="pInv" style="margin-left:auto"><i class="ic pmat"></i>潛能背包（${freeItems().length}）</button></div>`;
   for (const c of PCK) {
-    html += `<div class="prow"><div class="plab" style="color:${PC[c].col}">${PC[c].nm}</div>`;
+    html += `<div class="prow2"><div class="plab2" style="--pc:${PC[c].col}">${PC[c].nm}</div>`;
     for (let k = 0; k < 4; k++) {
-      if (k >= open) { html += `<button class="slot lock" style="--pc:${PC[c].col}" disabled>🔒<small>Lv${SLOT_LV[k]}</small></button>`; continue; }
+      if (k >= open) { html += `<button class="hex lock" style="${gemVars(c)}" disabled><small>🔒<br>球隊<br>Lv${SLOT_LV[k]}</small></button>`; continue; }
       const it = hd.s[c][k] != null ? item(hd.s[c][k]) : null, sel = potSel && potSel.kind === 'slot' && potSel.c === c && potSel.k === k ? ' sel' : '';
-      html += `<button class="slot${sel}${it ? ' on' : ''}" style="--pc:${PC[c].col};--pb:${PC[c].bg}" data-slot="${c}${k}">` + (it ? `<b>${STAT[it.a]}</b><span>+${itemAttrs(it)[0][1]}</span><small>Lv${it.lv}${itemAttrs(it).length > 2 ? '<i style="color:#ffd16a;font-style:normal">＋</i>' : ''}</small>` : '<span class="plus">＋</span>') + '</button>';
+      html += `<button class="hex${sel}${it ? ' on' : ''}" style="${gemVars(c)}" data-slot="${c}${k}">` +
+        (it ? `<b>${STAT[it.a]}</b><span>+${itemAttrs(it)[0][1]}</span><small>Lv${it.lv}${itemAttrs(it).length > 2 ? '<i class="p3">＋</i>' : ''}</small>` : '<span class="pl">＋</span>') + '</button>';
     }
     html += '</div>';
   }
-  html += '<div class="prow"><div class="plab" style="color:#ffc83a">特質</div>';
+  html += '<div class="sec-t">特質</div><div class="prow2">';
   for (let k = 0; k < 3; k++) {
-    if (k >= topen) { html += `<button class="tslot lock" disabled>🔒<small>球隊 Lv${TRAIT_LV[k]}</small></button>`; continue; }
+    if (k >= topen) { html += `<button class="tbad lock" disabled><span>🔒</span><small>球隊 Lv${TRAIT_LV[k]}</small></button>`; continue; }
     const tid = hd.t[k], t = tid && TMAP[tid], sel = potSel && potSel.kind === 'trait' && potSel.k === k ? ' sel' : '';
-    html += `<button class="tslot${sel}${t ? ' on' : ''}" style="--tc:${t ? RAR[t.r].col : 'rgba(255,255,255,.3)'}" data-trait="${k}">` + (t ? `<b>${t.nm}</b><small>Lv${save.traits[tid]}</small>` : '<span class="plus">＋ 特質</span>') + '</button>';
+    html += `<button class="tbad${sel}${t ? ' on' : ''}" style="--tc:${t ? RAR[t.r].col : 'rgba(255,255,255,.35)'}" data-trait="${k}">` + (t ? `<b>${t.nm}</b><small>Lv${save.traits[tid]}</small>` : '<span class="pl">＋ 特質</span>') + '</button>';
   }
   html += '</div>';
   const { st } = heroBonus(potHero), parts = [];
-  st.forEach((v, i) => { if (v) parts.push(`${STAT[i]} <b>+${v}</b>`); });
+  st.forEach((v, i) => { if (v) parts.push(`<span class="bchip">${STAT[i]} <b>+${v}</b></span>`); });
   const ef = hd.t.slice(0, topen).filter(t => t && TMAP[t] && save.traits[t]).map(t => `<span style="color:${RAR[TMAP[t].r].col}">${TMAP[t].nm}</span>：${traitText(TMAP[t], save.traits[t])}`);
-  html += `<div class="sum">能力加成：${parts.length ? parts.join('　') : '還沒有'}${ef.length ? '<br>' + ef.join('<br>') : ''}</div>`;
+  html += `<div class="sec-t">能力加成</div><div class="bchips">${parts.length ? parts.join('') : '<span class="hint">還沒有：點上面的寶石格裝上潛能</span>'}</div>${ef.length ? `<div class="hint">${ef.join('<br>')}</div>` : ''}`;
   const main = $('potMain'); main.innerHTML = html;
   main.querySelectorAll('[data-slot]').forEach(b => b.addEventListener('click', () => { potSel = { kind: 'slot', c: b.dataset.slot[0], k: +b.dataset.slot[1] }; renderPot(); }));
   main.querySelectorAll('[data-trait]').forEach(b => b.addEventListener('click', () => { potSel = { kind: 'trait', k: +b.dataset.trait }; renderPot(); }));
+  $('pInv').addEventListener('click', () => { potSel = { kind: 'inv' }; renderPot(); });
   renderPotSide();
 }
 function renderPotSide() {
   const side = $('potSide'), hd = hs(potHero), h = HMAP[potHero];
-  let html = '';
+  let html = '<button class="sbtn sec pdx" id="pdClose">收起 ✕</button>';
   if (!potSel || potSel.kind === 'inv') {
     const sel = potSel && item(potSel.iid);
     if (sel) { const g = salvage(sel); html += itemDetail(sel) + `<div class="btnrow">${pUpBtns(sel)}<button class="sbtn sec" id="pSell">分解（<i class="ic pmat"></i>${g.m}　<i class="ic pess"></i>${g.e}）</button></div>`; }
@@ -1764,8 +1964,9 @@ function renderPotSide() {
       ? `<div class="inv">${avail.map(x => `<button class="item" style="--pc:${RAR[x.r].col}" data-teq="${x.id}"><b>${x.nm} Lv${save.traits[x.id]}</b><span>${traitText(x, save.traits[x.id])}</span></button>`).join('')}</div>`
       : `<div class="hint">沒有可以裝的特質${Object.keys(save.traits).length ? '（已擁有的不適合這個位置，或已經裝上了）' : ''}。</div><div class="btnrow"><button class="sbtn" id="toGacha">去特質招募</button></div>`;
   }
-  side.innerHTML = html;
+  side.innerHTML = html; side.classList.toggle('open', !!potSel);
   const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+  on('pdClose', () => { potSel = null; renderPot(); });
   side.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { potSel = { kind: 'inv', iid: +b.dataset.pick }; renderPot(); }));
   side.querySelectorAll('[data-eq]').forEach(b => b.addEventListener('click', () => { hd.s[potSel.c][potSel.k] = +b.dataset.eq; persist(); renderPot(); }));
   side.querySelectorAll('[data-teq]').forEach(b => b.addEventListener('click', () => { hd.t[potSel.k] = b.dataset.teq; persist(); renderPot(); }));
@@ -2136,6 +2337,11 @@ document.querySelectorAll('#rosterTabs .rtab').forEach(t => t.addEventListener('
   if (t.dataset.tab === 'pot') { openPot(rosterSel || save.main); return; }
   rosterTab = t.dataset.tab; renderRoster();
 }));
+document.querySelectorAll('#potRtabs .rtab').forEach(t => t.addEventListener('click', () => {
+  if (t.dataset.tab === 'pot') return;
+  rosterSel = potHero; rosterTab = t.dataset.tab; show('roster'); renderRoster();
+}));
+stageDrag($('rosterStage')); stageDrag($('potStage'));
 $('g1').addEventListener('click', () => doGacha(1));
 $('g10').addEventListener('click', () => doGacha(10));
 
