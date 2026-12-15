@@ -2478,6 +2478,17 @@ function spawnPop(i, fx, style, text) {
   else if (fx === 2) fxBurst(ip.x, 1.0, ip.z, 0xdff0ff, 1.7, 0.35);
   else if (fx === 3) { fxRing(ip.x, ip.z, 0xd8c8a8, 1.9, 0.4); fxBurst(ip.x, 0.15, ip.z, 0xd8c8a8, 1.1, 0.3); }
   else if (fx === 4) { fxBurst(ip.x, 0.9, ip.z, 0xffe0a0, 1.5, 0.3); camShake = Math.max(camShake, 0.08); }
+  else if (fx === 5) { const kk = r.k || 1; fxRing(ip.x, ip.z, 0xff7a20, 2.8, 0.45); fxBurst(ip.x, 0.7 * kk, ip.z, 0xffa040, 2.0, 0.35); fxBurst(ip.x, 1.5 * kk, ip.z, 0xffd060, 1.2, 0.3); }   // 火焰（黃忠）
+  else if (fx === 6) { fxRing(ip.x, ip.z, 0x6fe8c0, 3.0, 0.45); fxRing(ip.x, ip.z, 0xe8fff6, 1.8, 0.3); fxBurst(ip.x, (r.k || 1), ip.z, 0x9ff5d8, 1.8, 0.32); }   // 東風（周瑜）
+  else if (fx === 7) { const kk = r.k || 1; fxRing(ip.x, ip.z, 0xbfe8ff, 3.2, 0.5); fxRing(ip.x, ip.z, 0xff5a8a, 1.6, 0.35); fxBurst(ip.x, 0.25, ip.z, 0xe8f8ff, 2.0, 0.35); fxBurst(ip.x, 1.7 * kk, ip.z, 0xff8ab0, 0.9, 0.4); }   // 浪花＋銅鈴（甘寧）
+  else if (fx === 8) {   // 弓弦（黃忠背弓）：身後一道拉滿的弓
+    const ry = r.fy || 0, kk = r.k || 1;
+    for (let j = -3; j <= 3; j++) {
+      const a = j * 0.38, lx = Math.sin(a) * 0.85 * kk, lz = -(0.25 + Math.cos(a) * 0.35) * kk;
+      fxBurst(ip.x + lx * Math.cos(ry) + lz * Math.sin(ry), (1.05 + 0.08 * Math.abs(j)) * kk, ip.z - lx * Math.sin(ry) + lz * Math.cos(ry), 0xffb84a, 0.85, 0.45);
+    }
+    fxBurst(ip.x, kk, ip.z, 0xffe0a0, 1.4, 0.3);
+  }
 }
 function updatePops(now) {
   for (let k = POPS.length - 1; k >= 0; k--) {
@@ -3059,13 +3070,80 @@ function animRig(r, q, ip, dt, time) {
     side = to * (zyX ? 0.32 : 0.24);
     ll = -0.8 + kc * 0.7; rl = 0.6 - kc * 0.7;
     if (spin) { face = ip.f + Math.PI * 2 * smo(kc) * to; hardFace = true; }
+    const bk = an.includes('back');   // 黃忠背弓突破：球從背後繞過去換手，手往後甩，身後拉出一道弓
+    if (bk && r.bowAt !== q.as) { r.bowAt = q.as; fxRing(ip.x, ip.z, 0xffa63a, 2.2, 0.35); }
     if (holder) {
-      ra = bh > 0 ? -0.45 : 0.3; la = bh < 0 ? -0.45 : 0.3;
-      const ry = face, lx = 0.44 * kk0 * bh, lz2 = (an.includes('back') ? -0.28 : 0.28) * kk0;
+      if (bk) { ra = bh > 0 ? 0.6 : 0.2; la = bh < 0 ? 0.6 : 0.2; hy = -0.35 * to; }
+      else { ra = bh > 0 ? -0.45 : 0.3; la = bh < 0 ? -0.45 : 0.3; }
+      const ry = face, lx = 0.44 * kk0 * bh, lz2 = (bk ? -(0.14 + 0.3 * Math.sin(Math.PI * kc)) : 0.28) * kk0;
       crossBall = { x: ip.x + lx * Math.cos(ry) + lz2 * Math.sin(ry), y: (0.16 + 0.6 * Math.abs(bh)) * kk0, z: ip.z - lx * Math.sin(ry) + lz2 * Math.cos(ry) };
     }
-    if (zyX) { r.trT = (r.trT || 0) + dt; if (r.trT > 0.03) { r.trT = 0; fxBurst(ip.x, 0.75 * kk0, ip.z, 0xcfe6ff, 1.25, 0.32); fxBurst(ip.x, 1.35 * kk0, ip.z, 0xe8f4ff, 0.9, 0.26); } }
+    // 殘影放在身後半格（放在身上會蓋住人）
+    const tx0 = ip.x - Math.sin(ip.f) * 0.5 * kk0, tz0 = ip.z - Math.cos(ip.f) * 0.5 * kk0;
+    if (zyX) { r.trT = (r.trT || 0) + dt; if (r.trT > 0.04) { r.trT = 0; fxBurst(tx0, 0.75 * kk0, tz0, 0xcfe6ff, 0.9, 0.32); fxBurst(tx0, 1.35 * kk0, tz0, 0xe8f4ff, 0.65, 0.26); } }
+    if (bk) { r.trT = (r.trT || 0) + dt; if (r.trT > 0.05) { r.trT = 0; fxBurst(tx0, 0.85 * kk0, tz0, 0xffa63a, 0.65, 0.3); } }
   }
+  // ───── 傳奇武將的專屬變向（核心給的動作名稱）：黃忠連環步帶火、周瑜疾突帶東風、甘寧直突帶浪花、許褚倒曳牛尾揚塵 ─────
+  const legA = st === 'DASH' ? an : an === 'xc_drag' && st === 'NORMAL' && tt < 10 ? an : '';
+  let lift = 0;
+  if (legA) {
+    const kd = clamp(tt / 6, 0, 1), fresh = r.legAt !== q.as + legA;
+    if (fresh) r.legAt = q.as + legA;
+    // 殘影放在身後半格（放在身上會整團蓋住人、看不到動作）
+    const trail = (every, fn) => { r.trT = (r.trT || 0) + dt; if (r.trT > every) { r.trT = 0; fn(ip.x - Math.sin(face) * 0.55 * kk0, ip.z - Math.cos(face) * 0.55 * kk0); } };
+    const dribble = (lx, lz) => {   // 衝的時候球在哪一手（照畫面上的面向放）
+      if (!holder) return;
+      const ry = face, x = lx * kk0, z = lz * kk0;
+      crossBall = { x: ip.x + x * Math.cos(ry) + z * Math.sin(ry), y: (0.14 + 0.42 * Math.abs(Math.sin(tt * 1.4))) * kk0, z: ip.z - x * Math.sin(ry) + z * Math.cos(ry) };
+    };
+    if (legA === 'chain_l' || legA === 'chain_r') {
+      // 黃忠連環步：壓低左右蛇行，球貼著外側手低運，腳下一路燒
+      const s = legA === 'chain_l' ? -1 : 1;
+      lean = 0.62; drop = -0.18; splay = 0.46; side = s * 0.3;
+      ll = -0.95 + kd * 0.85; rl = 0.7 - kd * 0.85;
+      ra = s > 0 ? -0.35 : -0.95; la = s > 0 ? -0.95 : -0.35;
+      dribble(0.48 * s, 0.22);
+      if (fresh) fxRing(ip.x, ip.z, 0xff7a20, 2.4, 0.4);
+      trail(0.05, (x, z) => { fxBurst(x, 0.18, z, 0xff6a1a, 0.75, 0.38); if (Math.random() < 0.5) fxBurst(x, 0.9 * kk0, z, 0xffb040, 0.45, 0.3); });
+    } else if (legA === 'dash_guard' || legA === 'fake_drive') {
+      // 黃忠衝刺防守（張開雙手撲上去）／假投再突破（先作勢投籃再衝）：都帶火
+      if (legA === 'fake_drive' && tt < 2.5) { la = ra = -2.5; lean = -0.04; drop = 0; ll = rl = 0; }
+      else if (legA === 'dash_guard') { lean = 0.55; drop = -0.1; la = ra = -0.7; lz = -0.9; rz = 0.9; splay = 0.3; }
+      else { lean = 0.6; drop = -0.14; la = 0.5; ra = -0.45; dribble(0.3, 0.42); }
+      if (fresh) fxRing(ip.x, ip.z, 0xff7a20, 2.2, 0.35);
+      trail(0.05, (x, z) => fxBurst(x, 0.2, z, 0xff6a1a, 0.7, 0.34));
+    } else if (legA === 'zu_chain' || legA === 'zu_chain_back') {
+      // 周瑜連環步：整個人壓到快貼地疾突，雙手往後拖，身後一道東風；反向疾突先甩一圈再竄出去，帶一點赤壁的火
+      const rev = legA === 'zu_chain_back';
+      lean = 0.8; drop = -0.24; splay = 0.5; la = ra = 0.9; lz = -0.2; rz = 0.2;
+      ll = -1.15 + kd * 0.9; rl = 0.85 - kd * 0.9;
+      if (rev && tt < 4) { face = ip.f + Math.PI * 2 * smo(clamp(tt / 4, 0, 1)); hardFace = true; lean = 0.5; }
+      dribble(0.12, 0.5);
+      if (fresh) { fxRing(ip.x, ip.z, 0x6fe8c0, rev ? 2.0 : 2.6, 0.4); if (rev) fxRing(ip.x, ip.z, 0xff5a30, 3.0, 0.45); }
+      trail(0.045, (x, z) => { fxBurst(x, 0.95 * kk0, z, 0x6fe8c0, 0.85, 0.3); fxBurst(x, 0.4 * kk0, z, 0xe8fff6, 0.55, 0.24); if (rev) fxBurst(x, 0.6 * kk0, z, 0xff6a3a, 0.6, 0.28); });
+    } else if (legA === 'gn_drive' || legA === 'gn_rev' || legA === 'gn_spin') {
+      // 甘寧：破浪直突先作勢投籃（銅鈴一響）再低身直衝、腳下濺浪花；反向直突猛切一下；迴帆戲敵整個人轉一圈甩開
+      if (legA === 'gn_drive' && tt < 2) { la = ra = -2.45; lean = -0.04; ll = rl = 0; }
+      else { lean = 0.64; drop = -0.15; splay = 0.42; la = 0.55; ra = -0.4; ll = -1.0 + kd * 0.85; rl = 0.75 - kd * 0.85; dribble(0.2, 0.46); }
+      if (legA === 'gn_rev') { if (fresh) r.gnS = -(r.gnS || 1); side = r.gnS * 0.34; }
+      if (legA === 'gn_spin' && tt < 5) { face = ip.f + Math.PI * 2 * smo(clamp(tt / 5, 0, 1)); hardFace = true; lean = 0.4; }
+      if (fresh) { fxRing(ip.x, ip.z, 0xff5a8a, 1.5, 0.35); fxBurst(ip.x, 1.75 * kk0, ip.z, 0xff8ab0, 0.8, 0.35); if (legA !== 'gn_drive') fxRing(ip.x, ip.z, 0xbfe8ff, 2.6, 0.4); }
+      if (legA !== 'gn_drive' || tt >= 2) trail(0.045, (x, z) => { fxBurst(x, 0.14, z, 0xbfe8ff, 0.85, 0.32); if (Math.random() < 0.6) fxBurst(x, 0.5 * kk0, z, 0xffffff, 0.4, 0.26); });
+    } else if (legA === 'gn_hop') {
+      // 踏浪跳步：縮腿跳一步，起跳、落地各濺一圈浪
+      const kh = clamp(tt / 5, 0, 1);
+      lift = Math.sin(Math.PI * kh) * 0.42 * kk0; ll = -1.0; rl = -0.55; la = ra = -0.9; lean = 0.2;
+      if (fresh) { r.hopLand = false; fxRing(ip.x, ip.z, 0xbfe8ff, 1.8, 0.35); }
+      if (tt >= 4.5 && !r.hopLand) { r.hopLand = true; fxRing(ip.x, ip.z, 0xbfe8ff, 2.2, 0.35); fxBurst(ip.x, 0.15, ip.z, 0xe8f8ff, 1.4, 0.3); }
+    } else if (legA === 'xc_drag') {
+      // 許褚倒曳牛尾：雙手往前一抓、身體往後仰拖，兩腳撐地，腳下揚塵
+      lean = -0.4; drop = -0.12; splay = 0.48; la = ra = -1.35; lz = -0.25; rz = 0.25; ll = 0.5; rl = -0.45;
+      if (fresh) { fxRing(ip.x, ip.z, 0xd8c8a8, 2.1, 0.4); fxBurst(ip.x, kk0, ip.z, 0xffc23a, 1.3, 0.3); }
+      trail(0.05, (x, z) => fxBurst(x, 0.12, z, 0xd8c8a8, 0.8, 0.35));
+    }
+  }
+  // 被拖走、被頂開的人：一路揚塵
+  if (st === 'STUN' && an === 'stagger' && ip.spd > 1.5) { r.trT = (r.trT || 0) + dt; if (r.trT > 0.05) { r.trT = 0; fxBurst(ip.x, 0.12, ip.z, 0xd8c8a8, 0.9, 0.3); } }
   // 跳投的招式動作：後仰、後撤步、側步、轉身後仰、勾手、拋投、急停跳投（出手後到落地前都保持）
   if (st === 'SHOOT') r.shotAn = an; else if (!air) r.shotAn = '';
   const sa = st === 'SHOOT' ? an : st === 'JUMP' && an === 'shoot_follow' ? (r.shotAn || '') : '';
@@ -3088,6 +3166,9 @@ function animRig(r, q, ip, dt, time) {
   }
   // 涯角換手上籃：前半段右手、後半段在空中換到左手，身體往另一邊閃
   if (st === 'LAYUP' && an.startsWith('layup_zy_layup')) { if (tt > 3) { la = -2.95; ra = -1.0; side = -0.28; } else side = 0.18; }
+  // 黃忠背弓突破接的上籃：轉身上籃、三步上籃在空中轉一圈；反手上籃背對籃框從頭後面挑進去
+  if (st === 'LAYUP' && /^layup_hz_(spin|chain_spin)/.test(an) && tt < 7) { face = ip.f + Math.PI * 2 * smo(clamp(tt / 6, 0, 1)); hardFace = true; }
+  if (st === 'LAYUP' && an.startsWith('layup_hz_rev')) { face = ip.f + Math.PI * 0.85 * smo(clamp(tt / 4, 0, 1)); hardFace = true; ra = -3.0; la = -0.6; lean = -0.15; }
   // 空中收球（假投）：雙手把球收回胸前落地
   if (an === 'pumpfake' && air && st === 'JUMP') { la = ra = -1.5; lean = 0.05; ll = -0.2; rl = 0.1; }
   const k = clamp(dt * 16, 0, 1);
@@ -3098,7 +3179,7 @@ function animRig(r, q, ip, dt, time) {
   r.armL.rotation.set(A.la, 0, A.lz); r.armR.rotation.set(A.ra, 0, A.rz);
   r.legL.rotation.set(A.ll, 0, -A.splay); r.legR.rotation.set(A.rl, 0, A.splay);
   r.torso.rotation.x = A.lean; r.body.rotation.set(A.roll, 0, A.side); r.body.position.y = A.drop; r.head.rotation.y = A.hy;
-  r.root.position.set(ip.x, ip.y, ip.z); r.root.rotation.y = r.fy;
+  r.root.position.set(ip.x, ip.y + lift, ip.z); r.root.rotation.y = r.fy;
   // 背身運球：球照畫面上的身體方向放在內側手旁邊（核心的球位置是照面向籃框算的）
   if (post) {
     const kk = r.k || 1, lx = 0.46 * kk, lz2 = 0.2 * kk, ry = r.fy;
