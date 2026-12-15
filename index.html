@@ -156,6 +156,125 @@ tr.me td{color:#ffe08a}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--dim);background:var(--bg);z-index:60}
 .bubble{position:fixed;transform:translate(-50%,-100%);padding:.4vmin 1.4vmin;border-radius:1.4vmin;background:#fff;color:#222;font-size:2.4vmin;font-weight:700;white-space:nowrap;pointer-events:none}
+
+/* ── 大廳（手遊風格：3D 主將站中間，選單圍在旁邊） ── */
+.lobby{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,8,16,.6),transparent 26%,transparent 58%,rgba(6,8,16,.72)),linear-gradient(0deg,rgba(6,8,16,.8),transparent 30%),linear-gradient(180deg,rgba(6,8,16,.55),transparent 22%)}
+.lobby button{pointer-events:auto}
+.lb-top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 2vmin);left:max(2vmin,env(safe-area-inset-left,0px));right:max(2vmin,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:2vmin}
+.lb-me{display:flex;align-items:center;gap:1.6vmin;padding:1vmin 4vmin 1vmin 1vmin;background:linear-gradient(90deg,rgba(20,26,46,.95),rgba(20,26,46,.65));border:1px solid var(--line);border-right:none;clip-path:polygon(0 0,100% 0,calc(100% - 2.6vmin) 100%,0 100%);pointer-events:auto}
+.lb-me canvas{width:9.5vmin;height:9.5vmin;min-width:40px;min-height:40px;image-rendering:pixelated;border-radius:1vmin;border:2px solid var(--gold);background:#000}
+.lb-name{font-size:clamp(15px,3.3vmin,24px);font-weight:900;cursor:pointer;background:none;border:none;padding:0;text-align:left}
+.lb-name::after{content:" ✎";font-size:.65em;color:var(--dim)}
+.lb-lv{font-size:clamp(11px,2.2vmin,15px);color:var(--dim);display:flex;align-items:center;gap:1vmin;white-space:nowrap}
+.lb-lv b{color:#ffe08a;font-size:1.25em}
+.xp{display:inline-block;width:16vmin;min-width:60px;height:1.2vmin;min-height:5px;border-radius:1vmin;background:rgba(255,255,255,.14);overflow:hidden}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3d8bff,#8fd0ff)}
+.lb-cur{display:flex;gap:1.4vmin;align-items:center;pointer-events:auto}
+.pill{display:inline-flex;align-items:center;gap:1vmin;padding:.5vmin 2vmin .5vmin .7vmin;border-radius:5vmin;background:rgba(10,12,22,.82);border:1px solid rgba(255,255,255,.2);font-size:clamp(13px,2.6vmin,18px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill b{font-weight:800}
+.ic{display:inline-block;width:3.6vmin;height:3.6vmin;min-width:18px;min-height:18px;flex:none;background:center/contain no-repeat}
+.ic.coin{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e8b33c' stroke='%237a4e12' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fbe08a' stroke-width='1.5'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%237a4e12'/%3E%3C/svg%3E")}
+.ic.gem{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 14c3 0 5 3 8 3h12c3 0 5-3 8-3l-3 10c-1 3-4 5-8 5h-6c-4 0-7-2-8-5z' fill='%23f2c230' stroke='%23845a10' stroke-width='1.5'/%3E%3Cellipse cx='16' cy='14' rx='6.5' ry='5.5' fill='%23ffe27a' stroke='%23845a10' stroke-width='1.5'/%3E%3C/svg%3E")}
+.ic.mat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l10 10-10 18-10-18z' fill='%23a36bff' stroke='%23461b8a' stroke-width='1.5'/%3E%3Cpath d='M6 12h20M16 2l-3 10 3 18 3-18z' fill='none' stroke='%23e6d6ff' stroke-width='1'/%3E%3C/svg%3E")}
+.ico-btn{width:6vmin;height:6vmin;min-width:34px;min-height:34px;border-radius:1vmin;border:1px solid rgba(255,255,255,.25);background:rgba(10,12,22,.82);font-size:clamp(15px,3vmin,22px);cursor:pointer;line-height:1}
+.lb-side{position:absolute;left:max(2vmin,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 18vmin);display:flex;flex-direction:column;gap:1.8vmin}
+.side{position:relative;display:flex;align-items:center;gap:1.4vmin;width:25vmin;min-width:118px;padding:.9vmin 1.4vmin;border:1px solid rgba(227,183,90,.5);border-radius:1vmin;background:linear-gradient(90deg,rgba(26,32,56,.95),rgba(26,32,56,.55));font-size:clamp(13px,2.8vmin,19px);font-weight:800;cursor:pointer;text-align:left;transform:skewX(-10deg)}
+.side>*{transform:skewX(10deg)}
+.side .sic{width:6vmin;height:6vmin;min-width:28px;min-height:28px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:.8vmin;background:linear-gradient(135deg,#d0472f,#6d150e);border:1px solid #ffd16a;font-style:normal;font-family:"Noto Serif TC","PMingLiU",serif;font-weight:900;font-size:clamp(14px,3.4vmin,22px);color:#ffe9b0}
+.side:active{border-color:#ffd16a;filter:brightness(1.25)}
+.badge{position:absolute;top:-1.2vmin;right:-1vmin;min-width:3.6vmin;height:3.6vmin;min-height:18px;padding:0 .8vmin;border-radius:2vmin;background:#e0402c;color:#fff;font-size:clamp(10px,2vmin,13px);font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #1a2038}
+.lb-hero{position:absolute;left:max(2vmin,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 3vmin);display:flex;align-items:center;gap:1.8vmin;padding:1.2vmin 5vmin 1.2vmin 1.4vmin;background:linear-gradient(90deg,rgba(12,16,30,.96),rgba(12,16,30,.5));border-left:.8vmin solid var(--gold);clip-path:polygon(0 0,100% 0,calc(100% - 3.4vmin) 100%,0 100%)}
+.lb-fac{width:7.5vmin;height:7.5vmin;min-width:34px;min-height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 clamp(16px,4vmin,28px) "Noto Serif TC","PMingLiU",serif;color:#fff;border:2px solid rgba(255,255,255,.65)}
+.lb-hn b{display:block;font-size:clamp(22px,5.4vmin,40px);font-weight:900;letter-spacing:.4vmin;line-height:1.1;color:#fff;text-shadow:0 .3vmin 0 rgba(0,0,0,.6)}
+.lb-hn span{font-size:clamp(11px,2.2vmin,15px);color:var(--dim);white-space:nowrap}
+.lb-pow{margin-left:1.4vmin;font-size:clamp(11px,2.2vmin,15px);color:var(--dim);text-align:center;white-space:nowrap}
+.lb-pow b{display:block;font-size:clamp(20px,4.8vmin,36px);color:#ffd24a;font-style:italic;font-weight:900;text-shadow:0 0 1.5vmin rgba(255,180,40,.55);font-variant-numeric:tabular-nums}
+.lb-right{position:absolute;right:max(2.6vmin,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 3vmin);display:flex;flex-direction:column;align-items:flex-end;gap:1.8vmin}
+.lb-opts{display:flex;flex-direction:column;gap:1vmin;padding:1.2vmin 1.6vmin;border-radius:1.2vmin;background:rgba(10,12,22,.78);border:1px solid rgba(255,255,255,.14);pointer-events:auto}
+.optrow{display:flex;align-items:center;gap:1.2vmin;font-size:clamp(11px,2.2vmin,15px);color:var(--dim);white-space:nowrap}
+.optrow .chip{padding:.5vmin 1.6vmin;font-size:clamp(11px,2.2vmin,15px)}
+.lb-go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4vmin;width:42vmin;min-width:180px;height:17vmin;min-height:70px;border:none;border-radius:1.4vmin;background:linear-gradient(180deg,#ffbe45,#e8701a 55%,#b8430a);box-shadow:0 .8vmin 0 #6e2405,0 1.2vmin 3vmin rgba(0,0,0,.55),inset 0 .4vmin 0 rgba(255,255,255,.45);cursor:pointer;transform:skewX(-10deg);color:#fff}
+.lb-go>*{transform:skewX(10deg)}
+.lb-go .t1{font-size:clamp(24px,6.2vmin,44px);font-weight:900;letter-spacing:.6vmin;text-shadow:0 .4vmin 0 #8a2e06;line-height:1.1}
+.lb-go .t2{font-size:clamp(11px,2.2vmin,15px);opacity:.92}
+.lb-go:active{transform:skewX(-10deg) translateY(.6vmin);box-shadow:0 .2vmin 0 #6e2405}
+
+/* ── 各個養成畫面 ── */
+.hdr{display:flex;align-items:center;gap:2vmin;flex-wrap:wrap;padding-bottom:1.2vmin;border-bottom:1px solid var(--line)}
+.back{padding:.8vmin 2.4vmin;border-radius:1vmin;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);font-size:clamp(14px,2.6vmin,18px);cursor:pointer}
+.hdr h1{margin:0;font-size:clamp(20px,4.4vmin,34px);color:#ffe2a0;font-weight:900;letter-spacing:.3vmin}
+.hdr .lb-cur{margin-left:auto}
+.tag{display:inline-block;margin-left:.5em;padding:.05em .45em;border-radius:.4em;background:#c4412e;color:#fff;font-size:.6em;vertical-align:middle;font-weight:700}
+.card .pw{font-size:clamp(11px,2vmin,14px);color:var(--dim);margin-top:.3vmin}
+.card .pw b,.powv{color:#ffd24a;font-style:italic}
+.rbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:2.4vmin;margin:1.2vmin 0 1.6vmin}
+.sbar{display:grid;grid-template-columns:3em minmax(0,1fr) 4.4em;align-items:center;gap:1vmin;margin:.5vmin 0}
+.sbar i{display:flex;height:1.4vmin;min-height:7px;border-radius:1vmin;background:rgba(255,255,255,.1);overflow:hidden}
+.sbar em{display:block;height:100%;background:linear-gradient(90deg,#b8822a,#ffd36a)}
+.sbar u{display:block;height:100%;background:#4fe08a}
+.sbar b{font-variant-numeric:tabular-nums;color:#fff}
+.sbar small{color:#7fe0a4;margin-left:.25em}
+.btnrow{display:flex;gap:1.2vmin;flex-wrap:wrap;align-items:center}
+.sbtn{display:inline-flex;align-items:center;gap:.6vmin;padding:.8vmin 2.2vmin;border-radius:1vmin;border:1px solid #ffd16a;background:linear-gradient(180deg,#c4412e,#7d1a12);font-size:clamp(13px,2.4vmin,17px);font-weight:800;cursor:pointer;white-space:nowrap}
+.sbtn.sec{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32)}
+.sbtn:disabled{opacity:.42;cursor:default}
+.sbtn .ic{width:2.8vmin;height:2.8vmin;min-width:15px;min-height:15px}
+.htabs{display:flex;gap:1vmin;overflow-x:auto;padding:.4vmin;touch-action:pan-x}
+.htab{flex:none;display:flex;flex-direction:column;align-items:center;gap:.4vmin;padding:.6vmin;border-radius:1vmin;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);cursor:pointer;font-size:clamp(11px,1.9vmin,14px);width:clamp(56px,10vmin,80px)}
+.htab canvas{width:clamp(30px,6vmin,46px);height:clamp(30px,6vmin,46px);image-rendering:pixelated;border-radius:.6vmin}
+.htab.sel{border-color:#ffd16a;background:rgba(255,200,90,.16)}
+.potwrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2vmin;align-items:start}
+.pmain{display:flex;flex-direction:column;gap:1.2vmin;min-width:0}
+.phead{display:flex;align-items:baseline;gap:1.4vmin;font-size:clamp(13px,2.4vmin,17px)}
+.phead b{font-size:1.3em}
+.phead .pw{margin-left:auto;color:var(--dim)}
+.phead .pw b{color:#ffd24a;font-style:italic;font-size:1.2em}
+.prow{display:flex;align-items:center;gap:1.2vmin}
+.plab{width:clamp(40px,7vmin,60px);flex:none;font-weight:900;font-size:clamp(13px,2.4vmin,17px)}
+.slot{position:relative;width:clamp(50px,10vmin,76px);height:clamp(50px,10vmin,76px);flex:none;border-radius:1vmin;border:2px solid var(--pc);background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2vmin;cursor:pointer;font-size:clamp(11px,2vmin,14px);padding:0;line-height:1.15}
+.slot.on{background:var(--pb)}
+.slot span{color:#fff;font-weight:900}
+.slot .plus{color:var(--pc);font-size:1.7em;font-weight:400}
+.slot small,.tslot small{font-size:.85em;color:var(--dim)}
+.slot.lock,.tslot.lock{border-style:dashed;opacity:.45;cursor:default;border-color:rgba(255,255,255,.35)}
+.slot.sel,.tslot.sel{box-shadow:0 0 0 3px #ffd16a,0 0 2vmin rgba(255,209,106,.6)}
+.dots{font-size:.55em;letter-spacing:.06em;color:var(--pc)}
+.dots span{color:rgba(255,255,255,.18)}
+.tslot{flex:1;min-width:0;height:clamp(46px,8.5vmin,64px);border-radius:1vmin;border:2px solid var(--tc,rgba(255,255,255,.3));background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:clamp(12px,2.2vmin,15px);padding:0 .6vmin}
+.tslot.on{background:linear-gradient(160deg,rgba(255,200,80,.16),rgba(0,0,0,.2))}
+.tslot b{color:var(--tc);white-space:nowrap}
+.tslot .plus{color:#ffc83a}
+.sum{font-size:clamp(12px,2.1vmin,15px);color:#d9ceb2;line-height:1.75;background:rgba(0,0,0,.25);border-radius:1vmin;padding:1vmin 1.4vmin}
+.sum b{color:#7fe0a4}
+.pside{border:1px solid rgba(255,255,255,.12);border-radius:1.2vmin;background:rgba(0,0,0,.28);padding:1.4vmin;display:flex;flex-direction:column;gap:1.2vmin;min-width:0}
+.pside h3{margin:0;font-size:clamp(14px,2.6vmin,18px);color:var(--gold)}
+.hint{font-size:clamp(11px,2vmin,14px);color:var(--dim);line-height:1.6}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(118px,22vmin,170px),1fr));gap:1vmin}
+.item{display:flex;flex-direction:column;gap:.3vmin;padding:.8vmin 1vmin;border-radius:.8vmin;border:1px solid rgba(255,255,255,.14);border-left:.7vmin solid var(--pc);background:rgba(255,255,255,.05);font-size:clamp(11px,2vmin,14px);cursor:pointer;text-align:left;min-width:0}
+.item b{color:var(--pc)}
+.idet{border:1px solid var(--pc);border-radius:1vmin;padding:1.2vmin;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:.6vmin;font-size:clamp(12px,2.3vmin,16px)}
+.idet .it1{font-weight:900;color:var(--pc)}
+.pdot{display:inline-block;width:1.6vmin;height:1.6vmin;min-width:9px;min-height:9px;border-radius:50%}
+.gbanner{border-radius:1.4vmin;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 78% 40%,rgba(255,190,80,.38),transparent 58%),linear-gradient(120deg,#3a1410,#1a1030 60%,#0d1426);padding:2.4vmin 3vmin;display:flex;flex-direction:column;gap:1.2vmin}
+.gbanner h2{font-size:clamp(20px,4.6vmin,34px);color:#ffe2a0}
+.gres{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2vmin;perspective:600px}
+.tcard{position:relative;border-radius:1vmin;padding:1.2vmin .8vmin;border:2px solid var(--tc);background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(0,0,0,.4));text-align:center;animation:flip .45s ease-out both;display:flex;flex-direction:column;gap:.4vmin;min-width:0}
+.tcard .tn{font-size:clamp(13px,2.8vmin,20px);font-weight:900;color:#fff}
+.tcard .tr{font-size:clamp(10px,1.8vmin,13px);font-weight:800}
+.tcard .td{font-size:clamp(10px,1.8vmin,13px);color:var(--dim)}
+.tcard.new{box-shadow:0 0 2vmin var(--tc)}
+@keyframes flip{from{transform:rotateY(90deg) scale(.85);opacity:0}to{transform:none;opacity:1}}
+.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(170px,32vmin,250px),1fr));gap:1.2vmin}
+.trow{padding:1vmin 1.2vmin;border-radius:1vmin;border:1px solid rgba(255,255,255,.12);border-left:.7vmin solid var(--tc);background:rgba(255,255,255,.04);font-size:clamp(11px,2vmin,14px);display:flex;flex-direction:column;gap:.4vmin;line-height:1.5}
+.trow.no{opacity:.5}
+.trow b{color:var(--tc);font-size:1.15em}
+.rw{display:flex;flex-wrap:wrap;gap:1.2vmin;justify-content:center;align-items:center}
+.lvup{flex-basis:100%;text-align:center;color:#ffe08a;font-weight:900;font-size:clamp(15px,3vmin,22px)}
+#ltoast{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:45;padding:1vmin 3vmin;border-radius:5vmin;background:rgba(10,12,20,.92);border:1px solid var(--gold);font-size:clamp(14px,2.8vmin,20px);pointer-events:none;white-space:nowrap}
+#modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.62);pointer-events:auto;padding:16px}
+#modal .box{width:min(92vw,460px);max-height:90vh;overflow:auto;padding:2.6vmin;border-radius:1.4vmin;border:1px solid var(--line);background:#141a2c;display:flex;flex-direction:column;gap:1.6vmin}
+#modal input{font:inherit;font-size:18px;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:#0c1120;color:var(--ink);-webkit-user-select:text;user-select:text}
+@media (max-width:720px){.rbody,.potwrap{grid-template-columns:1fr}.gres{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -194,28 +313,89 @@ tr.me td{color:#ffe08a}
     <div class="btn" id="bShoot" data-a="shoot"><span id="shootTx">投籃</span><span class="k">左鍵／J</span></div>
   </div>
   <button id="bPause" aria-label="暫停">❚❚</button>
-  <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／抄截 左鍵或 J（按住、放開出手）　傳球 右鍵或 K（按久＝高吊）<br>封蓋／搶籃板 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　指定傳球 1／2　換人操作 V　暫停 P</div>
+  <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／抄截 左鍵或 J（按一下出手）　傳球 右鍵或 K（按久＝高吊）<br>封蓋／搶籃板 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　指定傳球 1／2　換人操作 V　暫停 P</div>
 </div>
 
-<section id="menu" class="screen" hidden>
+<section id="lobby" class="lobby" hidden>
+  <div class="lb-top">
+    <div class="lb-me">
+      <canvas id="lbAva" width="8" height="8"></canvas>
+      <div>
+        <button class="lb-name" id="lbName">主公</button>
+        <div class="lb-lv">球隊 Lv.<b id="lbLv">1</b><span class="xp"><i id="lbXp"></i></span></div>
+      </div>
+    </div>
+    <div class="lb-cur">
+      <span class="pill"><i class="ic coin"></i><b data-cur="coin">0</b></span>
+      <span class="pill"><i class="ic gem"></i><b data-cur="gem">0</b></span>
+      <button class="ico-btn" id="fsBtn" aria-label="全螢幕">⛶</button>
+    </div>
+  </div>
+  <nav class="lb-side">
+    <button class="side" data-go="roster"><i class="sic">將</i><span>武將</span></button>
+    <button class="side" data-go="pot"><i class="sic">潛</i><span>潛能</span><em class="badge" id="potBadge" hidden></em></button>
+    <button class="side" data-go="gacha"><i class="sic">招</i><span>特質招募</span></button>
+    <button class="side" data-go="help"><i class="sic">問</i><span>玩法說明</span></button>
+  </nav>
+  <div class="lb-hero">
+    <div class="lb-fac" id="lbFac">蜀</div>
+    <div class="lb-hn"><b id="lbHero">—</b><span id="lbTitle"></span></div>
+    <div class="lb-pow">戰力<b id="lbPow">0</b></div>
+  </div>
+  <div class="lb-right">
+    <div class="lb-opts">
+      <div class="optrow"><span>難度</span><span id="diffs" class="row"></span></div>
+      <div class="optrow"><span>時間</span><span id="mins" class="row"></span></div>
+    </div>
+    <button class="lb-go" id="goBtn"><span class="t1">開始比賽</span><span class="t2" id="goSub">3 對 3・人機對戰</span></button>
+  </div>
+</section>
+
+<section id="roster" class="screen" hidden>
   <div class="wrap">
-    <div class="title">
-      <div><h1>籃壇三國<span class="seal">網頁試玩</span></h1></div>
-      <div class="sub">3 對 3 半場・電腦和手機都能玩・比賽規則與 Minecraft 版同一份</div>
+    <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>武將</h1></div>
+    <div class="grid" id="rosterGrid"></div>
+    <div class="detail" id="rosterInfo"></div>
+  </div>
+</section>
+
+<section id="potScr" class="screen" hidden>
+  <div class="wrap">
+    <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>潛能</h1>
+      <div class="lb-cur"><span class="pill"><i class="ic coin"></i><b data-cur="coin">0</b></span><span class="pill"><i class="ic mat"></i><b data-cur="mat">0</b></span></div></div>
+    <div class="htabs" id="potTabs"></div>
+    <div class="potwrap">
+      <div class="pmain" id="potMain"></div>
+      <div class="pside" id="potSide"></div>
     </div>
-    <h2>選你要操作的武將</h2>
-    <div class="grid" id="heroGrid"></div>
-    <div class="detail" id="heroInfo"></div>
-    <div class="gobar">
-      <div class="row"><h2>難度</h2><span id="diffs" class="row"></span></div>
-      <div class="row"><h2>時間</h2><span id="mins" class="row"></span></div>
-      <div class="row" style="margin-left:auto"><button class="go sec" id="fsBtn">全螢幕</button><button class="go" id="goBtn">開戰</button></div>
+  </div>
+</section>
+
+<section id="gacha" class="screen" hidden>
+  <div class="wrap">
+    <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>特質招募</h1>
+      <div class="lb-cur"><span class="pill"><i class="ic gem"></i><b data-cur="gem">0</b></span><span class="pill"><i class="ic mat"></i><b data-cur="mat">0</b></span></div></div>
+    <div class="gbanner">
+      <h2>名將特質招募</h2>
+      <div class="hint">特質潛能每名武將最多裝 3 個，要符合武將的位置才能裝。金色 15%、紫色 85%，十連必得一張金色；抽到已經有的特質會變成特質材料（金 30、紫 10），拿來升級特質。</div>
+      <div class="btnrow"><button class="sbtn" id="g1">招募一次　<i class="ic gem"></i>100</button><button class="sbtn" id="g10">招募十次　<i class="ic gem"></i>900</button></div>
     </div>
+    <div class="gres" id="gRes"></div>
+    <h2>特質一覽</h2>
+    <div class="tlist" id="tList"></div>
+  </div>
+</section>
+
+<section id="helpScr" class="screen" hidden>
+  <div class="wrap">
+    <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>玩法說明</h1></div>
     <div class="help">
-      <div class="detail"><b>手機</b>：橫拿手機。左半邊任何地方按住拖動＝移動（推到最外圈自動加速）。右下大鈕「投籃」按住、看時機條放開；防守時變「抄截」，點一下。「傳球」朝搖桿方向的隊友傳，按久一點是高吊球。氣勢滿 100 時「必殺」會發光。</div>
+      <div class="detail"><b>手機</b>：橫拿手機。左半邊任何地方按住拖動＝移動（推到最外圈自動加速）。右下大鈕「投籃」按一下就出手，沒有時機條；命中率看武將能力、出手距離和有沒有人干擾，空檔出手最準。防守時變「抄截」。「傳球」朝搖桿方向的隊友傳，按久一點是高吊球。氣勢滿 100 時「必殺」會發光。</div>
       <div class="detail"><b>電腦</b>：WASD 移動、Shift 加速、滑鼠左鍵（或 J）投籃與抄截、右鍵（或 K）傳球、空白鍵封蓋與搶籃板、E 變向、Q 招牌、R 必殺、F 擋拆、C 背身或貼身防守。</div>
     </div>
-    <div class="detail">試玩版只有 8 名初始武將和人機對戰；隊友與對手隨機。規則：時間到分數高的贏，平手延長 1 分鐘，再平手驟死。</div>
+    <div class="detail"><b>潛能</b>：每名武將有藍（進攻）、黃（技巧）、綠（防守）三色潛能格，各 4 格，隨球隊等級開放。每個潛能加兩項能力，用銅錢升到 Lv5。另外還有特質潛能，最多 3 個（球隊 Lv1、5、9 開放），用元寶招募、用特質材料升級。潛能會加在你隊上的武將身上，隊友也一樣。</div>
+    <div class="detail"><b>獎勵</b>：每場比賽拿經驗、銅錢、元寶和潛能；贏球、難度高、時間長拿得多，自己拿全場最佳再加元寶。球隊升級送元寶 50。</div>
+    <div class="detail">規則：3 對 3 半場，時間到分數高的贏，平手延長 1 分鐘，再平手驟死。隊友與對手隨機。</div>
   </div>
 </section>
 
@@ -230,14 +410,17 @@ tr.me td{color:#ffe08a}
   <div class="wrap">
     <div class="big" id="endBig">勝利！</div>
     <div class="score" id="endScore"></div>
+    <div class="rw" id="endRw"></div>
     <div class="detail" id="endMvp" style="text-align:center"></div>
     <div class="tblwrap"><table id="endTbl"></table></div>
-    <div class="row" style="justify-content:center"><button class="go" id="againBtn">再來一場</button><button class="go sec" id="backBtn">換武將</button></div>
+    <div class="row" style="justify-content:center"><button class="go" id="againBtn">再來一場</button><button class="go sec" id="backBtn">回大廳</button></div>
   </div>
 </section>
 
 <div id="rotate" hidden><div class="ph"></div><div>請把手機轉成橫向</div></div>
 <div id="loading">載入中…</div>
+<div id="modal" hidden><div class="box" id="modalBox"></div></div>
+<div id="ltoast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="core.js"></script>
@@ -459,8 +642,8 @@ buildCourt();
 
 // ───────── 比賽狀態 ─────────
 let rigs = [], prev = null, cur = null, acc = 0, running = false, paused = false, ended = false, endAt = 0;
-let setup = { hero: 'zhaoyun', diff: 1, minutes: 4 };
-let lastTeams = null, ultBanner = 0, toastsN = 0;
+const setup = { get hero() { return save.main; }, get diff() { return save.diff; }, get minutes() { return save.minutes; } };
+let lastTeams = null, ultBanner = 0, toastsN = 0, rewarded = false, lastRw = null;
 const camS = { x: 0, y: 6.8, z: 17.5, tx: 0, ty: 0.9, tz: 4.2, fov: 45 };
 
 function pickTeams() {
@@ -471,8 +654,11 @@ function pickTeams() {
 function startMatch(teams) {
   lastTeams = teams;
   rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); });
-  const err = LT.start(teams.home.join(','), teams.away.join(','), 0, setup.diff, setup.minutes, (Math.random() * 2147483647) | 0);
-  if (err) { $('goBtn').textContent = '開賽失敗，請重新整理'; console.error(err); return; }
+  // 潛能：你隊上的武將都帶自己的潛能（隊友也算），對手沒有
+  const pots = teams.home.map(id => potStr(id)).concat(teams.away.map(() => '')).join(';');
+  const err = LT.start(teams.home.join(','), teams.away.join(','), 0, setup.diff, setup.minutes, (Math.random() * 2147483647) | 0, 1, pots);
+  if (err) { $('goSub').textContent = '開賽失敗，請重新整理'; console.error(err); return; }
+  hideLobbyRig(); rewarded = false; lastRw = null;
   cur = JSON.parse(LT.step()); prev = cur; acc = 0;
   rigs = cur.p.map(p => buildRig(p.h, p.tm));
   $('toasts').innerHTML = ''; $('bubbles').innerHTML = '';
@@ -489,7 +675,7 @@ function startMatch(teams) {
 let keysUntil = 0;
 
 function show(which) {
-  for (const id of ['hud', 'menu', 'pauseScr', 'endScr']) $(id).hidden = true;
+  for (const id of ['hud', 'lobby', 'roster', 'potScr', 'gacha', 'helpScr', 'pauseScr', 'endScr']) $(id).hidden = true;
   if (which === 'hud') $('hud').hidden = false;
   else if (which === 'pause') { $('hud').hidden = false; $('pauseScr').hidden = false; }
   else $(which).hidden = false;
@@ -510,13 +696,9 @@ function moveVec() {
   const l = Math.hypot(x, z); if (l > 1) { x /= l; z /= l; }
   return [x, z];
 }
-function shotFrac(trigger) {
-  const me = myP(); if (!me || me.ss == null || !(me.rise > 0)) return;
-  if ((me.tap ? 'down' : 'up') !== trigger) return;
-  inp.frac = clamp((estTick() - me.ss) / me.rise, 0, 1);
-}
-function lmbDown() { if (!inp.lmb) { inp.lmb = true; inp.lmbL = true; shotFrac('down'); } }
-function lmbUp() { if (inp.lmb) { inp.lmb = false; shotFrac('up'); } }
+// 投籃按一下就出手（核心的簡易投籃）：沒有時機條，命中看能力、距離和干擾
+function lmbDown() { if (!inp.lmb) { inp.lmb = true; inp.lmbL = true; } }
+function lmbUp() { inp.lmb = false; }
 function rmbDown() { if (!inp.rmb) { inp.rmb = true; inp.rmbL = true; } }
 function rmbUp() { inp.rmb = false; }
 function press(a, arg) { if (running && !paused) LT.press(a, arg || 0); }
@@ -605,7 +787,7 @@ function togglePause(force) {
   show(paused ? 'pause' : 'hud');
 }
 $('resumeBtn').addEventListener('click', () => togglePause(false));
-$('quitBtn').addEventListener('click', () => { running = false; paused = false; buildMenu(); show('menu'); });
+$('quitBtn').addEventListener('click', () => openLobby());
 document.addEventListener('visibilitychange', () => { if (document.hidden && running && !ended) togglePause(true); });
 
 // ───────── 事件與畫面文字 ─────────
@@ -632,7 +814,7 @@ function handleEvents(s) {
       case 'ANKLE': if (text) toast(`${nm(a)}：${text}`, 'big'); break;
       case 'ULT_START': banner(nm(a) + ' 必殺', text); break;
       case 'SIG': toast(`${nm(a)}「${text}」`); break;
-      case 'TEXT': if (a < 0 || mine) toast(text, n === 3 ? 'bad' : ''); break;
+      case 'TEXT': if (a < 0 || mine) toast(text === '出手太早' || text === '出手太晚' ? '出手不順' : text, n === 3 ? 'bad' : ''); break;
       case 'REACT_RESULT': if (mine) toast(text, 'big'); break;
       case 'OVERTIME': if (n === 1) bigCenter('驟死賽！', '還是平手：先得分的贏'); else bigCenter('延長賽！', '延長 1 分鐘，時間到分數高的贏'); break;
       case 'SHOT_CLOCK': case 'CLEAR': case 'TURNOVER': case 'TIMEOUT': case 'BOND': toast(text); break;
@@ -669,15 +851,6 @@ function updateHud() {
   const bu = $('bUlt'); bu.classList.toggle('ready', !!me.ult); bu.style.setProperty('--g', (me.ult ? 100 : g) + '%');
   const bs = $('bSig'); bs.classList.toggle('off', !me.sigOk); bs.querySelector('.cd').style.setProperty('--p', (me.cdS > 0 ? me.cdS / me.cdSn * 100 : 0) + '%');
   $('bCross').querySelector('.cd').style.setProperty('--p', (me.cdC > 0 ? Math.min(100, me.cdC / 20 * 100) : 0) + '%');
-  // 投籃時機條
-  const tm = $('timing');
-  if (me.ss != null && me.rise > 0 && live) {
-    tm.hidden = false;
-    const k = me.wm || 1, sw = me.sweet * 100;
-    const seg = (cls, w) => { const el = tm.querySelector(cls); el.style.left = clamp(sw - w * 100 * k, 0, 100) + '%'; el.style.width = (Math.min(100, sw + w * 100 * k) - clamp(sw - w * 100 * k, 0, 100)) + '%'; };
-    seg('.ok', 0.22); seg('.good', 0.12); seg('.perf', 0.05);
-    tm.querySelector('.cur').style.left = clamp((estTick() - me.ss) / me.rise, 0, 1) * 100 + '%';
-  } else tm.hidden = true;
   // 必殺反應
   const c = s.cine, rx = $('react');
   if (c && c.tg === s.me && c.t <= c.ra + 6) {
@@ -796,6 +969,12 @@ function updateScene(dt, time) {
 function showEnd() {
   running = false;
   const s = cur, win = s.win === 0;
+  if (!rewarded) { rewarded = true; lastRw = grantRewards(s); }
+  const r = lastRw;
+  $('endRw').innerHTML = r ? `<span class="pill">經驗 +${r.exp}</span><span class="pill"><i class="ic coin"></i>+${r.coin}</span><span class="pill"><i class="ic gem"></i>+${r.gem}</span>` +
+    r.items.map(it => `<span class="pill" style="border-color:${PC[it.c].col}"><i class="pdot" style="background:${PC[it.c].col}"></i>${PC[it.c].nm}潛能 Lv${it.lv}（${STAT[it.a]}）</span>`).join('') +
+    (r.sold ? `<span class="pill">背包滿了：舊潛能換銅錢 +${r.sold}</span>` : '') +
+    (r.lvUp ? `<div class="lvup">球隊升到 Lv${save.lv}！元寶 +${50 * r.lvUp}${r.newSlot ? '・' + r.newSlot : ''}</div>` : '') : '';
   $('endBig').textContent = win ? '勝利！' : '惜敗'; $('endBig').classList.toggle('lose', !win);
   $('endScore').textContent = `你的隊 ${s.s0} ： ${s.s1} 對手` + (s.ot ? '（延長）' : '');
   $('endMvp').textContent = s.mvp >= 0 ? `全場最佳：${nm(s.mvp)}（${s.p[s.mvp].pts} 分）` : '';
@@ -804,8 +983,8 @@ function showEnd() {
   $('endTbl').innerHTML = t;
   show('endScr');
 }
-$('againBtn').addEventListener('click', () => startMatch(lastTeams));
-$('backBtn').addEventListener('click', () => { buildMenu(); show('menu'); });
+$('againBtn').addEventListener('click', () => startMatch(lastTeams && lastTeams.home[0] === save.main ? lastTeams : pickTeams()));
+$('backBtn').addEventListener('click', () => openLobby());
 
 let last = performance.now();
 function frame(now) {
@@ -825,9 +1004,12 @@ function frame(now) {
     if (ended && now > endAt) showEnd();
     if (keysUntil && now > keysUntil) { $('keys').classList.add('fade'); keysUntil = 0; }
   } else if (!running) {
-    // 選單後面慢慢轉的球場
     const t = now / 1000;
-    camera.position.set(Math.sin(t * 0.15) * 9, 7.5, 7 + Math.cos(t * 0.15) * 11); camera.lookAt(0, 1.5, 3); camera.fov = 45; camera.updateProjectionMatrix();
+    if (!$('lobby').hidden && lobbyRig) lobbyFrame(t, dt);
+    else {
+      // 其他選單後面慢慢轉的球場
+      camera.position.set(Math.sin(t * 0.15) * 9, 7.5, 7 + Math.cos(t * 0.15) * 11); camera.lookAt(0, 1.5, 3); camera.fov = 45; camera.updateProjectionMatrix();
+    }
   }
   renderer.render(scene, camera);
   const portrait = touchMode && innerHeight > innerWidth * 1.05;
@@ -836,45 +1018,391 @@ function frame(now) {
 let lw = 0, lh = 0;
 function resize() { const w = innerWidth, h = innerHeight; if (w === lw && h === lh) return; lw = w; lh = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 
-// ───────── 選單 ─────────
-function buildMenu() {
-  const grid = $('heroGrid'); grid.innerHTML = '';
+// ───────── 存檔與養成（潛能、特質、獎勵；存在這台裝置的瀏覽器） ─────────
+const SAVE_KEY = 'lt_save_v1', MAXLV = 30;
+const PC = {
+  b: { nm: '進攻', col: '#4a95ff', bg: 'rgba(74,149,255,.18)', main: [1, 2, 3] },
+  y: { nm: '技巧', col: '#f2c230', bg: 'rgba(242,194,48,.18)', main: [0, 4] },
+  g: { nm: '防守', col: '#3fc07a', bg: 'rgba(63,192,122,.18)', main: [5, 6] },
+};
+const PCK = ['b', 'y', 'g'];
+const SLOT_LV = [1, 3, 6, 10], TRAIT_LV = [1, 5, 9];
+const UP_COST = [0, 200, 400, 800, 1500];
+const RAR = { 5: { nm: '金', col: '#ffc83a' }, 4: { nm: '紫', col: '#b98aff' } };
+const ALLP = ['PG', 'SG', 'SF', 'PF', 'C'];
+const POSS = { PG: '控衛', SG: '分衛', SF: '小前', PF: '大前', C: '中鋒' };
+const TRAITS = [
+  { id: 'bbcy', nm: '百步穿楊', r: 5, pos: ['PG', 'SG', 'SF'], d: '三分命中 +{v}%', v: [3, 4, 5, 6, 8], k: 'three' },
+  { id: 'gsjb', nm: '攻守兼備', r: 5, pos: ['SG', 'SF', 'PF'], d: '所有投籃命中 +{v}%、干擾對手 +{w}%', v: [2, 3, 3, 4, 5], w: [5, 6, 8, 10, 12], k: 'both' },
+  { id: 'xsdr', nm: '先聲奪人', r: 5, pos: ALLP, d: '開場氣勢 +{v}', v: [15, 20, 25, 30, 40], k: 'g0' },
+  { id: 'yjfh', nm: '一劍封喉', r: 4, pos: ['PG', 'SG', 'SF', 'PF'], d: '中距離命中 +{v}%', v: [3, 4, 5, 6, 8], k: 'mid' },
+  { id: 'pozhen', nm: '破陣', r: 4, pos: ['SG', 'SF', 'PF', 'C'], d: '上籃、灌籃命中 +{v}%', v: [3, 4, 5, 6, 8], k: 'in' },
+  { id: 'lwbl', nm: '臨危不亂', r: 4, pos: ALLP, d: '被干擾時命中少掉 {v}%', v: [10, 13, 16, 20, 25], k: 'resist' },
+  { id: 'tiebi', nm: '銅牆鐵壁', r: 4, pos: ['SF', 'PF', 'C'], d: '干擾對手投籃的效果 +{v}%', v: [8, 10, 13, 16, 20], k: 'defc' },
+  { id: 'xushi', nm: '蓄勢待發', r: 4, pos: ALLP, d: '氣勢累積 +{v}%', v: [8, 10, 13, 16, 20], k: 'gmul' },
+  { id: 'lingxi', nm: '心有靈犀', r: 4, pos: ALLP, d: '接隊友傳球 2 秒內出手命中 +{v}%', v: [4, 5, 6, 8, 10], k: 'catch' },
+  { id: 'jifeng', nm: '疾風', r: 4, pos: ['PG', 'SG', 'SF'], d: '速度 +{v}、切入 +{w}', v: [2, 3, 4, 5, 6], w: [1, 1, 2, 2, 3], k: 'stat', s: [0, 3] },
+  { id: 'qingtian', nm: '擎天', r: 4, pos: ['PF', 'C'], d: '籃板 +{v}、防守 +{w}', v: [2, 3, 4, 5, 6], w: [1, 1, 2, 2, 3], k: 'stat', s: [6, 5] },
+  { id: 'miaochuan', nm: '妙傳', r: 4, pos: ['PG', 'SG'], d: '傳球 +{v}、速度 +{w}', v: [3, 4, 5, 6, 7], w: [1, 1, 1, 2, 2], k: 'stat', s: [4, 0] },
+];
+const TMAP = {}; TRAITS.forEach(t => TMAP[t.id] = t);
+const LET = { SSS: 101, SS: 98, S: 95, 'A+': 90, A: 85, B: 75 };
+let save = null;
+
+function rollItem(s, c, lv) {
+  const main = PC[c].main, a = main[Math.random() * main.length | 0];
+  let b; do { b = Math.random() * 7 | 0; } while (b === a);
+  return { id: s.nid++, c, a, b, lv: lv || 1 };
+}
+function loadSave() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+    if (s && s.v === 1) { if (!FREE.includes(s.main)) s.main = 'zhaoyun'; return s; }
+  } catch (_) {}
+  const s = { v: 1, name: '主公', lv: 1, exp: 0, coin: 2000, gem: 500, mat: 0, main: 'zhaoyun', diff: 1, minutes: 4, nid: 1, inv: [], traits: {}, heroes: {}, games: 0, wins: 0, welcome: true };
+  for (const c of PCK) s.inv.push(rollItem(s, c, 1));
+  return s;
+}
+function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {} }
+function hs(id) { return save.heroes[id] || (save.heroes[id] = { s: { b: [null, null, null, null], y: [null, null, null, null], g: [null, null, null, null] }, t: [null, null, null] }); }
+function item(iid) { return save.inv.find(it => it.id === iid); }
+function freeItems(c) {
+  const used = new Set();
+  for (const h in save.heroes) for (const k of PCK) save.heroes[h].s[k].forEach(i => { if (i != null) used.add(i); });
+  return save.inv.filter(it => !used.has(it.id) && (!c || it.c === c)).sort((x, y) => y.lv - x.lv || x.id - y.id);
+}
+function itemAttrs(it) { return [[it.a, it.lv], [it.b, it.lv >= 3 ? 2 : 1]]; }
+function itemLabel(it) { const [[a, va], [b, vb]] = itemAttrs(it); return `${STAT[a]} +${va}／${STAT[b]} +${vb}`; }
+function slotsOpen() { return SLOT_LV.filter(l => save.lv >= l).length; }
+function traitsOpen() { return TRAIT_LV.filter(l => save.lv >= l).length; }
+function expNeed(lv) { return 80 + lv * 40; }
+function traitText(t, lv) { return t.d.replace('{v}', t.v[lv - 1]).replace('{w}', t.w ? t.w[lv - 1] : ''); }
+function heroBonus(id) {
+  const h = hs(id), st = [0, 0, 0, 0, 0, 0, 0], e = { mid: 0, three: 0, in: 0, resist: 0, defc: 0, g0: 0, gmul: 0, catch: 0 };
+  const open = slotsOpen(), topen = traitsOpen();
+  for (const c of PCK) h.s[c].forEach((iid, k) => { const it = iid != null && k < open ? item(iid) : null; if (it) for (const [s, v] of itemAttrs(it)) st[s] += v; });
+  h.t.forEach((tid, k) => {
+    const t = tid && TMAP[tid], lv = t && save.traits[tid];
+    if (!t || !lv || k >= topen) return;
+    const v = t.v[lv - 1], w = t.w ? t.w[lv - 1] : 0;
+    if (t.k === 'stat') { st[t.s[0]] += v; st[t.s[1]] += w; }
+    else if (t.k === 'both') { e.mid += v; e.three += v; e.in += v; e.defc += w; }
+    else e[t.k] += v;
+  });
+  return { st, e };
+}
+/** 交給比賽核心的潛能字串：七項能力加值、中投、三分、切入、抗干擾、干擾、開場氣勢、氣勢累積、接傳球出手。 */
+function potStr(id) {
+  if (!HMAP[id]) return '';
+  const { st, e } = heroBonus(id);
+  return [...st, e.mid / 100, e.three / 100, e.in / 100, e.resist / 100, e.defc / 100, e.g0, e.gmul / 100, e.catch / 100].join(',');
+}
+function baseStats(id) { return HMAP[id].stats.map(l => (LET[l] || 65) + 5.6); }
+function power(id) {
+  const b = baseStats(id), { st } = heroBonus(id), h = hs(id), topen = traitsOpen();
+  let p = 0;
+  for (let i = 0; i < 7; i++) p += (b[i] + st[i]) * 10;
+  h.t.forEach((tid, k) => { if (tid && k < topen && save.traits[tid]) p += (TMAP[tid].r === 5 ? 160 : 110) * save.traits[tid]; });
+  return Math.round(p);
+}
+function grantRewards(s) {
+  const win = s.win === 0, k = [0.7, 1, 1.4, 1.9][save.diff] * (0.5 + save.minutes / 8);
+  const r = { exp: Math.round((win ? 100 : 50) * k), coin: Math.round((win ? 300 : 150) * k), gem: Math.round((win ? 40 : 15) * k), items: [], lvUp: 0, sold: 0, newSlot: '' };
+  if (s.mvp >= 0 && s.mvp === s.me) r.gem += 10;
+  for (let i = 0; i < (win ? 2 : 1); i++) r.items.push(rollItem(save, PCK[Math.random() * 3 | 0], save.diff >= 3 && Math.random() < 0.35 ? 2 : 1));
+  const so = slotsOpen(), to = traitsOpen();
+  save.exp += r.exp; save.coin += r.coin; save.gem += r.gem; save.inv.push(...r.items);
+  while (save.lv < MAXLV && save.exp >= expNeed(save.lv)) { save.exp -= expNeed(save.lv); save.lv++; r.lvUp++; save.gem += 50; }
+  if (save.lv >= MAXLV) save.exp = 0;
+  const ns = [];
+  if (slotsOpen() > so) ns.push('三色潛能格各多 1 格');
+  if (traitsOpen() > to) ns.push('特質格多 1 格');
+  r.newSlot = ns.join('、');
+  // 背包最多 60 個沒裝上的潛能：多的（等級最低的）換成銅錢
+  const free = freeItems();
+  if (free.length > 60) { for (const it of free.slice(60)) { r.sold += 50; save.inv.splice(save.inv.indexOf(it), 1); } save.coin += r.sold; }
+  save.games++; if (win) save.wins++;
+  persist();
+  return r;
+}
+function drawTraits(n) {
+  const rs = [];
+  for (let i = 0; i < n; i++) rs.push(Math.random() < 0.15 ? 5 : 4);
+  if (n === 10 && !rs.includes(5)) rs[9] = 5;
+  return rs.map(r => {
+    const pool = TRAITS.filter(t => t.r === r), t = pool[Math.random() * pool.length | 0], dup = !!save.traits[t.id];
+    if (dup) save.mat += r === 5 ? 30 : 10; else save.traits[t.id] = 1;
+    return { t, dup };
+  });
+}
+
+// ───────── 畫面小工具 ─────────
+const fmt = (n) => n >= 1e6 ? Math.floor(n / 1e4) + '萬' : String(n);
+function curPills() { document.querySelectorAll('[data-cur]').forEach(el => { el.textContent = fmt(save[el.dataset.cur] || 0); }); }
+function faceTo(cv, id) { const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, 8, 8); g.drawImage(faceCanvas(id), 0, 0); }
+function faceEl(id) { const cv = document.createElement('canvas'); cv.width = cv.height = 8; faceTo(cv, id); return cv; }
+let ltT = 0;
+function ltoast(t) { const el = $('ltoast'); el.textContent = t; el.hidden = false; clearTimeout(ltT); ltT = setTimeout(() => { el.hidden = true; }, 2200); }
+function modal(html, btns) {
+  const box = $('modalBox'); box.innerHTML = html;
+  const row = document.createElement('div'); row.className = 'btnrow'; row.style.justifyContent = 'flex-end';
+  for (const [label, fn, sec] of btns) {
+    const b = document.createElement('button'); b.className = 'sbtn' + (sec ? ' sec' : ''); b.textContent = label;
+    b.addEventListener('click', () => { if (fn && fn() === false) return; $('modal').hidden = true; });
+    row.appendChild(b);
+  }
+  box.appendChild(row); $('modal').hidden = false;
+}
+function chips(el, list, key) {
+  el.innerHTML = '';
+  list.forEach(([v, t]) => {
+    const c = document.createElement('button'); c.className = 'chip' + (save[key] === v ? ' sel' : ''); c.textContent = t;
+    c.addEventListener('click', () => { save[key] = v; persist(); renderLobby(); });
+    el.appendChild(c);
+  });
+}
+const lvDots = (lv) => `<span class="dots">${'●'.repeat(lv)}<span>${'●'.repeat(5 - lv)}</span></span>`;
+
+// ───────── 大廳：主將站在球場上運球 ─────────
+let lobbyRig = null, lobbyId = null;
+const lobbyPlate = (() => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d');
+  const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,214,120,.8)'); gr.addColorStop(0.5, 'rgba(255,170,60,.3)'); gr.addColorStop(1, 'rgba(255,150,40,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = 'rgba(255,226,150,.9)'; g.lineWidth = 2; g.setLineDash([10, 6]); g.beginPath(); g.arc(64, 64, 54, 0, Math.PI * 2); g.stroke();
+  const m = new THREE.Mesh(new THREE.CircleGeometry(1.3, 40), new THREE.MeshBasicMaterial({ map: tex(cv), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  m.rotation.x = -Math.PI / 2; m.visible = false; scene.add(m); return m;
+})();
+const lobbyLight = new THREE.PointLight(0xffd29a, 0, 10); lobbyLight.position.set(1.4, 2.8, 11.8); scene.add(lobbyLight);
+function ensureLobbyRig() {
+  if (!lobbyRig || lobbyId !== save.main) {
+    if (lobbyRig) { scene.remove(lobbyRig.root); scene.remove(lobbyRig.shadow); }
+    lobbyRig = buildRig(save.main, 0); lobbyId = save.main; lobbyRig.label.visible = false;
+  }
+  lobbyRig.root.visible = lobbyRig.shadow.visible = true; lobbyPlate.visible = true; lobbyLight.intensity = 0.9;
+}
+function hideLobbyRig() { if (lobbyRig) lobbyRig.root.visible = lobbyRig.shadow.visible = false; lobbyPlate.visible = false; lobbyLight.intensity = 0; }
+function clearMatchRigs() { rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); }); rigs = []; ringMe.visible = ringMark.visible = ringHold.visible = false; $('bubbles').innerHTML = ''; }
+function lobbyFrame(t, dt) {
+  const r = lobbyRig, X = 0, Z = 9.4, k = r.k;
+  const ry = -0.32 + Math.sin(t * 0.5) * 0.06;
+  r.root.position.set(X, 0, Z); r.root.rotation.y = ry;
+  const ph = (t * 1.8) % 1, up = 1 - Math.abs(ph * 2 - 1);      // 0＝球在地上、1＝球回到手上
+  r.armR.rotation.set(-0.3 - up * 0.3, 0, 0.12); r.armL.rotation.set(-0.15 + Math.sin(t * 2) * 0.04, 0, -0.14);
+  r.legL.rotation.set(0.12, 0, 0.05); r.legR.rotation.set(-0.12, 0, -0.05);
+  r.torso.rotation.x = 0.1 + up * 0.03; r.body.rotation.set(0, 0, 0); r.body.position.y = -0.02 * (1 - up);
+  r.head.rotation.y = Math.sin(t * 0.7) * 0.18;
+  const lx = 0.42 * k, lz = 0.3 * k, wx = X + lx * Math.cos(ry) + lz * Math.sin(ry), wz = Z - lx * Math.sin(ry) + lz * Math.cos(ry);
+  ball.position.set(wx, 0.14 + 0.5 * k * Math.sin(up * Math.PI / 2), wz); ball.rotation.x += dt * 7;
+  ballShadow.position.set(wx, 0.011, wz);
+  r.shadow.position.set(X, 0.012, Z);
+  lobbyPlate.position.set(X, 0.015, Z); lobbyPlate.rotation.z += dt * 0.35;
+  const wide = innerWidth / innerHeight > 1.25, off = wide ? 0.85 : 0, fov = wide ? 32 : 48, dist = wide ? 4.9 : 6.4;
+  camera.position.set(X + off, 1.3, Z + dist); camera.lookAt(X + off, 0.92, Z);
+  if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+}
+function openLobby() {
+  running = false; paused = false; ended = false;
+  clearMatchRigs(); show('lobby'); renderLobby();
+  if (save.welcome) {
+    delete save.welcome; persist();
+    modal('<h2>歡迎來到籃壇三國！</h2><div class="sum">新手禮已經送到：<b>銅錢 2000</b>、<b>元寶 500</b>、三色潛能各一個。<br>先到「特質招募」抽特質，再到「潛能」幫主將裝上，戰力就會變高。<br>投籃按一下就出手，空檔出手最準。</div>', [['開始', null]]);
+  }
+}
+function renderLobby() {
+  const h = HMAP[save.main];
+  $('lbName').textContent = save.name; faceTo($('lbAva'), save.main);
+  $('lbLv').textContent = save.lv; $('lbXp').style.width = (save.lv >= MAXLV ? 100 : clamp(save.exp / expNeed(save.lv) * 100, 0, 100)) + '%';
+  $('lbHero').textContent = h.name; $('lbTitle').textContent = `${h.title}・${POS[h.pos] || ''}`;
+  $('lbFac').textContent = h.fac; $('lbFac').style.background = FAC[h.fac] || '#888';
+  $('lbPow').textContent = power(save.main);
+  const free = freeItems().length; $('potBadge').hidden = free <= 0; $('potBadge').textContent = free > 99 ? '99+' : String(free);
+  chips($('diffs'), [[0, '新兵'], [1, '校尉'], [2, '將軍'], [3, '霸王']], 'diff');
+  chips($('mins'), [[2, '2 分'], [3, '3 分'], [4, '4 分']], 'minutes');
+  $('goSub').textContent = `3 對 3・人機對戰・${['新兵', '校尉', '將軍', '霸王'][save.diff]}`;
+  curPills(); ensureLobbyRig();
+}
+
+// ───────── 武將 ─────────
+let rosterSel = null;
+function renderRoster() {
+  const grid = $('rosterGrid'); grid.innerHTML = '';
+  if (!rosterSel) rosterSel = save.main;
   for (const id of FREE) {
     const h = HMAP[id]; if (!h) continue;
-    const b = document.createElement('button'); b.className = 'card' + (id === setup.hero ? ' sel' : '');
-    const cv = document.createElement('canvas'); cv.width = 8; cv.height = 8; cv.getContext('2d').drawImage(faceCanvas(id), 0, 0);
-    cv.style.boxShadow = `0 0 0 2px ${FAC[h.fac] || '#888'}`;
+    const b = document.createElement('button'); b.className = 'card' + (id === rosterSel ? ' sel' : '');
+    const cv = faceEl(id); cv.style.boxShadow = `0 0 0 2px ${FAC[h.fac] || '#888'}`;
     const tx = document.createElement('div'); tx.className = 'tx';
-    tx.innerHTML = `<div class="n">${h.name}</div><div class="t">${h.fac}・${h.title}・${POS[h.pos] || ''}</div><div class="st">${h.stats.map((v, i) => STAT[i].slice(0, 1) + v).join(' ')}</div>`;
-    b.append(cv, tx);
-    b.addEventListener('click', () => { setup.hero = id; buildMenu(); });
-    grid.appendChild(b);
+    tx.innerHTML = `<div class="n">${h.name}${id === save.main ? '<span class="tag">主將</span>' : ''}</div><div class="t">${h.fac}・${POS[h.pos] || ''}</div><div class="pw">戰力 <b>${power(id)}</b></div>`;
+    b.append(cv, tx); b.addEventListener('click', () => { rosterSel = id; renderRoster(); }); grid.appendChild(b);
   }
-  const h = HMAP[setup.hero];
-  const sk = (kind) => h.skills.filter(s => s[0] === kind);
-  const line = (s) => `<b>${s[1]}</b>：${s[2]}`;
-  $('heroInfo').innerHTML = `<b style="font-size:1.2em">${h.name}・${h.title}</b>（${h.fac}・${POS[h.pos] || ''}）<br>` +
-    sk('SIGNATURE').map(line).join('<br>') + '<br>' + sk('ULTIMATE').map(line).join('<br>') +
-    '<br><span style="color:var(--dim)">動作技：' + sk('ACTION').map(s => s[1]).join('、') + '</span>';
-  const chips = (el, list, key) => { el.innerHTML = ''; list.forEach(([v, t]) => { const c = document.createElement('button'); c.className = 'chip' + (setup[key] === v ? ' sel' : ''); c.textContent = t; c.addEventListener('click', () => { setup[key] = v; buildMenu(); }); el.appendChild(c); }); };
-  chips($('diffs'), [[0, '新兵'], [1, '校尉'], [2, '將軍'], [3, '霸王']], 'diff');
-  chips($('mins'), [[2, '2 分鐘'], [3, '3 分鐘'], [4, '4 分鐘']], 'minutes');
+  const id = rosterSel, h = HMAP[id], base = baseStats(id), { st } = heroBonus(id);
+  const sk = (kind) => h.skills.filter(s => s[0] === kind), line = (s) => `<b>${s[1]}</b>：${s[2]}`;
+  let bars = '';
+  for (let i = 0; i < 7; i++) {
+    const b0 = Math.round(base[i]), a = st[i];
+    bars += `<div class="sbar"><span>${STAT[i]}</span><i><em style="width:${clamp(b0 / 125 * 100, 0, 100)}%"></em><u style="width:${clamp(a / 125 * 100, 0, 40)}%"></u></i><b>${b0}${a ? `<small>+${a}</small>` : ''}</b></div>`;
+  }
+  $('rosterInfo').innerHTML = `<div><b style="font-size:1.3em">${h.name}・${h.title}</b>（${h.fac}・${POS[h.pos] || ''}）　戰力 <b class="powv">${power(id)}</b></div>` +
+    `<div class="rbody"><div>${bars}</div><div>${sk('SIGNATURE').map(line).join('<br>')}<br>${sk('ULTIMATE').map(line).join('<br>')}<br><span style="color:var(--dim)">動作技：${sk('ACTION').map(s => s[1]).join('、')}</span></div></div>` +
+    `<div class="btnrow"><button class="sbtn" id="rsMain"${id === save.main ? ' disabled' : ''}>${id === save.main ? '已是主將' : '設為主將'}</button><button class="sbtn sec" id="rsPot">調整潛能</button></div>`;
+  $('rsMain').addEventListener('click', () => { save.main = id; persist(); renderRoster(); ltoast(`${h.name} 成為主將`); });
+  $('rsPot').addEventListener('click', () => openPot(id));
 }
+
+// ───────── 潛能 ─────────
+let potHero = 'zhaoyun', potSel = null;
+function openPot(id) { potHero = id || save.main; potSel = null; show('potScr'); renderPot(); }
+function itemDetail(it) {
+  const nx = it.lv < 5 ? Object.assign({}, it, { lv: it.lv + 1 }) : null;
+  return `<div class="idet" style="--pc:${PC[it.c].col}"><div class="it1">${PC[it.c].nm}潛能 Lv${it.lv} ${lvDots(it.lv)}</div><div>${itemLabel(it)}</div><div class="hint">${nx ? `升到 Lv${nx.lv}：${itemLabel(nx)}` : '已經滿級'}</div></div>`;
+}
+const itemBtn = (it, tag) => `<button class="item" style="--pc:${PC[it.c].col}" data-${tag}="${it.id}"><b>${PC[it.c].nm} Lv${it.lv}</b><span>${itemLabel(it)}</span></button>`;
+function sellValue(it) { let v = 50; for (let l = 1; l < it.lv; l++) v += UP_COST[l] / 2; return v; }
+function upItem(it) {
+  if (!it || it.lv >= 5) return;
+  const cost = UP_COST[it.lv];
+  if (save.coin < cost) { ltoast('銅錢不夠'); return; }
+  save.coin -= cost; it.lv++; persist(); ltoast(`潛能升到 Lv${it.lv}`); renderPot();
+}
+function renderPot() {
+  curPills();
+  const tabs = $('potTabs'); tabs.innerHTML = '';
+  for (const id of FREE) {
+    const b = document.createElement('button'); b.className = 'htab' + (id === potHero ? ' sel' : '');
+    const s = document.createElement('span'); s.textContent = HMAP[id].name; b.append(faceEl(id), s);
+    b.addEventListener('click', () => { potHero = id; potSel = null; renderPot(); }); tabs.appendChild(b);
+  }
+  const hd = hs(potHero), h = HMAP[potHero], open = slotsOpen(), topen = traitsOpen();
+  let html = `<div class="phead"><b>${h.name}</b><span>${POS[h.pos] || ''}</span><span class="pw">戰力 <b>${power(potHero)}</b></span></div>`;
+  for (const c of PCK) {
+    html += `<div class="prow"><div class="plab" style="color:${PC[c].col}">${PC[c].nm}</div>`;
+    for (let k = 0; k < 4; k++) {
+      if (k >= open) { html += `<button class="slot lock" style="--pc:${PC[c].col}" disabled>🔒<small>Lv${SLOT_LV[k]}</small></button>`; continue; }
+      const it = hd.s[c][k] != null ? item(hd.s[c][k]) : null, sel = potSel && potSel.kind === 'slot' && potSel.c === c && potSel.k === k ? ' sel' : '';
+      html += `<button class="slot${sel}${it ? ' on' : ''}" style="--pc:${PC[c].col};--pb:${PC[c].bg}" data-slot="${c}${k}">` + (it ? `<b>${STAT[it.a]}</b><span>+${it.lv}</span>${lvDots(it.lv)}` : '<span class="plus">＋</span>') + '</button>';
+    }
+    html += '</div>';
+  }
+  html += '<div class="prow"><div class="plab" style="color:#ffc83a">特質</div>';
+  for (let k = 0; k < 3; k++) {
+    if (k >= topen) { html += `<button class="tslot lock" disabled>🔒<small>球隊 Lv${TRAIT_LV[k]}</small></button>`; continue; }
+    const tid = hd.t[k], t = tid && TMAP[tid], sel = potSel && potSel.kind === 'trait' && potSel.k === k ? ' sel' : '';
+    html += `<button class="tslot${sel}${t ? ' on' : ''}" style="--tc:${t ? RAR[t.r].col : 'rgba(255,255,255,.3)'}" data-trait="${k}">` + (t ? `<b>${t.nm}</b><small>Lv${save.traits[tid]}</small>` : '<span class="plus">＋ 特質</span>') + '</button>';
+  }
+  html += '</div>';
+  const { st } = heroBonus(potHero), parts = [];
+  st.forEach((v, i) => { if (v) parts.push(`${STAT[i]} <b>+${v}</b>`); });
+  const ef = hd.t.slice(0, topen).filter(t => t && TMAP[t] && save.traits[t]).map(t => `<span style="color:${RAR[TMAP[t].r].col}">${TMAP[t].nm}</span>：${traitText(TMAP[t], save.traits[t])}`);
+  html += `<div class="sum">能力加成：${parts.length ? parts.join('　') : '還沒有'}${ef.length ? '<br>' + ef.join('<br>') : ''}</div>`;
+  const main = $('potMain'); main.innerHTML = html;
+  main.querySelectorAll('[data-slot]').forEach(b => b.addEventListener('click', () => { potSel = { kind: 'slot', c: b.dataset.slot[0], k: +b.dataset.slot[1] }; renderPot(); }));
+  main.querySelectorAll('[data-trait]').forEach(b => b.addEventListener('click', () => { potSel = { kind: 'trait', k: +b.dataset.trait }; renderPot(); }));
+  renderPotSide();
+}
+function renderPotSide() {
+  const side = $('potSide'), hd = hs(potHero), h = HMAP[potHero];
+  const coinBtn = (id, label, cost) => `<button class="sbtn" id="${id}"${save.coin < cost ? ' disabled' : ''}>${label}　<i class="ic coin"></i>${cost}</button>`;
+  let html = '';
+  if (!potSel || potSel.kind === 'inv') {
+    const sel = potSel && item(potSel.iid);
+    if (sel) html += itemDetail(sel) + `<div class="btnrow">${sel.lv < 5 ? coinBtn('pUp', '升級', UP_COST[sel.lv]) : ''}<button class="sbtn sec" id="pSell">分解（銅錢 +${sellValue(sel)}）</button></div>`;
+    const free = freeItems();
+    html += `<h3>潛能背包（${free.length}）</h3><div class="hint">點左邊的格子把潛能裝上。潛能從比賽掉落，用銅錢升到 Lv5；不要的可以分解換銅錢。</div>`;
+    html += free.length ? `<div class="inv">${free.map(it => itemBtn(it, 'pick')).join('')}</div>` : '<div class="hint">背包是空的，去打比賽吧！</div>';
+  } else if (potSel.kind === 'slot') {
+    const c = potSel.c, it = hd.s[c][potSel.k] != null ? item(hd.s[c][potSel.k]) : null, list = freeItems(c);
+    if (it) html += itemDetail(it) + `<div class="btnrow">${it.lv < 5 ? coinBtn('pUp', '升級', UP_COST[it.lv]) : ''}<button class="sbtn sec" id="pOff">卸下</button></div><h3>換成</h3>`;
+    else html += `<h3>裝上${PC[c].nm}潛能</h3>`;
+    html += list.length ? `<div class="inv">${list.map(x => itemBtn(x, 'eq')).join('')}</div>` : `<div class="hint">背包沒有${it ? '其他' : ''}${PC[c].nm}潛能。比賽結束會掉落潛能，贏球掉得多。</div>`;
+  } else {
+    const tid = hd.t[potSel.k], t = tid && TMAP[tid];
+    const avail = TRAITS.filter(x => save.traits[x.id] && x.pos.includes(h.pos) && !hd.t.includes(x.id));
+    if (t) {
+      const lv = save.traits[tid], mc = lv * 10, cc = lv * 500;
+      html += `<div class="idet" style="--pc:${RAR[t.r].col}"><div class="it1">${RAR[t.r].nm}色・${t.nm} Lv${lv} ${lvDots(lv)}</div><div>${traitText(t, lv)}</div><div class="hint">${lv < 5 ? `升到 Lv${lv + 1}：${traitText(t, lv + 1)}` : '已經滿級'}</div></div>`;
+      html += `<div class="btnrow">${lv < 5 ? `<button class="sbtn" id="tUp"${save.mat < mc || save.coin < cc ? ' disabled' : ''}>升級　<i class="ic mat"></i>${mc}　<i class="ic coin"></i>${cc}</button>` : ''}<button class="sbtn sec" id="tOff">卸下</button></div><h3>換成</h3>`;
+    } else html += `<h3>裝上特質（${POS[h.pos] || ''}可用）</h3>`;
+    html += avail.length
+      ? `<div class="inv">${avail.map(x => `<button class="item" style="--pc:${RAR[x.r].col}" data-teq="${x.id}"><b>${x.nm} Lv${save.traits[x.id]}</b><span>${traitText(x, save.traits[x.id])}</span></button>`).join('')}</div>`
+      : `<div class="hint">沒有可以裝的特質${Object.keys(save.traits).length ? '（已擁有的不適合這個位置，或已經裝上了）' : ''}。</div><div class="btnrow"><button class="sbtn" id="toGacha">去特質招募</button></div>`;
+  }
+  side.innerHTML = html;
+  const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+  side.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { potSel = { kind: 'inv', iid: +b.dataset.pick }; renderPot(); }));
+  side.querySelectorAll('[data-eq]').forEach(b => b.addEventListener('click', () => { hd.s[potSel.c][potSel.k] = +b.dataset.eq; persist(); renderPot(); }));
+  side.querySelectorAll('[data-teq]').forEach(b => b.addEventListener('click', () => { hd.t[potSel.k] = b.dataset.teq; persist(); renderPot(); }));
+  on('pUp', () => upItem(potSel && potSel.kind === 'inv' ? item(potSel.iid) : item(hd.s[potSel.c][potSel.k])));
+  on('pOff', () => { hd.s[potSel.c][potSel.k] = null; persist(); renderPot(); });
+  on('pSell', () => {
+    const it = item(potSel.iid); if (!it) return;
+    modal(`<h2>分解潛能</h2><div class="sum">${PC[it.c].nm}潛能 Lv${it.lv}（${itemLabel(it)}）<br>分解後拿到銅錢 ${sellValue(it)}，這個潛能會消失。</div>`,
+      [['取消', null, true], ['分解', () => { save.coin += sellValue(it); save.inv.splice(save.inv.indexOf(it), 1); potSel = null; persist(); renderPot(); }]]);
+  });
+  on('tUp', () => {
+    const id = hd.t[potSel.k], lv = save.traits[id]; if (!id || lv >= 5) return;
+    const mc = lv * 10, cc = lv * 500;
+    if (save.mat < mc || save.coin < cc) { ltoast('材料或銅錢不夠'); return; }
+    save.mat -= mc; save.coin -= cc; save.traits[id]++; persist(); ltoast(`${TMAP[id].nm} 升到 Lv${save.traits[id]}`); renderPot();
+  });
+  on('tOff', () => { hd.t[potSel.k] = null; persist(); renderPot(); });
+  on('toGacha', () => { show('gacha'); renderGacha(); });
+}
+
+// ───────── 特質招募 ─────────
+function renderGacha(res) {
+  curPills();
+  $('g1').disabled = save.gem < 100; $('g10').disabled = save.gem < 900;
+  const box = $('gRes'); box.innerHTML = '';
+  (res || []).forEach((x, i) => {
+    const d = document.createElement('div'); d.className = 'tcard' + (x.dup ? '' : ' new');
+    d.style.setProperty('--tc', RAR[x.t.r].col); d.style.animationDelay = (i * 0.07) + 's';
+    d.innerHTML = `<div class="tr" style="color:${RAR[x.t.r].col}">${RAR[x.t.r].nm}色</div><div class="tn">${x.t.nm}</div><div class="td">${x.dup ? `已擁有・材料 +${x.t.r === 5 ? 30 : 10}` : '新特質！'}</div>`;
+    box.appendChild(d);
+  });
+  $('tList').innerHTML = TRAITS.map(t => {
+    const lv = save.traits[t.id];
+    return `<div class="trow${lv ? '' : ' no'}" style="--tc:${RAR[t.r].col}"><div><b>${t.nm}</b>　<span style="color:${RAR[t.r].col}">${RAR[t.r].nm}色</span>　${lv ? 'Lv' + lv : '未擁有'}</div><div>${traitText(t, lv || 1)}</div><div class="hint">適用：${t.pos.length === 5 ? '全部位置' : t.pos.map(p => POSS[p]).join('、')}</div></div>`;
+  }).join('');
+}
+function doGacha(n) {
+  const cost = n === 10 ? 900 : 100;
+  if (save.gem < cost) { ltoast('元寶不夠，打比賽可以拿元寶'); return; }
+  save.gem -= cost; const res = drawTraits(n); persist(); renderGacha(res);
+}
+
+// ───────── 按鈕 ─────────
 $('goBtn').addEventListener('click', () => { startMatch(pickTeams()); });
 $('fsBtn').addEventListener('click', () => {
   const el = document.documentElement;
   const p = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null;
-  const no = () => { $('fsBtn').textContent = '這裡不能全螢幕'; };
+  const no = () => ltoast('這裡不能全螢幕');
   if (p && p.then) p.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (_) {} }).catch(no); else no();
 });
+$('lbName').addEventListener('click', () => {
+  modal('<h2>球隊名稱</h2><input id="nmIn" maxlength="8">', [['取消', null, true], ['確定', () => { const v = $('nmIn').value.trim().slice(0, 8); if (v) { save.name = v; persist(); renderLobby(); } }]]);
+  $('nmIn').value = save.name;
+});
+document.querySelectorAll('.side[data-go]').forEach(b => b.addEventListener('click', () => {
+  const g = b.dataset.go;
+  if (g === 'roster') { rosterSel = save.main; show('roster'); renderRoster(); }
+  else if (g === 'pot') openPot(save.main);
+  else if (g === 'gacha') { show('gacha'); renderGacha(); }
+  else show('helpScr');
+}));
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => openLobby()));
+$('g1').addEventListener('click', () => doGacha(1));
+$('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
-window.LTDBG = { get cur() { return cur; }, get running() { return running; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, inp, joy, stepOnce, setup };
+window.LTDBG = { get cur() { return cur; }, get running() { return running; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot };
 window.onLtReady = function () {
   HEROES = JSON.parse(LT.heroes());
   HMAP = {}; HEROES.forEach(h => HMAP[h.id] = h);
+  save = loadSave(); persist();
   $('loading').hidden = true;
-  buildMenu(); show('menu');
+  openLobby();
 };
 try { main([]); } catch (e) { $('loading').textContent = '載入失敗：' + e.message; }
 requestAnimationFrame(frame);
