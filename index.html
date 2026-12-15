@@ -172,6 +172,8 @@ tr.me td{color:#ffe08a}
 .bubble{position:fixed;transform:translate(-50%,-100%);padding:.4vmin 1.4vmin;border-radius:1.4vmin;background:#fff;color:#222;font-size:2.4vmin;font-weight:700;white-space:nowrap;pointer-events:none}
 .bubble.rbgo{background:#1f7a3e;color:#d8ffe2;font-weight:900;font-size:2.8vmin;border:2px solid #6cf08a;box-shadow:0 0 2vmin rgba(108,240,138,.7);animation:rbp .35s ease-in-out infinite alternate}
 @keyframes rbp{from{transform:translate(-50%,-100%) scale(1)}to{transform:translate(-50%,-100%) scale(1.12)}}
+.rdin{display:block;width:100%;box-sizing:border-box;margin:1.6vmin 0 .8vmin;padding:1.4vmin 1.6vmin;font-size:3vmin;font-weight:700;letter-spacing:.3vmin;text-transform:uppercase;border-radius:1.2vmin;border:2px solid #c9a24a;background:#1b1712;color:#ffe7a8;outline:none}
+.rdmsg{min-height:3vmin;color:#ff9a8a;font-size:2.4vmin;font-weight:700}
 /* 籃板提示：大按鈕、跳躍鈕外圈發光（綠＝現在按搶得到、黃＝已經按了在等） */
 .btn.rbgo{box-shadow:0 0 0 .7vmin rgba(108,240,138,.9),0 0 3.5vmin rgba(108,240,138,.85)!important;animation:rbg .3s ease-in-out infinite alternate}
 .btn.rbwait{box-shadow:0 0 0 .6vmin rgba(255,210,74,.85),0 0 2.6vmin rgba(255,210,74,.6)!important}
@@ -667,6 +669,7 @@ tr.me td{color:#ffe08a}
       <div class="optrow"><span>時間</span><span id="mins" class="row"></span></div>
       <div class="optrow"><span>畫質</span><span id="gfxs" class="row"></span></div>
       <div class="optrow"><span>必殺特寫</span><span id="cines" class="row"></span></div>
+      <div class="optrow"><span>兌換碼</span><span class="row"><button class="chip" id="rdBtn">輸入</button></span></div>
     </div>
     <button class="lb-go" id="goBtn"><span class="t1">開始比賽</span><span class="t2" id="goSub">3 對 3・人機對戰</span></button>
   </div>
@@ -3516,6 +3519,31 @@ function chips(el, list, key) {
     el.appendChild(c);
   });
 }
+// ───────── 兌換碼：程式裡只放雜湊（SHA-256 of "lt:" + 大寫碼），每個存檔每個碼只能用一次 ─────────
+const CODES = {
+  '7a982bf90fbe2a4a320d22932ec837db745079b42020a4fc9fb6bc37138207f1': { gem: 1000000, note: '補償：元寶 1,000,000' },
+};
+async function sha256hex(t) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function openRedeem() {
+  modal('<h2>兌換碼</h2><div class="sum">輸入兌換碼領獎勵（每個存檔每個碼只能用一次）。</div><input id="rdIn" class="rdin" maxlength="32" placeholder="輸入兌換碼" autocomplete="off" autocapitalize="characters" spellcheck="false"><div id="rdMsg" class="rdmsg"></div>',
+    [['取消', null, true], ['兌換', () => { redeem($('rdIn').value); return false; }]]);
+  setTimeout(() => { const el = $('rdIn'); if (el) el.focus(); }, 60);
+}
+async function redeem(raw) {
+  const say = t => { const el = $('rdMsg'); if (el) el.textContent = t; else ltoast(t); };
+  const c = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (!c) { say('請輸入兌換碼'); return; }
+  let h; try { h = await sha256hex('lt:' + c); } catch (_) { say('這個瀏覽器不能兌換，請用 https 網址開遊戲'); return; }
+  const rw = CODES[h];
+  if (!rw) { say('兌換碼不正確'); return; }
+  if (rw.until && Date.now() > rw.until) { say('這個兌換碼已經過期'); return; }
+  save.codes = save.codes || [];
+  if (save.codes.includes(h)) { say('這個兌換碼已經用過了'); return; }
+  save.codes.push(h);
+  if (rw.gem) save.gem = (save.gem || 0) + rw.gem;
+  persist(); curPills();
+  modal(`<h2>兌換成功</h2><div class="sum">${rw.note}</div>`, [['好', null]]);
+}
 const lvDots = (lv, max = 5) => `<span class="dots">${'●'.repeat(lv)}<span>${'●'.repeat(Math.max(0, max - lv))}</span></span>`;
 
 // ───────── 大廳：主將站在球場上運球 ─────────
@@ -4344,6 +4372,7 @@ function netPress(a, arg) {
 // ───────── 按鈕 ─────────
 $('netBack').addEventListener('click', () => { if (NET) netLeave(); openLobby(); });
 $('goBtn').addEventListener('click', () => { startMatch(pickTeams()); });
+$('rdBtn').addEventListener('click', openRedeem);
 $('fsBtn').addEventListener('click', () => {
   const el = document.documentElement;
   const p = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null;
