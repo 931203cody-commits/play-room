@@ -186,6 +186,8 @@ tr.me td{color:#ffe08a}
 .ic.coin{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e8b33c' stroke='%237a4e12' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23fbe08a' stroke-width='1.5'/%3E%3Crect x='12' y='12' width='8' height='8' fill='%237a4e12'/%3E%3C/svg%3E")}
 .ic.gem{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 14c3 0 5 3 8 3h12c3 0 5-3 8-3l-3 10c-1 3-4 5-8 5h-6c-4 0-7-2-8-5z' fill='%23f2c230' stroke='%23845a10' stroke-width='1.5'/%3E%3Cellipse cx='16' cy='14' rx='6.5' ry='5.5' fill='%23ffe27a' stroke='%23845a10' stroke-width='1.5'/%3E%3C/svg%3E")}
 .ic.mat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l10 10-10 18-10-18z' fill='%23a36bff' stroke='%23461b8a' stroke-width='1.5'/%3E%3Cpath d='M6 12h20M16 2l-3 10 3 18 3-18z' fill='none' stroke='%23e6d6ff' stroke-width='1'/%3E%3C/svg%3E")}
+.ic.pmat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 4l6 3v8l-6 3-6-3V7z' fill='%234a95ff' stroke='%23123a7a' stroke-width='1.5'/%3E%3Cpath d='M23 4l6 3v8l-6 3-6-3V7z' fill='%23f2c230' stroke='%237a5a10' stroke-width='1.5'/%3E%3Cpath d='M16 13l6 3v8l-6 3-6-3v-8z' fill='%233fc07a' stroke='%23145a32' stroke-width='1.5'/%3E%3C/svg%3E")}
+.ic.pess{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='18' r='13' fill='%23ff7ad9' opacity='.28'/%3E%3Cpath d='M16 3c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z' fill='%23e05ad0' stroke='%236a1460' stroke-width='1.5'/%3E%3Cpath d='M11.5 18.5a4.5 4.5 0 0 0 4.5 5' fill='none' stroke='%23ffd6f6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
 .ico-btn{width:6vmin;height:6vmin;min-width:34px;min-height:34px;border-radius:1vmin;border:1px solid rgba(255,255,255,.25);background:rgba(10,12,22,.82);font-size:clamp(15px,3vmin,22px);cursor:pointer;line-height:1}
 .lb-side{position:absolute;left:max(2vmin,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 18vmin);display:flex;flex-direction:column;gap:1.8vmin}
 .side{position:relative;display:flex;align-items:center;gap:1.4vmin;width:25vmin;min-width:118px;padding:.9vmin 1.4vmin;border:1px solid rgba(227,183,90,.5);border-radius:1vmin;background:linear-gradient(90deg,rgba(26,32,56,.95),rgba(26,32,56,.55));font-size:clamp(13px,2.8vmin,19px);font-weight:800;cursor:pointer;text-align:left;transform:skewX(-10deg)}
@@ -414,7 +416,7 @@ tr.me td{color:#ffe08a}
 <section id="potScr" class="screen" hidden>
   <div class="wrap">
     <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>潛能</h1>
-      <div class="lb-cur"><span class="pill"><i class="ic coin"></i><b data-cur="coin">0</b></span><span class="pill"><i class="ic mat"></i><b data-cur="mat">0</b></span></div></div>
+      <div class="lb-cur"><span class="pill" title="潛能材料"><i class="ic pmat"></i><b data-cur="pmat">0</b></span><span class="pill" title="潛能精華"><i class="ic pess"></i><b data-cur="pess">0</b></span><span class="pill" title="特質材料"><i class="ic mat"></i><b data-cur="mat">0</b></span><span class="pill" title="銅錢"><i class="ic coin"></i><b data-cur="coin">0</b></span></div></div>
     <div class="htabs" id="potTabs"></div>
     <div class="potwrap">
       <div class="pmain" id="potMain"></div>
@@ -445,7 +447,7 @@ tr.me td{color:#ffe08a}
       <div class="detail"><b>手機</b>：橫拿手機。左半邊任何地方按住拖動＝移動（推到最外圈自動加速）。右下大鈕「投籃」按一下就出手，沒有時機條；命中率看武將能力、出手距離和有沒有人干擾，空檔出手最準。防守時變「抄截」。「傳球」朝搖桿方向的隊友傳，按久一點是高吊球。氣勢滿 100 時「必殺」會發光。</div>
       <div class="detail"><b>電腦</b>：WASD 移動、Shift 加速、滑鼠左鍵（或 J）投籃與抄截、右鍵（或 K）傳球、空白鍵封蓋與搶籃板、E 變向、Q 招牌、R 必殺、F 擋拆、C 背身或貼身防守。</div>
     </div>
-    <div class="detail"><b>潛能</b>：每名武將有藍（進攻）、黃（技巧）、綠（防守）三色潛能格，各 4 格，隨球隊等級開放。每個潛能加兩項能力，用銅錢升到 Lv5。另外還有特質潛能，最多 3 個（球隊 Lv1、5、9 開放），用元寶招募、用特質材料升級。潛能會加在你隊上的武將身上，隊友也一樣。</div>
+    <div class="detail"><b>潛能</b>：每名武將有藍（進攻）、黃（技巧）、綠（防守）三色潛能格，各 4 格，隨球隊等級開放。每個潛能加兩項能力，最高 Lv8：Lv1～5 用「潛能材料」升級，Lv5～8 還要「潛能精華」；黃、綠潛能升到 Lv5 會多一條隨機能力，藍潛能則是主能力多加。潛能材料、精華從比賽、球隊升級和分解潛能拿到（分解會還一部分升級用掉的材料）。另外還有特質潛能，最多 3 個（球隊 Lv1、5、9 開放），用元寶招募、用特質材料升級。潛能會加在你隊上的武將身上，隊友也一樣。</div>
     <div class="detail"><b>武將培養</b>：每名武將有自己的等級（最高 Lv30），每升一級全能力 +0.4。上場比賽會拿經驗，也可以用「軍糧」直接升級。等級到上限（一階 Lv10、二階 Lv20）要用「將印」進階才能繼續升，每進一階全能力 +2。Lv10、Lv20 各多一個動作技欄位。</div>
     <div class="detail"><b>技能升級</b>：必殺、招牌、被動和每個動作技都能升到 Lv5，每升一級成功率 +3%，Lv5 再解鎖特殊效果。升級用對應的技能書（投籃、切入、傳球、防守、籃板書；必殺和招牌用兵法書、被動用心得）加銅錢，Lv5 還要一本名將秘卷。動作技可以自己挑要帶哪幾個上場。</div>
     <div class="detail"><b>獎勵</b>：每場比賽拿球隊經驗、武將經驗、銅錢、元寶、潛能、技能書和軍糧；贏球、難度高、時間長拿得多。將軍、霸王贏球有機會拿將印和名將秘卷。球隊升級送元寶 50、將印 1。</div>
@@ -695,7 +697,7 @@ const ringMe = ring(0xffd24a, 0.46, 0.56), ringMark = ring(0xff4a3a, 0.44, 0.5),
 buildCourt();
 
 // ───────── 比賽狀態 ─────────
-let rigs = [], prev = null, cur = null, acc = 0, running = false, paused = false, ended = false, endAt = 0;
+let rigs = [], prev = null, cur = null, acc = 0, running = false, paused = false, ended = false, endAt = 0, postBall = null;
 const setup = { get hero() { return save.main; }, get diff() { return save.diff; }, get minutes() { return save.minutes; } };
 let lastTeams = null, ultBanner = 0, toastsN = 0, rewarded = false, lastRw = null;
 const camS = { x: 0, y: 6.8, z: 17.5, tx: 0, ty: 0.9, tz: 4.2, fov: 45 };
@@ -963,13 +965,39 @@ function animRig(r, q, ip, dt, time) {
   if (an.startsWith('block')) { la = ra = -3.0; }
   if (an.startsWith('reb')) { la = ra = -2.8; }
   if (air && st === 'NORMAL') { ll = -0.5; rl = 0.25; }
+  // 背身：背對籃框、壓低重心、外側手往後架開防守者、內側手低運球、轉頭從肩膀後面看籃框
+  let splay = 0, hy = 0, drop = 0, face = ip.f, dribUp = -1;
+  const post = holder && st === 'NORMAL' && !air && an === 'post';
+  const deny = !holder && st === 'NORMAL' && !air && q.sh && cur.off !== q.tm;
+  if (post) {
+    face = Math.atan2(ip.x, ip.z - 1.575);
+    dribUp = Math.abs(Math.sin(time * 8.5));
+    lean = 0.34; drop = -0.07; splay = 0.2; hy = 0.75;
+    la = 0.62 + Math.sin(time * 3) * 0.06; lz = -0.42;
+    ra = -0.12 - dribUp * 0.3; rz = 0.32;
+    ll = sw * 0.55 - 0.12; rl = -sw * 0.55 + 0.12;
+  } else if (deny) {
+    // 貼防：蹲低、雙手大張（一手高舉干擾、一手低擋傳球路線），橫移時小碎步
+    const slide = clamp(ip.spd / 2.5, 0, 1), ph = Math.sin(r.phase * 1.6);
+    lean = 0.3; drop = -0.08; splay = 0.3 + ph * 0.14 * slide;
+    la = -1.15 + Math.sin(time * 7) * 0.12; lz = -0.95;
+    ra = -0.4 + Math.sin(time * 7 + 1.5) * 0.1; rz = 1.15;
+    ll = 0.1 + ph * 0.18 * slide; rl = -0.1 - ph * 0.18 * slide;
+  }
   const k = clamp(dt * 16, 0, 1);
   A.la = lerp(A.la, la, k); A.ra = lerp(A.ra, ra, k); A.ll = lerp(A.ll, ll, k); A.rl = lerp(A.rl, rl, k);
   A.lz = lerp(A.lz, lz, k); A.rz = lerp(A.rz, rz, k); A.lean = lerp(A.lean, lean, k); A.roll = lerp(A.roll, roll, clamp(dt * 9, 0, 1)); A.side = lerp(A.side, side, k);
+  A.splay = lerp(A.splay || 0, splay, k); A.hy = lerp(A.hy || 0, hy, clamp(dt * 8, 0, 1)); A.drop = lerp(A.drop || 0, drop, k);
+  r.fy = r.fy == null ? face : lerpAng(r.fy, face, clamp(dt * 10, 0, 1));
   r.armL.rotation.set(A.la, 0, A.lz); r.armR.rotation.set(A.ra, 0, A.rz);
-  r.legL.rotation.x = A.ll; r.legR.rotation.x = A.rl;
-  r.torso.rotation.x = A.lean; r.body.rotation.set(A.roll, 0, A.side);
-  r.root.position.set(ip.x, ip.y, ip.z); r.root.rotation.y = ip.f;
+  r.legL.rotation.set(A.ll, 0, -A.splay); r.legR.rotation.set(A.rl, 0, A.splay);
+  r.torso.rotation.x = A.lean; r.body.rotation.set(A.roll, 0, A.side); r.body.position.y = A.drop; r.head.rotation.y = A.hy;
+  r.root.position.set(ip.x, ip.y, ip.z); r.root.rotation.y = r.fy;
+  // 背身運球：球照畫面上的身體方向放在內側手旁邊（核心的球位置是照面向籃框算的）
+  if (post) {
+    const kk = r.k || 1, lx = 0.46 * kk, lz2 = 0.2 * kk, ry = r.fy;
+    postBall = { x: ip.x + lx * Math.cos(ry) + lz2 * Math.sin(ry), y: 0.13 + dribUp * 0.5 * kk, z: ip.z - lx * Math.sin(ry) + lz2 * Math.cos(ry) };
+  }
   r.shadow.position.set(ip.x, 0.012, ip.z); r.shadow.material.opacity = clamp(0.38 - ip.y * 0.1, 0.12, 0.38);
   const ultOn = cur.cine && cur.cine.a === q.id;
   r.aura.material.opacity = lerp(r.aura.material.opacity, ultOn ? 0.32 + Math.sin(time * 14) * 0.1 : 0, clamp(dt * 8, 0, 1));
@@ -1006,8 +1034,10 @@ function updateCamera(dt, a) {
 function updateScene(dt, time) {
   const a = clamp(acc / DT, 0, 1);
   const me = cur.me;
+  postBall = null;
   cur.p.forEach((q, i) => { const r = rigs[i]; if (!r) return; const ip = interpP(i, a); animRig(r, q, ip, dt, time); r.ip = ip; });
-  const bx = lerp(prev.bx, cur.bx, a), by = lerp(prev.by, cur.by, a), bz = lerp(prev.bz, cur.bz, a);
+  let bx = lerp(prev.bx, cur.bx, a), by = lerp(prev.by, cur.by, a), bz = lerp(prev.bz, cur.bz, a);
+  if (postBall) { bx = postBall.x; by = postBall.y; bz = postBall.z; }
   ball.position.set(bx, Math.max(0.12, by), bz); ball.rotation.x += dt * 8; ball.rotation.z += dt * 3;
   ballShadow.position.set(bx, 0.011, bz);
   const mr = me >= 0 && rigs[me];
@@ -1034,12 +1064,13 @@ function showEnd() {
   const r = lastRw;
   $('endRw').innerHTML = r ? `<span class="pill">經驗 +${r.exp}</span><span class="pill"><i class="ic coin"></i>+${r.coin}</span><span class="pill"><i class="ic gem"></i>+${r.gem}</span>` +
     r.items.map(it => `<span class="pill" style="border-color:${PC[it.c].col}"><i class="pdot" style="background:${PC[it.c].col}"></i>${PC[it.c].nm}潛能 Lv${it.lv}（${STAT[it.a]}）</span>`).join('') +
+    (r.pmat ? `<span class="pill"><i class="ic pmat"></i>潛能材料 +${r.pmat}</span><span class="pill"><i class="ic pess"></i>潛能精華 +${r.pess}</span>` : '') +
     `<span class="pill"><i class="ici">${ico('food', ICOL.food)}</i>軍糧 +${r.food}</span>` +
     Object.keys(r.books || {}).map(b => `<span class="pill"><i class="ici">${ico(b, BOOK[b][1])}</i>${BOOK[b][0]} +${r.books[b]}</span>`).join('') +
     (r.seal ? `<span class="pill"><i class="ici">${ico('seal', ICOL.seal)}</i>將印 +${r.seal}</span>` : '') +
-    (r.sold ? `<span class="pill">背包滿了：舊潛能換銅錢 +${r.sold}</span>` : '') +
+    (r.sold ? `<span class="pill">背包滿了：舊潛能自動分解，潛能材料 +${r.sold}、精華 +${r.soldE || 0}</span>` : '') +
     `<div class="hxp">${(r.heroes || []).map(x => `<span class="pill">${HMAP[x.id].name} 經驗 +${x.e}${x.to > x.from ? `<b class="up">升到 Lv${x.to}！</b>` : ''}${x.cap ? '<b class="capw">已到上限，要進階</b>' : ''}</span>`).join('')}</div>` +
-    (r.lvUp ? `<div class="lvup">球隊升到 Lv${save.lv}！元寶 +${50 * r.lvUp}、將印 +${r.lvUp}${r.newSlot ? '・' + r.newSlot : ''}</div>` : '') : '';
+    (r.lvUp ? `<div class="lvup">球隊升到 Lv${save.lv}！元寶 +${50 * r.lvUp}、將印 +${r.lvUp}、潛能材料 +${300 * r.lvUp}、精華 +${30 * r.lvUp}${r.newSlot ? '・' + r.newSlot : ''}</div>` : '') : '';
   $('endBig').textContent = win ? '勝利！' : '惜敗'; $('endBig').classList.toggle('lose', !win);
   $('endScore').textContent = `你的隊 ${s.s0} ： ${s.s1} 對手` + (s.ot ? '（延長）' : '');
   $('endMvp').textContent = s.mvp >= 0 ? `全場最佳：${nm(s.mvp)}（${s.p[s.mvp].pts} 分）` : '';
@@ -1136,7 +1167,11 @@ const PC = {
 };
 const PCK = ['b', 'y', 'g'];
 const SLOT_LV = [1, 3, 6, 10], TRAIT_LV = [1, 5, 9];
-const UP_COST = [0, 200, 400, 800, 1500];
+// 潛能升級照灌籃高手手遊：Lv1→5 用潛能材料（共 2550）、Lv5→8 再加潛能精華（共 850 精華＋5100 材料）；索引＝目前等級
+const PLV_MAX = 8;
+const P_MAT = [0, 150, 300, 600, 1500, 900, 1500, 2700];
+const P_ESS = [0, 0, 0, 0, 0, 150, 250, 450];
+const P_SUB = [0, 1, 1, 2, 2, 2, 3, 3, 4];
 const RAR = { 5: { nm: '金', col: '#ffc83a' }, 4: { nm: '紫', col: '#b98aff' } };
 const ALLP = ['PG', 'SG', 'SF', 'PF', 'C'];
 const POSS = { PG: '控衛', SG: '分衛', SF: '小前', PF: '大前', C: '中鋒' };
@@ -1237,10 +1272,12 @@ function loadSave() {
     if (s && s.v === 1) {
       if (!FREE.includes(s.main)) s.main = 'zhaoyun';
       if (!s.books) { giveStarter(s); s.progNew = true; }   // 舊存檔：武將培養開放時補發新手材料
+      if (!s.potV2) { s.potV2 = 1; s.pmat = (s.pmat || 0) + 1000; s.pess = (s.pess || 0) + 50; if (!s.welcome) s.potNew = true; }   // 潛能升級改版：補發材料
+      for (const it of s.inv) if (it.lv >= 5 && it.c !== 'b' && it.d == null) rollThird(it);
       return s;
     }
   } catch (_) {}
-  const s = { v: 1, name: '主公', lv: 1, exp: 0, coin: 2000, gem: 500, mat: 0, main: 'zhaoyun', diff: 1, minutes: 4, nid: 1, inv: [], traits: {}, heroes: {}, games: 0, wins: 0, welcome: true };
+  const s = { v: 1, name: '主公', lv: 1, exp: 0, coin: 2000, gem: 500, mat: 0, pmat: 1000, pess: 50, potV2: 1, main: 'zhaoyun', diff: 1, minutes: 4, nid: 1, inv: [], traits: {}, heroes: {}, games: 0, wins: 0, welcome: true };
   for (const c of PCK) s.inv.push(rollItem(s, c, 1));
   giveStarter(s);
   return s;
@@ -1257,8 +1294,25 @@ function freeItems(c) {
   for (const h in save.heroes) for (const k of PCK) save.heroes[h].s[k].forEach(i => { if (i != null) used.add(i); });
   return save.inv.filter(it => !used.has(it.id) && (!c || it.c === c)).sort((x, y) => y.lv - x.lv || x.id - y.id);
 }
-function itemAttrs(it) { return [[it.a, it.lv], [it.b, it.lv >= 3 ? 2 : 1]]; }
-function itemLabel(it) { const [[a, va], [b, vb]] = itemAttrs(it); return `${STAT[a]} +${va}／${STAT[b]} +${vb}`; }
+/** 潛能加的能力：主能力＝等級（藍潛能 Lv5、Lv7 各再 +1）、副能力照 P_SUB；黃、綠潛能 Lv5 起多一條隨機能力（Lv7 起 +2）。 */
+function itemAttrs(it) {
+  const lv = it.lv, r = [[it.a, lv + (it.c === 'b' ? (lv >= 5) + (lv >= 7) : 0)], [it.b, P_SUB[lv]]];
+  if (it.c !== 'b' && lv >= 5 && it.d != null) r.push([it.d, lv >= 7 ? 2 : 1]);
+  return r;
+}
+function itemLabel(it) { return itemAttrs(it).map(([s, v]) => `${STAT[s]} +${v}`).join('／'); }
+function rollThird(it) { let d; do { d = Math.random() * 7 | 0; } while (d === it.a || d === it.b); it.d = d; }
+/** 分解拿到的：潛能材料 50＋升級用掉的 70%，潛能精華 3＋升級用掉的 70%。 */
+function salvage(it) {
+  let m = 0, e = 0; for (let l = 1; l < it.lv; l++) { m += P_MAT[l]; e += P_ESS[l]; }
+  return { m: 50 + Math.floor(m * 0.7), e: 3 + Math.floor(e * 0.7) };
+}
+function pUpBlock(it) {
+  if (it.lv >= PLV_MAX) return '已經滿級';
+  if ((save.pmat || 0) < P_MAT[it.lv]) return '潛能材料不夠';
+  if ((save.pess || 0) < P_ESS[it.lv]) return '潛能精華不夠';
+  return null;
+}
 function slotsOpen() { return SLOT_LV.filter(l => save.lv >= l).length; }
 function traitsOpen() { return TRAIT_LV.filter(l => save.lv >= l).length; }
 function expNeed(lv) { return 80 + lv * 40; }
@@ -1317,19 +1371,21 @@ function grantRewards(s) {
   if (win) r.books.TACTIC = (r.books.TACTIC || 0) + 1;
   if (win && Math.random() < [0, 0.08, 0.2][Math.max(0, save.diff - 1)] ) r.books.SCROLL = 1;
   r.seal = win && Math.random() < [0, 0.25, 0.6, 1][save.diff] ? 1 : 0;
-  save.food += r.food; save.seal += r.seal;
+  r.pmat = Math.round((win ? 160 : 80) * k); r.pess = Math.max(1, Math.round((win ? 12 : 4) * k));
+  save.food += r.food; save.seal += r.seal; save.pmat = (save.pmat || 0) + r.pmat; save.pess = (save.pess || 0) + r.pess;
   for (const b in r.books) save.books[b] = (save.books[b] || 0) + r.books[b];
   const so = slotsOpen(), to = traitsOpen();
   save.exp += r.exp; save.coin += r.coin; save.gem += r.gem; save.inv.push(...r.items);
-  while (save.lv < MAXLV && save.exp >= expNeed(save.lv)) { save.exp -= expNeed(save.lv); save.lv++; r.lvUp++; save.gem += 50; save.seal++; }
+  while (save.lv < MAXLV && save.exp >= expNeed(save.lv)) { save.exp -= expNeed(save.lv); save.lv++; r.lvUp++; save.gem += 50; save.seal++; save.pmat += 300; save.pess += 30; }
   if (save.lv >= MAXLV) save.exp = 0;
   const ns = [];
   if (slotsOpen() > so) ns.push('三色潛能格各多 1 格');
   if (traitsOpen() > to) ns.push('特質格多 1 格');
   r.newSlot = ns.join('、');
-  // 背包最多 60 個沒裝上的潛能：多的（等級最低的）換成銅錢
+  // 背包最多 60 個沒裝上的潛能：多的（等級最低的）自動分解成潛能材料、精華
   const free = freeItems();
-  if (free.length > 60) { for (const it of free.slice(60)) { r.sold += 50; save.inv.splice(save.inv.indexOf(it), 1); } save.coin += r.sold; }
+  r.soldE = 0;
+  if (free.length > 60) { for (const it of free.slice(60)) { const g = salvage(it); r.sold += g.m; r.soldE += g.e; save.inv.splice(save.inv.indexOf(it), 1); } save.pmat += r.sold; save.pess += r.soldE; }
   save.games++; if (win) save.wins++;
   persist();
   return r;
@@ -1370,7 +1426,7 @@ function chips(el, list, key) {
     el.appendChild(c);
   });
 }
-const lvDots = (lv) => `<span class="dots">${'●'.repeat(lv)}<span>${'●'.repeat(5 - lv)}</span></span>`;
+const lvDots = (lv, max = 5) => `<span class="dots">${'●'.repeat(lv)}<span>${'●'.repeat(Math.max(0, max - lv))}</span></span>`;
 
 // ───────── 大廳：主將站在球場上運球 ─────────
 let lobbyRig = null, lobbyId = null;
@@ -1415,11 +1471,14 @@ function openLobby() {
   running = false; paused = false; ended = false;
   clearMatchRigs(); show('lobby'); renderLobby();
   if (save.welcome) {
-    delete save.welcome; delete save.progNew; persist();
-    modal('<h2>歡迎來到籃壇三國！</h2><div class="sum">新手禮已經送到：<b>銅錢 2000</b>、<b>元寶 500</b>、三色潛能各一個、<b>軍糧 30</b>、<b>將印 3</b>、各種技能書。<br>先到「武將培養」用軍糧幫主將升級、用技能書升技能；再到「特質招募」抽特質、到「潛能」裝上，戰力就會變高。<br>投籃按一下就出手，空檔出手最準。</div>', [['開始', null]]);
+    delete save.welcome; delete save.progNew; delete save.potNew; persist();
+    modal('<h2>歡迎來到籃壇三國！</h2><div class="sum">新手禮已經送到：<b>銅錢 2000</b>、<b>元寶 500</b>、三色潛能各一個、<b>潛能材料 1000</b>、<b>潛能精華 50</b>、<b>軍糧 30</b>、<b>將印 3</b>、各種技能書。<br>先到「武將培養」用軍糧幫主將升級、用技能書升技能；再到「特質招募」抽特質、到「潛能」裝上，戰力就會變高。<br>投籃按一下就出手，空檔出手最準。</div>', [['開始', null]]);
   } else if (save.progNew) {
     delete save.progNew; persist();
     modal('<h2>武將培養開放！</h2><div class="sum">武將現在有自己的等級（最高 Lv30）、進階和技能等級。<br>已補發：<b>軍糧 30</b>、<b>將印 3</b>、各種技能書。到「武將培養」幫武將升級、升技能吧！<br>（對手也會照難度變強：新兵 Lv1、校尉 Lv6、將軍 Lv15、霸王 Lv25。）</div>', [['好', null]]);
+  } else if (save.potNew) {
+    delete save.potNew; persist();
+    modal('<h2>潛能升級改版！</h2><div class="sum">潛能現在最高 <b>Lv8</b>：Lv1～5 用「潛能材料」升級，Lv5～8 還要「潛能精華」。<br>黃、綠潛能升到 Lv5 會多一條隨機能力；藍潛能 Lv5、Lv7 主能力多加。<br>潛能材料、精華從比賽、球隊升級拿，不要的潛能可以分解（還會退一部分升級用掉的材料），背包有「一鍵分解」。<br>已補發：<b>潛能材料 1000</b>、<b>潛能精華 50</b>。</div>', [['去看看', () => { openPot(save.main); }], ['好', null, true]]);
   }
 }
 function renderLobby() {
@@ -1539,16 +1598,44 @@ function skillHtml(id) {
 let potHero = 'zhaoyun', potSel = null;
 function openPot(id) { potHero = id || save.main; potSel = null; show('potScr'); renderPot(); }
 function itemDetail(it) {
-  const nx = it.lv < 5 ? Object.assign({}, it, { lv: it.lv + 1 }) : null;
-  return `<div class="idet" style="--pc:${PC[it.c].col}"><div class="it1">${PC[it.c].nm}潛能 Lv${it.lv} ${lvDots(it.lv)}</div><div>${itemLabel(it)}</div><div class="hint">${nx ? `升到 Lv${nx.lv}：${itemLabel(nx)}` : '已經滿級'}</div></div>`;
+  let nxt = '已經滿級';
+  if (it.lv < PLV_MAX) {
+    const nx = Object.assign({}, it, { lv: it.lv + 1 });
+    if (nx.lv === 5 && it.c !== 'b' && nx.d == null) nxt = `升到 Lv5：${itemLabel(nx)}／<b style="color:#ffd16a">多一條隨機能力 +1</b>`;
+    else nxt = `升到 Lv${nx.lv}：${itemLabel(nx)}`;
+  }
+  const gate = it.lv < 5 ? (it.c === 'b' ? 'Lv5、Lv7 主能力多 +1' : 'Lv5 多一條隨機能力') : it.lv < PLV_MAX ? 'Lv5 以上要潛能精華' : '';
+  return `<div class="idet" style="--pc:${PC[it.c].col}"><div class="it1">${PC[it.c].nm}潛能 Lv${it.lv}／${PLV_MAX} ${lvDots(it.lv, PLV_MAX)}</div><div>${itemLabel(it)}</div><div class="hint">${nxt}${gate ? `<br>${gate}` : ''}</div></div>`;
 }
 const itemBtn = (it, tag) => `<button class="item" style="--pc:${PC[it.c].col}" data-${tag}="${it.id}"><b>${PC[it.c].nm} Lv${it.lv}</b><span>${itemLabel(it)}</span></button>`;
-function sellValue(it) { let v = 50; for (let l = 1; l < it.lv; l++) v += UP_COST[l] / 2; return v; }
-function upItem(it) {
-  if (!it || it.lv >= 5) return;
-  const cost = UP_COST[it.lv];
-  if (save.coin < cost) { ltoast('銅錢不夠'); return; }
-  save.coin -= cost; it.lv++; persist(); ltoast(`潛能升到 Lv${it.lv}`); renderPot();
+/** 升級按鈕：材料（Lv5 以上加精華），不夠時寫原因。 */
+function pUpBtns(it) {
+  if (it.lv >= PLV_MAX) return '';
+  const why = pUpBlock(it);
+  let n = 0, m = save.pmat || 0, e = save.pess || 0;
+  for (let l = it.lv; l < PLV_MAX && m >= P_MAT[l] && e >= P_ESS[l]; l++) { m -= P_MAT[l]; e -= P_ESS[l]; n++; }
+  return `<button class="sbtn" id="pUp"${why ? ' disabled' : ''}>升級　<i class="ic pmat"></i>${P_MAT[it.lv]}${P_ESS[it.lv] ? `　<i class="ic pess"></i>${P_ESS[it.lv]}` : ''}</button>` +
+    (n >= 2 ? `<button class="sbtn" id="pUpMax">一直升到 Lv${it.lv + n}</button>` : '') +
+    (why ? `<div class="hint" style="width:100%">${why}</div>` : '');
+}
+function upItem(it, max) {
+  if (!it) return;
+  const from = it.lv;
+  do {
+    const why = pUpBlock(it); if (why) { if (it.lv === from) ltoast(why); break; }
+    save.pmat -= P_MAT[it.lv]; save.pess -= P_ESS[it.lv]; it.lv++;
+    if (it.lv === 5 && it.c !== 'b' && it.d == null) rollThird(it);
+  } while (max);
+  if (it.lv === from) return;
+  persist();
+  ltoast(it.lv >= 5 && from < 5 && it.c !== 'b' ? `潛能升到 Lv${it.lv}！多了一條能力：${STAT[it.d]}` : `潛能升到 Lv${it.lv}`);
+  renderPot();
+}
+function dismantle(list) {
+  let m = 0, e = 0;
+  for (const it of list) { const g = salvage(it); m += g.m; e += g.e; save.inv.splice(save.inv.indexOf(it), 1); }
+  save.pmat = (save.pmat || 0) + m; save.pess = (save.pess || 0) + e;
+  potSel = null; persist(); renderPot(); ltoast(`分解 ${list.length} 個：潛能材料 +${m}、精華 +${e}`);
 }
 function renderPot() {
   curPills();
@@ -1565,7 +1652,7 @@ function renderPot() {
     for (let k = 0; k < 4; k++) {
       if (k >= open) { html += `<button class="slot lock" style="--pc:${PC[c].col}" disabled>🔒<small>Lv${SLOT_LV[k]}</small></button>`; continue; }
       const it = hd.s[c][k] != null ? item(hd.s[c][k]) : null, sel = potSel && potSel.kind === 'slot' && potSel.c === c && potSel.k === k ? ' sel' : '';
-      html += `<button class="slot${sel}${it ? ' on' : ''}" style="--pc:${PC[c].col};--pb:${PC[c].bg}" data-slot="${c}${k}">` + (it ? `<b>${STAT[it.a]}</b><span>+${it.lv}</span>${lvDots(it.lv)}` : '<span class="plus">＋</span>') + '</button>';
+      html += `<button class="slot${sel}${it ? ' on' : ''}" style="--pc:${PC[c].col};--pb:${PC[c].bg}" data-slot="${c}${k}">` + (it ? `<b>${STAT[it.a]}</b><span>+${itemAttrs(it)[0][1]}</span><small>Lv${it.lv}${itemAttrs(it).length > 2 ? '<i style="color:#ffd16a;font-style:normal">＋</i>' : ''}</small>` : '<span class="plus">＋</span>') + '</button>';
     }
     html += '</div>';
   }
@@ -1587,17 +1674,17 @@ function renderPot() {
 }
 function renderPotSide() {
   const side = $('potSide'), hd = hs(potHero), h = HMAP[potHero];
-  const coinBtn = (id, label, cost) => `<button class="sbtn" id="${id}"${save.coin < cost ? ' disabled' : ''}>${label}　<i class="ic coin"></i>${cost}</button>`;
   let html = '';
   if (!potSel || potSel.kind === 'inv') {
     const sel = potSel && item(potSel.iid);
-    if (sel) html += itemDetail(sel) + `<div class="btnrow">${sel.lv < 5 ? coinBtn('pUp', '升級', UP_COST[sel.lv]) : ''}<button class="sbtn sec" id="pSell">分解（銅錢 +${sellValue(sel)}）</button></div>`;
-    const free = freeItems();
-    html += `<h3>潛能背包（${free.length}）</h3><div class="hint">點左邊的格子把潛能裝上。潛能從比賽掉落，用銅錢升到 Lv5；不要的可以分解換銅錢。</div>`;
+    if (sel) { const g = salvage(sel); html += itemDetail(sel) + `<div class="btnrow">${pUpBtns(sel)}<button class="sbtn sec" id="pSell">分解（<i class="ic pmat"></i>${g.m}　<i class="ic pess"></i>${g.e}）</button></div>`; }
+    const free = freeItems(), low = free.filter(x => x.lv <= 2);
+    html += `<h3>潛能背包（${free.length}）</h3><div class="hint">點左邊的格子把潛能裝上。潛能從比賽掉落，最高 Lv8：Lv1～5 用潛能材料升級，Lv5 以上還要潛能精華；黃、綠潛能到 Lv5 多一條隨機能力。不要的分解成材料和精華。</div>`;
+    if (low.length) html += `<div class="btnrow"><button class="sbtn sec" id="pBulk">一鍵分解 Lv1～2（${low.length} 個）</button></div>`;
     html += free.length ? `<div class="inv">${free.map(it => itemBtn(it, 'pick')).join('')}</div>` : '<div class="hint">背包是空的，去打比賽吧！</div>';
   } else if (potSel.kind === 'slot') {
     const c = potSel.c, it = hd.s[c][potSel.k] != null ? item(hd.s[c][potSel.k]) : null, list = freeItems(c);
-    if (it) html += itemDetail(it) + `<div class="btnrow">${it.lv < 5 ? coinBtn('pUp', '升級', UP_COST[it.lv]) : ''}<button class="sbtn sec" id="pOff">卸下</button></div><h3>換成</h3>`;
+    if (it) html += itemDetail(it) + `<div class="btnrow">${pUpBtns(it)}<button class="sbtn sec" id="pOff">卸下</button></div><h3>換成</h3>`;
     else html += `<h3>裝上${PC[c].nm}潛能</h3>`;
     html += list.length ? `<div class="inv">${list.map(x => itemBtn(x, 'eq')).join('')}</div>` : `<div class="hint">背包沒有${it ? '其他' : ''}${PC[c].nm}潛能。比賽結束會掉落潛能，贏球掉得多。</div>`;
   } else {
@@ -1617,12 +1704,21 @@ function renderPotSide() {
   side.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { potSel = { kind: 'inv', iid: +b.dataset.pick }; renderPot(); }));
   side.querySelectorAll('[data-eq]').forEach(b => b.addEventListener('click', () => { hd.s[potSel.c][potSel.k] = +b.dataset.eq; persist(); renderPot(); }));
   side.querySelectorAll('[data-teq]').forEach(b => b.addEventListener('click', () => { hd.t[potSel.k] = b.dataset.teq; persist(); renderPot(); }));
-  on('pUp', () => upItem(potSel && potSel.kind === 'inv' ? item(potSel.iid) : item(hd.s[potSel.c][potSel.k])));
+  const selIt = () => potSel && potSel.kind === 'inv' ? item(potSel.iid) : potSel && potSel.kind === 'slot' ? item(hd.s[potSel.c][potSel.k]) : null;
+  on('pUp', () => upItem(selIt(), false));
+  on('pUpMax', () => upItem(selIt(), true));
   on('pOff', () => { hd.s[potSel.c][potSel.k] = null; persist(); renderPot(); });
   on('pSell', () => {
     const it = item(potSel.iid); if (!it) return;
-    modal(`<h2>分解潛能</h2><div class="sum">${PC[it.c].nm}潛能 Lv${it.lv}（${itemLabel(it)}）<br>分解後拿到銅錢 ${sellValue(it)}，這個潛能會消失。</div>`,
-      [['取消', null, true], ['分解', () => { save.coin += sellValue(it); save.inv.splice(save.inv.indexOf(it), 1); potSel = null; persist(); renderPot(); }]]);
+    const g = salvage(it);
+    modal(`<h2>分解潛能</h2><div class="sum">${PC[it.c].nm}潛能 Lv${it.lv}（${itemLabel(it)}）<br>分解後拿到潛能材料 ${g.m}、潛能精華 ${g.e}，這個潛能會消失。</div>`,
+      [['取消', null, true], ['分解', () => dismantle([it])]]);
+  });
+  on('pBulk', () => {
+    const low = freeItems().filter(x => x.lv <= 2); if (!low.length) return;
+    let m = 0, e = 0; for (const x of low) { const g = salvage(x); m += g.m; e += g.e; }
+    modal(`<h2>一鍵分解</h2><div class="sum">背包裡沒裝上的 Lv1～2 潛能共 <b>${low.length}</b> 個，分解後拿到潛能材料 <b>${m}</b>、潛能精華 <b>${e}</b>。<br>已經裝在武將身上的不會被分解。</div>`,
+      [['取消', null, true], ['分解', () => dismantle(low)]]);
   });
   on('tUp', () => {
     const id = hd.t[potSel.k], lv = save.traits[id]; if (!id || lv >= 5) return;
@@ -1684,7 +1780,7 @@ $('g1').addEventListener('click', () => doGacha(1));
 $('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
-window.LTDBG = { get cur() { return cur; }, get running() { return running; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK };
+window.LTDBG = { get cur() { return cur; }, get running() { return running; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot };
 window.onLtReady = function () {
   HEROES = JSON.parse(LT.heroes());
   HMAP = {}; HEROES.forEach(h => HMAP[h.id] = h);
