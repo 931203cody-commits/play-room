@@ -104,6 +104,16 @@ button{font:inherit;color:inherit}
 #bUlt .gauge{position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(rgba(255,190,60,.55) var(--g,0%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%)}
 #bUlt.ready{border-color:#ffe36a;animation:glow 1s infinite alternate}
 @keyframes glow{from{box-shadow:0 0 1vmin #ffb53a}to{box-shadow:0 0 4vmin #ffd84a,0 0 1vmin #fff inset}}
+/* 按鈕圖示（原創向量圖） */
+.svi{display:block;width:100%;height:100%;fill:none;stroke:var(--c,#fff);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.svi .f{fill:var(--c,#fff);stroke:none}.svi .d{fill:var(--c2,rgba(0,0,0,.35));stroke:none}.svi .t{stroke-width:2.2}
+.svi .fa{fill:var(--c,#fff);fill-opacity:.26}.svi .b{fill:#e8712a;stroke:none}
+.btn .bi{display:block;width:52%;height:52%;flex:none;filter:drop-shadow(0 .3vmin .3vmin rgba(0,0,0,.6))}
+.btn .cap{font-size:1.75vmin;font-weight:800;line-height:1;margin-top:.3vmin;color:#ffe9b0;letter-spacing:.1vmin}
+#bShoot .bi{width:56%;height:56%}#bShoot .cap{font-size:2.3vmin;color:#fff}
+#bUlt .pf{position:absolute;inset:14%;width:72%;height:72%;border-radius:50%;image-rendering:pixelated;opacity:.95}
+#bUlt .cap{position:absolute;bottom:4%;left:0;right:0;margin:auto;padding:.1vmin .6vmin;border-radius:.6vmin;background:rgba(10,10,20,.78);font-size:1.5vmin;max-width:86%;width:max-content}
+#bPause .bi{width:60%;height:60%;margin:auto}
 #bPause{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1.2vmin);right:calc(1.4vmin + env(safe-area-inset-right,0px));width:8vmin;height:8vmin;border-radius:1.2vmin;border:1px solid var(--line);background:var(--panel);font-size:3vmin;pointer-events:auto}
 body.pc #pad,body.pc #joy{display:none}
 body.pc .btn{pointer-events:none;transform:scale(.8);transform-origin:bottom right}
@@ -182,6 +192,46 @@ tr.me td{color:#ffe08a}
 .side>*{transform:skewX(10deg)}
 .side .sic{width:6vmin;height:6vmin;min-width:28px;min-height:28px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:.8vmin;background:linear-gradient(135deg,#d0472f,#6d150e);border:1px solid #ffd16a;font-style:normal;font-family:"Noto Serif TC","PMingLiU",serif;font-weight:900;font-size:clamp(14px,3.4vmin,22px);color:#ffe9b0}
 .side:active{border-color:#ffd16a;filter:brightness(1.25)}
+.side .sic .svi{width:74%;height:74%;--c:#ffe9b0}
+.hxp{flex-basis:100%;display:flex;flex-wrap:wrap;gap:1vmin;justify-content:center}
+.hxp .up{color:#7fe0a4;margin-left:.4em}.hxp .capw{color:#ffb36a;margin-left:.4em;font-size:.9em}
+.ico-btn .sic2{display:block;width:62%;height:62%;margin:auto}
+.ici{display:inline-block;width:2.9vmin;height:2.9vmin;min-width:16px;min-height:16px;vertical-align:-.25em;flex:none}
+.pill .ici{width:3.2vmin;height:3.2vmin}
+/* 武將培養 */
+.card .lvb{display:inline-block;margin-left:.4em;padding:0 .4em;border-radius:.4em;background:rgba(0,0,0,.45);color:#ffe2a0;font-size:.62em;font-weight:800;vertical-align:middle}
+.adv{display:inline-block;padding:0 .45em;border-radius:.4em;font-size:.62em;font-weight:900;vertical-align:middle;color:#1a1208;background:var(--ac,#cfd6e6)}
+.rtabs{display:flex;gap:1vmin;flex-wrap:wrap}
+.rtab{display:inline-flex;align-items:center;gap:.8vmin;padding:.8vmin 2.4vmin;border-radius:1vmin 1vmin 0 0;border:1px solid rgba(255,255,255,.18);border-bottom:none;background:rgba(255,255,255,.05);font-size:clamp(13px,2.5vmin,17px);font-weight:800;cursor:pointer}
+.rtab.sel{background:linear-gradient(180deg,rgba(255,200,90,.28),rgba(255,200,90,.08));border-color:#ffd16a;color:#ffe2a0}
+.rtabs+.detail{margin-top:-2.2vmin;border-top-left-radius:0}
+.lvbox{display:flex;align-items:center;gap:2vmin;flex-wrap:wrap}
+.lvbig{font-size:clamp(26px,6vmin,44px);font-weight:900;color:#fff;font-style:italic;line-height:1}
+.lvbig small{font-size:.45em;color:var(--dim);font-style:normal;margin-left:.3em}
+.xpb{flex:1;min-width:140px}
+.xpb i{display:block;height:1.6vmin;min-height:8px;border-radius:1vmin;background:rgba(255,255,255,.12);overflow:hidden}
+.xpb i em{display:block;height:100%;background:linear-gradient(90deg,#3d8bff,#7fd0ff)}
+.xpb span{font-size:clamp(11px,1.9vmin,13px);color:var(--dim)}
+.advbox{border:1px solid rgba(255,209,106,.4);border-radius:1vmin;padding:1vmin 1.4vmin;background:rgba(255,200,90,.06);display:flex;flex-direction:column;gap:.8vmin}
+.bkrow{display:flex;flex-wrap:wrap;gap:.8vmin}
+.bk{display:inline-flex;align-items:center;gap:.4vmin;padding:.3vmin .9vmin;border-radius:.8vmin;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);font-size:clamp(11px,2vmin,14px);font-variant-numeric:tabular-nums}
+.bk b{color:#fff}
+.sklist{display:flex;flex-direction:column;gap:1vmin;margin-top:1vmin}
+.skg{font-weight:900;color:#ffe2a0;margin-top:.6vmin;font-size:clamp(12px,2.2vmin,15px)}
+.skrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.2vmin;align-items:center;padding:1vmin 1.2vmin;border-radius:1vmin;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.skrow.on{border-color:rgba(255,209,106,.55);background:rgba(255,200,90,.07)}
+.skrow.lock{opacity:.55}
+.skic{width:clamp(34px,7vmin,52px);height:clamp(34px,7vmin,52px);border-radius:1vmin;background:rgba(0,0,0,.4);border:1px solid var(--c);padding:.6vmin;box-sizing:border-box}
+.skn{font-weight:900;font-size:clamp(13px,2.4vmin,17px)}
+.skn .dots{--pc:#ffd24a;font-size:.7em;margin-left:.4em}
+.skd{font-size:clamp(11px,2vmin,14px);color:#cfc3a3;line-height:1.5}
+.skd em{font-style:normal;color:#7fe0a4}
+.skb{display:flex;flex-direction:column;gap:.6vmin;align-items:stretch}
+.skb .sbtn{justify-content:center;padding:.6vmin 1.4vmin}
+.cost{display:inline-flex;align-items:center;gap:.3vmin;font-size:.9em}
+.cost .ici{width:2.4vmin;height:2.4vmin;min-width:14px;min-height:14px}
+.why{font-size:clamp(10px,1.8vmin,12px);color:#ff9c8a;text-align:center;max-width:16em}
+@media (max-width:720px){.skrow{grid-template-columns:auto minmax(0,1fr)}.skb{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
 .badge{position:absolute;top:-1.2vmin;right:-1vmin;min-width:3.6vmin;height:3.6vmin;min-height:18px;padding:0 .8vmin;border-radius:2vmin;background:#e0402c;color:#fff;font-size:clamp(10px,2vmin,13px);font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #1a2038}
 .lb-hero{position:absolute;left:max(2vmin,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 3vmin);display:flex;align-items:center;gap:1.8vmin;padding:1.2vmin 5vmin 1.2vmin 1.4vmin;background:linear-gradient(90deg,rgba(12,16,30,.96),rgba(12,16,30,.5));border-left:.8vmin solid var(--gold);clip-path:polygon(0 0,100% 0,calc(100% - 3.4vmin) 100%,0 100%)}
 .lb-fac{width:7.5vmin;height:7.5vmin;min-width:34px;min-height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 clamp(16px,4vmin,28px) "Noto Serif TC","PMingLiU",serif;color:#fff;border:2px solid rgba(255,255,255,.65)}
@@ -303,16 +353,16 @@ tr.me td{color:#ffe08a}
   <div id="pad"></div>
   <div id="joy" hidden><div id="knob"></div></div>
   <div id="btns">
-    <div class="btn" id="bUlt" data-a="ult"><i class="gauge"></i><span>必殺</span><span class="nm" id="ultNm"></span><span class="k">R</span></div>
-    <div class="btn" id="bSig" data-a="sig"><i class="cd"></i><span>招牌</span><span class="nm" id="sigNm"></span><span class="k">Q</span></div>
-    <div class="btn" id="bJump" data-a="jump"><span id="jumpTx">封蓋</span><span class="k">空白</span></div>
-    <div class="btn" id="bCross" data-a="cross"><i class="cd"></i><span>變向</span><span class="k">E</span></div>
-    <div class="btn" id="bF" data-a="f"><span id="fTx">擋拆</span><span class="k">F</span></div>
-    <div class="btn" id="bShift" data-a="shift"><span id="shiftTx">背身</span><span class="k">C</span></div>
-    <div class="btn" id="bPass" data-a="pass"><span id="passTx">傳球</span><span class="k">右鍵／K</span></div>
-    <div class="btn" id="bShoot" data-a="shoot"><span id="shootTx">投籃</span><span class="k">左鍵／J</span></div>
+    <div class="btn" id="bUlt" data-a="ult"><canvas class="pf" id="ultPf" width="8" height="8"></canvas><i class="gauge"></i><span class="cap nm" id="ultNm"></span><span class="k">R</span></div>
+    <div class="btn" id="bSig" data-a="sig"><b class="bi" id="sigIc"></b><i class="cd"></i><span class="cap nm" id="sigNm"></span><span class="k">Q</span></div>
+    <div class="btn" id="bJump" data-a="jump"><b class="bi" id="jumpIc"></b><span class="cap" id="jumpTx">封蓋</span><span class="k">空白</span></div>
+    <div class="btn" id="bCross" data-a="cross"><b class="bi" id="crossIc"></b><i class="cd"></i><span class="cap">變向</span><span class="k">E</span></div>
+    <div class="btn" id="bF" data-a="f"><b class="bi" id="fIc"></b><span class="cap" id="fTx">擋拆</span><span class="k">F</span></div>
+    <div class="btn" id="bShift" data-a="shift"><b class="bi" id="shiftIc"></b><span class="cap" id="shiftTx">背身</span><span class="k">C</span></div>
+    <div class="btn" id="bPass" data-a="pass"><b class="bi" id="passIc"></b><span class="cap" id="passTx">傳球</span><span class="k">右鍵／K</span></div>
+    <div class="btn" id="bShoot" data-a="shoot"><b class="bi" id="shootIc"></b><span class="cap" id="shootTx">投籃</span><span class="k">左鍵／J</span></div>
   </div>
-  <button id="bPause" aria-label="暫停">❚❚</button>
+  <button id="bPause" aria-label="暫停"><b class="bi" id="pauseIc"></b></button>
   <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／抄截 左鍵或 J（按一下出手）　傳球 右鍵或 K（按久＝高吊）<br>封蓋／搶籃板 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　指定傳球 1／2　換人操作 V　暫停 P</div>
 </div>
 
@@ -328,14 +378,14 @@ tr.me td{color:#ffe08a}
     <div class="lb-cur">
       <span class="pill"><i class="ic coin"></i><b data-cur="coin">0</b></span>
       <span class="pill"><i class="ic gem"></i><b data-cur="gem">0</b></span>
-      <button class="ico-btn" id="fsBtn" aria-label="全螢幕">⛶</button>
+      <button class="ico-btn" id="fsBtn" aria-label="全螢幕"><i class="sic2" data-ic="full"></i></button>
     </div>
   </div>
   <nav class="lb-side">
-    <button class="side" data-go="roster"><i class="sic">將</i><span>武將</span></button>
-    <button class="side" data-go="pot"><i class="sic">潛</i><span>潛能</span><em class="badge" id="potBadge" hidden></em></button>
-    <button class="side" data-go="gacha"><i class="sic">招</i><span>特質招募</span></button>
-    <button class="side" data-go="help"><i class="sic">問</i><span>玩法說明</span></button>
+    <button class="side" data-go="roster"><i class="sic" data-ic="roster"></i><span>武將培養</span><em class="badge" id="rosBadge" hidden></em></button>
+    <button class="side" data-go="pot"><i class="sic" data-ic="pot"></i><span>潛能</span><em class="badge" id="potBadge" hidden></em></button>
+    <button class="side" data-go="gacha"><i class="sic" data-ic="gacha"></i><span>特質招募</span></button>
+    <button class="side" data-go="help"><i class="sic" data-ic="help"></i><span>玩法說明</span></button>
   </nav>
   <div class="lb-hero">
     <div class="lb-fac" id="lbFac">蜀</div>
@@ -353,8 +403,10 @@ tr.me td{color:#ffe08a}
 
 <section id="roster" class="screen" hidden>
   <div class="wrap">
-    <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>武將</h1></div>
+    <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>武將培養</h1>
+      <div class="lb-cur"><span class="pill"><i class="ic coin"></i><b data-cur="coin">0</b></span><span class="pill"><i class="ici" data-ic="food"></i><b data-cur="food">0</b></span><span class="pill"><i class="ici" data-ic="seal"></i><b data-cur="seal">0</b></span></div></div>
     <div class="grid" id="rosterGrid"></div>
+    <div class="rtabs" id="rosterTabs"><button class="rtab" data-tab="grow"><i class="ici" data-ic="lvup"></i>等級・進階</button><button class="rtab" data-tab="skill"><i class="ici" data-ic="skill"></i>技能</button><button class="rtab" data-tab="pot"><i class="ici" data-ic="pot"></i>潛能</button></div>
     <div class="detail" id="rosterInfo"></div>
   </div>
 </section>
@@ -394,7 +446,9 @@ tr.me td{color:#ffe08a}
       <div class="detail"><b>電腦</b>：WASD 移動、Shift 加速、滑鼠左鍵（或 J）投籃與抄截、右鍵（或 K）傳球、空白鍵封蓋與搶籃板、E 變向、Q 招牌、R 必殺、F 擋拆、C 背身或貼身防守。</div>
     </div>
     <div class="detail"><b>潛能</b>：每名武將有藍（進攻）、黃（技巧）、綠（防守）三色潛能格，各 4 格，隨球隊等級開放。每個潛能加兩項能力，用銅錢升到 Lv5。另外還有特質潛能，最多 3 個（球隊 Lv1、5、9 開放），用元寶招募、用特質材料升級。潛能會加在你隊上的武將身上，隊友也一樣。</div>
-    <div class="detail"><b>獎勵</b>：每場比賽拿經驗、銅錢、元寶和潛能；贏球、難度高、時間長拿得多，自己拿全場最佳再加元寶。球隊升級送元寶 50。</div>
+    <div class="detail"><b>武將培養</b>：每名武將有自己的等級（最高 Lv30），每升一級全能力 +0.4。上場比賽會拿經驗，也可以用「軍糧」直接升級。等級到上限（一階 Lv10、二階 Lv20）要用「將印」進階才能繼續升，每進一階全能力 +2。Lv10、Lv20 各多一個動作技欄位。</div>
+    <div class="detail"><b>技能升級</b>：必殺、招牌、被動和每個動作技都能升到 Lv5，每升一級成功率 +3%，Lv5 再解鎖特殊效果。升級用對應的技能書（投籃、切入、傳球、防守、籃板書；必殺和招牌用兵法書、被動用心得）加銅錢，Lv5 還要一本名將秘卷。動作技可以自己挑要帶哪幾個上場。</div>
+    <div class="detail"><b>獎勵</b>：每場比賽拿球隊經驗、武將經驗、銅錢、元寶、潛能、技能書和軍糧；贏球、難度高、時間長拿得多。將軍、霸王贏球有機會拿將印和名將秘卷。球隊升級送元寶 50、將印 1。</div>
     <div class="detail">規則：3 對 3 半場，時間到分數高的贏，平手延長 1 分鐘，再平手驟死。隊友與對手隨機。</div>
   </div>
 </section>
@@ -656,7 +710,9 @@ function startMatch(teams) {
   rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); });
   // 潛能：你隊上的武將都帶自己的潛能（隊友也算），對手沒有
   const pots = teams.home.map(id => potStr(id)).concat(teams.away.map(() => '')).join(';');
-  const err = LT.start(teams.home.join(','), teams.away.join(','), 0, setup.diff, setup.minutes, (Math.random() * 2147483647) | 0, 1, pots);
+  // 養成：你隊上的武將照存檔的等級、技能等級、帶上場的動作技；對手照難度
+  const slots = teams.home.map(id => slotStr(id)).concat(teams.away.map(id => aiSlotStr(id))).join(';');
+  const err = LT.start(teams.home.join(','), teams.away.join(','), 0, setup.diff, setup.minutes, (Math.random() * 2147483647) | 0, 1, pots, slots);
   if (err) { $('goSub').textContent = '開賽失敗，請重新整理'; console.error(err); return; }
   hideLobbyRig(); rewarded = false; lastRw = null;
   cur = JSON.parse(LT.step()); prev = cur; acc = 0;
@@ -668,6 +724,8 @@ function startMatch(teams) {
   $('meHero').textContent = me.name; $('meRole').textContent = me.title + '・' + (POS[me.pos] || '');
   const sig = me.skills.find(s => s[0] === 'SIGNATURE'), ult = me.skills.find(s => s[0] === 'ULTIMATE');
   $('sigNm').textContent = sig ? sig[1] : ''; $('ultNm').textContent = ult ? ult[1] : '';
+  $('sigIc').innerHTML = ico('sig'); $('crossIc').innerHTML = ico('cross'); $('pauseIc').innerHTML = ico('pause');
+  faceTo($('ultPf'), setup.hero); hudCache.pf = setup.hero;
   Object.assign(camS, { x: 0, y: 6.8, z: 17.5, tx: 0, ty: 0.9, tz: 4.2, fov: 45 });
   resetInput();
   $('keys').classList.remove('fade'); keysUntil = performance.now() + 15000;
@@ -827,6 +885,7 @@ function bigCenter(t1, t2) { $('c1').textContent = t1; $('c2').textContent = t2;
 function clockText(t) { const s = Math.ceil(t / 20); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
 const hudCache = {};
 function setText(id, v) { if (hudCache[id] !== v) { hudCache[id] = v; $(id).textContent = v; } }
+function setIco(id, name) { const k = id + '#'; if (hudCache[k] !== name) { hudCache[k] = name; $(id).innerHTML = ico(name); } }
 function updateHud() {
   const s = cur, me = myP();
   setText('s0', String(s.s0)); setText('s1', String(s.s1));
@@ -843,11 +902,13 @@ function updateHud() {
   setText('gNum', String(Math.floor(me.g)));
   $('sBar').firstElementChild.style.width = clamp(me.sta, 0, 100) + '%'; setText('sNum', String(Math.round(me.sta)));
   const myTeam = me.tm, offense = s.off === myTeam, hasBall = s.bh === s.me;
-  setText('shootTx', hasBall ? '投籃' : offense ? '投籃' : '抄截');
-  setText('passTx', offense ? '傳球' : '換防');
-  setText('jumpTx', s.bm === 'SHOT' || s.bm === 'LOOSE' ? '籃板' : offense ? '跳' : '封蓋');
-  setText('fTx', offense ? '擋拆' : '卡位');
-  setText('shiftTx', offense ? '背身' : '貼防');
+  const rb = s.bm === 'SHOT' || s.bm === 'LOOSE';
+  setText('shootTx', hasBall ? '投籃' : offense ? '投籃' : '抄截'); setIco('shootIc', hasBall || offense ? 'shoot' : 'steal');
+  setText('passTx', offense ? '傳球' : '換防'); setIco('passIc', offense ? 'pass' : 'sw');
+  setText('jumpTx', rb ? '籃板' : offense ? '跳' : '封蓋'); setIco('jumpIc', rb ? 'rebound' : offense ? 'jump' : 'block');
+  setText('fTx', offense ? '擋拆' : '卡位'); setIco('fIc', offense ? 'screen' : 'boxout');
+  setText('shiftTx', offense ? '背身' : '貼防'); setIco('shiftIc', offense ? 'post' : 'deny');
+  if (me.h && hudCache.pf !== me.h) { hudCache.pf = me.h; faceTo($('ultPf'), me.h); }
   const bu = $('bUlt'); bu.classList.toggle('ready', !!me.ult); bu.style.setProperty('--g', (me.ult ? 100 : g) + '%');
   const bs = $('bSig'); bs.classList.toggle('off', !me.sigOk); bs.querySelector('.cd').style.setProperty('--p', (me.cdS > 0 ? me.cdS / me.cdSn * 100 : 0) + '%');
   $('bCross').querySelector('.cd').style.setProperty('--p', (me.cdC > 0 ? Math.min(100, me.cdC / 20 * 100) : 0) + '%');
@@ -973,8 +1034,12 @@ function showEnd() {
   const r = lastRw;
   $('endRw').innerHTML = r ? `<span class="pill">經驗 +${r.exp}</span><span class="pill"><i class="ic coin"></i>+${r.coin}</span><span class="pill"><i class="ic gem"></i>+${r.gem}</span>` +
     r.items.map(it => `<span class="pill" style="border-color:${PC[it.c].col}"><i class="pdot" style="background:${PC[it.c].col}"></i>${PC[it.c].nm}潛能 Lv${it.lv}（${STAT[it.a]}）</span>`).join('') +
+    `<span class="pill"><i class="ici">${ico('food', ICOL.food)}</i>軍糧 +${r.food}</span>` +
+    Object.keys(r.books || {}).map(b => `<span class="pill"><i class="ici">${ico(b, BOOK[b][1])}</i>${BOOK[b][0]} +${r.books[b]}</span>`).join('') +
+    (r.seal ? `<span class="pill"><i class="ici">${ico('seal', ICOL.seal)}</i>將印 +${r.seal}</span>` : '') +
     (r.sold ? `<span class="pill">背包滿了：舊潛能換銅錢 +${r.sold}</span>` : '') +
-    (r.lvUp ? `<div class="lvup">球隊升到 Lv${save.lv}！元寶 +${50 * r.lvUp}${r.newSlot ? '・' + r.newSlot : ''}</div>` : '') : '';
+    `<div class="hxp">${(r.heroes || []).map(x => `<span class="pill">${HMAP[x.id].name} 經驗 +${x.e}${x.to > x.from ? `<b class="up">升到 Lv${x.to}！</b>` : ''}${x.cap ? '<b class="capw">已到上限，要進階</b>' : ''}</span>`).join('')}</div>` +
+    (r.lvUp ? `<div class="lvup">球隊升到 Lv${save.lv}！元寶 +${50 * r.lvUp}、將印 +${r.lvUp}${r.newSlot ? '・' + r.newSlot : ''}</div>` : '') : '';
   $('endBig').textContent = win ? '勝利！' : '惜敗'; $('endBig').classList.toggle('lose', !win);
   $('endScore').textContent = `你的隊 ${s.s0} ： ${s.s1} 對手` + (s.ot ? '（延長）' : '');
   $('endMvp').textContent = s.mvp >= 0 ? `全場最佳：${nm(s.mvp)}（${s.p[s.mvp].pts} 分）` : '';
@@ -1018,6 +1083,50 @@ function frame(now) {
 let lw = 0, lh = 0;
 function resize() { const w = innerWidth, h = innerHeight; if (w === lw && h === lh) return; lw = w; lh = h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 
+// ───────── 圖示（原創向量圖，48×48） ─────────
+const ballSvg = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" class="b"/><circle cx="${cx}" cy="${cy}" r="${r}"/><path class="t" d="M${cx - r} ${cy}h${2 * r}M${cx} ${cy - r}v${2 * r}M${cx - r * .6} ${cy - r * .8}q${r * .55} ${r * .8} 0 ${r * 1.6}M${cx + r * .6} ${cy - r * .8}q${-r * .55} ${r * .8} 0 ${r * 1.6}"/>`;
+const BOOK_SHAPE = '<path d="M10 7h24a4 4 0 014 4v30H14a4 4 0 01-4-4z" class="fa"/><path d="M10 7h24a4 4 0 014 4v30H14a4 4 0 01-4-4z"/><path d="M10 37a4 4 0 014-4h24"/>';
+const GLYPH = {
+  SHOOT: '<circle cx="24" cy="20" r="6.5" class="t"/><circle cx="24" cy="20" r="2" class="f"/>',
+  DRIVE: '<path class="t" d="M15 20h15M25 14.5l5.5 5.5-5.5 5.5"/>',
+  PASS: '<path class="t" d="M16 16h14l-3.5-3.5M32 25H18l3.5 3.5"/>',
+  DEFENSE: '<path class="t" d="M24 11.5l7.5 3v5.5c0 5-3 8.5-7.5 10.5-4.5-2-7.5-5.5-7.5-10.5v-5.5z"/>',
+  REBOUND: '<path class="t" d="M18 22a6.5 6.5 0 1011.5-4.2M30 12.5v5.5h-5.5"/>',
+  TACTIC: '<path class="t" d="M19 29V12M19 13h11l-3 4 3 4H19"/>',
+  MIND: '<path class="t" d="M24 11.5v4M24 24.5v4M15.5 20h4M28.5 20h4M18.4 14.4l2.8 2.8M26.8 22.8l2.8 2.8M18.4 25.6l2.8-2.8M26.8 17.2l2.8-2.8"/>',
+};
+const ICO = {
+  shoot: '<ellipse cx="34" cy="11" rx="9" ry="3"/><path class="t" d="M26 12l3 9h10l3-9M31.5 12.5l.8 8.5M36.5 12.5l-.8 8.5"/><path class="t" d="M17 26C16 15 21 9 27 9" stroke-dasharray="2.5 4"/>' + ballSvg(14, 35, 8),
+  steal: ballSvg(31, 31, 9) + '<path d="M5 13l11 9M9.5 5.5l12 11M4 22.5l10 6"/>',
+  pass: ballSvg(11, 24, 7) + '<path d="M22 24h20M35 16.5l7.5 7.5-7.5 7.5"/>',
+  sw: '<path d="M8 17h28M30 10l7 7-7 7M40 31H12M18 24l-7 7 7 7"/>',
+  jump: '<path d="M12 27l12-12 12 12M12 40l12-12 12 12"/><path class="t" d="M17 7h14"/>',
+  block: '<path d="M15 27V14a3 3 0 016 0v8M21 21V10a3 3 0 016 0v11M27 21V12a3 3 0 016 0v11M33 23v-5a3 3 0 016 0v11c0 9-6 15-14 15h-1c-5 0-8-2-10-6l-5-9a3 3 0 015-3l3 4"/>',
+  rebound: ballSvg(24, 32, 9) + '<path d="M10 18A15 15 0 0136.5 13"/><path d="M38 5v8.5h-8.5"/>',
+  cross: '<path d="M8 41l12-12-8-8L27 6"/><path d="M17.5 6H27v9.5"/>',
+  screen: '<path d="M24 5l15 5v12c0 10-6 17-15 21-9-4-15-11-15-21V10z" class="fa"/><path d="M24 5l15 5v12c0 10-6 17-15 21-9-4-15-11-15-21V10z"/><path class="t" d="M12 18h24M12 27h24M24 9v9M18 18v9M30 18v9M24 27v9"/>',
+  boxout: '<rect x="18" y="8" width="12" height="32" rx="5" class="fa"/><rect x="18" y="8" width="12" height="32" rx="5"/><path d="M14 24H4M8.5 19.5L4 24l4.5 4.5M34 24h10M39.5 19.5L44 24l-4.5 4.5"/>',
+  post: '<circle cx="30" cy="9" r="5"/><path d="M30 15v14M30 29l7 12M30 29l-6 12M30 19l-9 6"/><path d="M18 10H5M10 5l-5 5 5 5"/>',
+  deny: '<circle cx="24" cy="9" r="5"/><path d="M24 15v14M24 29l-6 12M24 29l6 12M5 18l19 4 19-4"/>',
+  sig: '<path d="M12 43V5"/><path d="M12 7h25l-6 8 6 8H12" class="fa"/><path d="M12 7h25l-6 8 6 8H12"/>',
+  ult: '<path d="M24 4l5 12 13 1-10 8 4 13-12-7-12 7 4-13-10-8 13-1z" class="fa"/><path d="M24 4l5 12 13 1-10 8 4 13-12-7-12 7 4-13-10-8 13-1z"/>',
+  pause: '<rect x="13" y="10" width="7" height="28" rx="2" class="f"/><rect x="28" y="10" width="7" height="28" rx="2" class="f"/>',
+  roster: '<path d="M10 29c0-10 6-17 14-17s14 7 14 17v8l-6 5v-9H16v9l-6-5z" class="fa"/><path d="M10 29c0-10 6-17 14-17s14 7 14 17v8l-6 5v-9H16v9l-6-5zM10 28h28M24 12v16"/><path d="M24 12c0-5 3-8 9-9-2 3-3 6-2 10"/>',
+  pot: '<path d="M24 4l17 10v20L24 44 7 34V14z" class="fa"/><path d="M24 4l17 10v20L24 44 7 34V14z"/><path class="t" d="M24 4v40M7 14l17 10 17-10M7 34l17-10 17 10"/>',
+  gacha: '<rect x="8" y="8" width="21" height="30" rx="3" class="fa" transform="rotate(-12 18 23)"/><rect x="18" y="10" width="22" height="31" rx="3"/><path class="t" d="M29 17l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>',
+  help: '<circle cx="24" cy="24" r="18"/><path d="M18 19a6 6 0 1112 0c0 4-6 5-6 10"/><circle cx="24" cy="35" r="2" class="f"/>',
+  full: '<path d="M7 17V7h10M31 7h10v10M41 31v10H31M17 41H7V31"/>',
+  lvup: '<path d="M24 5l14 14h-8v11H18V19h-8z" class="fa"/><path d="M24 5l14 14h-8v11H18V19h-8z"/><path d="M14 37h20M17 43h14"/>',
+  skill: BOOK_SHAPE + '<path class="t" d="M26 11l-6 10h6l-4 8"/>',
+  food: '<path d="M6 25h36c0 10-8 17-18 17S6 35 6 25z" class="fa"/><path d="M6 25h36c0 10-8 17-18 17S6 35 6 25zM17 42h14"/><path d="M10 25c1-6 7-10 14-10s13 4 14 10"/><path class="t" d="M17 20v.1M24 18v.1M31 20v.1M20 23v.1M28 23v.1"/><path d="M29 4l-6 13M38 5L28 17"/>',
+  seal: '<rect x="8" y="27" width="32" height="14" rx="2" class="fa"/><rect x="8" y="27" width="32" height="14" rx="2"/><path d="M18 27v-5a6 6 0 0112 0v5"/><circle cx="24" cy="11" r="5"/><path class="t" d="M16 34h16"/>',
+  SCROLL: '<path d="M12 10h24v28H12z" class="fa"/><path d="M12 10a3 3 0 010-6h24a3 3 0 010 6M12 38a3 3 0 000 6h24a3 3 0 000-6M12 10h24M12 38h24M12 10v28M36 10v28"/><path class="t" d="M18 18h12M18 24h12M18 30h8"/>',
+};
+for (const k in GLYPH) ICO[k] = BOOK_SHAPE + GLYPH[k];
+function ico(name, col) { return `<svg class="svi" viewBox="0 0 48 48" aria-hidden="true"${col ? ` style="--c:${col}"` : ''}>${ICO[name] || ''}</svg>`; }
+function fillIcons(root) { (root || document).querySelectorAll('[data-ic]').forEach(el => { if (!el.firstChild) el.innerHTML = ico(el.dataset.ic, el.dataset.col || (el.classList.contains('ici') ? ICOL[el.dataset.ic] : '')); }); }
+const ICOL = { food: '#f0b45a', seal: '#ff6a4a', lvup: '#7fd0ff', skill: '#ffd24a', pot: '#b98aff', SCROLL: '#ffe9a0' };
+
 // ───────── 存檔與養成（潛能、特質、獎勵；存在這台裝置的瀏覽器） ─────────
 const SAVE_KEY = 'lt_save_v1', MAXLV = 30;
 const PC = {
@@ -1048,6 +1157,74 @@ const TRAITS = [
 const TMAP = {}; TRAITS.forEach(t => TMAP[t.id] = t);
 const LET = { SSS: 101, SS: 98, S: 95, 'A+': 90, A: 85, B: 75 };
 let save = null;
+// 武將培養（照 Minecraft 模組的養成：技能書＋銅錢＋武將等級；進階照手遊的「到上限要進階卡才能再升」）
+const HLV_MAX = 30, ADV_CAP = [0, 10, 20, 30], ADV_NM = ['', '一階', '二階', '三階'], ADV_COL = ['', '#cfd6e6', '#7fd0ff', '#ffc83a'];
+const ADV_COST = [null, { seal: 3, coin: 3000 }, { seal: 8, coin: 15000 }], ADV_STAT = 2, FOOD_EXP = 100;
+const BOOKS = ['SHOOT', 'DRIVE', 'PASS', 'DEFENSE', 'REBOUND', 'TACTIC', 'MIND', 'SCROLL'];
+const BOOK = { SHOOT: ['投籃書', '#ff9c4a'], DRIVE: ['切入書', '#ff6b5b'], PASS: ['傳球書', '#4ad1ff'], DEFENSE: ['防守書', '#6ad46a'], REBOUND: ['籃板書', '#c48aff'], TACTIC: ['兵法書', '#ffd24a'], MIND: ['心得', '#ff8ad9'], SCROLL: ['名將秘卷', '#ffe9a0'] };
+const SK_BOOKS = [0, 0, 2, 5, 10, 20], SK_COIN = [0, 0, 500, 1500, 4000, 10000], SK_HLV = [0, 0, 1, 10, 20, 25];
+const SKIND = { ULTIMATE: '必殺', SIGNATURE: '招牌', PASSIVE: '被動', ACTION: '動作技' };
+// 對手（人機）照難度的等級與技能等級
+const AI_LV = [1, 6, 15, 25], AI_SK = [1, 2, 3, 4];
+function hExpNeed(lv) { return 60 + lv * 40; }
+function hCap(id) { return ADV_CAP[hs(id).adv]; }
+function skLv(id, sid) { return Math.max(1, Math.min(5, hs(id).sk[sid] || 1)); }
+function slotsN(id) { const lv = hs(id).lv; return lv >= 20 ? 5 : lv >= 10 ? 4 : 3; }
+function actions(id) { return HMAP[id].skills.filter(s => s[0] === 'ACTION'); }
+function equipped(id) {
+  const n = slotsN(id), acts = actions(id).map(s => s[3]), eq = hs(id).eq.filter(x => acts.includes(x)).slice(0, n);
+  for (const a of acts) if (eq.length < n && !eq.includes(a) && !hs(id).eqSet) eq.push(a);
+  return eq;
+}
+/** 加武將經驗；到等級上限就停在上限（多的經驗留到進階後，最多留到差 1 點升級）。回傳升了幾級。 */
+function addHeroExp(id, e) {
+  const h = hs(id), cap = hCap(id); let ups = 0;
+  if (h.lv >= HLV_MAX) { h.exp = 0; return 0; }
+  h.exp += e;
+  while (h.lv < cap && h.exp >= hExpNeed(h.lv)) { h.exp -= hExpNeed(h.lv); h.lv++; ups++; }
+  if (h.lv >= HLV_MAX) h.exp = 0; else if (h.lv >= cap) h.exp = Math.min(h.exp, hExpNeed(h.lv) - 1);
+  return ups;
+}
+/** 吃 n 個軍糧（到上限就不吃）；回傳實際吃了幾個、升了幾級。 */
+function feedHero(id, n) {
+  const h = hs(id); let used = 0, ups = 0;
+  while (used < n && save.food > 0 && h.lv < hCap(id)) { save.food--; used++; ups += addHeroExp(id, FOOD_EXP); }
+  return { used, ups };
+}
+/** 升到下一級要幾個軍糧。 */
+function foodToNext(id) { const h = hs(id); return h.lv >= hCap(id) ? 0 : Math.ceil((hExpNeed(h.lv) - h.exp) / FOOD_EXP); }
+function advBlock(id) {
+  const h = hs(id), c = ADV_COST[h.adv];
+  if (!c) return '已經是最高階';
+  if (h.lv < hCap(id)) return `要先升到 Lv${hCap(id)}`;
+  if (save.seal < c.seal) return `將印不夠（要 ${c.seal}）`;
+  if (save.coin < c.coin) return `銅錢不夠（要 ${c.coin}）`;
+  return null;
+}
+function skBook(sd) { return sd[0] === 'ACTION' ? sd[4] : sd[0] === 'PASSIVE' ? 'MIND' : 'TACTIC'; }
+function skBlock(id, sd) {
+  const h = hs(id), cur = skLv(id, sd[3]), to = cur + 1, bk = skBook(sd);
+  if (sd[0] === 'PASSIVE' && h.lv < sd[5]) return `武將 Lv${sd[5]} 解鎖`;
+  if (cur >= 5) return '已經滿級';
+  if (h.lv < SK_HLV[to]) return `武將要 Lv${SK_HLV[to]}`;
+  if ((save.books[bk] || 0) < SK_BOOKS[to]) return `${BOOK[bk][0]}不夠`;
+  if (to === 5 && (save.books.SCROLL || 0) < 1) return '要 1 本名將秘卷';
+  if (save.coin < SK_COIN[to]) return '銅錢不夠';
+  return null;
+}
+function upSkill(id, sd) {
+  if (skBlock(id, sd)) return false;
+  const to = skLv(id, sd[3]) + 1, bk = skBook(sd);
+  save.books[bk] -= SK_BOOKS[to]; if (to === 5) save.books.SCROLL--; save.coin -= SK_COIN[to];
+  hs(id).sk[sd[3]] = to; persist(); return true;
+}
+/** 交給比賽核心的養成字串：等級|技能=等級,…|帶上場的動作技。 */
+function slotStr(id) {
+  const h = hs(id);
+  return `${h.lv}|${HMAP[id].skills.map(s => s[3] + '=' + skLv(id, s[3])).join(',')}|${equipped(id).join(',')}`;
+}
+function aiSlotStr(id) { return `${AI_LV[save.diff]}|${HMAP[id].skills.map(s => s[3] + '=' + AI_SK[save.diff]).join(',')}|`; }
+function giveStarter(s) { s.books = {}; for (const b of BOOKS) s.books[b] = b === 'SCROLL' ? 0 : b === 'MIND' ? 2 : 4; s.food = 30; s.seal = 3; }
 
 function rollItem(s, c, lv) {
   const main = PC[c].main, a = main[Math.random() * main.length | 0];
@@ -1057,14 +1234,23 @@ function rollItem(s, c, lv) {
 function loadSave() {
   try {
     const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
-    if (s && s.v === 1) { if (!FREE.includes(s.main)) s.main = 'zhaoyun'; return s; }
+    if (s && s.v === 1) {
+      if (!FREE.includes(s.main)) s.main = 'zhaoyun';
+      if (!s.books) { giveStarter(s); s.progNew = true; }   // 舊存檔：武將培養開放時補發新手材料
+      return s;
+    }
   } catch (_) {}
   const s = { v: 1, name: '主公', lv: 1, exp: 0, coin: 2000, gem: 500, mat: 0, main: 'zhaoyun', diff: 1, minutes: 4, nid: 1, inv: [], traits: {}, heroes: {}, games: 0, wins: 0, welcome: true };
   for (const c of PCK) s.inv.push(rollItem(s, c, 1));
+  giveStarter(s);
   return s;
 }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {} }
-function hs(id) { return save.heroes[id] || (save.heroes[id] = { s: { b: [null, null, null, null], y: [null, null, null, null], g: [null, null, null, null] }, t: [null, null, null] }); }
+function hs(id) {
+  const h = save.heroes[id] || (save.heroes[id] = { s: { b: [null, null, null, null], y: [null, null, null, null], g: [null, null, null, null] }, t: [null, null, null] });
+  if (!h.lv) { h.lv = 1; h.exp = 0; h.adv = 1; h.sk = {}; h.eq = []; }
+  return h;
+}
 function item(iid) { return save.inv.find(it => it.id === iid); }
 function freeItems(c) {
   const used = new Set();
@@ -1094,15 +1280,21 @@ function heroBonus(id) {
 /** 交給比賽核心的潛能字串：七項能力加值、中投、三分、切入、抗干擾、干擾、開場氣勢、氣勢累積、接傳球出手。 */
 function potStr(id) {
   if (!HMAP[id]) return '';
-  const { st, e } = heroBonus(id);
-  return [...st, e.mid / 100, e.three / 100, e.in / 100, e.resist / 100, e.defc / 100, e.g0, e.gmul / 100, e.catch / 100].join(',');
+  const { st, e } = heroBonus(id), adv = (hs(id).adv - 1) * ADV_STAT;
+  return [...st.map(v => v + adv), e.mid / 100, e.three / 100, e.in / 100, e.resist / 100, e.defc / 100, e.g0, e.gmul / 100, e.catch / 100].join(',');
 }
-function baseStats(id) { return HMAP[id].stats.map(l => (LET[l] || 65) + 5.6); }
+/** 武將本身的能力（含等級與進階，不含潛能）：核心是原始數值＋(等級−1)×0.4 四捨五入。 */
+function baseStats(id) {
+  const h = HMAP[id], d = hs(id), num = h.num || h.stats.map(l => LET[l] || 65);
+  return num.map(v => Math.round(v + (d.lv - 1) * 0.4) + (d.adv - 1) * ADV_STAT);
+}
 function power(id) {
   const b = baseStats(id), { st } = heroBonus(id), h = hs(id), topen = traitsOpen();
   let p = 0;
   for (let i = 0; i < 7; i++) p += (b[i] + st[i]) * 10;
   h.t.forEach((tid, k) => { if (tid && k < topen && save.traits[tid]) p += (TMAP[tid].r === 5 ? 160 : 110) * save.traits[tid]; });
+  const eq = equipped(id);
+  for (const s of HMAP[id].skills) if (s[0] !== 'ACTION' || eq.includes(s[3])) if (s[0] !== 'PASSIVE' || h.lv >= s[5]) p += 40 * skLv(id, s[3]);
   return Math.round(p);
 }
 function grantRewards(s) {
@@ -1110,9 +1302,26 @@ function grantRewards(s) {
   const r = { exp: Math.round((win ? 100 : 50) * k), coin: Math.round((win ? 300 : 150) * k), gem: Math.round((win ? 40 : 15) * k), items: [], lvUp: 0, sold: 0, newSlot: '' };
   if (s.mvp >= 0 && s.mvp === s.me) r.gem += 10;
   for (let i = 0; i < (win ? 2 : 1); i++) r.items.push(rollItem(save, PCK[Math.random() * 3 | 0], save.diff >= 3 && Math.random() < 0.35 ? 2 : 1));
+  // 武將經驗（上場的三名都拿，你操作的多 30%）、軍糧、技能書、將印、名將秘卷
+  const home = lastTeams ? lastTeams.home : [save.main];
+  r.heroes = home.map((id, i) => {
+    const h = hs(id), from = h.lv, e = Math.round((win ? 120 : 60) * k * (i === 0 ? 1.3 : 1));
+    const ups = addHeroExp(id, e);
+    return { id, e, from, to: h.lv, cap: h.lv >= hCap(id) && h.lv < HLV_MAX };
+  });
+  r.food = Math.max(1, Math.round((win ? 3 : 1) * k));
+  r.books = {};
+  const pool = actions(save.main).map(sd => sd[4]); if (!pool.length) pool.push('SHOOT');
+  const nb = 2 + (win ? 2 : 0) + (s.mvp >= 0 && s.mvp === s.me ? 1 : 0) + (save.diff >= 2 ? 1 : 0);
+  for (let i = 0; i < nb; i++) { const b = Math.random() < 0.2 ? 'MIND' : pool[Math.random() * pool.length | 0]; r.books[b] = (r.books[b] || 0) + 1; }
+  if (win) r.books.TACTIC = (r.books.TACTIC || 0) + 1;
+  if (win && Math.random() < [0, 0.08, 0.2][Math.max(0, save.diff - 1)] ) r.books.SCROLL = 1;
+  r.seal = win && Math.random() < [0, 0.25, 0.6, 1][save.diff] ? 1 : 0;
+  save.food += r.food; save.seal += r.seal;
+  for (const b in r.books) save.books[b] = (save.books[b] || 0) + r.books[b];
   const so = slotsOpen(), to = traitsOpen();
   save.exp += r.exp; save.coin += r.coin; save.gem += r.gem; save.inv.push(...r.items);
-  while (save.lv < MAXLV && save.exp >= expNeed(save.lv)) { save.exp -= expNeed(save.lv); save.lv++; r.lvUp++; save.gem += 50; }
+  while (save.lv < MAXLV && save.exp >= expNeed(save.lv)) { save.exp -= expNeed(save.lv); save.lv++; r.lvUp++; save.gem += 50; save.seal++; }
   if (save.lv >= MAXLV) save.exp = 0;
   const ns = [];
   if (slotsOpen() > so) ns.push('三色潛能格各多 1 格');
@@ -1206,15 +1415,19 @@ function openLobby() {
   running = false; paused = false; ended = false;
   clearMatchRigs(); show('lobby'); renderLobby();
   if (save.welcome) {
-    delete save.welcome; persist();
-    modal('<h2>歡迎來到籃壇三國！</h2><div class="sum">新手禮已經送到：<b>銅錢 2000</b>、<b>元寶 500</b>、三色潛能各一個。<br>先到「特質招募」抽特質，再到「潛能」幫主將裝上，戰力就會變高。<br>投籃按一下就出手，空檔出手最準。</div>', [['開始', null]]);
+    delete save.welcome; delete save.progNew; persist();
+    modal('<h2>歡迎來到籃壇三國！</h2><div class="sum">新手禮已經送到：<b>銅錢 2000</b>、<b>元寶 500</b>、三色潛能各一個、<b>軍糧 30</b>、<b>將印 3</b>、各種技能書。<br>先到「武將培養」用軍糧幫主將升級、用技能書升技能；再到「特質招募」抽特質、到「潛能」裝上，戰力就會變高。<br>投籃按一下就出手，空檔出手最準。</div>', [['開始', null]]);
+  } else if (save.progNew) {
+    delete save.progNew; persist();
+    modal('<h2>武將培養開放！</h2><div class="sum">武將現在有自己的等級（最高 Lv30）、進階和技能等級。<br>已補發：<b>軍糧 30</b>、<b>將印 3</b>、各種技能書。到「武將培養」幫武將升級、升技能吧！<br>（對手也會照難度變強：新兵 Lv1、校尉 Lv6、將軍 Lv15、霸王 Lv25。）</div>', [['好', null]]);
   }
 }
 function renderLobby() {
   const h = HMAP[save.main];
   $('lbName').textContent = save.name; faceTo($('lbAva'), save.main);
   $('lbLv').textContent = save.lv; $('lbXp').style.width = (save.lv >= MAXLV ? 100 : clamp(save.exp / expNeed(save.lv) * 100, 0, 100)) + '%';
-  $('lbHero').textContent = h.name; $('lbTitle').textContent = `${h.title}・${POS[h.pos] || ''}`;
+  $('lbHero').textContent = h.name; $('lbTitle').textContent = `Lv${hs(save.main).lv}・${ADV_NM[hs(save.main).adv]}・${POS[h.pos] || ''}`;
+  $('rosBadge').hidden = !canGrow(save.main); $('rosBadge').textContent = '!';
   $('lbFac').textContent = h.fac; $('lbFac').style.background = FAC[h.fac] || '#888';
   $('lbPow').textContent = power(save.main);
   const free = freeItems().length; $('potBadge').hidden = free <= 0; $('potBadge').textContent = free > 99 ? '99+' : String(free);
@@ -1225,30 +1438,101 @@ function renderLobby() {
 }
 
 // ───────── 武將 ─────────
-let rosterSel = null;
+let rosterSel = null, rosterTab = 'grow';
+function canGrow(id) { const d = hs(id); return (save.food > 0 && d.lv < hCap(id)) || !advBlock(id) || HMAP[id].skills.some(s => !skBlock(id, s)); }
 function renderRoster() {
   const grid = $('rosterGrid'); grid.innerHTML = '';
   if (!rosterSel) rosterSel = save.main;
   for (const id of FREE) {
-    const h = HMAP[id]; if (!h) continue;
+    const h = HMAP[id]; if (!h) continue; const d = hs(id);
     const b = document.createElement('button'); b.className = 'card' + (id === rosterSel ? ' sel' : '');
     const cv = faceEl(id); cv.style.boxShadow = `0 0 0 2px ${FAC[h.fac] || '#888'}`;
     const tx = document.createElement('div'); tx.className = 'tx';
-    tx.innerHTML = `<div class="n">${h.name}${id === save.main ? '<span class="tag">主將</span>' : ''}</div><div class="t">${h.fac}・${POS[h.pos] || ''}</div><div class="pw">戰力 <b>${power(id)}</b></div>`;
+    tx.innerHTML = `<div class="n">${h.name}<span class="lvb">Lv${d.lv}</span>${id === save.main ? '<span class="tag">主將</span>' : ''}</div><div class="t"><span class="adv" style="--ac:${ADV_COL[d.adv]}">${ADV_NM[d.adv]}</span> ${h.fac}・${POS[h.pos] || ''}</div><div class="pw">戰力 <b>${power(id)}</b></div>`;
     b.append(cv, tx); b.addEventListener('click', () => { rosterSel = id; renderRoster(); }); grid.appendChild(b);
   }
-  const id = rosterSel, h = HMAP[id], base = baseStats(id), { st } = heroBonus(id);
-  const sk = (kind) => h.skills.filter(s => s[0] === kind), line = (s) => `<b>${s[1]}</b>：${s[2]}`;
+  curPills();
+  document.querySelectorAll('#rosterTabs .rtab').forEach(t => t.classList.toggle('sel', t.dataset.tab === rosterTab));
+  const id = rosterSel, h = HMAP[id];
+  $('rosterInfo').innerHTML = `<div class="lvbox"><div><b style="font-size:1.3em">${h.name}・${h.title}</b>（${h.fac}・${POS[h.pos] || ''}）　戰力 <b class="powv">${power(id)}</b></div>` +
+    `<div class="btnrow" style="margin-left:auto"><button class="sbtn sec" id="rsMain"${id === save.main ? ' disabled' : ''}>${id === save.main ? '已是主將' : '設為主將'}</button></div></div>` +
+    (rosterTab === 'skill' ? skillHtml(id) : growHtml(id));
+  const on = (k, fn) => { const el = $(k); if (el) el.addEventListener('click', fn); };
+  on('rsMain', () => { save.main = id; persist(); renderRoster(); ltoast(`${h.name} 成為主將`); });
+  const feed = (n) => { const r = feedHero(id, n); if (!r.used) { ltoast(save.food ? '已經到等級上限' : '軍糧不夠，打比賽可以拿'); return; } persist(); ltoast(r.ups ? `${h.name} 升到 Lv${hs(id).lv}！` : `經驗 +${r.used * FOOD_EXP}`); renderRoster(); };
+  on('fd1', () => feed(1));
+  on('fdN', () => feed(foodToNext(id)));
+  on('fdMax', () => feed(1e9));
+  on('advBtn', () => {
+    const why = advBlock(id); if (why) { ltoast(why); return; }
+    const d = hs(id), c = ADV_COST[d.adv];
+    save.seal -= c.seal; save.coin -= c.coin; d.adv++; addHeroExp(id, 0); persist();
+    modal(`<h2>${h.name}進階成功！</h2><div class="sum">${ADV_NM[d.adv]}：等級上限 Lv${hCap(id)}、全能力 +${ADV_STAT}</div>`, [['好', null]]);
+    renderRoster();
+  });
+  $('rosterInfo').querySelectorAll('[data-up]').forEach(b => b.addEventListener('click', () => {
+    const sd = h.skills.find(s => s[3] === b.dataset.up); if (!sd) return;
+    const why = skBlock(id, sd); if (why) { ltoast(why); return; }
+    upSkill(id, sd); ltoast(`${sd[1]} 升到 Lv${skLv(id, sd[3])}${skLv(id, sd[3]) === 5 ? '，解鎖特殊效果！' : ''}`); renderRoster();
+  }));
+  $('rosterInfo').querySelectorAll('[data-eq]').forEach(b => b.addEventListener('click', () => {
+    const d = hs(id), sid = b.dataset.eq, eq = equipped(id), n = slotsN(id);
+    if (eq.includes(sid)) d.eq = eq.filter(x => x !== sid);
+    else if (eq.length >= n) { ltoast(`最多帶 ${n} 個動作技，先取下一個`); return; }
+    else d.eq = eq.concat(sid);
+    d.eqSet = true; persist(); renderRoster();
+  }));
+  on('mkMind', () => {
+    const k = ['SHOOT', 'DRIVE', 'PASS', 'DEFENSE', 'REBOUND'].sort((a, b) => (save.books[b] || 0) - (save.books[a] || 0))[0];
+    if ((save.books[k] || 0) < 3) { ltoast('要有 3 本同一種動作技能書'); return; }
+    save.books[k] -= 3; save.books.MIND = (save.books.MIND || 0) + 1; persist(); ltoast(`3 本${BOOK[k][0]}換成 1 本心得`); renderRoster();
+  });
+}
+const icoI = (name, col) => `<i class="ici">${ico(name, col || ICOL[name] || (BOOK[name] && BOOK[name][1]))}</i>`;
+function growHtml(id) {
+  const d = hs(id), cap = hCap(id), base = baseStats(id), { st } = heroBonus(id), need = hExpNeed(d.lv);
+  const atCap = d.lv >= cap, max = d.lv >= HLV_MAX, nf = foodToNext(id);
   let bars = '';
   for (let i = 0; i < 7; i++) {
-    const b0 = Math.round(base[i]), a = st[i];
+    const b0 = base[i], a = st[i];
     bars += `<div class="sbar"><span>${STAT[i]}</span><i><em style="width:${clamp(b0 / 125 * 100, 0, 100)}%"></em><u style="width:${clamp(a / 125 * 100, 0, 40)}%"></u></i><b>${b0}${a ? `<small>+${a}</small>` : ''}</b></div>`;
   }
-  $('rosterInfo').innerHTML = `<div><b style="font-size:1.3em">${h.name}・${h.title}</b>（${h.fac}・${POS[h.pos] || ''}）　戰力 <b class="powv">${power(id)}</b></div>` +
-    `<div class="rbody"><div>${bars}</div><div>${sk('SIGNATURE').map(line).join('<br>')}<br>${sk('ULTIMATE').map(line).join('<br>')}<br><span style="color:var(--dim)">動作技：${sk('ACTION').map(s => s[1]).join('、')}</span></div></div>` +
-    `<div class="btnrow"><button class="sbtn" id="rsMain"${id === save.main ? ' disabled' : ''}>${id === save.main ? '已是主將' : '設為主將'}</button><button class="sbtn sec" id="rsPot">調整潛能</button></div>`;
-  $('rsMain').addEventListener('click', () => { save.main = id; persist(); renderRoster(); ltoast(`${h.name} 成為主將`); });
-  $('rsPot').addEventListener('click', () => openPot(id));
+  const c = ADV_COST[d.adv], why = advBlock(id);
+  const adv = c
+    ? `<div class="advbox"><div><b>進階到${ADV_NM[d.adv + 1]}</b>：等級上限 Lv${cap} → Lv${ADV_CAP[d.adv + 1]}、全能力 +${ADV_STAT}</div>` +
+      `<div class="btnrow"><button class="sbtn" id="advBtn"${why ? ' disabled' : ''}>進階　<span class="cost">${icoI('seal')}${c.seal}</span><span class="cost"><i class="ic coin"></i>${c.coin}</span></button>${why ? `<span class="why">${why}</span>` : ''}</div></div>`
+    : `<div class="advbox"><b>已經是三階（最高階）</b></div>`;
+  return `<div class="rbody"><div style="display:flex;flex-direction:column;gap:1.2vmin">` +
+    `<div class="lvbox"><div class="lvbig">Lv${d.lv}<small>/ ${cap}</small></div><span class="adv" style="--ac:${ADV_COL[d.adv]}">${ADV_NM[d.adv]}</span>` +
+    `<div class="xpb"><i><em style="width:${max ? 100 : clamp(d.exp / need * 100, 0, 100)}%"></em></i><span>${max ? '已經滿級' : atCap ? '已到等級上限，進階後才能再升' : `經驗 ${d.exp} / ${need}`}</span></div></div>` +
+    `<div class="hint">每升一級全能力 +0.4；Lv10、Lv20 各多一個動作技欄位（現在 ${slotsN(id)} 個）。上場比賽也會拿經驗。</div>` +
+    `<div class="btnrow"><button class="sbtn" id="fd1"${atCap || save.food < 1 ? ' disabled' : ''}>${icoI('food')}吃 1 個（經驗 +${FOOD_EXP}）</button>` +
+    (atCap ? '' : `<button class="sbtn" id="fdN"${save.food < nf ? ' disabled' : ''}>升到 Lv${d.lv + 1}（${icoI('food')}${nf}）</button>`) +
+    `<button class="sbtn sec" id="fdMax"${atCap || save.food < 1 ? ' disabled' : ''}>一直吃到 Lv${cap}</button></div>` +
+    adv + `</div><div>${bars}<div class="hint">金色＝武將本身（含等級、進階），綠色＝潛能加成。</div></div></div>`;
+}
+function skillHtml(id) {
+  const h = HMAP[id], d = hs(id), eq = equipped(id), n = slotsN(id);
+  let html = `<div class="bkrow" style="margin:1vmin 0">${BOOKS.map(b => `<span class="bk">${icoI(b)}${BOOK[b][0]} <b>${save.books[b] || 0}</b></span>`).join('')}<button class="sbtn sec" id="mkMind">3 本動作技能書換 1 本心得</button></div>`;
+  html += `<div class="hint">每升一級成功率 +3%，升到 Lv5 再解鎖特殊效果。Lv2：書 2 本、銅錢 500；Lv3：書 5 本、銅錢 1500（武將 Lv10）；Lv4：書 10 本、銅錢 4000（武將 Lv20）；Lv5：書 20 本、銅錢 10000、名將秘卷 1（武將 Lv25）。</div>`;
+  html += '<div class="sklist">';
+  for (const [k, title] of [['ULTIMATE', '必殺'], ['SIGNATURE', '招牌'], ['PASSIVE', '被動'], ['ACTION', `動作技（帶上場 ${eq.length}／${n}）`]]) {
+    const list = h.skills.filter(s => s[0] === k); if (!list.length) continue;
+    html += `<div class="skg">${title}</div>`;
+    for (const sd of list) {
+      const lv = skLv(id, sd[3]), bk = skBook(sd), why = skBlock(id, sd), to = lv + 1;
+      const locked = k === 'PASSIVE' && d.lv < sd[5], on = k === 'ACTION' && eq.includes(sd[3]);
+      const icn = k === 'ULTIMATE' ? 'ult' : k === 'SIGNATURE' ? 'sig' : bk, col = k === 'ULTIMATE' ? '#ff8a4a' : BOOK[bk][1];
+      const up = lv < 5 && !locked
+        ? `<button class="sbtn" data-up="${sd[3]}"${why ? ' disabled' : ''}>升到 Lv${to}　<span class="cost">${icoI(bk)}${SK_BOOKS[to]}</span>${to === 5 ? `<span class="cost">${icoI('SCROLL')}1</span>` : ''}<span class="cost"><i class="ic coin"></i>${SK_COIN[to]}</span></button>${why ? `<span class="why">${why}</span>` : ''}`
+        : lv >= 5 ? '<span class="why" style="color:#7fe0a4">已經滿級</span>' : '';
+      html += `<div class="skrow${on ? ' on' : ''}${locked ? ' lock' : ''}"><div class="skic" style="--c:${col}">${ico(icn, col)}</div>` +
+        `<div style="min-width:0"><div class="skn">${sd[1]}${lvDots(lv)}<span style="font-size:.7em;color:var(--dim);margin-left:.4em">Lv${lv}</span>${on ? '<span class="tag" style="background:#2f7a4a">上場</span>' : ''}</div>` +
+        `<div class="skd">${sd[2]}</div><div class="skd"><em>${lv > 1 ? `成功率 +${(lv - 1) * 3}%` : '每升一級成功率 +3%'}</em>${sd[6] ? `　Lv5：${sd[6]}` : ''}${locked ? `　（武將 Lv${sd[5]} 解鎖）` : ''}</div></div>` +
+        `<div class="skb">${up}${k === 'ACTION' ? `<button class="sbtn sec" data-eq="${sd[3]}">${on ? '取下' : '帶上場'}</button>` : ''}</div></div>`;
+    }
+  }
+  return html + '</div>';
 }
 
 // ───────── 潛能 ─────────
@@ -1386,21 +1670,26 @@ $('lbName').addEventListener('click', () => {
 });
 document.querySelectorAll('.side[data-go]').forEach(b => b.addEventListener('click', () => {
   const g = b.dataset.go;
-  if (g === 'roster') { rosterSel = save.main; show('roster'); renderRoster(); }
+  if (g === 'roster') { rosterSel = save.main; rosterTab = 'grow'; show('roster'); renderRoster(); }
   else if (g === 'pot') openPot(save.main);
   else if (g === 'gacha') { show('gacha'); renderGacha(); }
   else show('helpScr');
 }));
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => openLobby()));
+document.querySelectorAll('#rosterTabs .rtab').forEach(t => t.addEventListener('click', () => {
+  if (t.dataset.tab === 'pot') { openPot(rosterSel || save.main); return; }
+  rosterTab = t.dataset.tab; renderRoster();
+}));
 $('g1').addEventListener('click', () => doGacha(1));
 $('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
-window.LTDBG = { get cur() { return cur; }, get running() { return running; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot };
+window.LTDBG = { get cur() { return cur; }, get running() { return running; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK };
 window.onLtReady = function () {
   HEROES = JSON.parse(LT.heroes());
   HMAP = {}; HEROES.forEach(h => HMAP[h.id] = h);
   save = loadSave(); persist();
+  fillIcons();
   $('loading').hidden = true;
   openLobby();
 };
