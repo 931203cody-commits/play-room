@@ -499,14 +499,14 @@ tr.me td{color:#ffe08a}
   <div id="banner"><span class="who" id="banWho"></span><span class="nm" id="banName"></span></div>
   <div id="center" hidden><div class="t1" id="c1"></div><div class="t2" id="c2"></div></div>
   <div id="timing" hidden><i class="ok"></i><i class="good"></i><i class="perf"></i><i class="cur"></i></div>
-  <div id="react" hidden><div class="ring"></div><div class="core"></div><span id="reactTx">按「跳」！</span></div>
+  <div id="react" hidden><div class="ring"></div><div class="core"></div><span id="reactTx">按大按鈕跳！</span></div>
   <div id="bubbles"></div>
   <div id="pad"></div>
   <div id="joy" hidden><div id="knob"></div></div>
   <div id="btns">
     <div class="btn" id="bUlt" data-a="ult"><canvas class="pf" id="ultPf" width="8" height="8"></canvas><i class="gauge"></i><span class="cap nm" id="ultNm"></span><span class="k">R</span></div>
     <div class="btn" id="bSig" data-a="sig"><b class="bi" id="sigIc"></b><i class="cd"></i><span class="cap nm" id="sigNm"></span><span class="k">Q</span></div>
-    <div class="btn" id="bJump" data-a="jump"><b class="bi" id="jumpIc"></b><span class="cap" id="jumpTx">封蓋</span><span class="k">空白</span></div>
+    <div class="btn" id="bJump" data-a="jump"><b class="bi" id="jumpIc"></b><span class="cap" id="jumpTx">抄截</span><span class="k">空白</span></div>
     <div class="btn" id="bCross" data-a="cross"><b class="bi" id="crossIc"></b><i class="cd"></i><span class="cap">變向</span><span class="k">E</span></div>
     <div class="btn" id="bF" data-a="f"><b class="bi" id="fIc"></b><span class="cap" id="fTx">擋拆</span><span class="k">F</span></div>
     <div class="btn" id="bShift" data-a="shift"><b class="bi" id="shiftIc"></b><span class="cap" id="shiftTx">背身</span><span class="k">C</span></div>
@@ -514,7 +514,7 @@ tr.me td{color:#ffe08a}
     <div class="btn" id="bShoot" data-a="shoot"><b class="bi" id="shootIc"></b><span class="cap" id="shootTx">投籃</span><span class="k">左鍵／J</span></div>
   </div>
   <button id="bPause" aria-label="暫停"><b class="bi" id="pauseIc"></b></button>
-  <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／抄截 左鍵或 J（按一下出手）　傳球 右鍵或 K（按久＝高吊）<br>封蓋／搶籃板 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　指定傳球 1／2　換人操作 V　暫停 P</div>
+  <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／封蓋／籃板 左鍵或 J（按一下出手）　傳球 右鍵或 K（按久＝高吊）<br>跳／抄截 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　指定傳球 1／2　換人操作 V　暫停 P</div>
 </div>
 
 <section id="lobby" class="lobby" hidden>
@@ -604,8 +604,8 @@ tr.me td{color:#ffe08a}
   <div class="wrap">
     <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>玩法說明</h1></div>
     <div class="help">
-      <div class="detail"><b>手機</b>：橫拿手機。左半邊任何地方按住拖動＝移動（推到最外圈自動加速）。右下大鈕「投籃」按一下就出手，沒有時機條；命中率看武將能力、出手距離和有沒有人干擾，空檔出手最準。防守時變「抄截」。「傳球」朝搖桿方向的隊友傳，按久一點是高吊球。氣勢滿 100 時「必殺」會發光。</div>
-      <div class="detail"><b>電腦</b>：WASD 移動、Shift 加速、滑鼠左鍵（或 J）投籃與抄截、右鍵（或 K）傳球、空白鍵封蓋與搶籃板、E 變向、Q 招牌、R 必殺、F 擋拆、C 背身或貼身防守。</div>
+      <div class="detail"><b>手機</b>：橫拿手機。左半邊任何地方按住拖動＝移動（推到最外圈自動加速）。右下大鈕「投籃」按一下就出手，沒有時機條；命中率看武將能力、出手距離和有沒有人干擾，空檔出手最準。防守時變「封蓋」，球投出去或彈出來沒人拿時變「籃板」，同一顆按鈕就能投、蓋、搶。旁邊的「跳」防守時變「抄截」。「傳球」朝搖桿方向的隊友傳，按久一點是高吊球。氣勢滿 100 時「必殺」會發光。</div>
+      <div class="detail"><b>電腦</b>：WASD 移動、Shift 加速、滑鼠左鍵（或 J）投籃、封蓋、搶籃板，右鍵（或 K）傳球、空白鍵跳與抄截、E 變向、Q 招牌、R 必殺、F 擋拆、C 背身或貼身防守。</div>
     </div>
     <div class="detail"><b>潛能</b>：每名武將有藍（進攻）、黃（技巧）、綠（防守）三色潛能格，各 4 格，隨球隊等級開放。每個潛能加兩項能力，最高 Lv8：Lv1～5 用「潛能材料」升級，Lv5～8 還要「潛能精華」；黃、綠潛能升到 Lv5 會多一條隨機能力，藍潛能則是主能力多加。潛能材料、精華從比賽、球隊升級和分解潛能拿到（分解會還一部分升級用掉的材料）。另外還有特質潛能，最多 3 個（球隊 Lv1、5、9 開放），用元寶招募、用特質材料升級。潛能會加在你隊上的武將身上，隊友也一樣。</div>
     <div class="detail"><b>連線對戰</b>：大廳左邊「連線對戰」→ 建立房間，把五位數房號告訴朋友，朋友輸入房號加入。最多 6 人分藍、紅兩隊（3 對 3），人不夠的位置電腦補上；房主可以設定時間、電腦難度，以及「帶自己的養成」或「公平模式」。比賽在房主的手機上跑，房主要保持畫面開著；連線中按暫停只會開選單，比賽不會停。打完一樣拿獎勵。只有網站版能連線。</div>
@@ -1356,6 +1356,25 @@ function jump() {
   }
 }
 function cross() { const [x] = moveVec(); press(ACT.CROSS, x > 0.2 ? 1 : x < -0.2 ? -1 : 0); }
+// 照灌籃高手手遊的按鈕：大按鈕＝有球或進攻「投籃」、防守「封蓋」、球在空中或沒人拿「籃板」；
+// 跳躍鈕＝進攻「跳」、防守「抄截」、球在空中也能搶「籃板」。必殺反應時兩顆都是「跳」。
+let mainAs = null, jumpAs = null, myShotAt = -1e9;
+function reactOn() { const c = cur && cur.cine; return !!(c && c.tg === cur.me && c.t >= c.ra - 8 && c.t <= c.ra + 6); }
+function btnCtx() {
+  const s = cur, me = myP();
+  if (!s || !me) return { off: true, rb: false, has: false, react: false };
+  const has = s.bh === s.me;
+  return { off: s.off === me.tm, rb: !has && (s.bm === 'SHOT' || s.bm === 'LOOSE'), has, react: reactOn() };
+}
+function mainDown() {
+  const c = btnCtx(), now = performance.now();
+  if (c.react || (c.rb && now - myShotAt > 400) || (!c.off && !c.rb)) { mainAs = 'jump'; jump(); }   // 封蓋、籃板、必殺反應
+  else if (c.rb) mainAs = null;                                                                     // 自己剛投出去：連點不會提早跳掉
+  else { mainAs = 'shoot'; if (c.has) myShotAt = now; lmbDown(); }
+}
+function mainUp() { if (mainAs === 'shoot') lmbUp(); mainAs = null; }
+function jumpDown() { const c = btnCtx(); if (!c.react && !c.off && !c.rb) { jumpAs = 'steal'; lmbDown(); } else { jumpAs = 'jump'; jump(); } }
+function jumpUp() { if (jumpAs === 'steal') lmbUp(); jumpAs = null; }
 function pushInput() {
   const [mx, mz] = moveVec();
   let held = 0;
@@ -1370,7 +1389,7 @@ function pushInput() {
 const KEYMAP = { KeyJ: 'shoot', KeyK: 'pass', Space: 'jump', KeyE: 'cross', KeyQ: 'sig', KeyR: 'ult', KeyF: 'f', KeyC: 'shift', ShiftLeft: 'sprint', ShiftRight: 'sprint', Digit1: 'p1', Digit2: 'p2', KeyV: 'swap' };
 function actDown(a) {
   switch (a) {
-    case 'shoot': lmbDown(); break; case 'pass': rmbDown(); break; case 'jump': jump(); break; case 'cross': cross(); break;
+    case 'shoot': mainDown(); break; case 'pass': rmbDown(); break; case 'jump': jumpDown(); break; case 'cross': cross(); break;
     case 'sig': press(ACT.SIG); break; case 'ult': press(ACT.ULT); break; case 'f': inp.f = true; press(ACT.FKEY); break;
     case 'shift': inp.shift = true; break; case 'sprint': inp.sprint = true; break;
     case 'p1': press(ACT.PASS1); break; case 'p2': press(ACT.PASS2); break; case 'swap': press(ACT.SWAP, -1); break;
@@ -1378,7 +1397,7 @@ function actDown(a) {
   const el = document.querySelector(`.btn[data-a="${a}"]`); if (el) el.classList.add('down');
 }
 function actUp(a) {
-  switch (a) { case 'shoot': lmbUp(); break; case 'pass': rmbUp(); break; case 'f': inp.f = false; break; case 'shift': inp.shift = false; break; case 'sprint': inp.sprint = false; break; }
+  switch (a) { case 'shoot': mainUp(); break; case 'jump': jumpUp(); break; case 'pass': rmbUp(); break; case 'f': inp.f = false; break; case 'shift': inp.shift = false; break; case 'sprint': inp.sprint = false; break; }
   const el = document.querySelector(`.btn[data-a="${a}"]`); if (el) el.classList.remove('down');
 }
 addEventListener('keydown', e => {
@@ -1460,6 +1479,7 @@ function banner(who, name) {
 function handleEvents(s) {
   for (const [type, a, b, n, text] of s.ev) {
     arenaEvent(type, a, n, s);
+    if (type === 'REBOUND' && a >= 0) rebOffNext[a] = n === 1;
     const mine = a === s.me;
     switch (type) {
       case 'SCORE': toast(`${nm(a)} ${text || ''} +${n}`, s.p[a] && s.p[a].tm === myTm(s) ? 'big' : 'bad'); break;
@@ -1500,9 +1520,10 @@ function updateHud() {
   $('sBar').firstElementChild.style.width = clamp(me.sta, 0, 100) + '%'; setText('sNum', String(Math.round(me.sta)));
   const myTeam = me.tm, offense = s.off === myTeam, hasBall = s.bh === s.me;
   const rb = s.bm === 'SHOT' || s.bm === 'LOOSE';
-  setText('shootTx', hasBall ? '投籃' : offense ? '投籃' : '抄截'); setIco('shootIc', hasBall || offense ? 'shoot' : 'steal');
+  const rx0 = reactOn();
+  setText('shootTx', rx0 ? '跳' : rb ? '籃板' : hasBall || offense ? '投籃' : '封蓋'); setIco('shootIc', rx0 ? 'jump' : rb ? 'rebound' : hasBall || offense ? 'shoot' : 'block');
   setText('passTx', offense ? '傳球' : '換防'); setIco('passIc', offense ? 'pass' : 'sw');
-  setText('jumpTx', rb ? '籃板' : offense ? '跳' : '封蓋'); setIco('jumpIc', rb ? 'rebound' : offense ? 'jump' : 'block');
+  setText('jumpTx', rx0 ? '跳' : rb ? '籃板' : offense ? '跳' : '抄截'); setIco('jumpIc', rx0 ? 'jump' : rb ? 'rebound' : offense ? 'jump' : 'steal');
   setText('fTx', offense ? '擋拆' : '卡位'); setIco('fIc', offense ? 'screen' : 'boxout');
   setText('shiftTx', offense ? '背身' : '貼防'); setIco('shiftIc', offense ? 'post' : 'deny');
   if (me.h && hudCache.pf !== me.h) { hudCache.pf = me.h; faceTo($('ultPf'), me.h); }
@@ -1515,7 +1536,7 @@ function updateHud() {
     rx.hidden = false;
     const left = (c.ra - (c.t + acc / DT));
     rx.querySelector('.ring').style.transform = `scale(${clamp(0.32 + left / 14, 0.3, 2.2)})`;
-    setText('reactTx', left > 4 ? '準備…' : '按「跳」！');
+    setText('reactTx', left > 4 ? '準備…' : '按大按鈕跳！');
   } else rx.hidden = true;
 }
 
@@ -1532,6 +1553,162 @@ function stepOnce() {
 function interpP(i, a) {
   const p = prev.p[i] || cur.p[i], q = cur.p[i];
   return { x: lerp(p.x, q.x, a), y: lerp(p.y, q.y, a), z: lerp(p.z, q.z, a), f: lerpAng(p.f, q.f, a), spd: Math.hypot(q.x - p.x, q.z - p.z) / DT };
+}
+// ───────── 小特效：地上光圈、空中閃光、鏡頭震一下 ─────────
+const FXS = [], FX_RING_G = new THREE.RingGeometry(0.34, 0.46, 36);
+const FX_GLOW = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'); const gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return tex(cv); })();
+let camShake = 0;
+function fxRing(x, z, col, size, life) {
+  const m = new THREE.Mesh(FX_RING_G, new THREE.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, 0.03, z); m.layers.set(1); scene.add(m);
+  FXS.push({ m, t0: performance.now(), life: life * 1000, size, ring: true });
+}
+function fxBurst(x, y, z, col, size, life) {
+  const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: FX_GLOW, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  m.position.set(x, y, z); m.layers.set(1); scene.add(m);
+  FXS.push({ m, t0: performance.now(), life: life * 1000, size, ring: false });
+}
+function updateFx(now) {
+  for (let i = FXS.length - 1; i >= 0; i--) {
+    const f = FXS[i], k = (now - f.t0) / f.life;
+    if (k >= 1 || !running) { scene.remove(f.m); f.m.material.dispose(); FXS.splice(i, 1); continue; }
+    const s = f.size * (f.ring ? 0.35 + 0.65 * (1 - (1 - k) * (1 - k)) : 0.5 + 0.7 * k);
+    f.m.scale.set(s, s, s); f.m.material.opacity = (1 - k) * (f.ring ? 0.85 : 1);
+  }
+}
+
+// ───────── 搶到籃板的動作（照 Minecraft 版 0.13.6）─────────
+// 伸手去搆 → 最高點抓住停一下 → 用力往下拉到胸口、同時轉身面向場內 → 落地蹲低左右護球 → 接回運球。
+// 張飛、典韋、呂布單手把球抓下來再拍進另一隻手；站在地上撿到球＝彎腰兩手把球抱起來。球全程跟著手走。
+// 核心只給動作名稱（rebound_jump 起跳、reb_catch 空中抓到、reb_land 落地護球、reb_scoop 地上撿球），位置都在這裡算。
+// 下面的座標單位是「模型像素」（軀幹座標，原點在腰，×P 才是畫面單位），跟 Minecraft 版一樣。
+const REB_ONE = { zhangfei: 1, dianwei: 1, lubu: 1 };
+const REB_PULL0 = 0.17, REB_PULL1 = 0.36;
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1), smo = (x) => x * x * (3 - 2 * x);
+const rebOffNext = {};
+let rebOut = null;          // 抱球動作結束時球在手上的位置，之後 0.12 秒慢慢回到核心的位置
+const _rv1 = new THREE.Vector3(), _rv2 = new THREE.Vector3();
+/** 兩手捧球：從頭頂上方（舉過頭盔）拉到胸口 */
+function rebTwo(k) { const a = (82 - 106 * k) * Math.PI / 180, rr = 13.6 - 4.7 * k; return [0, 10 + Math.sin(a) * rr, Math.cos(a) * rr]; }
+/** 單手抓：球在右手掌上，往外畫一個弧甩下來，最後拍進左手 */
+function rebSingle(k) {
+  const a = (72 - 90 * k) * Math.PI / 180, out = -0.1 * (1 - k) - 0.6 * Math.sin(Math.PI * k), y = Math.sin(a), z = Math.cos(a), n = Math.hypot(out, y, z);
+  const t = rebTwo(1), m = smo(seg(k, 0.6, 1));
+  return [lerp(6 - out / n * 12.4, t[0], m), lerp(10 + y / n * 12.4, t[1], m), lerp(z / n * 12.4, t[2], m)];
+}
+/** 整隻手臂（直的）轉到指向軀幹座標（模型像素）的一點；w＝混合比例 */
+function aimArm(arm, sx, tx, ty, tz, w) {
+  if (w <= 0) return;
+  const dx = tx - sx, dy = ty - 10, dz = tz, n = Math.hypot(dx, dy, dz);
+  if (n < 0.5) return;
+  let rx = Math.atan2(-dz, -dy); if (rx > 1.6) rx -= Math.PI * 2;
+  arm.rotation.x = lerp(arm.rotation.x, rx, w); arm.rotation.y = lerp(arm.rotation.y, 0, w); arm.rotation.z = lerp(arm.rotation.z, Math.asin(clamp(dx / n, -1, 1)), w);
+}
+function rebStart(q, ip, S) {
+  S.grabAt = q.as; S.landAt = q.as; S.off = !!rebOffNext[q.id]; delete rebOffNext[q.id];
+  S.free = [ball.position.x, ball.position.y, ball.position.z];
+  if (Math.abs(S.free[0] - ip.x) + Math.abs(S.free[2] - ip.z) > 2.5) S.free = [cur.bx, cur.by, cur.bz];
+  // 防守籃板轉身面向前場；進攻籃板側身，背對人多的那邊
+  S.want = S.off ? Math.atan2(ip.x >= 0 ? -1 : 1, 0.75) : Math.atan2(-ip.x * 0.35, Math.max(3, 8 - ip.z));
+  S.diff = NaN;
+  const one = REB_ONE[q.h], mine = q.id === cur.me;
+  if (q.an === 'reb_catch') {
+    fxBurst(S.free[0], S.free[1], S.free[2], 0xffffff, one ? 1.5 : 1.1, 0.32);
+    fxRing(ip.x, ip.z, S.off ? 0xffd24a : (LOOK[q.h] || LOOK.zhaoyun).acc, one ? 2.0 : 1.5, 0.4);
+    if (mine) camShake = Math.max(camShake, one ? 0.08 : 0.045);
+  }
+}
+function rebLand(q, ip, S) {
+  S.landAt = q.as;
+  const big = REB_ONE[q.h];
+  fxRing(ip.x, ip.z, 0xd8c8a8, big ? 2.0 : 1.2, 0.35);
+  if (big) { for (const i of [-1, 1]) fxBurst(ip.x + i * 0.4, 0.15, ip.z, 0xb8a888, 0.8, 0.4); if (q.id === cur.me) camShake = Math.max(camShake, 0.06); }
+}
+/** animRig 擺完一般姿勢後呼叫：改成搶籃板的姿勢、轉身、把球放在手上 */
+function rebPose(r, q, ip, dt) {
+  const S = r.rb || (r.rb = { anim: '', on: false, turn: 0, diff: NaN, want: 0, grabAt: 0, landAt: 0, free: [0, 1, 0], off: false, blendAt: -9, hand: null });
+  const a = q.an || '', tick = estTick(), now = performance.now() / 1000;
+  // 一般動作不管軀幹扭轉、低頭抬頭：搶完籃板後慢慢回正
+  const dk = clamp(dt * 12, 0, 1);
+  r.torso.rotation.y = lerp(r.torso.rotation.y, 0, dk); r.head.rotation.x = lerp(r.head.rotation.x, 0, dk);
+  const on = cur.bh === q.id && (a === 'reb_catch' || a === 'reb_land' || a === 'reb_scoop');
+  if (a !== S.anim) {
+    if (a.startsWith('reb') || S.anim.startsWith('reb')) S.blendAt = now;
+    if (on && !S.on) rebStart(q, ip, S);
+    if (on && a === 'reb_land') rebLand(q, ip, S);
+    S.anim = a;
+  }
+  if (!on && S.on && S.hand) rebOut = { hand: S.hand, at: performance.now(), off: null };
+  if (!on) S.hand = null;
+  const scoop = a === 'reb_scoop', land = a === 'reb_land';
+  const tg = Math.max(0, (tick - S.grabAt) / 20), tl = Math.max(0, (tick - S.landAt) / 20);
+  const to = on ? smo(seg(tg, scoop ? 0.10 : REB_PULL0, scoop ? 0.36 : REB_PULL1 + 0.06)) : 0;
+  S.turn = on ? Math.max(S.turn, to) : Math.max(0, S.turn - dt * 6);
+  S.on = on;
+  // 轉身（跟原本面向差多少用連續角度記，不會在正負 180 度跳）
+  if (S.turn > 0) {
+    let d = S.want - r.fy; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    if (isNaN(S.diff)) S.diff = d; else { while (d - S.diff > Math.PI) d -= 2 * Math.PI; while (d - S.diff < -Math.PI) d += 2 * Math.PI; S.diff = d; }
+    r.root.rotation.y = r.fy + S.diff * smo(S.turn);
+  } else S.diff = NaN;
+  const reach = a === 'rebound_jump' && cur.bh < 0;
+  if (!on && !reach) return;
+  const one = !!REB_ONE[q.h], k = r.k || 1, A = r.a;
+  const bl = smo(seg(now - S.blendAt, 0, on ? 0.07 : 0.13));
+  const up = scoop ? smo(seg(tg, 0.10, 0.34)) : smo(seg(tg, REB_PULL0, REB_PULL1));
+  const ballPx = 0.15 / (k * P), side = ballPx + 0.9;
+  if (on) {
+    // 身體、腳、頭（手在後面對準球）
+    let lean = r.torso.rotation.x, ty = 0, hx = 0, hy = r.head.rotation.y, ll = r.legL.rotation.x, rl = r.legR.rotation.x, sp = 0, drop = 0;
+    if (scoop) {
+      // 彎腰：球越低彎得越深，抱起來後站直一點
+      const low = clamp(1 - (S.free[1] - 0.2) / 1.1, 0, 1), dn = smo(seg(tg, 0, 0.07)) * low, kk = dn * (1 - up), m = Math.max(kk, 0.3 * up);
+      lean = lerp(lean, 1.2, kk) + 0.28 * up; ll = lerp(ll, -0.75, m); rl = lerp(rl, 0.45, m); sp = 0.18 * Math.max(kk, up);
+      drop = -(2.4 * kk + 0.7 * up) * P * k; hx = -0.55 * kk - 0.15 * up;
+    } else if (!land) {
+      // 空中：最高點身體往後弓、兩腳往後收；往下拉的時候收腹、膝蓋往前抬、腳張開占位置
+      lean = -0.16 * (1 - up) + 0.42 * up; ty = one ? -0.35 * Math.sin(Math.PI * up) : 0; hx = -0.5 * (1 - up) - 0.1 * up;
+      rl = 0.25 * (1 - up) - 0.75 * up; ll = 0.45 * (1 - up) - 0.35 * up; sp = 0.12 + 0.28 * up;
+    } else {
+      // 落地：重重蹲下去，抱著球左右晃兩下護球，最後站直
+      const dn = smo(seg(tl, 0, 0.07)), rise = smo(seg(tl, 0.30, 0.45)), kk = dn * (1 - 0.6 * rise);
+      const sw = Math.sin(seg(tl, 0.08, 0.44) * Math.PI * 2) * (one ? 0.55 : 0.42);
+      lean = 0.26 + (one ? 0.3 : 0.22) * kk; ty = sw; hx = -0.3 * kk; hy = -sw * 0.8;
+      rl -= 0.3 * kk; ll += 0.22 * kk; sp = 0.42 * kk; drop = -(one ? 2.2 : 1.7) * kk * P * k;
+    }
+    r.torso.rotation.x = lerp(r.torso.rotation.x, lean, bl); r.torso.rotation.y = lerp(r.torso.rotation.y, ty, bl);
+    r.head.rotation.x = lerp(r.head.rotation.x, hx, bl); r.head.rotation.y = lerp(r.head.rotation.y, hy, bl);
+    r.legL.rotation.x = lerp(r.legL.rotation.x, ll, bl); r.legR.rotation.x = lerp(r.legR.rotation.x, rl, bl);
+    r.legL.rotation.z = lerp(r.legL.rotation.z, -sp, bl); r.legR.rotation.z = lerp(r.legR.rotation.z, sp, bl);
+    r.body.position.y = lerp(r.body.position.y, drop, bl);
+    if (one && !scoop && !land) { r.armL.rotation.x = lerp(r.armL.rotation.x, -0.5, bl); r.armL.rotation.z = lerp(r.armL.rotation.z, -1.25, bl); }   // 另一隻手張開擋人
+    r.root.updateMatrixWorld(true);
+    // 球：剛抓到的 0.08 秒從抓到的位置吸到手上，之後跟著手走
+    const lb = scoop || !one ? rebTwo(up) : rebSingle(up);
+    const w = r.torso.localToWorld(_rv1.set(lb[0] * P, lb[1] * P, lb[2] * P));
+    const b = scoop ? up : smo(seg(tg, 0, 0.08));
+    S.hand = [lerp(S.free[0], w.x, b), lerp(S.free[1], w.y, b), lerp(S.free[2], w.z, b)];
+    postBall = { x: S.hand[0], y: S.hand[1], z: S.hand[2] };
+    const l = r.torso.worldToLocal(_rv1.set(S.hand[0], S.hand[1], S.hand[2])).divideScalar(P);
+    if (one && !scoop) {
+      aimArm(r.armR, 6, l.x + side * smo(seg(up, 0.55, 1)), l.y, l.z, bl);
+      aimArm(r.armL, -6, l.x - side, l.y, l.z, bl * smo(seg(up, 0.45, 0.95)));
+    } else {
+      aimArm(r.armR, 6, l.x + side, l.y, l.z, bl);
+      aimArm(r.armL, -6, l.x - side, l.y, l.z, bl);
+    }
+  } else {
+    // 還沒抓到：手慢慢往球的方向伸過去，抬頭看球
+    r.root.updateMatrixWorld(true);
+    const l = r.torso.worldToLocal(_rv2.copy(ball.position)).divideScalar(P);
+    const dist = Math.hypot(l.x, l.y - 10, l.z), kr = (1 - smo(seg(dist, 13, 30))) * bl;
+    aimArm(r.armR, 6, l.x + ballPx, l.y, l.z, kr);
+    aimArm(r.armL, -6, l.x - ballPx, l.y, l.z, one ? kr * 0.35 : kr);
+    r.head.rotation.x = lerp(r.head.rotation.x, -0.5, kr);
+  }
+  // 寫回平滑用的狀態：動作結束時從這個姿勢慢慢回到一般姿勢
+  A.la = r.armL.rotation.x; A.lz = r.armL.rotation.z; A.ra = r.armR.rotation.x; A.rz = r.armR.rotation.z;
+  A.ll = r.legL.rotation.x; A.rl = r.legR.rotation.x; A.splay = r.legR.rotation.z; A.lean = r.torso.rotation.x; A.drop = r.body.position.y; A.hy = r.head.rotation.y;
 }
 function animRig(r, q, ip, dt, time) {
   const A = r.a, st = q.st, an = q.an || '';
@@ -1560,7 +1737,7 @@ function animRig(r, q, ip, dt, time) {
     case 'CINE': la = -1.2 + Math.sin(time * 9) * 0.5; ra = -2.3; lean = 0.25; break;
   }
   if (an.startsWith('block')) { la = ra = -3.0; }
-  if (an.startsWith('reb')) { la = ra = -2.8; }
+  if (an === 'rebound_jump') { la = ra = -2.8; }   /* 起跳；伸手、抓球、落地護球在 rebPose */
   if (air && st === 'NORMAL') { ll = -0.5; rl = 0.25; }
   // 背身：背對籃框、壓低重心、外側手往後架開防守者、內側手低運球、轉頭從肩膀後面看籃框
   let splay = 0, hy = 0, drop = 0, face = ip.f, dribUp = -1;
@@ -1599,6 +1776,7 @@ function animRig(r, q, ip, dt, time) {
   const ultOn = cur.cine && cur.cine.a === q.id;
   r.aura.material.opacity = lerp(r.aura.material.opacity, ultOn ? 0.32 + Math.sin(time * 14) * 0.1 : 0, clamp(dt * 8, 0, 1));
   r.aura.rotation.y += dt * 2;
+  rebPose(r, q, ip, dt);
 }
 function updateCamera(dt, a) {
   const bx = lerp(prev.bx, cur.bx, a), by = lerp(prev.by, cur.by, a), bz = lerp(prev.bz, cur.bz, a);
@@ -1626,6 +1804,7 @@ function updateCamera(dt, a) {
   camS.x = lerp(camS.x, wx, k); camS.y = lerp(camS.y, wy, k); camS.z = lerp(camS.z, wz, k);
   camS.tx = lerp(camS.tx, tx, k); camS.ty = lerp(camS.ty, ty, k); camS.tz = lerp(camS.tz, tz, k); camS.fov = lerp(camS.fov, fov, k);
   camera.position.set(camS.x, camS.y, camS.z); camera.lookAt(camS.tx, camS.ty, camS.tz);
+  if (camShake > 0.002) { camera.position.x += (Math.random() - 0.5) * 2 * camShake; camera.position.y += (Math.random() - 0.5) * 2 * camShake; camShake *= Math.exp(-dt * 14); } else camShake = 0;
   if (Math.abs(camera.fov - camS.fov) > 0.01) { camera.fov = camS.fov; camera.updateProjectionMatrix(); }
 }
 function updateScene(dt, time) {
@@ -1635,6 +1814,11 @@ function updateScene(dt, time) {
   cur.p.forEach((q, i) => { const r = rigs[i]; if (!r) return; const ip = interpP(i, a); animRig(r, q, ip, dt, time); r.ip = ip; });
   let bx = lerp(prev.bx, cur.bx, a), by = lerp(prev.by, cur.by, a), bz = lerp(prev.bz, cur.bz, a);
   if (postBall) { bx = postBall.x; by = postBall.y; bz = postBall.z; }
+  else if (rebOut) {   // 抱球動作剛結束：球從手上慢慢回到核心的位置
+    if (!rebOut.off) rebOut.off = [rebOut.hand[0] - bx, rebOut.hand[1] - by, rebOut.hand[2] - bz];
+    const kk = 1 - smo(seg((performance.now() - rebOut.at) / 1000, 0, 0.12));
+    if (kk <= 0) rebOut = null; else { bx += rebOut.off[0] * kk; by += rebOut.off[1] * kk; bz += rebOut.off[2] * kk; }
+  }
   ball.position.set(bx, Math.max(0.12, by), bz); ball.rotation.x += dt * 8; ball.rotation.z += dt * 3;
   ballShadow.position.set(bx, 0.011, bz);
   const mr = me >= 0 && rigs[me];
@@ -1644,6 +1828,7 @@ function updateScene(dt, time) {
   const hr = cur.bh >= 0 && cur.bh !== me ? rigs[cur.bh] : null;
   ringHold.visible = !!hr; if (hr) ringHold.position.set(hr.ip.x, 0.016, hr.ip.z);
   updateCamera(dt, a);
+  updateFx(performance.now());
   // 對話泡泡
   const bub = $('bubbles'); let html = '';
   cur.p.forEach((q, i) => {
@@ -2057,7 +2242,7 @@ function ensureLobbyRig(id = save.main) {
   lobbyRig.root.visible = lobbyRig.shadow.visible = true; lobbyPlate.visible = true; lobbyLight.intensity = 0.55;
 }
 function hideLobbyRig() { if (lobbyRig) lobbyRig.root.visible = lobbyRig.shadow.visible = false; lobbyPlate.visible = false; lobbyLight.intensity = 0; }
-function clearMatchRigs() { clearBench(); rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); }); rigs = []; ringMe.visible = ringMark.visible = ringHold.visible = false; $('bubbles').innerHTML = ''; }
+function clearMatchRigs() { clearBench(); for (const f of FXS) { scene.remove(f.m); f.m.material.dispose(); } FXS.length = 0; rebOut = null; rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); }); rigs = []; ringMe.visible = ringMark.visible = ringHold.visible = false; $('bubbles').innerHTML = ''; }
 /** 武將培養、潛能畫面：武將畫在 el 這塊區域正中間（setViewOffset 只平移畫面、不改相機方向），可以拖曳轉身。 */
 let showRy = -0.3;
 function showcaseFrame(t, dt, el, id) {
