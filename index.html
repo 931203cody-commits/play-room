@@ -630,7 +630,7 @@ tr.me td{color:#ffe08a}
   <div id="flowTip" hidden>搖桿推到底：順流而下</div>
   <div id="lgBar" hidden><div class="lgk" id="lgKind"></div><div class="lgt"><i id="lgFill"></i></div><div class="lgv" id="lgVal"></div></div>
   <button id="bPause" aria-label="暫停"><b class="bi" id="pauseIc"></b></button>
-  <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／封蓋／籃板 左鍵或 J（按一下出手）　傳球 右鍵或 K（按久＝高吊）<br>跳／抄截 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　指定傳球 1／2　換人操作 V　暫停 P</div>
+  <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／封蓋／籃板 左鍵或 J（按一下出手）　傳球 右鍵或 K（按久＝高吊）<br>跳／抄截 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　假動作 G（割髮代首）　指定傳球 1／2　換人操作 V　暫停 P</div>
 </div>
 
 <section id="lobby" class="lobby" hidden>
@@ -738,6 +738,7 @@ tr.me td{color:#ffe08a}
       <div class="detail"><b>手機</b>：橫拿手機。左半邊任何地方按住拖動＝移動（推到最外圈自動加速）。右下大鈕「投籃」按一下就出手，沒有時機條；命中率看武將能力、出手距離和有沒有人干擾，空檔出手最準。防守時變「封蓋」，球投出去或彈出來沒人拿時變「籃板」，同一顆按鈕就能投、蓋、搶。旁邊的「跳」防守時變「抄截」。「傳球」朝搖桿方向的隊友傳，按久一點是高吊球。氣勢滿 100 時「必殺」會發光。</div>
       <div class="detail"><b>電腦</b>：WASD 移動、Shift 加速、滑鼠左鍵（或 J）投籃、封蓋、搶籃板，右鍵（或 K）傳球、空白鍵跳與抄截、E 變向、Q 招牌、R 必殺、F 擋拆、C 背身或貼身防守。</div>
     <div class="detail"><b>必殺（即時）</b>：開必殺時比賽不會停，其他人照常能動。自己開的會拉近特寫（大廳「必殺特寫」可以關掉）；別人開的只在上方跳小橫幅，地上畫出路線和出手點（紅＝對手、金＝隊友）。對手突破型的必殺可以站到路線正面卡位逼停、跳起來封蓋，諸葛亮的長傳可以站在路線上攔截，曹操撲過來時先把球傳掉或背身護球。張飛的必殺要在他 3 格內出手才會被吼到。</div>
+    <div class="detail"><b>動作技</b>：大部分動作技會自己出，持球時投籃鈕上寫的就是現在會出的招。背身招（關羽單刀赴會、呂布虎牢關單打、典韋惡來勾手、張飛長坂強打）＝投籃鈕往下滑；曹操割髮代首＝投籃鈕往上滑做投籃假動作（電腦按 G）。投籃鈕下面會寫「↓招名」「↑招名」提醒。按住傳球鈕 0.25 秒，按鈕變「高吊」再放開＝高吊球（諸葛亮是錦囊高吊）。</div>
     </div>
     <div class="detail"><b>潛能</b>：每名武將有藍（進攻）、黃（技巧）、綠（防守）三色潛能格，各 4 格，隨球隊等級開放。每個潛能加兩項能力，最高 Lv8：Lv1～5 用「潛能材料」升級，Lv5～8 還要「潛能精華」；黃、綠潛能升到 Lv5 會多一條隨機能力，藍潛能則是主能力多加。潛能材料、精華從比賽、球隊升級和分解潛能拿到（分解會還一部分升級用掉的材料）。另外還有特質潛能，最多 3 個（球隊 Lv1、5、9 開放），用元寶招募、用特質材料升級。潛能會加在你隊上的武將身上，隊友也一樣。</div>
     <div class="detail"><b>連線對戰</b>：大廳左邊「連線對戰」→ 建立房間，把五位數房號告訴朋友，朋友輸入房號加入。最多 6 人分藍、紅兩隊（3 對 3），人不夠的位置電腦補上；房主可以設定時間、電腦難度，以及「帶自己的養成」或「公平模式」。比賽在房主的手機上跑，房主要保持畫面開著；連線中按暫停只會開選單，比賽不會停。打完一樣拿獎勵。只有網站版能連線。</div>
@@ -2121,7 +2122,7 @@ function show(which) {
 const inp = { keys: {}, lmb: false, rmb: false, lmbL: false, rmbL: false, sprint: false, shift: false, f: false, frac: -1 };
 const joy = { id: null, ox: 0, oy: 0, vx: 0, vy: 0 };
 function resetInput() { Object.assign(inp, { keys: {}, lmb: false, rmb: false, lmbL: false, rmbL: false, sprint: false, shift: false, f: false, frac: -1 }); joy.id = null; joy.vx = joy.vy = 0; $('joy').hidden = true; document.querySelectorAll('.btn.down').forEach(b => b.classList.remove('down')); }
-const ACT = { JUMP: 0, CROSS: 1, SIG: 2, ULT: 3, FKEY: 4, PASS1: 5, PASS2: 6, CMD: 7, SWAP: 8, REACT: 9, TIMEOUT: 10 };
+const ACT = { JUMP: 0, CROSS: 1, SIG: 2, ULT: 3, FKEY: 4, PASS1: 5, PASS2: 6, CMD: 7, SWAP: 8, REACT: 9, TIMEOUT: 10, FAKE: 11 };
 function myP() { return cur && cur.me >= 0 ? cur.p[cur.me] : null; }
 function estTick() { return cur ? cur.t + acc / DT : 0; }
 function moveVec() {
@@ -2177,18 +2178,18 @@ function pushInput() {
   if (inp.lmb || inp.lmbL) held |= 1;
   if (inp.rmb || inp.rmbL) held |= 2;
   if (inp.sprint || (joy.id !== null && Math.hypot(joy.vx, joy.vy) > 0.94)) held |= 4;
-  if (inp.shift) held |= 8;
+  if (inp.shift || performance.now() < postOv) held |= 8;
   if (inp.f) held |= 16;
   LT.input(mx, mz, held, inp.frac);
   inp.frac = -1; inp.lmbL = false; inp.rmbL = false;
 }
-const KEYMAP = { KeyJ: 'shoot', KeyK: 'pass', Space: 'jump', KeyE: 'cross', KeyQ: 'sig', KeyR: 'ult', KeyF: 'f', KeyC: 'shift', ShiftLeft: 'sprint', ShiftRight: 'sprint', Digit1: 'p1', Digit2: 'p2', KeyV: 'swap' };
+const KEYMAP = { KeyJ: 'shoot', KeyK: 'pass', Space: 'jump', KeyE: 'cross', KeyQ: 'sig', KeyR: 'ult', KeyF: 'f', KeyC: 'shift', ShiftLeft: 'sprint', ShiftRight: 'sprint', Digit1: 'p1', Digit2: 'p2', KeyV: 'swap', KeyG: 'fake' };
 function actDown(a) {
   switch (a) {
     case 'shoot': mainDown(); break; case 'pass': rmbDown(); break; case 'jump': jumpDown(); break; case 'cross': cross(); break;
     case 'sig': press(ACT.SIG); break; case 'ult': press(ACT.ULT); break; case 'f': inp.f = true; press(ACT.FKEY); break;
     case 'shift': inp.shift = true; break; case 'sprint': inp.sprint = true; break;
-    case 'p1': press(ACT.PASS1); break; case 'p2': press(ACT.PASS2); break; case 'swap': press(ACT.SWAP, -1); break;
+    case 'p1': press(ACT.PASS1); break; case 'p2': press(ACT.PASS2); break; case 'swap': press(ACT.SWAP, -1); break; case 'fake': press(ACT.FAKE); break;
   }
   const el = document.querySelector(`.btn[data-a="${a}"]`); if (el) el.classList.add('down');
 }
@@ -2234,11 +2235,14 @@ pad.addEventListener('pointermove', e => {
 const joyEnd = e => { if (e.pointerId !== joy.id) return; joy.id = null; joy.vx = joy.vy = 0; joyEl.hidden = true; joyEl.classList.remove('far'); };
 pad.addEventListener('pointerup', joyEnd); pad.addEventListener('pointercancel', joyEnd);
 // 投籃鈕滑動（單手出組合招）：按鈕下面有「↓／↔」招名時，按下去 0.14 秒內往下滑＝往後拉＋投籃、往旁邊滑＝側步＋投籃；不滑照常投籃
-let swipe = null, swipeOv = null;
+let swipe = null, swipeOv = null, postOv = 0;
 function swipeFire(mode, dx) {
   if (!swipe || swipe.fired) return;
   swipe.fired = true; clearTimeout(swipe.tm);
-  const p = myP();
+  const p = myP(), lb = (p && p.lb) || [];
+  // 原本八名：往上滑＝投籃假動作（曹操割髮代首，不出手）；往下滑＝背身出招（sdp）。傳奇照舊：往下＝往後拉、往旁＝側步
+  if (mode === 3) { if (lb[9]) { press(ACT.FAKE); return; } mode = 0; }
+  if (mode === 2 && p && p.sdp) { postOv = performance.now() + 200; mode = 0; }
   if (mode && p) {
     let fx = RIM_X - p.x, fz = RIM_Z - p.z; const l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l;
     let vx, vz;
@@ -2263,7 +2267,7 @@ document.querySelectorAll('.btn').forEach(b => {
     if (a !== 'shoot' || e.pointerId !== pid || !swipe || swipe.fired) return;
     const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y, R = Math.min(innerWidth, innerHeight) * 0.035;
     if (Math.hypot(dx, dy) < R) return;
-    if (dy > Math.abs(dx)) swipeFire(2); else if (Math.abs(dx) >= Math.abs(dy)) swipeFire(1, dx); else swipeFire(0);
+    if (dy > Math.abs(dx)) swipeFire(2); else if (Math.abs(dx) >= Math.abs(dy)) swipeFire(1, dx); else swipeFire(3);
   });
   const up = e => { if (e.pointerId !== pid) return; pid = null; if (a === 'shoot' && swipe) { swipeFire(0); swipe = null; } actUp(a); };
   b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
@@ -2387,7 +2391,7 @@ function updateHud() {
   }
   setText('crossTx', (lb && lb[3]) || '變向');
   setText('sigNm', (lb && lb[8]) || sigBase);
-  const alt = atk && lb ? [lb[1] && '↓' + lb[1], lb[2] && '↔' + lb[2]].filter(Boolean).join(' ') : '';
+  const alt = atk && lb ? [lb[9] && '↑' + lb[9], lb[1] && '↓' + lb[1], lb[2] && '↔' + lb[2]].filter(Boolean).join(' ') : '';
   setText('shootAlt', alt); $('shootAlt').hidden = !alt;
   comboWin('bShoot', atk ? lwin[0] : 0); comboWin('bCross', lwin[1]); comboWin('bPass', offense ? lwin[2] : 0);
   const fl = lb && lb[7] ? '搖桿推到底：' + lb[7] : '';
@@ -2953,6 +2957,9 @@ function animRig(r, q, ip, dt, time) {
   }
   if (an.startsWith('block')) { la = ra = -3.0; }
   if (an === 'rebound_jump') { la = ra = -2.8; }   /* 起跳；伸手、抓球、落地護球在 rebPose */
+  // 投籃假動作（曹操割髮代首）：0.45 秒內雙手把球舉到頭上作勢再收回
+  const pf = an === 'pumpfake' && st === 'NORMAL' && !air ? (cur.t - (q.as | 0)) / 9 : 2;
+  if (pf >= 0 && pf < 1) { const k = Math.sin(Math.PI * pf); la = ra = -0.7 - 2.1 * k; lean = 0.05 - 0.12 * k; ll = rl = 0; }
   if (air && st === 'NORMAL') { ll = -0.5; rl = 0.25; }
   // 背身：背對籃框、壓低重心、外側手往後架開防守者、內側手低運球、轉頭從肩膀後面看籃框
   let splay = 0, hy = 0, drop = 0, face = ip.f, dribUp = -1;
@@ -4315,7 +4322,7 @@ function netSendInput(now) {
   if (inp.lmb || inp.lmbL) held |= 1;
   if (inp.rmb || inp.rmbL) held |= 2;
   if (inp.sprint || (joy.id !== null && Math.hypot(joy.vx, joy.vy) > 0.94)) held |= 4;
-  if (inp.shift) held |= 8;
+  if (inp.shift || now < postOv) held |= 8;
   if (inp.f) held |= 16;
   inp.lmbL = inp.rmbL = false; inp.frac = -1;
   NET.latch |= held & 3;
