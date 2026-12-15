@@ -1183,61 +1183,333 @@ function faceCanvas(id) {
   else { px(3, 6, '#8a3a2a', 2, 1); }
   return cv;
 }
-function jerseyCanvas(id, team, back) {
-  const L = LOOK[id], h = HMAP[id] || {}, cv = document.createElement('canvas'); cv.width = 32; cv.height = 48; const g = cv.getContext('2d');
-  const base = team === 0 ? '#1d2740' : '#eeeee8', ink = team === 0 ? '#e3b75a' : '#b8322a';
-  g.fillStyle = base; g.fillRect(0, 0, 32, 48);
-  g.fillStyle = hex(L.trim); g.fillRect(0, 0, 32, 3); g.fillRect(0, 44, 32, 4);
-  g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
-  if (back) { g.font = '900 26px "Arial Black",Impact,sans-serif'; g.fillText(String(L.num), 16, 27); g.font = '700 7px sans-serif'; g.fillText(h.name || '', 16, 9); }
-  else { g.font = '900 17px "Noto Serif TC","PMingLiU",serif'; g.fillText(h.fac || '', 16, 22); }
-  return cv;
-}
-function buildRig(id, team, tag, bench) {
-  const L = LOOK[id] || LOOK.zhaoyun, h = HMAP[id] || {}, k = (h.scale || 1) * BODY;
-  const root = new THREE.Group(), body = new THREE.Group(); root.add(body); body.scale.setScalar(k);
-  const skin = mat(L.skin), shorts = mat(team === 0 ? 0x151c30 : 0xd9d9d0), shoe = mat(team === 0 ? 0x111111 : 0xf2f2f2), trim = mat(L.trim);
-  const leg = (sx) => {
-    const gp = new THREE.Group(); gp.position.set(sx * 2 * P, 12 * P, 0);
-    const m = box(3.9 * P, 12 * P, 3.9 * P, skin); m.position.y = -6 * P; gp.add(m);
-    const s = box(4.3 * P, 6 * P, 4.3 * P, shorts); s.position.y = -3 * P; gp.add(s);
-    const f = box(4.3 * P, 2 * P, 5.2 * P, shoe); f.position.set(0, -11 * P, 0.6 * P); gp.add(f);
-    body.add(gp); return gp;
-  };
-  const legL = leg(-1), legR = leg(1);
-  const torso = new THREE.Group(); torso.position.y = 12 * P; body.add(torso);
-  const jf = toon({ map: tex(jerseyCanvas(id, team, false), true) });
-  const jb = toon({ map: tex(jerseyCanvas(id, team, true), true) });
-  const jm = mat(team === 0 ? 0x1d2740 : 0xeeeee8);
-  const chest = boxMulti(8 * P, 12 * P, 4 * P, [jm, jm, jm, jm, jf, jb]); chest.position.y = 6 * P; torso.add(chest);
-  const belt = box(8.3 * P, 1.2 * P, 4.3 * P, trim); belt.position.y = 0.6 * P; torso.add(belt);
-  const arm = (sx) => {
-    const gp = new THREE.Group(); gp.position.set(sx * 6 * P, 10 * P, 0);
-    const m = box(3.6 * P, 12 * P, 3.6 * P, skin); m.position.y = -4 * P; gp.add(m);
-    const pad = box(4.6 * P, 3 * P, 4.6 * P, trim); pad.position.y = 0.8 * P; gp.add(pad);
-    torso.add(gp); return gp;
-  };
-  const armL = arm(-1), armR = arm(1);
-  const head = new THREE.Group(); head.position.y = 12 * P; torso.add(head);
-  const hm = mat(L.hair);
-  const face = toon({ map: tex(faceCanvas(id), true) });
-  const hd = boxMulti(8 * P, 8 * P, 8 * P, [hm, hm, hm, skin, face, hm]); hd.position.y = 4 * P; head.add(hd);
-  const add = (w, hh, d, c, x, y, z, rx = 0, rz = 0) => { const m = box(w * P, hh * P, d * P, mat(c)); m.position.set(x * P, y * P, z * P); m.rotation.x = rx; m.rotation.z = rz; head.add(m); return m; };
-  switch (id) {
-    case 'guanyu': add(8.8, 3, 8.8, L.head, 0, 8.6, 0); add(4, 2, 2, L.head, 0, 10.6, -2); add(5.2, 9, 1.6, 0x0d0b0a, 0, -3.2, 4.4); break;
-    case 'zhuge': add(7.4, 4.4, 7.4, L.head, 0, 9.8, -0.4); add(5, 1.4, 1, L.head, 0, 8.6, -4.6); add(2, 3, 1, 0x1a1410, 0, -0.4, 4.3); break;
-    case 'zhangfei': add(8.8, 1.6, 8.8, L.head, 0, 6.2, 0); add(9.2, 4, 1.8, 0x0d0b0a, 0, 0.6, 4.3); add(1.4, 3, 6, 0x0d0b0a, -4.4, 2.4, 1.2); add(1.4, 3, 6, 0x0d0b0a, 4.4, 2.4, 1.2); break;
-    case 'zhaoyun': add(9, 3.4, 9, 0xdfe5ee, 0, 8.2, 0); add(1.4, 6, 1.4, 0xffffff, 0, 12, -1.5, -0.35); add(9.4, 1, 1, 0xb9c4d2, 0, 6.8, 4.4); break;
-    case 'caocao': add(6.4, 3, 6.4, L.head, 0, 9.3, 0); add(6.8, 0.8, 6.8, 0xd9a93a, 0, 8.1, 0); add(2.4, 2, 1, 0x1a1410, 0, -0.5, 4.3); break;
-    case 'zhangliao': add(9, 3.4, 9, L.head, 0, 8.2, 0); add(1.6, 4, 1.6, L.extra, 0, 11.4, 0); add(9.4, 1, 9.4, 0x5d7290, 0, 6.6, 0); break;
-    case 'dianwei': add(8.8, 1.6, 8.8, 0x7a5230, 0, 6.6, 0); add(8.6, 2.4, 1.4, 0x161210, 0, 0.4, 4.4); break;
+// ───────── 武將模型（照 Minecraft 版 HeroModel.java 一個方塊一個方塊搬過來）─────────
+// 單位是「模型像素」（×P 才是公尺），正面朝 +z。部位的原點：身體在腰（離地 12）、頭在脖子、手在肩膀、腳在胯下。
+// 每個部位的方塊合成一個網格（頂點上色、卡通光影），描邊用每個方塊自己的中心往外撐，太薄的五官、花紋不描邊。
+const HM_GOLD = 0xd6aa4f, HM_GOLD_L = 0xf5dc98, HM_DARK = 0x15110e;
+function shadeC(c, k) { const r = Math.min(255, ((c >> 16) & 255) * k | 0), g = Math.min(255, ((c >> 8) & 255) * k | 0), b = Math.min(255, (c & 255) * k | 0); return (r << 16) | (g << 8) | b; }
+/** 一名武將的所有方塊：{ body, head, arm, leg, cape, weapon, skirt }，每個方塊 [x0, y0, z0, x1, y1, z1, 顏色] */
+function heroBoxes(kind, home) {
+  const B = { body: [], head: [], arm: [], leg: [], cape: [], weapon: [], skirt: [] };
+  const add = (p, x0, y0, z0, x1, y1, z1, c) => B[p].push([Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1), Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1), c]);
+  const sym = (p, x0, y0, z0, x1, y1, z1, c) => { add(p, x0, y0, z0, x1, y1, z1, c); add(p, -x0, y0, z0, -x1, y1, z1, c); };
+  const L = LOOK[kind], skin = L.skin, hair = L.hair, head = L.head, trim = L.trim, extra = L.extra || 0;
+  const GOLD = HM_GOLD, GOLD_L = HM_GOLD_L, DARK = HM_DARK;
+  const cap = kind === 'guanyu' || kind === 'zhangfei' || kind === 'lubu' ? head : hair;
+  const jersey = home ? 0x1d2740 : 0xeeeee8, pants = home ? 0x182033 : 0xdcdcd4, shoe = home ? 0x101010 : 0xf2f2f2, sole = home ? 0xe8e8e8 : 0x30343f;
+  const big = kind === 'zhangfei' || kind === 'dianwei';
+  const bw = big ? 9 : 8, bd = big ? 5 : 4, hw = bw / 2, hd = bd / 2;
+  // 腿：短褲、膝蓋以下、襪子、球鞋
+  add('leg', -2.3, -7, -2.3, 2.3, 0.5, 2.3, pants);
+  add('leg', -1.9, -10.6, -1.9, 1.9, -7, 1.9, skin);
+  add('leg', -2.0, -10.6, -2.0, 2.0, -9.6, 2.0, home ? 0xe8e8e8 : 0x1d2740);
+  add('leg', -2.15, -12, -2.2, 2.15, -10.4, 2.9, shoe);
+  add('leg', -2.2, -12, -2.25, 2.2, -11.5, 2.95, sole);
+  // 身體＝球衣：領口、下擺、兩側滾邊、V 領
+  add('body', -hw, 0, -hd, hw, 12, hd, jersey);
+  add('body', -hw - 0.05, 10.8, -hd - 0.05, hw + 0.05, 12.05, hd + 0.05, trim);
+  add('body', -hw - 0.05, -0.05, -hd - 0.05, hw + 0.05, 1.2, hd + 0.05, trim);
+  sym('body', hw - 0.9, 0, -hd - 0.06, hw + 0.06, 12, hd + 0.06, trim);
+  add('body', -1.4, 10.2, hd, 1.4, 12.06, hd + 0.08, skin);
+  add('body', -0.7, 9.4, hd, 0.7, 10.3, hd + 0.08, skin);
+  // 手：短袖、袖口滾邊、手臂、手掌
+  add('arm', -1.9, -10, -1.9, 1.9, 2, 1.9, skin);
+  add('arm', -2.2, -1.4, -2.2, 2.2, 2.3, 2.2, jersey);
+  add('arm', -2.25, -1.6, -2.25, 2.25, -1.0, 2.25, trim);
+  add('arm', -1.95, -10.6, -1.95, 1.95, -8.6, 1.95, shadeC(skin, 0.9));
+  // 頭、鼻子、一般頭髮
+  add('head', -4, 0, -4, 4, 8, 4, skin);
+  add('head', -0.5, 2.6, 4, 0.5, 3.8, 4.5, shadeC(skin, 0.92));
+  add('head', -4.25, 6.6, -4.25, 4.25, 8.35, 4.25, cap);
+  add('head', -4.25, 1.2, -4.25, 4.25, 8.35, -3.1, hair);
+  sym('head', 3.6, 4.2, -4.25, 4.25, 8.35, 1.6, hair);
+  add('head', -4.25, 4.2, -4.25, 4.25, 6.6, -1.5, hair);
+  // 一般的五官
+  if (!(kind === 'zhangfei' || kind === 'guanyu' || kind === 'dianwei')) {
+    sym('head', 1.0, 3.6, 4, 2.4, 4.7, 4.15, DARK);
+    sym('head', 0.8, 5.1, 4, 2.9, 5.6, 4.15, hair);
+    add('head', -1.0, 1.5, 4, 1.0, 1.95, 4.12, 0x6a2c22);
+  }
+  switch (kind) {
+    case 'guanyu': {
+      // 綠頭巾包住頭頂和後腦，額頭一道金邊；丹鳳眼、臥蠶眉
+      add('head', -4.35, 5.6, -4.35, 4.35, 8.6, 4.35, head);
+      add('head', -4.35, -0.6, -4.35, 4.35, 8.6, -2.6, head);
+      sym('head', 3.5, -0.2, -4.35, 4.35, 8.6, 1.4, head);
+      add('head', -4.4, 5.6, 3.95, 4.4, 6.05, 4.42, GOLD);
+      sym('head', 0.9, 3.8, 4, 2.8, 4.3, 4.15, DARK);
+      sym('head', 2.1, 4.3, 4, 2.9, 4.7, 4.15, DARK);
+      sym('head', 0.7, 4.9, 4, 3.1, 5.5, 4.18, DARK);
+      // 長鬚垂到胸口
+      const bd2 = 0x0f0c0a;
+      add('head', -1.9, 2.1, 4, 1.9, 2.7, 4.4, bd2);
+      add('head', -2.9, -4.5, 3.9, 2.9, 2.2, 5.1, bd2);
+      add('head', -2.0, -8.5, 3.8, 2.0, -4.5, 4.9, bd2);
+      add('head', -1.0, -11, 3.6, 1.0, -8.5, 4.6, bd2);
+      add('head', -1.1, 0.6, 5.05, 1.1, 1.1, 5.15, 0x5a2018);
+      // 綠袍：前襟兩片、背後、兩側，金邊、腰帶
+      sym('body', 1.6, 0, hd, hw + 0.3, 12.1, hd + 0.35, head);
+      sym('body', 1.35, 0, hd + 0.3, 1.85, 12.1, hd + 0.45, GOLD);
+      add('body', -hw - 0.3, 0, -hd - 0.35, hw + 0.3, 12.1, -hd + 0.2, head);
+      sym('body', hw - 0.2, 0, -hd - 0.3, hw + 0.32, 12.1, hd + 0.3, head);
+      add('body', -hw - 0.4, 3.4, -hd - 0.45, hw + 0.4, 4.8, hd + 0.5, 0x3a2414);
+      add('body', -0.8, 3.2, hd + 0.5, 0.8, 5.0, hd + 0.7, GOLD_L);
+      // 長袖、金袖口
+      add('arm', -2.3, -8, -2.3, 2.3, 2.4, 2.3, head);
+      add('arm', -2.38, -8, -2.38, 2.38, -7.3, 2.38, GOLD);
+      // 袍子下擺
+      sym('skirt', 1.4, 4.5, 2.2, hw + 0.3, 12, 2.6, head);
+      add('skirt', -hw - 0.3, 3.5, -2.7, hw + 0.3, 12, -2.3, head);
+      // 青龍偃月刀
+      add('weapon', -0.4, -20, -0.4, 0.4, 14, 0.4, 0x5a3a1c);
+      add('weapon', -0.3, 13, -1.2, 0.3, 22, 2.2, 0xd8e0e6);
+      add('weapon', -0.3, 18, 2.2, 0.3, 25, 4.0, 0xc8d2da);
+      add('weapon', -0.3, 22, 0.6, 0.3, 26.5, 2.6, 0xe8eef2);
+      add('weapon', -0.7, 12, -1.6, 0.7, 13.6, 0.6, 0x2f7a43);
+      add('weapon', -0.6, 9, -0.6, 0.6, 12, 0.6, 0xc23a2b);
+      add('weapon', -0.5, -21.5, -0.5, 0.5, -20, 0.5, GOLD);
+      break;
+    }
+    case 'zhuge': {
+      // 綸巾＋後面兩條帶子、三縷鬚
+      add('head', -3.4, 8, -3.2, 3.4, 11, 3.0, head);
+      add('head', -0.4, 8, 3.0, 0.4, 11, 3.15, 0x5a7fb0);
+      sym('head', 1.4, -2.5, -4.7, 2.3, 8, -4.25, head);
+      add('head', -0.45, 0.0, 4, 0.45, 1.4, 4.3, hair);
+      add('head', -1.6, 2.3, 4, 1.6, 2.6, 4.2, hair);
+      // 白袍前襟、藍邊、八卦紋
+      sym('body', 1.5, 1.2, hd, hw - 0.85, 10.8, hd + 0.3, extra);
+      sym('body', 1.3, 1.2, hd + 0.25, 1.7, 10.8, hd + 0.38, trim);
+      for (let i = 0; i < 3; i++) add('body', 2.0, 6.2 + i * 1.1, hd + 0.3, 3.0, 6.7 + i * 1.1, hd + 0.42, 0x223a5e);
+      add('body', -hw - 0.2, 0, -hd - 0.3, hw + 0.2, 12.1, -hd + 0.2, extra);
+      add('body', -hw - 0.3, 3.6, -hd - 0.4, hw + 0.3, 4.6, hd + 0.45, 0x223a5e);
+      // 腰間羽扇
+      add('body', hw + 0.1, 0.2, 0.4, hw + 0.6, 5.8, 3.6, 0xfafafa);
+      add('body', hw + 0.15, -1.6, 1.7, hw + 0.55, 0.4, 2.3, 0x8a6a28);
+      // 寬袖
+      add('arm', -2.6, -9, -2.6, 2.6, 2.4, 2.6, extra);
+      add('arm', -2.68, -9, -2.68, 2.68, -8.3, 2.68, trim);
+      // 長袍下擺
+      sym('skirt', 0.4, 2.5, 2.1, hw + 0.6, 12, 2.6, extra);
+      add('skirt', -hw - 0.6, 2.0, -2.7, hw + 0.6, 12, -2.2, extra);
+      add('skirt', -hw - 0.65, 2.0, -2.75, hw + 0.65, 2.6, -2.15, 0x7a8fb0);
+      sym('skirt', 0.4, 2.5, 2.55, hw + 0.6, 3.1, 2.65, 0x7a8fb0);
+      // 羽扇（慶祝、必殺時拿在手上）
+      add('weapon', -0.3, -1, -0.3, 0.3, 3, 0.3, 0x8a6a28);
+      add('weapon', -0.25, 3, -2.6, 0.25, 9, 2.6, 0xfafafa);
+      add('weapon', -0.3, 9, -1.6, 0.3, 10.2, 1.6, 0xeeeeee);
+      break;
+    }
+    case 'zhangfei': {
+      add('head', -4.35, 6.0, -4.35, 4.35, 8.7, 4.35, head);
+      add('head', -1.1, 4.6, -5.2, 1.1, 7.2, -4.3, head);
+      // 環眼、怒眉
+      sym('head', 0.8, 3.2, 4, 3.2, 5.3, 4.1, 0xffffff);
+      sym('head', 1.5, 3.7, 4.1, 2.6, 4.8, 4.2, DARK);
+      sym('head', 0.6, 5.3, 4, 1.9, 5.9, 4.22, DARK);
+      sym('head', 1.9, 5.6, 4, 3.5, 6.2, 4.22, DARK);
+      // 虎鬚
+      const bd2 = 0x0a0807;
+      add('head', -3.9, -2.4, 3.95, 3.9, 2.7, 5.0, bd2);
+      sym('head', 3.5, -1.2, 1.8, 4.5, 3.2, 4.9, bd2);
+      add('head', -3.2, -4.0, 4.0, -2.0, -2.4, 4.9, bd2);
+      add('head', -1.0, -4.8, 4.0, 1.0, -2.4, 4.9, bd2);
+      add('head', 2.0, -4.0, 4.0, 3.2, -2.4, 4.9, bd2);
+      sym('head', 4.2, -3.4, 2.4, 5.2, -1.6, 4.4, bd2);
+      add('head', -1.5, 1.0, 5.0, 1.5, 1.8, 5.12, 0x7a1a14);
+      // 丈八蛇矛
+      add('weapon', -0.35, -18, -0.35, 0.35, 26, 0.35, 0x2a2018);
+      for (let i = 0; i < 5; i++) add('weapon', -0.25, 26 + i * 1.4, (i % 2 === 0 ? -0.2 : 0.4) - 0.3, 0.25, 27.6 + i * 1.4, (i % 2 === 0 ? 0.4 : 1.0) - 0.3, 0xc8d2da);
+      add('weapon', -0.9, 24, -0.9, 0.9, 25.5, 0.9, 0xc23a2b);
+      break;
+    }
+    case 'zhaoyun': {
+      // 白抹額＋兩條飄帶、銀護肩、銀護腕
+      add('head', -4.35, 5.0, -4.35, 4.35, 6.1, 4.35, head);
+      add('head', -0.9, -0.5, -4.9, -0.1, 5.2, -4.35, head);
+      add('head', 0.1, 0.5, -4.9, 0.9, 5.4, -4.35, head);
+      add('arm', -2.55, -0.6, -2.6, 2.55, 2.7, 2.6, 0xd6dde6);
+      add('arm', -2.6, -0.6, -2.65, 2.6, -0.1, 2.65, 0x8a96a6);
+      add('arm', -2.1, -7, -2.1, 2.1, -5, 2.1, 0xc9d2de);
+      // 銀槍
+      add('weapon', -0.3, -18, -0.3, 0.3, 24, 0.3, 0xe8ecf0);
+      add('weapon', -0.55, 24, -0.55, 0.55, 27, 0.55, 0xd0d8e0);
+      add('weapon', -0.3, 27, -0.3, 0.3, 29.5, 0.3, 0xf4f8fc);
+      add('weapon', -0.9, 21.5, -0.9, 0.9, 23.5, 0.9, 0xc23a2b);
+      break;
+    }
+    case 'caocao': {
+      // 冕冠：金邊、頂板、前面一排金旒；八字鬍、山羊鬍
+      add('head', -2.8, 8, -2.4, 2.8, 11.6, 2.4, head);
+      add('head', -2.85, 8, -2.45, 2.85, 8.6, 2.45, GOLD);
+      add('head', -3.6, 11.6, -3.2, 3.6, 12.1, 3.2, head);
+      for (let i = -2; i <= 2; i++) add('head', i * 1.4 - 0.2, 10.4, 3.2, i * 1.4 + 0.2, 11.6, 3.45, GOLD_L);
+      add('head', -1.8, 2.3, 4, 1.8, 2.8, 4.25, hair);
+      add('head', -0.6, -0.2, 4, 0.6, 1.5, 4.3, hair);
+      // 披風、肩上的領
+      add('cape', -hw - 0.4, -15, -0.6, hw + 0.4, 0, 0, extra);
+      add('cape', -hw - 0.5, -0.8, -0.7, hw + 0.5, 0.3, 0.1, GOLD);
+      sym('body', hw - 1.6, 9.4, hd, hw + 0.3, 12.2, hd + 0.3, extra);
+      // 倚天劍
+      add('weapon', -0.3, -2, -0.3, 0.3, 1, 0.3, 0x3a2414);
+      add('weapon', -0.6, 1, -1.4, 0.6, 1.8, 1.4, GOLD);
+      add('weapon', -0.2, 1.8, -0.6, 0.2, 15, 0.6, 0xe0e6ec);
+      break;
+    }
+    case 'zhangliao': {
+      // 鐵盔、帽簷、護耳、紅纓往後飄
+      add('head', -4.45, 5.2, -4.45, 4.45, 8.9, 4.45, head);
+      add('head', -4.5, 5.0, 3.9, 4.5, 5.6, 4.9, shadeC(head, 0.78));
+      sym('head', 3.9, 1.4, -1.0, 4.55, 5.2, 4.2, head);
+      add('head', -0.6, 8.9, -2, 0.6, 11.2, 2, extra);
+      add('head', -0.5, 9.8, -4.4, 0.5, 12.0, -1.6, extra);
+      add('head', -0.4, 8.6, -6.6, 0.4, 10.8, -4.0, extra);
+      add('head', -0.3, 7.0, -8.0, 0.3, 9.0, -6.2, shadeC(extra, 0.85));
+      add('arm', -2.55, -0.6, -2.6, 2.55, 2.7, 2.6, head);
+      add('arm', -2.6, 1.0, -2.65, 2.6, 1.5, 2.65, shadeC(head, 0.7));
+      add('body', -hw - 0.1, 9.6, hd, hw + 0.1, 11.0, hd + 0.35, extra);
+      // 鉤鐮刀
+      add('weapon', -0.35, -16, -0.35, 0.35, 24, 0.35, 0x4a3420);
+      add('weapon', -0.25, 20, -0.4, 0.25, 28, 0.4, 0xd0d8e0);
+      add('weapon', -0.25, 20, 0.4, 0.25, 22, 3.6, 0xd0d8e0);
+      add('weapon', -0.25, 22, 2.6, 0.25, 25, 3.6, 0xc8d0d8);
+      break;
+    }
+    case 'dianwei': {
+      // 短平頭、粗眉、絡腮鬍、大鼻子、招風耳
+      add('head', -4.2, 7.0, -4.2, 4.2, 8.3, 4.2, hair);
+      sym('head', 0.6, 5.0, 4, 3.4, 5.9, 4.2, DARK);
+      sym('head', 1.4, 3.7, 4, 2.6, 4.7, 4.12, DARK);
+      add('head', -3.9, -0.2, 4, 3.9, 2.6, 4.14, 0x3a2818);
+      add('head', -1.6, 1.0, 4.14, 1.6, 1.6, 4.22, 0x1a0e08);
+      add('head', -0.8, 2.4, 4, 0.8, 3.9, 4.7, shadeC(skin, 0.88));
+      sym('head', 3.9, 2.0, -1.0, 4.4, 6.5, 1.4, shadeC(skin, 0.92));
+      // 皮背心＋鉚釘、白護腕
+      sym('body', 1.6, 0, hd, hw - 0.4, 12.1, hd + 0.45, extra);
+      add('body', -hw + 0.4, 0, -hd - 0.45, hw - 0.4, 12.1, -hd, extra);
+      for (let i = 0; i < 4; i++) sym('body', 2.6, 2.5 + i * 2.4, hd + 0.45, 3.3, 3.1 + i * 2.4, hd + 0.62, 0xc8a060);
+      add('arm', -2.1, -7.2, -2.1, 2.1, -5, 2.1, 0xe8e0cc);
+      // 戟（兩手各一把）
+      add('weapon', -0.4, -6, -0.4, 0.4, 12, 0.4, 0x3a2414);
+      add('weapon', -0.3, 12, -0.4, 0.3, 16, 0.4, 0xd0d8e0);
+      add('weapon', -0.3, 8, 0.4, 0.3, 13, 3.2, 0xc0c8d0);
+      add('weapon', -0.3, 9, -3.2, 0.3, 12, -0.4, 0xc0c8d0);
+      break;
+    }
     case 'lubu': {
-      add(7.6, 3, 7.6, L.head, 0, 9.3, 0); add(8, 0.8, 8, 0xd9a93a, 0, 8.1, 0);
-      for (const s of [-1, 1]) { add(0.9, 0.9, 10, 0xd23a2a, s * 2.2, 13, -4, 0.9, s * 0.25); add(0.8, 0.8, 9, 0xe8b84a, s * 3.2, 19.5, -10.5, 1.45, s * 0.35); }
+      // 紫金冠、紅寶石、兩根雉雞翎
+      add('head', -4.35, 6.0, -4.35, 4.35, 8.6, 4.35, head);
+      add('head', -4.4, 6.6, -4.4, 4.4, 7.0, 4.4, GOLD);
+      add('head', -0.6, 7.0, 4.35, 0.6, 8.3, 4.6, 0xc23a2b);
+      for (let side = -1; side <= 1; side += 2) for (let i = 0; i < 12; i++) {
+        const t = i / 11, y = 8.4 + 16 * Math.sin(t * Math.PI * 0.62), z = 1.5 - t * 15, x = side * (2.2 + t * 7);
+        add('head', x - 0.6, y - 0.6, z - 0.7, x + 0.6, y + 0.6, z + 0.7, i % 3 === 2 ? 0x2a1a12 : 0xc8502a);
+      }
+      // 紫色護肩＋金邊、胸前金護心鏡、紅披風
+      add('arm', -2.6, -0.6, -2.6, 2.6, 2.8, 2.6, 0x3a2448);
+      add('arm', -2.65, 0.6, -2.65, 2.65, 1.1, 2.65, GOLD);
+      add('body', -1.5, 7.6, hd, 1.5, 10.3, hd + 0.35, GOLD_L);
+      add('body', -0.7, 8.3, hd + 0.3, 0.7, 9.6, hd + 0.45, 0x3a2448);
+      add('cape', -hw - 0.6, -19, -0.6, hw + 0.6, 0, 0, extra);
+      add('cape', -hw - 0.7, -0.8, -0.7, hw + 0.7, 0.3, 0.1, GOLD);
+      // 方天畫戟
+      add('weapon', -0.35, -18, -0.35, 0.35, 26, 0.35, 0x6a1a14);
+      add('weapon', -0.4, 26, -0.4, 0.4, 31, 0.4, 0xe0e6ec);
+      add('weapon', -0.25, 22, 0.35, 0.25, 24, 3.4, 0xd0d8e0);
+      add('weapon', -0.25, 20, 2.4, 0.25, 26, 3.6, 0xd0d8e0);
+      add('weapon', -0.25, 22, -3.4, 0.25, 24, -0.35, 0xd0d8e0);
+      add('weapon', -0.25, 20, -3.6, 0.25, 26, -2.4, 0xd0d8e0);
+      add('weapon', -0.9, 18.5, -0.9, 0.9, 20.5, 0.9, 0xc23a2b);
       break;
     }
   }
-  if (!bench) { body.traverse(o => { if (o.isMesh) o.castShadow = true; }); outlineBoxes(body); }   // 板凳上的武將很小，不畫描邊、影子
+  return { B, bw, bd, hw, hd };
+}
+/** 一堆方塊 → 網格（位置已經乘 P）；out＝描邊用的殼（只放夠厚的方塊，aOut＝每個頂點從自己方塊中心往外的方向） */
+function hmGeo(list) {
+  if (!list.length) return null;
+  const P_ = [], N_ = [], C_ = [], OP = [], OD = [], c = new THREE.Color();
+  for (const b of list) {
+    const w = b[3] - b[0], h = b[4] - b[1], d = b[5] - b[2], cx = (b[0] + b[3]) / 2, cy = (b[1] + b[4]) / 2, cz = (b[2] + b[5]) / 2;
+    const g = new THREE.BoxGeometry(w * P, h * P, d * P).toNonIndexed();
+    const p = g.attributes.position.array, n = g.attributes.normal.array, out = Math.min(w, h, d) >= 0.38;
+    c.setHex(b[6]);
+    for (let i = 0; i < p.length; i += 3) {
+      const x = p[i] + cx * P, y = p[i + 1] + cy * P, z = p[i + 2] + cz * P;
+      P_.push(x, y, z); N_.push(n[i], n[i + 1], n[i + 2]); C_.push(c.r, c.g, c.b);
+      if (out) { OP.push(x, y, z); OD.push(Math.sign(p[i]), Math.sign(p[i + 1]), Math.sign(p[i + 2])); }
+    }
+    g.dispose();
+  }
+  const main = new THREE.BufferGeometry();
+  main.setAttribute('position', new THREE.Float32BufferAttribute(P_, 3)); main.setAttribute('normal', new THREE.Float32BufferAttribute(N_, 3)); main.setAttribute('color', new THREE.Float32BufferAttribute(C_, 3));
+  let outG = null;
+  if (OP.length) { outG = new THREE.BufferGeometry(); outG.setAttribute('position', new THREE.Float32BufferAttribute(OP, 3)); outG.setAttribute('aOut', new THREE.Float32BufferAttribute(OD, 3)); }
+  return { main, out: outG };
+}
+const HERO_MAT = toon({ vertexColors: true });
+const OUTLINE_V = new THREE.MeshBasicMaterial({ color: 0x17131f, side: THREE.BackSide });
+OUTLINE_V.onBeforeCompile = (sh) => {
+  sh.uniforms.uOutPx = OUT_U.uOutPx;
+  sh.vertexShader = 'uniform float uOutPx;\nattribute vec3 aOut;\n' + sh.vertexShader.replace('#include <project_vertex>',
+    'vec4 mvPosition = modelViewMatrix * vec4( transformed, 1.0 );\n  mvPosition.xyz += normalize( mat3( modelViewMatrix ) * aOut ) * 1.7320508 * uOutPx * max( 0.6, -mvPosition.z );\n  gl_Position = projectionMatrix * mvPosition;');
+};
+/** 把跨過 x=0 的方塊切成左右兩半（裙擺要分給兩條腿） */
+function splitX(list) { const o = []; for (const b of list) { if (b[0] < 0 && b[3] > 0) { o.push([b[0], b[1], b[2], 0, b[4], b[5], b[6]], [0, b[1], b[2], b[3], b[4], b[5], b[6]]); } else o.push(b); } return o; }
+const HM_CACHE = {};
+/** 一名武將（主隊／客隊）的各部位網格，做一次就重複用 */
+function heroGeo(kind, home) {
+  const key = kind + (home ? '#h' : '#a');
+  if (HM_CACHE[key]) return HM_CACHE[key];
+  const { B, bw, bd, hw, hd } = heroBoxes(kind, home);
+  // 裙擺掛在腿上（跟著腿擺，跑步不會穿過去）：切成左右兩半、換成腿的座標（胯下在 (±2.05, 12)）
+  const sk = splitX(B.skirt), legOf = (side) => B.leg.concat(sk.filter(b => (b[0] + b[3]) / 2 * side > 0).map(b => [b[0] - side * 2.05, b[1] - 12, b[2], b[3] - side * 2.05, b[4] - 12, b[5], b[6]]));
+  let top = 8.35; for (const b of B.head) top = Math.max(top, b[4]);
+  const G = { bw, bd, hw, hd, top, legL: hmGeo(legOf(-1)), legR: hmGeo(legOf(1)), body: hmGeo(B.body), head: hmGeo(B.head), arm: hmGeo(B.arm), cape: hmGeo(B.cape), weapon: hmGeo(B.weapon), dual: kind === 'dianwei' };
+  return (HM_CACHE[key] = G);
+}
+function hmMesh(g, bench) {
+  const m = new THREE.Mesh(g.main, HERO_MAT);
+  if (!bench) { m.castShadow = true; if (g.out) { const s = new THREE.Mesh(g.out, OUTLINE_V); s.userData.outline = true; s.layers.set(1); m.add(s); } }
+  return m;
+}
+/** 球衣號碼：前胸小號碼（穿長袍的關羽、諸葛亮沒有）、背後名字＋大號碼（照 Minecraft 版的位置） */
+function jerseyDecals(id, team, G) {
+  const L = LOOK[id], h = HMAP[id] || {}, ink = team === 0 ? '#f5dc98' : '#26304a', num = String(L.num), out = [];
+  const plane = (cv, w, hh, x, y, z, back) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w * P, hh * P), toon({ map: tex(cv), alphaTest: 0.5 }));
+    m.position.set(x * P, y * P, z * P); if (back) m.rotation.y = Math.PI; return m;
+  };
+  // 背後：名字在上、號碼在下（20 格＝1 模型像素）
+  const off = id === 'guanyu' ? 0.42 : id === 'zhuge' ? 0.35 : id === 'dianwei' ? 0.52 : 0.08;
+  const bc = document.createElement('canvas'); bc.width = 120; bc.height = 148; const bg = bc.getContext('2d');
+  bg.fillStyle = ink; bg.textAlign = 'center'; bg.textBaseline = 'middle';
+  bg.font = `900 30px ${SANS}`; bg.fillText(h.name || '', 60, 17, 116);
+  bg.font = '900 138px "Arial Black",Impact,sans-serif'; bg.fillText(num, 60, 90, 116);
+  out.push(plane(bc, 6, 7.4, 0, 6.9, -G.hd - off - 0.02, true));
+  if (id !== 'guanyu' && id !== 'zhuge') {
+    const fc = document.createElement('canvas'); fc.width = 60; fc.height = 80; const fg = fc.getContext('2d');
+    fg.fillStyle = ink; fg.textAlign = 'center'; fg.textBaseline = 'middle';
+    fg.font = '900 104px "Arial Black",Impact,sans-serif'; fg.fillText(num, 30, 44, 58);
+    out.push(plane(fc, 3, 4, 1.6, 5.6, G.hd + (id === 'dianwei' ? 0.5 : 0.1), false));
+  }
+  return out;
+}
+function buildRig(id, team, tag, bench) {
+  const kind = LOOK[id] ? id : 'zhaoyun', L = LOOK[kind], h = HMAP[id] || {}, k = (h.scale || 1) * BODY;
+  const G = heroGeo(kind, team === 0);
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body); body.scale.setScalar(k);
+  const part = (geo, parent, x, y, z) => { const gp = new THREE.Group(); gp.position.set(x * P, y * P, z * P); parent.add(gp); if (geo) gp.add(hmMesh(geo, bench)); return gp; };
+  const legL = part(G.legL, body, -2.05, 12, 0), legR = part(G.legR, body, 2.05, 12, 0);
+  const torso = part(G.body, body, 0, 12, 0);
+  const armL = part(G.arm, torso, -(G.hw + 2), 10, 0), armR = part(G.arm, torso, G.hw + 2, 10, 0);
+  const head = part(G.head, torso, 0, 12, 0);
+  const cape = G.cape ? part(G.cape, torso, 0, 11.6, -G.hd - 0.2) : null;
+  if (cape) cape.rotation.x = 0.12;
+  // 兵器：握在手掌（手臂原點往下 9.5），平常收起來，慶祝、必殺時才長出來
+  const weapons = [];
+  if (G.weapon && !bench) for (const arm of G.dual ? [armR, armL] : [armR]) { const w = part(G.weapon, arm, 0, -9.5, 0.5); w.rotation.x = Math.PI; w.visible = false; weapons.push(w); }
+  if (!bench) for (const d of jerseyDecals(kind, team, G)) torso.add(d);
   // 名牌
   const ncv = document.createElement('canvas'); ncv.width = 256; ncv.height = 64; const ng = ncv.getContext('2d');
   ng.fillStyle = team === 0 ? 'rgba(29,39,64,.85)' : 'rgba(150,30,22,.85)'; ng.fillRect(28, 8, 200, 48);
@@ -1254,7 +1526,7 @@ function buildRig(id, team, tag, bench) {
   scene.add(root);
   const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.34 * k / BODY, 20), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.35, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.layers.set(1); scene.add(shadow);
-  return { id, team, root, body, torso, head, legL, legR, armL, armR, label, aura, shadow, k, phase: Math.random() * 6, a: { la: 0, ra: 0, ll: 0, rl: 0, lz: 0, rz: 0, lean: 0, roll: 0, side: 0 }, face: 0 };
+  return { id, team, root, body, torso, head, legL, legR, armL, armR, cape, weapons, wk: 0, label, aura, shadow, k, phase: Math.random() * 6, a: { la: 0, ra: 0, ll: 0, rl: 0, lz: 0, rz: 0, lean: 0, roll: 0, side: 0 }, face: 0 };
 }
 
 const ballTexCv = (() => { const cv = document.createElement('canvas'); cv.width = 64; cv.height = 32; const g = cv.getContext('2d'); g.fillStyle = '#e8701e'; g.fillRect(0, 0, 64, 32); g.strokeStyle = '#2a1408'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 16); g.lineTo(64, 16); g.moveTo(16, 0); g.lineTo(16, 32); g.moveTo(48, 0); g.lineTo(48, 32); g.stroke(); return cv; })();
@@ -1691,19 +1963,19 @@ function rebPose(r, q, ip, dt) {
     postBall = { x: S.hand[0], y: S.hand[1], z: S.hand[2] };
     const l = r.torso.worldToLocal(_rv1.set(S.hand[0], S.hand[1], S.hand[2])).divideScalar(P);
     if (one && !scoop) {
-      aimArm(r.armR, 6, l.x + side * smo(seg(up, 0.55, 1)), l.y, l.z, bl);
-      aimArm(r.armL, -6, l.x - side, l.y, l.z, bl * smo(seg(up, 0.45, 0.95)));
+      aimArm(r.armR, r.armR.position.x / P, l.x + side * smo(seg(up, 0.55, 1)), l.y, l.z, bl);
+      aimArm(r.armL, r.armL.position.x / P, l.x - side, l.y, l.z, bl * smo(seg(up, 0.45, 0.95)));
     } else {
-      aimArm(r.armR, 6, l.x + side, l.y, l.z, bl);
-      aimArm(r.armL, -6, l.x - side, l.y, l.z, bl);
+      aimArm(r.armR, r.armR.position.x / P, l.x + side, l.y, l.z, bl);
+      aimArm(r.armL, r.armL.position.x / P, l.x - side, l.y, l.z, bl);
     }
   } else {
     // 還沒抓到：手慢慢往球的方向伸過去，抬頭看球
     r.root.updateMatrixWorld(true);
     const l = r.torso.worldToLocal(_rv2.copy(ball.position)).divideScalar(P);
     const dist = Math.hypot(l.x, l.y - 10, l.z), kr = (1 - smo(seg(dist, 13, 30))) * bl;
-    aimArm(r.armR, 6, l.x + ballPx, l.y, l.z, kr);
-    aimArm(r.armL, -6, l.x - ballPx, l.y, l.z, one ? kr * 0.35 : kr);
+    aimArm(r.armR, r.armR.position.x / P, l.x + ballPx, l.y, l.z, kr);
+    aimArm(r.armL, r.armL.position.x / P, l.x - ballPx, l.y, l.z, one ? kr * 0.35 : kr);
     r.head.rotation.x = lerp(r.head.rotation.x, -0.5, kr);
   }
   // 寫回平滑用的狀態：動作結束時從這個姿勢慢慢回到一般姿勢
@@ -1776,6 +2048,9 @@ function animRig(r, q, ip, dt, time) {
   const ultOn = cur.cine && cur.cine.a === q.id;
   r.aura.material.opacity = lerp(r.aura.material.opacity, ultOn ? 0.32 + Math.sin(time * 14) * 0.1 : 0, clamp(dt * 8, 0, 1));
   r.aura.rotation.y += dt * 2;
+  // 披風：跑起來往後飄、跳起來掀高；兵器：慶祝、必殺時從手中長出來
+  if (r.cape) { const ct = air || st === 'JUMP' || st === 'DUNK' || st === 'LAYUP' ? 0.9 : 0.12 + 0.55 * run + Math.sin(time * 3) * 0.04; r.cape.rotation.x = lerp(r.cape.rotation.x, ct, clamp(dt * 8, 0, 1)); }
+  if (r.weapons.length) { const on = st === 'CELEBRATE' || st === 'CINE'; r.wk = clamp(r.wk + (on ? dt : -dt) * 6, 0, 1); const s = smo(r.wk); for (const w of r.weapons) { w.visible = s > 0.01; w.scale.setScalar(Math.max(0.001, s)); } }
   rebPose(r, q, ip, dt);
 }
 function updateCamera(dt, a) {
