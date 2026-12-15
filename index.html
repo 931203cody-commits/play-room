@@ -67,6 +67,10 @@ button{font:inherit;color:inherit}
 #banner.on{opacity:1;transform:none}
 #banner .who{font-size:3.4vmin;color:#ffe9b0}
 #banner .nm{font-size:8vmin;font-weight:900;letter-spacing:.6vmin;color:#fff;text-shadow:0 0 2vmin #ffb347,0 .4vmin 0 #5a0d08}
+#banner.mini{top:11%;height:8.5vmin;left:18%;right:18%;gap:2vmin;border-width:1px}
+#banner.mini .who{font-size:2.5vmin}
+#banner.mini .nm{font-size:4.4vmin;letter-spacing:.3vmin}
+#banner.mini.ally{background:linear-gradient(90deg,transparent,rgba(110,78,14,.9) 18%,rgba(140,100,20,.94) 50%,rgba(110,78,14,.9) 82%,transparent)}
 #center{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;text-shadow:0 .3vmin .6vmin #000}
 #center .t1{font-size:7vmin;font-weight:900;color:#ffe08a}
 #center .t2{font-size:3.2vmin;margin-top:1vmin}
@@ -662,6 +666,7 @@ tr.me td{color:#ffe08a}
       <div class="optrow"><span>難度</span><span id="diffs" class="row"></span></div>
       <div class="optrow"><span>時間</span><span id="mins" class="row"></span></div>
       <div class="optrow"><span>畫質</span><span id="gfxs" class="row"></span></div>
+      <div class="optrow"><span>必殺特寫</span><span id="cines" class="row"></span></div>
     </div>
     <button class="lb-go" id="goBtn"><span class="t1">開始比賽</span><span class="t2" id="goSub">3 對 3・人機對戰</span></button>
   </div>
@@ -732,6 +737,7 @@ tr.me td{color:#ffe08a}
     <div class="help">
       <div class="detail"><b>手機</b>：橫拿手機。左半邊任何地方按住拖動＝移動（推到最外圈自動加速）。右下大鈕「投籃」按一下就出手，沒有時機條；命中率看武將能力、出手距離和有沒有人干擾，空檔出手最準。防守時變「封蓋」，球投出去或彈出來沒人拿時變「籃板」，同一顆按鈕就能投、蓋、搶。旁邊的「跳」防守時變「抄截」。「傳球」朝搖桿方向的隊友傳，按久一點是高吊球。氣勢滿 100 時「必殺」會發光。</div>
       <div class="detail"><b>電腦</b>：WASD 移動、Shift 加速、滑鼠左鍵（或 J）投籃、封蓋、搶籃板，右鍵（或 K）傳球、空白鍵跳與抄截、E 變向、Q 招牌、R 必殺、F 擋拆、C 背身或貼身防守。</div>
+    <div class="detail"><b>必殺（即時）</b>：開必殺時比賽不會停，其他人照常能動。自己開的會拉近特寫（大廳「必殺特寫」可以關掉）；別人開的只在上方跳小橫幅，地上畫出路線和出手點（紅＝對手、金＝隊友）。對手突破型的必殺可以站到路線正面卡位逼停、跳起來封蓋，諸葛亮的長傳可以站在路線上攔截，曹操撲過來時先把球傳掉或背身護球。張飛的必殺要在他 3 格內出手才會被吼到。</div>
     </div>
     <div class="detail"><b>潛能</b>：每名武將有藍（進攻）、黃（技巧）、綠（防守）三色潛能格，各 4 格，隨球隊等級開放。每個潛能加兩項能力，最高 Lv8：Lv1～5 用「潛能材料」升級，Lv5～8 還要「潛能精華」；黃、綠潛能升到 Lv5 會多一條隨機能力，藍潛能則是主能力多加。潛能材料、精華從比賽、球隊升級和分解潛能拿到（分解會還一部分升級用掉的材料）。另外還有特質潛能，最多 3 個（球隊 Lv1、5、9 開放），用元寶招募、用特質材料升級。潛能會加在你隊上的武將身上，隊友也一樣。</div>
     <div class="detail"><b>連線對戰</b>：大廳左邊「連線對戰」→ 建立房間，把五位數房號告訴朋友，朋友輸入房號加入。最多 6 人分藍、紅兩隊（3 對 3），人不夠的位置電腦補上；房主可以設定時間、電腦難度，以及「帶自己的養成」或「公平模式」。比賽在房主的手機上跑，房主要保持畫面開著；連線中按暫停只會開選單，比賽不會停。打完一樣拿獎勵。只有網站版能連線。</div>
@@ -2053,7 +2059,7 @@ buildCourt();
 // ───────── 比賽狀態 ─────────
 let rigs = [], prev = null, cur = null, acc = 0, running = false, paused = false, ended = false, endAt = 0, postBall = null;
 const setup = { get hero() { return save.main; }, get diff() { return save.diff; }, get minutes() { return save.minutes; } };
-let lastTeams = null, ultBanner = 0, toastsN = 0, rewarded = false, lastRw = null;
+let lastTeams = null, ultBanner = 0, toastsN = 0, rewarded = false, lastRw = null, ultCam = null;
 const camS = { x: 0, y: 6.8, z: 17.5, tx: 0, ty: 0.9, tz: 4.2, fov: 45 };
 
 function pickTeams() {
@@ -2291,9 +2297,33 @@ function toast(text, cls) {
   while (box.children.length > 3) box.removeChild(box.firstChild);
   setTimeout(() => el.remove(), cls === 'big' ? 1800 : 1400);
 }
-function banner(who, name) {
+function banner(who, name, mini, ally) {
   $('banWho').textContent = who; $('banName').textContent = name;
-  $('banner').classList.add('on'); ultBanner = performance.now() + 1500;
+  const el = $('banner'); el.classList.toggle('mini', !!mini); el.classList.toggle('ally', !!ally);
+  el.classList.add('on'); ultBanner = performance.now() + (mini ? 1300 : 1500);
+}
+/** 別人開必殺：上方小橫幅（我方金色、對手紅色），鏡頭不動 */
+function miniBanner(a, name) {
+  const p = cur && cur.p[a]; if (!p) return;
+  const h = HMAP[p.h] || {}, ult = (h.skills || []).find(x => x[0] === 'ULTIMATE'), mate = p.tm === myTm(cur);
+  banner(`${mate ? '我方' : '對手'}・${h.name || nm(a)} 必殺`, name || (ult ? ult[1] : ''), true, mate);
+}
+/** 必殺音效（網頁音訊合成）：自己開＝往上衝的蓄力聲；別人開＝兩聲低沉號角提醒 */
+function ultSfx(mine) {
+  if (typeof sfxOn === 'function' && !sfxOn()) return;
+  try {
+    lgAC = lgAC || new (window.AudioContext || window.webkitAudioContext)();
+    if (lgAC.state === 'suspended') lgAC.resume();
+    const t = lgAC.currentTime, g = lgAC.createGain(); g.connect(lgAC.destination);
+    if (mine) {
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.1, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+      for (const [f0, f1, ty] of [[180, 620, 'sawtooth'], [360, 1240, 'triangle']]) { const o = lgAC.createOscillator(); o.type = ty; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + 0.4); o.connect(g); o.start(t); o.stop(t + 0.62); }
+    } else {
+      g.gain.setValueAtTime(0.0001, t);
+      for (const s of [0, 0.22]) { g.gain.exponentialRampToValueAtTime(0.09, t + s + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + s + 0.18); }
+      const o = lgAC.createOscillator(); o.type = 'square'; o.frequency.value = 118; o.connect(g); o.start(t); o.stop(t + 0.45);
+    }
+  } catch (_) {}
 }
 function handleEvents(s) {
   for (const [type, a, b, n, text] of s.ev) {
@@ -2307,9 +2337,9 @@ function handleEvents(s) {
       case 'BLOCK': toast(`${nm(a)}：${text || '火鍋！'}`, 'big'); break;
       case 'STEAL': toast(`${nm(a)}：${text || '抄截！'}`, 'big'); break;
       case 'ANKLE': if (text) toast(`${nm(a)}：${text}`, 'big'); break;
-      case 'ULT_START': banner(nm(a) + ' 必殺', text); break;
+      case 'ULT_START': if (mine && save.cine !== 0) { lgCutIn('ULT', a, text); ultSfx(true); } else { miniBanner(a, text); ultSfx(mine); } break;
       case 'SIG': toast(`${nm(a)}「${text}」`); break;
-      case 'TEXT': if (a < 0 || mine) toast(text === '出手太早' || text === '出手太晚' ? '出手不順' : text, n === 3 ? 'bad' : ''); break;
+      case 'TEXT': if (a >= 0 && !mine && /^(擋下了！|撲空！|護住了！|躲過了！)$/.test(text)) toast(`${nm(a)}：${text}`, 'big'); else if (a < 0 || mine) toast(text === '出手太早' || text === '出手太晚' ? '出手不順' : text, n === 3 ? 'bad' : ''); break;
       case 'REACT_RESULT': if (mine) toast(text, 'big'); break;
       case 'OVERTIME': if (n === 1) bigCenter('驟死賽！', '還是平手：先得分的贏'); else bigCenter('延長賽！', '延長 1 分鐘，時間到分數高的贏'); break;
       case 'SHOT_CLOCK': case 'CLEAR': case 'TURNOVER': case 'TIMEOUT': case 'BOND': toast(text); break;
@@ -2426,7 +2456,7 @@ function comboWin(id, left) {
   el.classList.add('combo'); el.style.setProperty('--w', (left / winMax[id] * 100).toFixed(1) + '%');
 }
 const LG = { beacon: null, chain: null, torch: null, night: 0, smoke: {}, crack: [], wind: [], flames: [], foot: {}, bellOn: {}, tick: 0, shooter: -1, chainSet: null };
-const LG_CUT = { BURN: ['rgba(255,140,40,.82)', 'rgba(70,20,4,.9)'], TALK: ['rgba(80,220,190,.72)', 'rgba(8,36,44,.9)'], RAID: ['rgba(255,80,140,.74)', 'rgba(22,8,40,.92)'], NAKED: ['rgba(255,190,50,.8)', 'rgba(60,24,4,.9)'] };
+const LG_CUT = { BURN: ['rgba(255,140,40,.82)', 'rgba(70,20,4,.9)'], TALK: ['rgba(80,220,190,.72)', 'rgba(8,36,44,.9)'], RAID: ['rgba(255,80,140,.74)', 'rgba(22,8,40,.92)'], NAKED: ['rgba(255,190,50,.8)', 'rgba(60,24,4,.9)'], ULT: ['rgba(255,214,120,.8)', 'rgba(92,16,12,.92)'] };
 const LG_CRACK = (() => {
   const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d');
   g.strokeStyle = 'rgba(24,14,6,.92)'; g.lineCap = g.lineJoin = 'round';
@@ -2443,7 +2473,8 @@ function lgReset() {
   for (const k in winMax) winMax[k] = 0;
   document.querySelectorAll('.btn.combo').forEach(b => b.classList.remove('combo'));
   $('lgBar').hidden = true; $('lgDuel').hidden = true; $('lgCut').classList.remove('on'); $('flowTip').hidden = true; $('lgNight').classList.remove('on');
-  LG.night = 0; LG.shooter = -1; LG.foot = {}; LG.bellOn = {}; LG.chainSet = null;
+  LG.night = 0; LG.shooter = -1; LG.foot = {}; LG.bellOn = {}; LG.chainSet = null; ultCam = null;
+  if (UW.g) UW.g.visible = false;
   torchLight.intensity = 0; hemi.intensity = 0.82; sun.intensity = 0.78;
   if (LG.beacon) LG.beacon.g.visible = false; if (LG.chain) LG.chain.visible = false; if (LG.torch) LG.torch.visible = false;
   for (const c of LG.crack) { scene.remove(c.m); c.m.geometry.dispose(); c.m.material.dispose(); } LG.crack.length = 0;
@@ -2452,13 +2483,13 @@ function lgReset() {
   for (const k in LG.smoke) LG.smoke[k].visible = false;
 }
 /** 必殺立繪橫幅：從左邊滑進來約 1 秒，比賽不暫停 */
-function lgCutIn(type, a) {
+function lgCutIn(type, a, name) {
   const c = LG_CUT[type], p = cur && cur.p[a]; if (!c || !p) return;
   const h = HMAP[p.h] || {}, ult = (h.skills || []).find(x => x[0] === 'ULTIMATE');
   const el = $('lgCut'); el.style.setProperty('--cc1', c[0]); el.style.setProperty('--cc2', c[1]);
   faceTo($('lgCutF'), p.h);
   $('lgCutW').textContent = `${p.tm === myTm(cur) ? '我方' : '對手'}・${h.name || ''}`;
-  $('lgCutN').textContent = ult ? ult[1] : '';
+  $('lgCutN').textContent = name || (ult ? ult[1] : '');
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
 }
 /** 甘寧的銅鈴聲（網頁音訊合成，不用音檔） */
@@ -2480,7 +2511,12 @@ function lgCrack(x, z) {
 /** 比賽事件：必殺橫幅、劫營鈴聲、黃忠投進燒籃網、許褚撞人震地裂 */
 function lgEvent(type, a, n, s) {
   const q = a >= 0 && s.p[a]; if (!q) return;
-  if (LG_CUT[type] && n === 1) { lgCutIn(type, a); if (type === 'RAID') lgBell(); }
+  if (LG_CUT[type] && n === 1) {
+    // 自己開：立繪橫幅＋拉近約 1 秒；別人開：上方小橫幅＋提醒聲，鏡頭不動
+    if (a === s.me && save.cine !== 0) { lgCutIn(type, a); ultCam = { a, until: performance.now() + 950 }; ultSfx(true); }
+    else { miniBanner(a); ultSfx(a === s.me); }
+    if (type === 'RAID') lgBell();
+  }
   const r = rigs[a];
   if (type === 'SCORE' && q.hz && q.hz[0]) {
     for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; lgFlame(Math.cos(a) * 0.24, 2.6 + Math.random() * 0.45, 1.575 + Math.sin(a) * 0.24, i & 1 ? 0xff5a10 : 0xffc23a, 0.6 + Math.random() * 0.4, 0.8); }
@@ -2656,6 +2692,38 @@ function lgHud(me) {
 // ───────── 地上的提示：籃板落點圈、防守干擾扇形（照 Minecraft 版 WhRender.dropMark、ContestFan）─────────
 const GM_MAT = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
 function gmFlat(geo, mat, y, parent) { const m = new THREE.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.position.y = y; m.layers.set(1); m.renderOrder = 2; parent.add(m); return m; }
+// 別人開即時必殺的地上警示（我方金色、對手紅色）：突破型＝往出手點的路線＋紅圈；張飛＝被吼的人周圍 3 格；曹操＝撲向的持球人；諸葛亮＝接球的人
+const UW = { g: null };
+function updateUltWarn(time) {
+  const c = cur && cur.cine, p = c && cur.p[c.a];
+  if (!(c && c.lv && p && c.a !== cur.me)) { if (UW.g) UW.g.visible = false; return; }
+  if (!UW.g) {
+    const g = new THREE.Group(); scene.add(g);
+    UW.mat = GM_MAT(0xff4a3a, 0.75);
+    UW.ring = gmFlat(new THREE.RingGeometry(0.6, 0.78, 40), UW.mat, 0.036, g);
+    UW.area = gmFlat(new THREE.RingGeometry(2.86, 3.0, 72), UW.mat, 0.035, g);
+    UW.line = gmFlat(new THREE.PlaneGeometry(1, 0.14), UW.mat, 0.034, g);
+    UW.g = g;
+  }
+  UW.g.visible = true;
+  const at = i => (rigs[i] && rigs[i].ip) || cur.p[i];
+  const A = at(c.a), mate = p.tm === myTm(cur);
+  UW.mat.color.setHex(mate ? 0xffc84a : 0xff4a3a);
+  UW.mat.opacity = 0.5 + 0.3 * Math.sin(time * 10);
+  let T = null;
+  if ((c.id === 'zf_ult' || c.id === 'cc_ult') && cur.p[c.vc]) T = at(c.vc);
+  else if (c.id === 'zg_ult' && cur.p[c.rc]) T = at(c.rc);
+  else if (c.ex != null) T = { x: c.ex, z: c.ez };
+  UW.ring.visible = !!T; UW.area.visible = !!T && c.id === 'zf_ult'; UW.line.visible = false;
+  if (!T) return;
+  UW.ring.position.set(T.x, 0.036, T.z); UW.area.position.set(T.x, 0.035, T.z);
+  const dx = T.x - A.x, dz = T.z - A.z, L = Math.hypot(dx, dz);
+  if (L < 0.4) return;
+  UW.line.visible = true;
+  UW.line.position.set((A.x + T.x) / 2, 0.034, (A.z + T.z) / 2);
+  UW.line.scale.set(L, 1, 1);
+  UW.line.rotation.z = Math.atan2(-dz, dx);
+}
 // 籃板落點圈：球彈出框後畫在球會掉下來的地方，外圈隨著球落下縮小；綠＝現在按搶得到、黃＝已經按了在等、白＝還搆不到
 const DROP = (() => {
   const g = new THREE.Group(); g.visible = false; scene.add(g);
@@ -2692,7 +2760,7 @@ function updateGroundMarks(dt) {
   }
   // 防守干擾扇形：自己防守時、比賽進行中、不是必殺特寫
   let t = null;
-  const show = !!(me && s && s.ph === 'LIVE' && !s.cine && s.off !== me.tm && running);
+  const show = !!(me && s && s.ph === 'LIVE' && !(s.cine && (!s.cine.lv || s.cine.a === s.me)) && s.off !== me.tm && running);
   if (show) {
     t = me.mk >= 0 && s.p[me.mk] && s.p[me.mk].tm !== me.tm ? me.mk : -1;
     if (t < 0 && rigs[mi]) { let bd = 1e9; s.p.forEach((q, i) => { if (q.tm === me.tm || !rigs[i]) return; const d = Math.hypot(rigs[i].ip.x - rigs[mi].ip.x, rigs[i].ip.z - rigs[mi].ip.z); if (d < bd) { bd = d; t = i; } }); }
@@ -2931,7 +2999,9 @@ function animRig(r, q, ip, dt, time) {
 function updateCamera(dt, a) {
   const bx = lerp(prev.bx, cur.bx, a), by = lerp(prev.by, cur.by, a), bz = lerp(prev.bz, cur.bz, a);
   let wx, wy, wz, tx, ty, tz, fov;
-  const c = cur.cine;
+  // 即時必殺：只有自己出招才拉特寫（別人出招鏡頭不動，畫面畫警示）；傳奇的狀態型必殺自己開也拉近約 1 秒
+  const c0 = cur.cine, selfCam = ultCam && performance.now() < ultCam.until && cur.p[ultCam.a] ? ultCam : null;
+  const c = c0 && c0.a >= 0 && (!c0.lv || (c0.a === cur.me && save.cine !== 0)) ? c0 : selfCam;
   if (c && c.a >= 0) {
     const ip = interpP(c.a, a);
     const sx = ip.x > 0 ? -1 : 1;
@@ -2981,6 +3051,7 @@ function updateScene(dt, time) {
   updateCamera(dt, a);
   updateFx(performance.now());
   updateLegends(dt);
+  updateUltWarn(time);
   // 對話泡泡
   const bub = $('bubbles'); let html = lgMarks();
   cur.p.forEach((q, i) => {
@@ -3533,6 +3604,8 @@ function renderLobby() {
   chips($('mins'), [[2, '2 分'], [3, '3 分'], [4, '4 分']], 'minutes');
   if (save.gfx == null) save.gfx = 0;
   chips($('gfxs'), [[0, '自動'], [1, '高'], [2, '低']], 'gfx'); applyQuality();
+  if (save.cine == null) save.cine = 1;
+  chips($('cines'), [[1, '開'], [0, '關']], 'cine');   // 自己開必殺時鏡頭拉近＋立繪；關掉只剩上方小橫幅
   $('goSub').textContent = `3 對 3・人機對戰・${['新兵', '校尉', '將軍', '霸王'][save.diff]}`;
   curPills(); ensureLobbyRig();
 }
