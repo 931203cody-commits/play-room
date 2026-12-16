@@ -3186,6 +3186,8 @@ function buildRig(id, team, tag, bench) {
   const torso = part(G.body, body, 0, 12, 0);
   const armL = part(G.armL, torso, -(G.hw + 2), 10, 0), armR = part(G.armR, torso, G.hw + 2, 10, 0);
   const head = part(G.head, torso, 0, 12, 0);
+  // 二郎神、后羿的專屬動作照 Minecraft 版搬：關節旋轉順序跟 Minecraft 的 turn()（先 Y 再 X 再 Z）一樣
+  if (kind === 'houyi' || kind.startsWith('erlang')) for (const g of [torso, head, armL, armR, legL, legR]) g.rotation.order = 'YXZ';
   const cape = G.cape ? part(G.cape, torso, 0, 11.6, -G.hd - 0.2) : null;
   if (cape) cape.rotation.x = 0.12;
   // 兵器：握在手掌（手臂原點往下 9.5），平常收起來，慶祝、必殺時才長出來
@@ -4623,6 +4625,472 @@ function rebPose(r, q, ip, dt) {
   A.la = r.armL.rotation.x; A.lz = r.armL.rotation.z; A.ra = r.armR.rotation.x; A.rz = r.armR.rotation.z;
   A.ll = r.legL.rotation.x; A.rl = r.legR.rotation.x; A.splay = r.legR.rotation.z; A.lean = r.torso.rotation.x; A.drop = r.body.position.y; A.hy = r.head.rotation.y;
 }
+// ───── 后羿、二郎神的專屬動作：照 Minecraft 版 YiModel.pose／ErModel.pose 原樣搬過來 ─────
+// 骨架對應：網頁的 armL／legL＝Minecraft 的 ARM_R／LEG_R（同一邊、同一個座標方向，只是名字反過來）；這兩人的關節旋轉順序用 YXZ，跟 Minecraft 的 turn() 一樣
+const EYP = (() => {
+  const BODY = 0, HEAD = 1, ARM_R = 2, ARM_L = 3, LEG_R = 4, LEG_L = 5;
+  let air = 0;   // 離地多高（公尺）
+  const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  const sm = (x) => x * x * (3 - 2 * x);
+  const mx = (a, b, k) => a + (b - a) * k;
+  const L = (p, part, ax, v, k) => { p.r[part][ax] += (v - p.r[part][ax]) * k; };
+  const legs = (p, r, l, k) => { L(p, LEG_R, 0, r, k); L(p, LEG_L, 0, l, k); };
+  const lift = (p, v, k) => { p.lift += (v - p.lift) * k; };
+  // 兩手把球舉過頭（手掌往內收）
+  const two = (p, x, k) => { L(p, ARM_R, 0, x, k); L(p, ARM_L, 0, x, k); L(p, ARM_R, 2, 0.36, k); L(p, ARM_L, 2, -0.36, k); L(p, ARM_R, 1, 0, k); L(p, ARM_L, 1, 0, k); };
+  // 起跳前蹲：屈膝、雙手把球抱在胸前
+  const crouch = (p, k) => { two(p, -1.15, k); L(p, BODY, 0, 0.42, k); L(p, HEAD, 0, -0.34, k); legs(p, -0.62, 0.4, k); lift(p, -2.4, k); };
+  // 讓兵器在世界裡指向 phi（0＝朝上、π/2＝朝前、π＝朝下），手臂和身體的角度扣掉
+  const aimWeapon = (p, phi, tilt) => {
+    const arm = p.wHand === 1 ? ARM_L : ARM_R, w = phi - p.r[arm][0] - p.r[BODY][0], side = p.wHand === 1 ? 1 : -1;
+    p.wr = [w, 0, -Math.cos(w) * p.r[arm][2] - side * tilt];
+  };
+  // 射箭：側身站，左手把弓往前撐、右手拉弦（up＝往上抬多少、draw＝弦拉開多少、loose＝放箭後右手往後彈開多少）
+  const archer = (p, up, draw, loose, k) => {
+    p.rootRy += (-1.15 - p.rootRy) * k;
+    L(p, HEAD, 1, 1.1, k); L(p, HEAD, 0, -up * 0.55, k); L(p, HEAD, 2, 0, k);
+    L(p, BODY, 0, 0, k); L(p, BODY, 1, 0, k); L(p, BODY, 2, up * 0.3, k);
+    L(p, ARM_L, 0, 0, k); L(p, ARM_L, 1, -0.12, k); L(p, ARM_L, 2, 1.52 + up * 0.7, k);
+    L(p, ARM_R, 0, 0, k); L(p, ARM_R, 1, mx(-0.62, 0.2, loose), k); L(p, ARM_R, 2, mx(mx(1.75, 1.4, draw) + up * 0.6, -0.9, loose), k);
+    L(p, LEG_R, 0, 0, k); L(p, LEG_L, 0, 0, k); L(p, LEG_R, 2, -0.3, k); L(p, LEG_L, 2, 0.3, k); lift(p, -0.6, k);
+    if (k < 0.25) return;
+    p.wpn = 1; p.wHand = 1; p.wScale = 1; p.wSlide = 0; p.wr = [Math.PI / 2, Math.PI / 2, 0];
+    p.draw = Math.max(0.12, draw) * (1 - loose); p.arrow = loose < 0.05;
+  };
+  // 拿著弓走路：左手往前半舉，弓直直立著
+  const carry = (p) => { p.r[ARM_L][0] = -0.95; p.r[ARM_L][2] = 0.2; p.wpn = 1; p.wHand = 1; p.wScale = 1; p.wSlide = 0; p.draw = 0; p.arrow = false; aimWeapon(p, 0.15, 0); };
+  // 扣下去的那一下：雙手往前往下砸，身體折進去
+  const slam = (p, st, t, bend) => {
+    if (st == 'NORMAL') return;
+    const k = sm(seg(t, 0, 0.12));
+    p.r[ARM_R][0] = p.r[ARM_L][0] = mx(-3.0, -1.35, k);
+    p.r[ARM_R][2] = 0.12; p.r[ARM_L][2] = -0.12;
+    p.r[BODY][0] = mx(-0.2, bend, k);
+    p.r[LEG_R][0] = -0.55 * k; p.r[LEG_L][0] = -0.35 * k;
+    p.r[HEAD][0] = 0.15 * k;
+  };
+  // 后羿的動作。名字後面加 _f＝球已經出手、人還在空中（每一種起跳的收尾也不一樣）
+  function yi(p, st, anim, t, time) {
+    if (!anim.startsWith('yi_')) return false;
+    let fol = anim.endsWith('_f') && anim.length > 4;
+    let a = fol ? anim.substring(0, anim.length - 2) : anim;
+    let j = fol ? 1 : sm(Math.min(1, air / 0.3)), up = fol ? sm(seg(t, 0, 0.16)) : 0;
+    let shoot = st == 'SHOOT' || st == 'JUMP';
+    {
+        if (a === 'yi_a') { // 甲・滿弓：整個人往後彎成一張拉滿的弓，左臂往前撐、右手把球拉到腦後，停在最高點；出手時彈回來
+            if (!shoot) return false;
+            crouch(p, 1 - j);
+            L(p, BODY, 0, mx(-0.42, 0.16, up), j); L(p, HEAD, 0, mx(0.12, -0.1, up), j);
+            L(p, ARM_L, 0, mx(-1.85, -1.2, up), j); L(p, ARM_L, 2, mx(0.05, 0.5, up), j);
+            L(p, ARM_R, 0, mx(-3.5, -1.95, up), j); L(p, ARM_R, 2, 0.22, j);
+            legs(p, mx(1.05, 0.15, up), mx(0.85, -0.1, up), j); lift(p, 0, j);
+          return true;
+        }
+        if (a === 'yi_b_r' || a === 'yi_b_l') { // 乙・飄羽：單腳點地往旁邊飛，整個人橫著傾斜，外側的腿往旁邊踢開
+            if (!shoot) return false;
+            let d = a.endsWith('r') ? 1 : -1;
+            let out = d > 0 ? LEG_L : LEG_R, inn = d > 0 ? LEG_R : LEG_L;
+            crouch(p, 1 - j);
+            p.rootRz = d * mx(0.16, 0.5, j);
+            two(p, mx(-2.85, -2.3, up), j);
+            L(p, BODY, 0, 0, j); L(p, BODY, 2, d * -0.1, j); L(p, HEAD, 2, -d * 0.3, j); L(p, HEAD, 0, -0.1, j);
+            L(p, out, 0, 0.15, j); L(p, out, 2, d * 0.95, j); L(p, inn, 0, -1.15, j); L(p, inn, 2, d * 0.1, j);
+            lift(p, 0, j);
+          return true;
+        }
+        if (a === 'yi_back1') { // 丙・連退第一步：往後一蹬，右手把球藏在腰邊，左手往前擋
+            let u = seg(t, 0, 0.2), h = Math.sin(Math.PI * u);
+            p.r[BODY][0] = 0.34; p.r[HEAD][0] = -0.28;
+            p.r[ARM_R][0] = -0.35; p.r[ARM_R][2] = -0.35;
+            p.r[ARM_L][0] = -1.35; p.r[ARM_L][2] = 0.2;
+            p.r[LEG_R][0] = mx(0.4, -1.0, u); p.r[LEG_L][0] = mx(-0.6, 0.55, u);
+            p.lift = -1.8 + h * 2.6;
+          return true;
+        }
+        if (a === 'yi_back2') { // 連退第二步：換腳、把球收到胸前
+            let u = seg(t, 0, 0.2), h = Math.sin(Math.PI * u);
+            two(p, -1.2, 1);
+            p.r[BODY][0] = mx(0.3, 0.1, u); p.r[HEAD][0] = -0.2;
+            p.r[LEG_R][0] = mx(-1.0, 0.5, u); p.r[LEG_L][0] = mx(0.55, -0.85, u);
+            p.lift = -1.6 + h * 2.6;
+          return true;
+        }
+        if (a === 'yi_c') { // 丙・連退：往後仰著拔起來，右腳往前踢直
+            if (!shoot) return false;
+            crouch(p, 1 - j);
+            p.rootRx = -0.2 * j;
+            two(p, mx(-2.7, -2.0, up), j);
+            L(p, BODY, 0, -0.26, j); L(p, HEAD, 0, 0.22, j);
+            legs(p, mx(-1.25, -0.7, up), 0.25, j); lift(p, 0, j);
+          return true;
+        }
+        if (a === 'yi_d') { // 丁・追風：跑著單腳起跳，左膝抬高、右腿拖在後面，右手單手往前推
+            if (!shoot) return false;
+            crouch(p, (1 - j) * 0.4);
+            L(p, BODY, 0, 0.26, j); L(p, HEAD, 0, -0.3, j);
+            L(p, ARM_R, 0, mx(-2.35, -1.75, up), j); L(p, ARM_R, 2, 0.16, j);
+            L(p, ARM_L, 0, 0.85, j); L(p, ARM_L, 2, 0.45, j);
+            legs(p, 0.85, -1.5, Math.max(0.5, j)); lift(p, 0, j);
+          return true;
+        }
+        if (a === 'yi_slide') { // 戊・滑沙：坐低往後仰，兩腿往前伸，左手撐地、右手把球抱在懷裡
+            let k = sm(seg(t, 0, 0.08));
+            p.rootRx = -0.72 * k;
+            L(p, BODY, 0, 0.35, k); L(p, HEAD, 0, 0.2, k);
+            L(p, LEG_R, 0, -0.66, k); L(p, LEG_R, 2, -0.12, k); L(p, LEG_L, 0, -0.5, k); L(p, LEG_L, 2, 0.4, k);
+            L(p, ARM_R, 0, -1.35, k); L(p, ARM_R, 2, 0.42, k);
+            L(p, ARM_L, 0, 0.75, k); L(p, ARM_L, 2, 0.55 + Math.sin(t * 30) * 0.05, k);
+            p.lift = -8.2 * k;
+          return true;
+        }
+        if (a === 'yi_e') { // 戊・滑沙彈起來：兩腿往左右大大張開，身體從滑行的方向轉回來
+            if (!shoot) return false;
+            crouch(p, 1 - j); lift(p, -5.2, (1 - j) * 0.8);
+            p.rootRy = fol ? 0 : 1.1 * (1 - sm(Math.min(1, air / 0.7)));
+            two(p, mx(-2.95, -2.2, up), j);
+            L(p, BODY, 0, 0.02, j); L(p, HEAD, 0, -0.12, j);
+            L(p, LEG_R, 0, -0.4, j); L(p, LEG_L, 0, -0.4, j);
+            L(p, LEG_R, 2, mx(-0.85, -0.4, up), j); L(p, LEG_L, 2, mx(0.85, 0.4, up), j);
+            lift(p, 0, j);
+          return true;
+        }
+        if (a === 'yi_snap') { // 己・拽弦：被弦拉回去一樣，腳先走、上半身和左手還留在後面
+            let u = sm(seg(t, 0, 0.2));
+            p.rootRz = 0.5 * (1 - u); p.r[BODY][1] = 0.6 * (1 - u); p.r[BODY][0] = 0.3;
+            p.r[ARM_R][0] = -1.0; p.r[ARM_R][2] = 0.2;
+            p.r[ARM_L][0] = -0.7; p.r[ARM_L][2] = 1.25;
+            p.r[LEG_R][2] = -0.2; p.r[LEG_L][2] = -0.55 * (1 - u); p.r[LEG_L][0] = -0.35;
+            p.lift = -1.6;
+          return true;
+        }
+        if (a === 'yi_f') { // 己・拽弦：身體折成「く」字（被撥動的弦），兩腿併攏甩向一邊，出手時再彈直
+            if (!shoot) return false;
+            let q = mx(1, 0.15, up);
+            crouch(p, 1 - j);
+            two(p, mx(-2.85, -2.2, up), j);
+            L(p, BODY, 0, -0.05, j); L(p, BODY, 2, -0.42 * q, j); L(p, BODY, 1, 0.3 * q, j); L(p, HEAD, 2, 0.25 * q, j);
+            L(p, LEG_R, 0, 0.1, j); L(p, LEG_L, 0, 0.1, j); L(p, LEG_R, 2, 0.75 * q, j); L(p, LEG_L, 2, 0.75 * q, j);
+            lift(p, 0, j);
+          return true;
+        }
+        if (a === 'yi_gather_b') { // 庚・回身：轉過去背對籃框，彎腰把球護在肚子前
+            let k = sm(seg(t, 0, 0.14));
+            p.rootRy = Math.PI * k;
+            crouch(p, k);
+            L(p, BODY, 0, 0.62, k); L(p, HEAD, 1, 0.85, k); two(p, -0.95, k);
+          return true;
+        }
+        if (a === 'yi_g') { // 庚・回身：背對著跳起來，在空中轉一百八十度才出手，兩腿交叉
+            if (!shoot) return false;
+            let u = fol ? 1 : sm(Math.min(1, air / 0.85));
+            p.rootRy = Math.PI * (1 - u);
+            crouch(p, 1 - j);
+            L(p, BODY, 0, mx(0.62, -0.08, u), 1); L(p, HEAD, 1, 0.85 * (1 - u), 1); L(p, HEAD, 0, -0.1, j);
+            two(p, mx(-0.95, mx(-2.9, -2.2, up), u), 1);
+            L(p, LEG_R, 0, -0.35, j); L(p, LEG_L, 0, 0.35, j); L(p, LEG_R, 2, 0.34, j); L(p, LEG_L, 2, -0.34, j);
+            lift(p, 0, j);
+          return true;
+        }
+        if (a === 'yi_hop') { // 辛・雀躍：雙腳併攏小跳一步，膝蓋收起來
+            let u = seg(t, 0, 0.15), h = Math.sin(Math.PI * u);
+            two(p, -1.35, 1);
+            p.r[BODY][0] = 0.3; p.r[HEAD][0] = -0.2;
+            p.r[LEG_R][0] = p.r[LEG_L][0] = -0.95 * h - 0.15;
+            p.lift = h * 2.6 - 0.8;
+          return true;
+        }
+        if (a === 'yi_h') { // 辛・雀躍：膝蓋往前收得高高的、球從額頭前面推出去；出手後兩手往外張像麻雀翅膀
+            if (!shoot) return false;
+            crouch(p, 1 - j);
+            two(p, mx(-2.2, -0.6, up), j);
+            L(p, ARM_R, 2, mx(0.36, -1.2, up), j); L(p, ARM_L, 2, mx(-0.36, 1.2, up), j);
+            L(p, BODY, 0, 0.26, j); L(p, HEAD, 0, -0.34, j);
+            legs(p, mx(-1.5, -0.6, up), mx(-1.35, -0.5, up), j); lift(p, 0, j);
+          return true;
+        }
+        if (a === 'yi_reach') { // 跳起來叫球：兩手張開往上抓，抬頭看球
+            if (st != 'JUMP') return false;
+            let k = sm(seg(t, 0, 0.1)), f = Math.sin(time * 15) * 0.08;
+            L(p, ARM_R, 0, -2.9, k); L(p, ARM_L, 0, -2.9, k); L(p, ARM_R, 2, -0.35 + f, k); L(p, ARM_L, 2, 0.35 - f, k);
+            L(p, HEAD, 0, -0.45, k); L(p, BODY, 0, -0.1, k);
+            legs(p, 0.35, -0.6, k);
+          return true;
+        }
+        if (a === 'yi_i') { // 壬・接矢：人在空中往後飄，一腳前一腳後剪開，接到球順勢轉腰送出去
+            let tw = fol ? 1 : sm(seg(t, 0.05, 0.22));
+            p.rootRx = -0.16;
+            two(p, mx(mx(-3.0, -2.75, tw), -1.9, up), 1);
+            p.r[BODY][0] = -0.2; p.r[BODY][1] = mx(-0.75, 0.15, tw); p.r[HEAD][1] = mx(0.6, -0.1, tw); p.r[HEAD][0] = mx(-0.35, 0.05, tw);
+            p.r[LEG_R][0] = mx(0.5, 1.05, tw); p.r[LEG_L][0] = mx(-0.7, -1.1, tw);
+            p.lift = 0;
+          return true;
+        }
+        if (a === 'yi_j') { // 癸・左開弓：身體往左倒，左手單手伸到最長，右手往右平拉像在拉弦
+            if (!shoot) return false;
+            let k = fol ? 1 : sm(seg(t, 0, 0.12));
+            p.rootRz = -0.5 * k;
+            L(p, ARM_L, 0, mx(-2.95, -2.35, up), k); L(p, ARM_L, 2, 0.12, k);
+            L(p, ARM_R, 0, -0.25, k); L(p, ARM_R, 2, mx(-1.5, -1.1, up), k); L(p, ARM_R, 1, 0, k);
+            L(p, BODY, 0, 0.02, k); L(p, BODY, 1, -0.25, k); L(p, HEAD, 2, 0.3, k); L(p, HEAD, 1, 0.25, k);
+            L(p, LEG_R, 0, 0.1, k); L(p, LEG_R, 2, -0.8, k); L(p, LEG_L, 0, -0.7, k); L(p, LEG_L, 2, 0, k);
+            lift(p, 0, k);
+          return true;
+        }
+        if (a === 'yi_tree') { // 登扶桑：左手扶著上面的樹枝，右手把球夾在腰邊，低頭往下看
+            let s = Math.sin(time * 2.2) * 0.05;
+            p.r[ARM_L][0] = -2.75; p.r[ARM_L][2] = 0.35 + s;
+            p.r[ARM_R][0] = -0.55; p.r[ARM_R][2] = -0.3;
+            p.r[BODY][0] = 0.12; p.r[BODY][2] = s; p.r[HEAD][0] = 0.28;
+            p.r[LEG_R][0] = -0.22; p.r[LEG_L][0] = 0.18; p.r[LEG_R][2] = -0.1; p.r[LEG_L][2] = 0.1;
+            p.lift = -0.4;
+          return true;
+        }
+        if (a === 'yi_tree_shot') { // 樹上出手：射手站姿，側身、左臂指著籃框、右手把球舉過頭，腳不離開樹枝
+            if (!shoot) return false;
+            let k = fol ? 1 : sm(seg(t, 0, 0.18));
+            p.rootRy = -0.95 * k;
+            L(p, HEAD, 1, 0.95, k); L(p, HEAD, 0, 0.12, k);
+            L(p, ARM_L, 0, 0, k); L(p, ARM_L, 2, 1.45, k); L(p, ARM_L, 1, -0.1, k);
+            L(p, ARM_R, 0, mx(-2.9, -2.3, up), k); L(p, ARM_R, 2, mx(0.1, 0.6, up), k);
+            L(p, LEG_R, 0, 0, k); L(p, LEG_L, 0, 0, k); L(p, LEG_R, 2, -0.3, k); L(p, LEG_L, 2, 0.3, k);
+            L(p, BODY, 0, 0, k); lift(p, -0.5, k);
+          return true;
+        }
+        if (a === 'yi_tree_down') { // 從樹上跳下來：兩手張開、屈膝
+            if (st != 'JUMP') return false;
+            let k = sm(seg(t, 0, 0.12));
+            L(p, ARM_R, 0, -1.1, k); L(p, ARM_R, 2, -0.8, k); L(p, ARM_L, 0, -1.6, k); L(p, ARM_L, 2, 1.0, k);
+            L(p, BODY, 0, 0.22, k); legs(p, -0.85, -0.35, k);
+          return true;
+        }
+        if (a === 'yi_loose') { // 放箭：拉滿、放開，右手往後彈開
+            if (t > 0.5 || st == 'SHOOT' || st == 'DASH' || st == 'CROSS') return false;
+            let k = 1 - sm(seg(t, 0.36, 0.5));
+            archer(p, 0.35, t < 0.08 ? 1 : 0, sm(seg(t, 0.08, 0.16)), Math.max(0.01, k));
+          return true;
+        }
+        if (a === 'yi_draw_up') { // 上射十日：對著天空慢慢拉滿
+            if (t > 1.1 || st != 'NORMAL') return false;
+            let k = sm(seg(t, 0, 0.16)) * (1 - sm(seg(t, 0.95, 1.1)));
+            archer(p, 1.0, sm(seg(t, 0.15, 0.6)) * (t < 0.72 ? 1 : 0), sm(seg(t, 0.72, 0.8)), k);
+          return true;
+        }
+        if (a === 'yi_aim') { // 下殺猰貐：單膝壓低，箭頭對著地上
+            if (t > 0.9 || st != 'NORMAL') return false;
+            let k = sm(seg(t, 0, 0.14)) * (1 - sm(seg(t, 0.75, 0.9)));
+            archer(p, -0.25, sm(seg(t, 0.1, 0.4)), 0, k);
+            L(p, LEG_R, 0, 0.5, k); L(p, LEG_L, 0, -0.75, k); L(p, LEG_R, 2, -0.1, k); L(p, LEG_L, 2, 0.1, k); lift(p, -2.4, k);
+          return true;
+        }
+    }
+  }
+  // 二郎神的動作（被細犬咬住的人也在這裡）
+  function er(p, st, anim, t, time, sw) {
+    const a = anim;
+    if (!anim.startsWith('er_')) return false;
+    {
+        if (a === 'er_stance') { // 賭鬥變化：馬步壓低，左手像鳥喙往前探、右手舉在腦後像翅膀
+            if (st != 'CROSS' && t > 0.5) return false;
+            let k = sm(seg(t, 0, 0.1)), sway = Math.sin(t * 13) * 0.08;
+            L(p, BODY, 0, 0.32, k); L(p, BODY, 2, sway, k);
+            L(p, ARM_L, 0, -1.55 + sway, k); L(p, ARM_L, 2, 0.15, k);
+            L(p, ARM_R, 0, -2.5, k); L(p, ARM_R, 2, -0.75 + sway, k);
+            L(p, HEAD, 0, -0.25, k);
+            legs(p, -0.75, 0.55, k); L(p, LEG_R, 2, -0.2, k); L(p, LEG_L, 2, 0.2, k);
+            lift(p, -2.6, k);
+          return true;
+        }
+        if (a === 'er_cormorant') { // 魚鷹鑽籃：整個人貼地鑽過去，雙手往後收像翅膀
+            p.r[BODY][0] = 0.98; p.lift = -3.0;
+            p.r[HEAD][0] = -0.75;
+            p.r[ARM_R][0] = 0.9; p.r[ARM_R][2] = -0.55;
+            p.r[ARM_L][0] = 0.9; p.r[ARM_L][2] = 0.55;
+            p.r[LEG_R][0] = sw * 1.5 - 0.25; p.r[LEG_L][0] = -sw * 1.5 - 0.25;
+          return true;
+        }
+        if (a === 'er_crane') { // 灰鶴翻身：單腳一點、雙手高舉，從對手旁邊翻過去
+            let k = sm(seg(t, 0, 0.35));
+            p.rootRy = (Math.PI * 2) * k;
+            p.lift = 3.2 * Math.sin(Math.PI * k);
+            p.r[ARM_R][0] = p.r[ARM_L][0] = -2.5;
+            p.r[ARM_R][2] = -0.65; p.r[ARM_L][2] = 0.65;
+            p.r[LEG_R][0] = -1.25; p.r[LEG_L][0] = 0.25;
+            p.r[BODY][0] = -0.1;
+          return true;
+        }
+        if (a === 'er_fish' || a === 'er_fish_finish') { // 從籃下鑽出來反手一挑
+            if (st == 'NORMAL') return false;
+            let k = sm(seg(t, 0, 0.18));
+            p.rootRy = 0.9 * (1 - k);
+            p.r[ARM_R][0] = mx(-0.6, -2.95, k); p.r[ARM_R][2] = -0.1;
+            p.r[ARM_L][0] = 0.5; p.r[ARM_L][2] = 0.7;
+            p.r[BODY][0] = mx(0.6, -0.22, k); p.r[HEAD][0] = -0.45;
+            p.r[LEG_R][0] = 0.5; p.r[LEG_L][0] = -0.9;
+          return true;
+        }
+        if (a === 'er_crane_dunk') { // 灰鶴扣籃：背弓成弧、雙手把球舉到腦後、兩腳往後收
+            if (st == 'NORMAL') return false;
+            let k = sm(seg(t, 0, 0.2));
+            p.r[BODY][0] = -0.38 * k;
+            p.r[ARM_R][0] = p.r[ARM_L][0] = -3.35 * k; p.r[ARM_R][2] = -0.15; p.r[ARM_L][2] = 0.15;
+            p.r[LEG_R][0] = 0.95 * k; p.r[LEG_L][0] = 0.75 * k;
+            p.r[HEAD][0] = -0.25;
+          return true;
+        }
+        if (a === 'er_crane_dunk_finish') { slam(p, st, t, 0.15); return true; }
+        if (a === 'er_gull') { // 海鶴拔投：拔得很高，收腳、身體微微後仰
+            if (st == 'NORMAL') return false;
+            p.r[ARM_R][0] = p.r[ARM_L][0] = -2.85; p.r[ARM_R][2] = 0.12; p.r[ARM_L][2] = -0.3;
+            p.r[BODY][0] = -0.16;
+            p.r[LEG_R][0] = 0.6; p.r[LEG_L][0] = 0.3;
+            p.r[HEAD][0] = -0.22;
+          return true;
+        }
+        if (a === 'er_chop_dunk') { // 劈山暴扣：像掄斧頭一樣把球舉到背後
+            if (st == 'NORMAL') return false;
+            let k = sm(seg(t, 0, 0.25));
+            p.r[BODY][0] = -0.55 * k;
+            p.r[ARM_R][0] = p.r[ARM_L][0] = -3.6 * k; p.r[ARM_R][2] = 0.15; p.r[ARM_L][2] = -0.15;
+            p.r[LEG_R][0] = 1.1 * k; p.r[LEG_L][0] = 0.5 * k;
+            p.r[HEAD][0] = -0.3;
+          return true;
+        }
+        if (a === 'er_chop_dunk_finish') { slam(p, st, t, 0.6); return true; }
+        if (a === 'er_giant_dunk') { // 巨神扣：單手抓球高舉，另一手往前一按
+            if (st == 'NORMAL') return false;
+            let k = sm(seg(t, 0, 0.2));
+            p.r[ARM_R][0] = -3.1 * k; p.r[ARM_R][2] = -0.3;
+            p.r[ARM_L][0] = -1.3 * k; p.r[ARM_L][2] = 0.6;
+            p.r[BODY][0] = -0.2 * k;
+            p.r[LEG_R][0] = 0.4; p.r[LEG_L][0] = -0.7;
+          return true;
+        }
+        if (a === 'er_giant_dunk_finish') { slam(p, st, t, 0.45); return true; }
+        if (a === 'er_sling') { // 彈弓金丸：左手把新月彈弓往前一撐，右手拉弦到臉旁、放開
+            if (t > 0.45) return false;
+            let k = sm(seg(t, 0, 0.06)) * (1 - sm(seg(t, 0.32, 0.45))), rel = sm(seg(t, 0.1, 0.16));
+            L(p, ARM_L, 0, -1.75, k); L(p, ARM_L, 2, -0.05, k);
+            L(p, ARM_R, 0, mx(-1.7, -1.0, rel), k); L(p, ARM_R, 2, mx(-0.5, -0.95, rel), k); L(p, ARM_R, 1, mx(0.5, 0, rel), k);
+            L(p, BODY, 1, 0.35, k); L(p, HEAD, 0, -0.22, k);
+            legs(p, 0.35, -0.4, k); lift(p, -0.7, k);
+          return true;
+        }
+        if (a === 'er_chop') { // 斧劈桃山：神鋒高舉過頭，一刀劈到地上
+            if (t > 0.75) return false;
+            let k = sm(seg(t, 0, 0.05)) * (1 - sm(seg(t, 0.55, 0.75))), cut = seg(t, 0.06, 0.2);
+            cut = cut * cut;
+            L(p, ARM_R, 0, mx(-3.2, -0.9, cut), k); L(p, ARM_L, 0, mx(-3.0, -1.05, cut), k);
+            L(p, ARM_R, 2, 0.15, k); L(p, ARM_L, 2, -0.35, k);
+            L(p, BODY, 0, mx(-0.3, 0.75, cut), k);
+            legs(p, -0.8 * cut, 0.6 * cut, k); lift(p, -2.2 * cut, k);
+            if (k > 0.15) { p.wpn = 1; p.wHand = 0; p.wSlide = 6; p.wScale = 0.95; aimWeapon(p, mx(-0.7, 1.75, cut), 0); }
+          return true;
+        }
+        if (a === 'er_swoop') { // 鷂鷹從天而降：身體打平、雙手張成翅膀，最後一爪往前抓
+            if (st == 'NORMAL') return false;
+            let grab = sm(seg(t, 0.25, 0.4));
+            p.r[BODY][0] = 0.85;
+            p.r[HEAD][0] = -0.7;
+            p.r[ARM_R][0] = mx(-0.5, -2.5, grab); p.r[ARM_R][2] = mx(-1.45, -0.1, grab);
+            p.r[ARM_L][0] = -0.5; p.r[ARM_L][2] = 1.45;
+            p.r[LEG_R][0] = 0.75; p.r[LEG_L][0] = 0.5;
+            p.lift = 0;
+          return true;
+        }
+        if (a === 'er_snatch') { // 鷂鷹撲雀：一把抓住、收到胸口
+            if (t > 0.7) return false;
+            let k = 1 - sm(seg(t, 0.5, 0.7)), hug = sm(seg(t, 0.1, 0.3));
+            L(p, ARM_R, 0, mx(-2.7, -1.15, hug), k); L(p, ARM_R, 2, mx(-0.1, 0.55, hug), k);
+            L(p, ARM_L, 0, mx(-2.2, -1.15, hug), k); L(p, ARM_L, 2, mx(0.4, -0.55, hug), k);
+            L(p, BODY, 0, 0.18, k); L(p, HEAD, 0, 0.1, k);
+            legs(p, 0.35, -0.5, k);
+          return true;
+        }
+        if (a === 'er_perch') { // 魚鷹候波：停在最高點，收起一腳、張開雙臂，抬頭等球
+            if (st != 'JUMP' || t > 0.9) return false;
+            let k = sm(seg(t, 0, 0.1)) * (1 - sm(seg(t, 0.7, 0.9))), f = Math.sin(time * 14) * 0.12;
+            L(p, ARM_R, 0, -2.5, k); L(p, ARM_L, 0, -2.5, k);
+            L(p, ARM_R, 2, -0.85 + f, k); L(p, ARM_L, 2, 0.85 - f, k);
+            L(p, HEAD, 0, -0.5, k); L(p, BODY, 0, -0.08, k);
+            legs(p, -1.3, 0.2, k);
+          return true;
+        }
+        if (a === 'er_vast') { // 法天象地：單手把三尖兩刃刀往天上一舉，另一手往外撐開
+            if (t > 1.1) return false;
+            let k = sm(seg(t, 0, 0.2)) * (1 - sm(seg(t, 0.9, 1.1)));
+            L(p, ARM_R, 0, -2.9, k); L(p, ARM_R, 2, -0.3, k);
+            L(p, ARM_L, 0, -1.2, k); L(p, ARM_L, 2, 0.8, k);
+            L(p, HEAD, 0, -0.25, k); L(p, BODY, 0, -0.12, k);
+            L(p, LEG_R, 2, -0.22, k); L(p, LEG_L, 2, 0.22, k);
+            if (k > 0.2) { p.wpn = 1; p.wHand = 0; p.wSlide = 2; p.wScale = 1; aimWeapon(p, -0.15, 0); }
+          return true;
+        }
+        if (a === 'er_split') { // 真假真君：右手劍指豎在臉前、左手往後一揮
+            if (t > 0.8) return false;
+            let k = sm(seg(t, 0, 0.12)) * (1 - sm(seg(t, 0.6, 0.8)));
+            L(p, ARM_R, 0, -2.15, k); L(p, ARM_R, 2, 0.5, k);
+            L(p, ARM_L, 0, 0.5, k); L(p, ARM_L, 2, 0.95, k);
+            L(p, HEAD, 0, 0.08, k); lift(p, -0.6, k);
+          return true;
+        }
+        if (a === 'er_bitten') { // 被細犬咬住小腿：單腳跳、甩腿、手亂揮
+            if (st != 'STUN') return false;
+            let w = Math.sin(time * 18);
+            p.r[LEG_R][0] = -0.9 + w * 0.35; p.r[LEG_L][0] = 0.1;
+            p.r[BODY][0] = 0.35; p.r[BODY][2] = w * 0.12;
+            p.r[ARM_R][0] = -1.4 + w * 0.5; p.r[ARM_R][2] = -0.7;
+            p.r[ARM_L][0] = -1.0 - w * 0.5; p.r[ARM_L][2] = 0.7;
+            p.r[HEAD][0] = 0.35;
+            p.lift = Math.abs(w) * 1.1;
+          return true;
+        }
+    }
+  }
+  // 兵器拿在右手（二郎神的三尖兩刃刀）：網頁的兵器掛在另一隻手，整個姿勢左右鏡像過去
+  function mirror(p) {
+    let t = p.r[ARM_R]; p.r[ARM_R] = p.r[ARM_L]; p.r[ARM_L] = t;
+    t = p.r[LEG_R]; p.r[LEG_R] = p.r[LEG_L]; p.r[LEG_L] = t;
+    for (const v of p.r) { v[1] = -v[1]; v[2] = -v[2]; }
+    p.rootRy = -p.rootRy; p.rootRz = -p.rootRz;
+    if (p.wr) p.wr = [p.wr[0], -p.wr[1], -p.wr[2]];
+    p.wHand = 1;
+  }
+  /**
+   * o＝網頁一般姿勢算好的值（la、lz、ra、rz、ll、rl、splay、lean、hx、hy、lift＝模型像素）；
+   * yiq＝后羿沒拿球、站在地上時的快照 yi 陣列（舉弓、下殺猰貐拿弓瞄準），其他時候 null。
+   * 沒有專屬動作就回傳 null。
+   */
+  function pose(o, st, an, t, time, sw, y, yiq) {
+    const p = { r: [[o.lean, 0, 0], [o.hx, o.hy, 0], [o.la, 0, o.lz], [o.ra, 0, o.rz], [o.ll, 0, -o.splay], [o.rl, 0, o.splay]], lift: o.lift, rootRx: 0, rootRz: 0, rootRy: 0, wpn: 0, wHand: 0, wScale: 1, wSlide: 0, wr: null, draw: 0, arrow: false };
+    air = y;
+    let hit = false;
+    try {
+      if (an.startsWith('yi_')) hit = !!yi(p, st, an, t, time);
+      else if (an.startsWith('er_')) hit = !!er(p, st, an, t, time, sw);
+      if (!hit && yiq) {
+        if (yiq[10] > 0) { archer(p, 0.5, 0.75 + 0.1 * Math.sin(time * 9), 0, 1); hit = true; }
+        else if (yiq[3] === 2) { if (yiq[8] > 0 && yiq[7] > 0) archer(p, yiq[8] === 1 ? 0.6 : yiq[8] === 2 ? 0.2 : -0.2, 1, 0, 1); else carry(p); hit = true; }
+        if (hit && (yiq[10] > 0 || yiq[8] > 0)) { p.r[LEG_R][0] *= 0.6; p.r[LEG_L][0] *= 0.6; }
+      }
+    } finally { air = 0; }
+    if (!hit) return null;
+    if (p.wpn && p.wHand === 0) mirror(p);
+    return p;
+  }
+  // 球在哪隻手（Minecraft 的手）：0 右手、1 兩手中間、2 左手
+  function grip(an) {
+    const a = an.endsWith('_f') && an.length > 4 ? an.slice(0, -2) : an;
+    return a === 'yi_a' || a === 'yi_d' || a === 'yi_tree_shot' || a === 'yi_tree' || a === 'yi_tree_down' || a === 'yi_slide' || a === 'yi_back1' || a === 'yi_snap' ? 0 : a === 'yi_j' ? 2 : 1;
+  }
+  const SHOTS = { yi_a: 1, yi_b_r: 1, yi_b_l: 1, yi_c: 1, yi_d: 1, yi_e: 1, yi_f: 1, yi_g: 1, yi_h: 1, yi_i: 1, yi_j: 1, yi_tree_shot: 1 };
+  // 出手之後人還在空中（核心的動作名是 shoot_follow）：用那一種起跳自己的收尾
+  function anim(r, an, st) {
+    if (an.startsWith('yi_')) r.yiLast = an;
+    else if (st === 'SHOOT') r.yiLast = '';
+    return an === 'shoot_follow' && r.yiLast && SHOTS[r.yiLast] ? r.yiLast + '_f' : an;
+  }
+  return { pose, grip, anim };
+})();
 function animRig(r, q, ip, dt, time) {
   const A = r.a, st = q.st, an = q.an || '';
   // 一格內瞬移的畫面補償：0.15 秒內慢慢滑到核心的位置（slideTeleports 記下的位移）
@@ -4942,16 +5410,49 @@ function animRig(r, q, ip, dt, time) {
     if (tt < 3) { la = -1.55; lz = -0.15; ra = -1.35; rz = 0.85; }   // 先比一個拉弓的手勢再出手
     if (r.tcAt !== q.as) { r.tcAt = q.as; fxBurst(ip.x, ip.y + 1.6 * kk0, ip.z, 0x4fe0d0, 1.1, 0.3); }
   }
+  // 后羿、二郎神（還有被細犬咬住的人）的專屬動作：照 Minecraft 版的姿勢算（EYP）；軀幹扭轉、頭歪、單腳張開、整個人以腰為軸傾斜另外記
+  let tw = 0, tzz = 0, hz = 0, lgzL = 0, lgzR = 0, ayL = 0, ayR = 0, wrx = 0, wrz = 0, eyP = null;
+  const eyA = q.h === 'houyi' ? EYP.anim(r, an, st) : an;
+  const eyIdle = q.h === 'houyi' && q.yi && (q.yi[10] > 0 || q.yi[3] === 2) && st === 'NORMAL' && !eyA.startsWith('yi_') && !eyA.startsWith('reb') && !holder && ip.y < 0.1 ? q.yi : null;
+  if (eyA.startsWith('yi_') || eyA.startsWith('er_') || eyIdle) {
+    const t0 = Math.max(0, cur.t + clamp(acc / DT, 0, 1) - (q.as | 0)) * DT;
+    eyP = EYP.pose({ la, lz, ra, rz, ll, rl, splay, lean, hx, hy, lift: drop / (P * kk0) }, st, eyA, t0, time, sw / 0.95, ip.y, eyIdle);
+  }
+  if (eyP) {
+    const R = eyP.r;
+    la = R[2][0]; ayL = R[2][1]; lz = R[2][2]; ra = R[3][0]; ayR = R[3][1]; rz = R[3][2];
+    ll = R[4][0]; lgzL = R[4][2]; rl = R[5][0]; lgzR = R[5][2]; splay = 0;
+    lean = R[0][0]; tw = R[0][1]; tzz = R[0][2]; hx = R[1][0]; hy = R[1][1]; hz = R[1][2];
+    drop = eyP.lift * P * kk0; wrx = eyP.rootRx; wrz = eyP.rootRz;
+    if (eyP.wpn) wkStaff = true;
+    // 戊・滑沙：一路揚起沙塵（照 Minecraft 版 YiRender）
+    if (eyA === 'yi_slide') { r.trT = (r.trT || 0) + dt; if (r.trT > 0.03) { r.trT = 0; const fx = Math.sin(ip.f), fz = Math.cos(ip.f); fxBurst(ip.x + fx * 0.25, 0.1, ip.z + fz * 0.25, 0xe6d4a8, 0.9, 0.35); if (Math.random() < 0.5) fxBurst(ip.x + fx * 0.3, 0.06, ip.z + fz * 0.3, 0xa88c5c, 0.5, 0.3); } }
+  }
+  // 整個人轉身（rootRy）：換動作時 0.1 秒順過去，其他時候照姿勢直接轉（翻身、轉一百八十度不會被平滑吃掉）
+  {
+    const key = eyP ? eyA + '|' + st : '', ry = eyP ? eyP.rootRy : 0, nowS = performance.now() / 1000;
+    if (key !== (r.eyKey || '')) { r.eyKey = key; r.eyFrom = r.eyRy || 0; r.eyAt = nowS; }
+    const kb = smo(clamp((nowS - (r.eyAt || 0)) / 0.1, 0, 1));
+    r.eyRy = (r.eyFrom || 0) + (ry - (r.eyFrom || 0)) * kb;
+    if (key || kb < 1) { face = face + r.eyRy; hardFace = true; }
+  }
   const k = clamp(dt * 16, 0, 1);
   A.la = lerp(A.la, la, k); A.ra = lerp(A.ra, ra, k); A.ll = lerp(A.ll, ll, k); A.rl = lerp(A.rl, rl, k);
   A.lz = lerp(A.lz, lz, k); A.rz = lerp(A.rz, rz, k); A.lean = lerp(A.lean, lean, k); A.roll = lerp(A.roll, roll, clamp(dt * 9, 0, 1)); A.side = lerp(A.side, side, k);
   A.splay = lerp(A.splay || 0, splay, k); A.hy = lerp(A.hy || 0, hy, clamp(dt * 8, 0, 1)); A.drop = lerp(A.drop || 0, drop, k);
   r.fy = r.fy == null || hardFace ? face : lerpAng(r.fy, face, clamp(dt * 10, 0, 1));
-  r.armL.rotation.set(A.la, 0, A.lz); r.armR.rotation.set(A.ra, 0, A.rz);
-  r.legL.rotation.set(A.ll, 0, -A.splay); r.legR.rotation.set(A.rl, 0, A.splay);
-  r.torso.rotation.x = A.lean; r.body.rotation.set(A.roll, 0, A.side); r.body.position.y = A.drop; r.head.rotation.y = A.hy;
+  A.tw = lerp(A.tw || 0, tw, k); A.tzz = lerp(A.tzz || 0, tzz, k); A.hz = lerp(A.hz || 0, hz, k); A.lgzL = lerp(A.lgzL || 0, lgzL, k); A.lgzR = lerp(A.lgzR || 0, lgzR, k);
+  A.ayL = lerp(A.ayL || 0, ayL, k); A.ayR = lerp(A.ayR || 0, ayR, k); A.wrx = lerp(A.wrx || 0, wrx, k); A.wrz = lerp(A.wrz || 0, wrz, k);
+  r.armL.rotation.set(A.la, A.ayL, A.lz); r.armR.rotation.set(A.ra, A.ayR, A.rz);
+  r.legL.rotation.set(A.ll, 0, -A.splay + A.lgzL); r.legR.rotation.set(A.rl, 0, A.splay + A.lgzR);
+  r.torso.rotation.x = A.lean; r.torso.rotation.z = A.tzz; r.eyTw = !!eyP || Math.abs(A.tw) > 1e-4; if (r.eyTw) r.torso.rotation.y = A.tw;
+  r.body.rotation.set(A.roll + A.wrx, 0, A.side + A.wrz); r.body.position.y = A.drop; r.head.rotation.y = A.hy; r.head.rotation.z = A.hz;
   A.hx = lerp(A.hx || 0, hx, k); r.head.rotation.x = A.hx;
-  r.body.position.z = 0;
+  r.body.position.z = 0; r.body.position.x = 0;
+  if (Math.abs(A.wrx) + Math.abs(A.wrz) > 1e-4) {   // 整個人以腰為軸傾斜（Minecraft 的 rootRx／rootRz）：腰的位置不動
+    const c = 12 * P * kk0, ca = Math.cos(A.wrx), cb = Math.cos(A.wrz);
+    r.body.position.x += c * Math.sin(A.wrz); r.body.position.y += c * (1 - cb * ca); r.body.position.z -= c * cb * Math.sin(A.wrx);
+  }
   if (wkRoll != null) {   // 翻雲蓋頂：繞著腰往前翻一圈（腰的位置不動）
     const c = 12 * P * kk0; r.body.rotation.x = wkRoll; r.body.position.y += c * (1 - Math.cos(wkRoll)); r.body.position.z = -c * Math.sin(wkRoll);
   }
@@ -4968,7 +5469,31 @@ function animRig(r, q, ip, dt, time) {
   // 披風：跑起來往後飄、跳起來掀高；兵器：慶祝、必殺時從手中長出來
   if (r.cape) { const ct = capeT != null ? capeT : air || st === 'JUMP' || st === 'DUNK' || st === 'LAYUP' ? 0.9 : 0.12 + 0.55 * run + Math.sin(time * 3) * 0.04; r.cape.rotation.x = lerp(r.cape.rotation.x, ct, clamp(dt * 8, 0, 1)); }
   if (r.weapons.length) { const on = st === 'CELEBRATE' || st === 'CINE' || wkStaff; r.wk = clamp(r.wk + (on ? dt : -dt) * (wkStaff ? 12 : 6), 0, 1); const s = smo(r.wk); for (const w of r.weapons) { w.visible = s > 0.01; w.scale.setScalar(Math.max(0.001, s)); } if (r.backW) r.backW.visible = s < 0.5; }
+  // 后羿拉弓、二郎神劈山／法天象地：兵器照 Minecraft 版的角度拿（eyP.wr），沿著兵器長軸滑動 wSlide；平常照原本的角度
+  if (r.weapons.length && (eyP && eyP.wr || r.eyW)) {
+    const w = r.weapons[0], m = w.userData.m;
+    r.eyW = !!(eyP && eyP.wr);
+    if (r.eyW) { w.rotation.order = 'YXZ'; w.rotation.set(eyP.wr[0], eyP.wr[1], eyP.wr[2]); if (m) m.position.y = (eyP.wSlide || 0) * P; w.scale.multiplyScalar(eyP.wScale || 1); }
+    else { w.rotation.order = 'XYZ'; w.rotation.set(Math.PI, 0, 0); if (m) m.position.y = 0; }
+  }
   rebPose(r, q, ip, dt);
+  if (r.eyTw) { r.torso.rotation.y = A.tw; r.head.rotation.x = A.hx; }   // 搶籃板以外 rebPose 會把扭腰、低頭慢慢收回去：專屬動作照姿勢擺
+  // 后羿收球、起跳、出手前、站在扶桑樹上：球跟著手（照 Minecraft 版 YiRender；Minecraft 的右手＝網頁的 armL）；拿到時 0.1 秒順過去、離手時交給 rebOut 慢慢回到核心的位置
+  if (q.h === 'houyi') {
+    const grab = holder && (st === 'GATHER' || st === 'SHOOT' || (st === 'DASH' || st === 'JUMP') && eyA.startsWith('yi_') || !!q.yt);
+    if (grab) {
+      const g = q.yt && st === 'NORMAL' ? 0 : EYP.grip(eyA);
+      r.root.updateMatrixWorld(true);
+      const hb = r.armL.localToWorld(new THREE.Vector3(0.5 * P, -12.3 * P, 0.6 * P));
+      if (g !== 0) { const hl = r.armR.localToWorld(new THREE.Vector3(-0.5 * P, (g === 2 ? -13.8 : -12.3) * P, 0.6 * P)); if (g === 2) hb.copy(hl); else hb.add(hl).multiplyScalar(0.5); }
+      const nowS = performance.now() / 1000;
+      if (!r.eyGrab) { r.eyGrab = true; r.eyGrabAt = nowS; }
+      const kb = smo(clamp((nowS - r.eyGrabAt) / 0.1, 0, 1)), a0 = clamp(acc / DT, 0, 1);
+      const cx = lerp(prev.bx, cur.bx, a0), cy = lerp(prev.by, cur.by, a0), cz = lerp(prev.bz, cur.bz, a0);
+      crossBall = { x: lerp(cx, hb.x, kb), y: lerp(cy, hb.y, kb), z: lerp(cz, hb.z, kb) };
+      r.eyHand = [crossBall.x, crossBall.y, crossBall.z];
+    } else if (r.eyGrab) { r.eyGrab = false; if (r.eyHand) rebOut = { hand: r.eyHand, at: performance.now(), off: null }; r.eyHand = null; }
+  }
 }
 function updateCamera(dt, a) {
   const bx = lerp(prev.bx, cur.bx, a), by = lerp(prev.by, cur.by, a), bz = lerp(prev.bz, cur.bz, a);
@@ -5079,7 +5604,7 @@ function frame(now) {
   let vo = false;   // 這一格有沒有用 setViewOffset（培養畫面把武將移到畫面某一塊）
   if (running && cur) {
     if (NET && !NET.host) netClientFrame(now);   // 連線的其他玩家：不跑比賽，只送操作、在兩張快照之間補間
-    else if (!paused) {
+    else if (!paused && !window.LTDBG.hold) {   // hold＝測試用：比賽停住但畫面照常動（擺姿勢截圖）
       acc += dt;
       let n = 0;
       while (acc >= DT && n < 5) { stepOnce(); acc -= DT; n++; }
@@ -6648,7 +7173,7 @@ $('g1').addEventListener('click', () => doGacha(1));
 $('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
-window.LTDBG = { get cur() { return cur; }, get running() { return running; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate };
+window.LTDBG = { get cur() { return cur; }, get running() { return running; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate };
 window.onLtReady = function () {
   HEROES = JSON.parse(LT.heroes());
   HMAP = {}; HEROES.forEach(h => HMAP[h.id] = h);
