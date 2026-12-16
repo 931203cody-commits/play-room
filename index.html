@@ -758,7 +758,7 @@ tr.me td{color:#ffe08a}
     <div class="detail"><b>連線對戰</b>：大廳左邊「連線對戰」→ 建立房間，把五位數房號告訴朋友，朋友輸入房號加入。最多 6 人分藍、紅兩隊（3 對 3），人不夠的位置電腦補上；房主可以設定時間、電腦難度，以及「帶自己的養成」或「公平模式」。比賽在房主的手機上跑，房主要保持畫面開著；連線中按暫停只會開選單，比賽不會停。打完一樣拿獎勵。只有網站版能連線。</div>
     <div class="detail"><b>武將培養</b>：每名武將有自己的等級（最高 Lv30），每升一級全能力 +0.4。上場比賽會拿經驗，也可以用「軍糧」直接升級。等級到上限（一階 Lv10、二階 Lv20）要用「將印」進階才能繼續升，每進一階全能力 +2。Lv10、Lv20 各多一個動作技欄位。</div>
     <div class="detail"><b>技能天賦</b>：必殺、招牌、被動和每個動作技都有一條 6 格的天賦線，自己挑先點哪個技能。三格「成功率 +3%」（招牌還會縮短冷卻）、兩格「能力 +1」（照技能種類加，例如投籃技加中投、三分），最後一格「技能卡」解鎖這招的特殊效果。點亮用對應的技能書（投籃、切入、傳球、防守、籃板書；必殺和招牌用兵法書、被動用心得）加銅錢，後面幾格要武將等級，技能卡要武將 Lv25 和一本名將秘卷。動作技可以自己挑要帶哪幾個上場。</div>
-    <div class="detail"><b>獎勵</b>：每場比賽拿球隊經驗、武將經驗、銅錢、元寶、潛能、技能書和軍糧；贏球、難度高、時間長拿得多。將軍、霸王贏球有機會拿將印和名將秘卷。球隊升級送元寶 50、將印 1。</div>
+    <div class="detail"><b>獎勵</b>：每場比賽拿球隊經驗、武將經驗、銅錢、元寶、潛能、技能書和軍糧；贏球、難度高、時間長拿得多。將軍、霸王贏球有機會拿將印和名將秘卷。球隊升級送元寶 50、將印 1、潛能材料 1000、潛能精華 100、軍糧 10。</div>
     <div class="detail">規則：3 對 3 半場，時間到分數高的贏，平手延長 1 分鐘，再平手驟死。隊友與對手隨機。</div>
   </div>
 </section>
@@ -3286,7 +3286,7 @@ function showEnd() {
     (r.seal ? `<span class="pill"><i class="ici">${ico('seal', ICOL.seal)}</i>將印 +${r.seal}</span>` : '') +
     (r.sold ? `<span class="pill">背包滿了：舊潛能自動分解，潛能材料 +${r.sold}、精華 +${r.soldE || 0}</span>` : '') +
     `<div class="hxp">${(r.heroes || []).map(x => `<span class="pill">${HMAP[x.id].name} 經驗 +${x.e}${x.to > x.from ? `<b class="up">升到 Lv${x.to}！</b>` : ''}${x.cap ? '<b class="capw">已到上限，要進階</b>' : ''}</span>`).join('')}</div>` +
-    (r.lvUp ? `<div class="lvup">球隊升到 Lv${save.lv}！元寶 +${50 * r.lvUp}、將印 +${r.lvUp}、潛能材料 +${300 * r.lvUp}、精華 +${30 * r.lvUp}${r.newSlot ? '・' + r.newSlot : ''}</div>` : '') : '';
+    (r.lvUp ? `<div class="lvup">球隊升到 Lv${save.lv}！元寶 +${50 * r.lvUp}、將印 +${r.lvUp}、潛能材料 +${LVUP_PMAT * r.lvUp}、精華 +${LVUP_PESS * r.lvUp}、軍糧 +${LVUP_FOOD * r.lvUp}${r.newSlot ? '・' + r.newSlot : ''}</div>` : '') : '';
   $('endBig').textContent = win ? '勝利！' : '惜敗'; $('endBig').classList.toggle('lose', !win);
   $('endScore').textContent = (mcfg.net ? `藍隊 ${s.s0} ： ${s.s1} 紅隊` : `你的隊 ${s.s0} ： ${s.s1} 對手`) + (s.ot ? '（延長）' : '');
   $('endMvp').textContent = s.mvp >= 0 ? `全場最佳：${nm(s.mvp)}（${s.p[s.mvp].pts} 分）` : '';
@@ -3423,6 +3423,10 @@ let save = null;
 // 武將培養（照 Minecraft 模組的養成：技能書＋銅錢＋武將等級；進階照手遊的「到上限要進階卡才能再升」）
 const HLV_MAX = 30, ADV_CAP = [0, 10, 20, 30], ADV_NM = ['', '一階', '二階', '三階'], ADV_COL = ['', '#cfd6e6', '#7fd0ff', '#ffc83a'];
 const ADV_COST = [null, { seal: 3, coin: 3000 }, { seal: 8, coin: 15000 }], ADV_STAT = 2, FOOD_EXP = 100;
+// 球隊每升一級送的潛能材料、精華、軍糧（12/16 調高：原本材料 300、精華 30、不送軍糧）
+const LVUP_PMAT = 1000, LVUP_PESS = 100, LVUP_FOOD = 10;
+// 獎勵調高那天補發給舊存檔的量
+const RW2_FOOD = 60, RW2_PMAT = 3000, RW2_PESS = 300;
 const BOOKS = ['SHOOT', 'DRIVE', 'PASS', 'DEFENSE', 'REBOUND', 'TACTIC', 'MIND', 'SCROLL'];
 const BOOK = { SHOOT: ['投籃書', '#ff9c4a'], DRIVE: ['切入書', '#ff6b5b'], PASS: ['傳球書', '#4ad1ff'], DEFENSE: ['防守書', '#6ad46a'], REBOUND: ['籃板書', '#c48aff'], TACTIC: ['兵法書', '#ffd24a'], MIND: ['心得', '#ff8ad9'], SCROLL: ['名將秘卷', '#ffe9a0'] };
 // 技能天賦（照灌籃高手手遊：技能沒有等級，每個技能有一條天賦線，自己挑先點哪個技能；
@@ -3553,11 +3557,12 @@ function loadSave() {
       if (!s.books) { giveStarter(s); s.progNew = true; }   // 舊存檔：武將培養開放時補發新手材料
       if (!s.potV2) { s.potV2 = 1; s.pmat = (s.pmat || 0) + 1000; s.pess = (s.pess || 0) + 50; if (!s.welcome) s.potNew = true; }   // 潛能升級改版：補發材料
       if (!s.talV1) { s.talV1 = 1; if (!s.welcome) s.talNew = true; }   // 技能改天賦：已經升過的技能自動換成天賦格（在 hs() 裡換）
+      if (!s.rwV2) { s.rwV2 = 1; s.food = (s.food || 0) + RW2_FOOD; s.pmat = (s.pmat || 0) + RW2_PMAT; s.pess = (s.pess || 0) + RW2_PESS; if (!s.welcome) s.rwNew = true; }   // 12/16 獎勵調高：舊存檔補發
       for (const it of s.inv) if (it.lv >= 5 && it.c !== 'b' && it.d == null) rollThird(it);
       return s;
     }
   } catch (_) {}
-  const s = { v: 1, name: '主公', lv: 1, exp: 0, coin: 2000, gem: 500, mat: 0, pmat: 1000, pess: 50, potV2: 1, main: 'zhaoyun', diff: 1, minutes: 4, nid: 1, inv: [], traits: {}, heroes: {}, games: 0, wins: 0, welcome: true, own: {}, gch: { pity: {}, flag: 0 }, tok: 10, lgGift: 1, lgNew: true };
+  const s = { v: 1, name: '主公', lv: 1, exp: 0, coin: 2000, gem: 500, mat: 0, pmat: 1000, pess: 50, potV2: 1, main: 'zhaoyun', diff: 1, minutes: 4, nid: 1, inv: [], traits: {}, heroes: {}, games: 0, wins: 0, welcome: true, own: {}, gch: { pity: {}, flag: 0 }, tok: 10, lgGift: 1, lgNew: true, rwV2: 1 };
   for (const c of PCK) s.inv.push(rollItem(s, c, 1));
   giveStarter(s);
   return s;
@@ -3638,7 +3643,7 @@ function grantRewards(s) {
   const r = { exp: Math.round((win ? 100 : 50) * k), coin: Math.round((win ? 300 : 150) * k), gem: Math.round((win ? 40 : 15) * k), items: [], lvUp: 0, sold: 0, newSlot: '' };
   if (s.mvp >= 0 && s.mvp === s.me) r.gem += 10;
   r.tok = win || Math.random() < 0.3 ? 1 : 0;   // 招募令：贏一場 +1，輸了 30% 機率 +1
-  for (let i = 0; i < (win ? 2 : 1); i++) r.items.push(rollItem(save, PCK[Math.random() * 3 | 0], dif >= 3 && Math.random() < 0.35 ? 2 : 1));
+  for (let i = 0; i < (win ? 3 : 2); i++) r.items.push(rollItem(save, PCK[Math.random() * 3 | 0], dif >= 3 && Math.random() < 0.35 ? 2 : 1));   // 掉落潛能：原本贏 2、輸 1
   // 武將經驗（上場的三名都拿，你操作的多 30%）、軍糧、技能書、將印、名將秘卷
   const home = mcfg.net ? [mcfg.hero] : lastTeams ? lastTeams.home : [save.main];
   r.heroes = home.map((id, i) => {
@@ -3646,7 +3651,7 @@ function grantRewards(s) {
     const ups = addHeroExp(id, e);
     return { id, e, from, to: h.lv, cap: h.lv >= hCap(id) && h.lv < HLV_MAX };
   });
-  r.food = Math.max(1, Math.round((win ? 3 : 1) * k));
+  r.food = Math.max(2, Math.round((win ? 10 : 4) * k));   // 12/16 使用者說偏少：原本贏 3、輸 1
   r.books = {};
   const pool = actions(mcfg.net ? mcfg.hero : save.main).map(sd => sd[4]); if (!pool.length) pool.push('SHOOT');
   const nb = 2 + (win ? 2 : 0) + (s.mvp >= 0 && s.mvp === s.me ? 1 : 0) + (dif >= 2 ? 1 : 0);
@@ -3654,12 +3659,12 @@ function grantRewards(s) {
   if (win) r.books.TACTIC = (r.books.TACTIC || 0) + 1;
   if (win && Math.random() < [0, 0.08, 0.2][Math.max(0, dif - 1)] ) r.books.SCROLL = 1;
   r.seal = win && Math.random() < [0, 0.25, 0.6, 1][dif] ? 1 : 0;
-  r.pmat = Math.round((win ? 160 : 80) * k); r.pess = Math.max(1, Math.round((win ? 12 : 4) * k));
+  r.pmat = Math.round((win ? 560 : 280) * k); r.pess = Math.max(3, Math.round((win ? 48 : 16) * k));   // 12/16 調高：原本材料 160／80、精華 12／4
   save.food += r.food; save.seal += r.seal; save.pmat = (save.pmat || 0) + r.pmat; save.pess = (save.pess || 0) + r.pess;
   for (const b in r.books) save.books[b] = (save.books[b] || 0) + r.books[b];
   const so = slotsOpen(), to = traitsOpen();
   save.exp += r.exp; save.coin += r.coin; save.gem += r.gem; save.tok = (save.tok || 0) + r.tok; save.inv.push(...r.items);
-  while (save.lv < MAXLV && save.exp >= expNeed(save.lv)) { save.exp -= expNeed(save.lv); save.lv++; r.lvUp++; save.gem += 50; save.seal++; save.pmat += 300; save.pess += 30; }
+  while (save.lv < MAXLV && save.exp >= expNeed(save.lv)) { save.exp -= expNeed(save.lv); save.lv++; r.lvUp++; save.gem += 50; save.seal++; save.pmat += LVUP_PMAT; save.pess += LVUP_PESS; save.food += LVUP_FOOD; }
   if (save.lv >= MAXLV) save.exp = 0;
   const ns = [];
   if (slotsOpen() > so) ns.push('三色潛能格各多 1 格');
@@ -3806,7 +3811,7 @@ function openLobby() {
     return;
   }
   if (save.welcome) {
-    delete save.welcome; delete save.progNew; delete save.potNew; delete save.lgNew; persist();
+    delete save.welcome; delete save.progNew; delete save.potNew; delete save.lgNew; delete save.rwNew; persist();
     modal('<h2>歡迎來到籃壇三國！</h2><div class="sum">新手禮已經送到：<b>銅錢 2000</b>、<b>元寶 500</b>、三色潛能各一個、<b>潛能材料 1000</b>、<b>潛能精華 50</b>、<b>軍糧 30</b>、<b>將印 3</b>、各種技能書。<br>先到「武將培養」用軍糧幫主將升級、用技能書升技能；再到「特質招募」抽特質、到「潛能」裝上，戰力就會變高。<br>投籃按一下就出手，空檔出手最準。</div>', [['開始', null]]);
   } else if (save.progNew) {
     delete save.progNew; persist();
@@ -3814,6 +3819,9 @@ function openLobby() {
   } else if (save.potNew) {
     delete save.potNew; persist();
     modal('<h2>潛能升級改版！</h2><div class="sum">潛能現在最高 <b>Lv8</b>：Lv1～5 用「潛能材料」升級，Lv5～8 還要「潛能精華」。<br>黃、綠潛能升到 Lv5 會多一條隨機能力；藍潛能 Lv5、Lv7 主能力多加。<br>潛能材料、精華從比賽、球隊升級拿，不要的潛能可以分解（還會退一部分升級用掉的材料），背包有「一鍵分解」。<br>已補發：<b>潛能材料 1000</b>、<b>潛能精華 50</b>。</div>', [['去看看', () => { openPot(save.main); }], ['好', null, true]]);
+  } else if (save.rwNew) {
+    delete save.rwNew; persist();
+    modal(`<h2>比賽獎勵調高！</h2><div class="sum">每場比賽送的<b>軍糧</b>、<b>潛能材料</b>、<b>潛能精華</b>大約變成原本的 3～4 倍，掉落的潛能也多 1 個（贏 3 個、輸 2 個）。<br>球隊升級改成送潛能材料 ${LVUP_PMAT}、精華 ${LVUP_PESS}，另外多送軍糧 ${LVUP_FOOD}。<br>已補發：<b>軍糧 ${RW2_FOOD}</b>、<b>潛能材料 ${RW2_PMAT}</b>、<b>潛能精華 ${RW2_PESS}</b>。</div>`, [['去培養', () => { rosterSel = save.main; rosterTab = 'grow'; show('roster'); renderRoster(); }], ['好', null, true]]);
   } else if (save.talNew) {
     delete save.talNew; persist();
     modal('<h2>技能改成天賦！</h2><div class="sum">照灌籃高手手遊，技能升級改成<b>天賦</b>：每個技能一條 6 格天賦線，自己挑先點哪個技能。<br>三格「成功率 +3%」、兩格「能力 +1」，最後一格「技能卡」解鎖特殊效果（要武將 Lv25 和名將秘卷）。<br>已經升過的技能自動換成天賦，還多送了能力天賦：Lv2＝1 格、Lv3＝3 格、Lv4＝5 格、Lv5＝全部點亮。</div>', [['去看看', () => { rosterSel = save.main; rosterTab = 'skill'; show('roster'); renderRoster(); }], ['好', null, true]]);
