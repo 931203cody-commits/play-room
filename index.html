@@ -3305,7 +3305,7 @@ function show(which) {
 const inp = { keys: {}, lmb: false, rmb: false, lmbL: false, rmbL: false, sprint: false, shift: false, f: false, frac: -1 };
 const joy = { id: null, ox: 0, oy: 0, vx: 0, vy: 0 };
 function resetInput() { Object.assign(inp, { keys: {}, lmb: false, rmb: false, lmbL: false, rmbL: false, sprint: false, shift: false, f: false, frac: -1 }); joy.id = null; joy.vx = joy.vy = 0; $('joy').hidden = true; document.querySelectorAll('.btn.down').forEach(b => b.classList.remove('down')); }
-const ACT = { JUMP: 0, CROSS: 1, SIG: 2, ULT: 3, FKEY: 4, PASS1: 5, PASS2: 6, CMD: 7, SWAP: 8, REACT: 9, TIMEOUT: 10, FAKE: 11 };
+const ACT = { JUMP: 0, CROSS: 1, SIG: 2, ULT: 3, FKEY: 4, PASS1: 5, PASS2: 6, CMD: 7, SWAP: 8, REACT: 9, TIMEOUT: 10, FAKE: 11, YIKIND: 12 };
 function myP() { return cur && cur.me >= 0 ? cur.p[cur.me] : null; }
 function estTick() { return cur ? cur.t + acc / DT : 0; }
 function moveVec() {
@@ -3437,6 +3437,8 @@ function swipeFire(mode, dx) {
   // 原本八名：往上滑＝投籃假動作（曹操割髮代首，不出手）；往下滑＝背身出招（sdp）。傳奇照舊：往下＝往後拉、往旁＝側步
   // 后羿（fw）：往上滑＝往前推（丁・追風），不是假投
   if (mode === 3) { if (p && p.fw) mode = 4; else { if (lb[9]) { press(ACT.FAKE); return; } mode = 0; } }
+  // 后羿：滑的方向直接指定起跳（往旁＝乙 1、往下＝丙 2、往上＝丁 3），接球 0.8 秒內也照滑的方向
+  if (mode && p && p.fw) press(ACT.YIKIND, mode === 1 ? 1 : mode === 2 ? 2 : 3);
   if (mode === 2 && p && p.sdp) { postOv = performance.now() + 200; mode = 0; }
   if (mode && p) {
     let fx = RIM_X - p.x, fz = RIM_Z - p.z; const l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l;
