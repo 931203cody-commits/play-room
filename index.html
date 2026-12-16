@@ -3057,7 +3057,10 @@ function animRig(r, q, ip, dt, time) {
     ll = 0.1 + ph * 0.18 * slide; rl = -0.1 - ph * 0.18 * slide;
   }
   // ───── 動作技的動作（核心給的動作名稱）─────
-  const tt = cur.t + clamp(acc / DT, 0, 1) - (q.as | 0);   // 這個動作開始幾格了（1 格＝0.05 秒）
+  // 上籃、灌籃出手那格核心會把動作改名成「xxx_finish」：計時接著原本的動作算，轉身上籃才不會轉兩圈
+  const fin = (st === 'LAYUP' || st === 'DUNK') && an.endsWith('_finish');
+  if ((st === 'LAYUP' || st === 'DUNK') && !fin) r.layAs = q.as | 0;
+  const tt = cur.t + clamp(acc / DT, 0, 1) - (fin && r.layAs != null ? r.layAs : (q.as | 0));   // 這個動作開始幾格了（1 格＝0.05 秒）
   const kk0 = r.k || 1;
   let hardFace = false;   // 轉身、轉身後仰：面向直接照動作轉，不做平滑（不然一圈會被吃掉）
   if (r.sl && !air && st !== 'SHOOT') { splay = 0.35; ll = -0.55; rl = 0.45; }   // 瞬移滑過去：跨大步
