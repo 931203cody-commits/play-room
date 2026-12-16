@@ -9350,7 +9350,57 @@ $('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
 window.LTDBG = { get cur() { return cur; }, get running() { return running; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate };
+// ───────── 連線同步計算：跨裝置一致性測試（網址加 ?synctest）─────────
+// 這台裝置用同一份比賽核心把固定的幾場比賽跑一遍，跟電腦上 Java 算出的標準答案（sync-expect.json）逐段比對。
+// 全部一致＝這台裝置跟電腦算得一模一樣，連線時兩邊各自算也不會分岔。不會讀寫存檔。
+async function syncTestPage() {
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#14110d;color:#f3e7c9;font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));overflow:auto';
+  document.body.appendChild(box);
+  const esc2 = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const ua = navigator.userAgent;
+  const dev = /iPhone|iPad/.test(ua) ? 'iPhone／iPad' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : '其他裝置';
+  const rows = [];
+  const draw = (head, tail) => {
+    box.innerHTML = `<h2 style="margin:0 0 6px;font-size:22px">連線同步測試</h2><div style="opacity:.7;font-size:12px;word-break:break-all">裝置：${dev}<br>${esc2(ua)}</div>${head}<div style="margin-top:8px">${rows.join('')}</div>${tail || ''}`;
+  };
+  draw('<p>準備中…</p>');
+  let exp;
+  try { exp = await (await fetch('sync-expect.json?' + Date.now(), { cache: 'no-store' })).json(); }
+  catch (_) { draw('<p style="color:#ff8a7a">讀不到標準答案檔，請確認網路後重新整理。</p>'); return; }
+  const seeds = ['777'];
+  for (let i = 1; i <= exp.groups; i++) seeds.push(String(i));
+  let bad = 0, all = '';
+  for (let i = 0; i < seeds.length; i++) {
+    draw(`<p>計算第 ${i + 1}／${seeds.length} 組…</p>`);
+    await new Promise(r => setTimeout(r, 40));
+    const t0 = performance.now();
+    const got = LT.selfTest(+seeds[i], exp.ticks, exp.every);
+    const ms = Math.round(performance.now() - t0);
+    const want = exp[seeds[i]] || '';
+    const ok = got === want;
+    all += got + ';';
+    let note = '';
+    if (!ok) {
+      bad++;
+      const g = got.split(','), w = want.split(',');
+      let k = 0;
+      while (k < g.length && g[k] === w[k]) k++;
+      note = `・第 ${(k + 1) * exp.every} 格前就不同`;
+    }
+    const sc = (got.match(/t\d+:(\d+-\d+)$/) || [])[1] || '?';
+    rows.push(`<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #3a3226"><b style="width:2em">${i + 1}</b><span style="flex:1">比分 ${sc}・${ms} 毫秒${note}</span><b style="color:${ok ? '#7fe08a' : '#ff6a5a'}">${ok ? '一致' : '不一致'}</b></div>`);
+  }
+  let h = 0;
+  for (let i = 0; i < all.length; i++) h = (Math.imul(h, 31) + all.charCodeAt(i)) | 0;
+  const code = (h >>> 0).toString(16).padStart(8, '0').toUpperCase();
+  const verdict = bad ? `<p style="font-size:26px;font-weight:900;color:#ff6a5a;margin:12px 0 0">不一致（${bad} 組）</p>`
+    : `<p style="font-size:26px;font-weight:900;color:#7fe08a;margin:12px 0 0">全部一致 ✓</p>`;
+  draw(verdict, `<p>結果代碼：<b style="font-size:22px;letter-spacing:2px">${code}</b></p><p style="opacity:.8">請把「全部一致」或「不一致」和結果代碼回報給我。</p>`);
+}
+
 window.onLtReady = function () {
+  if (/[?&]synctest/.test(location.search)) { syncTestPage(); return; }   // 一致性測試：不載入存檔、不進大廳
   HEROES = JSON.parse(LT.heroes());
   HMAP = {}; HEROES.forEach(h => HMAP[h.id] = h);
   save = loadSave(); persist();
