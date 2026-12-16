@@ -846,7 +846,7 @@ tr.me td{color:#ffe08a}
     <div class="detail"><b>武將培養</b>：每名武將有自己的等級（最高 Lv30），每升一級全能力 +0.4。上場比賽會拿經驗，也可以用「軍糧」直接升級。等級到上限（一階 Lv10、二階 Lv20）要用「將印」進階才能繼續升，每進一階全能力 +2。Lv10、Lv20 各多一個動作技欄位。</div>
     <div class="detail"><b>技能天賦</b>：必殺、招牌、被動和每個動作技都有一條 6 格的天賦線，自己挑先點哪個技能。三格「成功率 +3%」（招牌還會縮短冷卻）、兩格「能力 +1」（照技能種類加，例如投籃技加中投、三分），最後一格「技能卡」解鎖這招的特殊效果。點亮用對應的技能書（投籃、切入、傳球、防守、籃板書；必殺和招牌用兵法書、被動用心得）加銅錢，後面幾格要武將等級，技能卡要武將 Lv25 和一本名將秘卷。動作技可以自己挑要帶哪幾個上場。</div>
     <div class="detail"><b>獎勵</b>：每場比賽拿球隊經驗、武將經驗、銅錢、元寶、潛能、技能書和軍糧；贏球、難度高、時間長拿得多。將軍、霸王贏球有機會拿將印和名將秘卷。球隊升級送元寶 50、將印 1、潛能材料 1000、潛能精華 100、軍糧 10。</div>
-    <div class="detail"><b>虎符奪寶</b>：「武將招募」上方切到虎符奪寶。轉盤轉一次用奪寶券 1 張（或元寶 80、十次 720），會轉到軍糧、銅錢、潛能材料、潛能精華、技能書、將印、招募令或虎符；每轉一次幸運值 +1，滿 60 下一轉一定是虎符 ×5。奪寶券：每天第一場勝利 +1、球隊升一級 +1。虎符到「虎符商店」換招募池抽不到、銅錢也買不到的武將（目前有齊天大聖・孫悟空、二郎神、后羿，各 15 虎符入隊、每升一星 6 虎符；現在是第二期「小聖施威降大聖」），也能用 3 虎符換名將秘卷。</div>
+    <div class="detail"><b>虎符奪寶</b>：「武將招募」上方切到虎符奪寶。轉盤轉一次用奪寶券 1 張（或元寶 80、十次 720），會轉到軍糧、銅錢、潛能材料、潛能精華、技能書、將印、招募令或虎符；每轉一次幸運值 +1，滿 60 下一轉一定是虎符 ×5。奪寶券：每天第一場勝利 +1、球隊升一級 +1。虎符到「虎符商店」換招募池抽不到、銅錢也買不到的武將（目前有齊天大聖・孫悟空、二郎神、后羿、殿堂武將花木蘭、武鄉侯、李白、神殿武將哪吒、嫦娥、豬八戒，各 15 虎符入隊、每升一星 6 虎符；現在是第四期「醉鬧蟠桃會」），也能用 3 虎符換名將秘卷。</div>
     <div class="detail">規則：3 對 3 半場，時間到分數高的贏，平手延長 1 分鐘，再平手驟死。隊友與對手隨機。</div>
   </div>
 </section>
@@ -889,7 +889,7 @@ tr.me td{color:#ffe08a}
 <div id="ltoast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="core.js?v=f909782d8b74"></script>
+<script src="core.js?v=c624f73ac3cd"></script>
 <script>
 "use strict";
 (function () {
@@ -934,21 +934,33 @@ const LOOK = {
   libai:     { skin: 0xf3d6b4, hair: 0x15110f, head: 0xeef2f4, trim: 0x3a9aa8, extra: 0x7a1e3a, num: 7, acc: 0x4ec8d8 },
   libai_d:   { skin: 0xf3d6b4, hair: 0x15110f, head: 0xeef2f4, trim: 0x3a9aa8, extra: 0x7a1e3a, num: 7, acc: 0x4ec8d8 },
   libai_s:   { skin: 0xf3d6b4, hair: 0x15110f, head: 0xeef2f4, trim: 0x3a9aa8, extra: 0x7a1e3a, num: 7, acc: 0x4ec8d8 },
+  // 虎符第四期神殿武將（網頁版自己畫）：哪吒（雙髻、紅球衣蓮花紋、混天綾、乾坤圈、風火輪、火尖槍；nezha_3＝必殺三頭六臂的法相，多兩個頭、四隻手）、
+  // 嫦娥（高髻長髮、月白衣裙、披帛、玉珮；change_g＝神格「奔月」好了，髮簪上的月亮亮起）、豬八戒（豬頭大耳、黑鬃、大肚子、黑＋土黃僧衣、九齒釘耙；bajie_d＝神格冷卻中耳朵垂下）
+  nezha:     { skin: 0xf7dcc6, hair: 0x15100e, head: 0xd8242c, trim: 0xf0c040, extra: 0x5aa860, num: 3, acc: 0xff5a2a },
+  nezha_3:   { skin: 0xf7dcc6, hair: 0x15100e, head: 0xd8242c, trim: 0xf0c040, extra: 0x5aa860, num: 3, acc: 0xff5a2a },
+  change:    { skin: 0xf9e4d4, hair: 0x16121e, head: 0xf4f6fb, trim: 0x9cc4ec, extra: 0xe6d49a, num: 15, acc: 0xcfe6ff },
+  change_g:  { skin: 0xf9e4d4, hair: 0x16121e, head: 0xf4f6fb, trim: 0x9cc4ec, extra: 0xe6d49a, num: 15, acc: 0xcfe6ff },
+  bajie:     { skin: 0xf2b8a8, hair: 0x2a2224, head: 0x24232a, trim: 0xc89a48, extra: 0x6a4a2a, num: 8, acc: 0xff9ab8 },
+  bajie_d:   { skin: 0xf2b8a8, hair: 0x2a2224, head: 0x24232a, trim: 0xc89a48, extra: 0x6a4a2a, num: 8, acc: 0xff9ab8 },
 };
 /** 傳奇武將（限定招募、銅錢購買、虎符商店），不在免費名單裡 */
-const LEGEND = ['huangzhong', 'zhouyu', 'ganning', 'xuchu', 'machao', 'sunce', 'taishici', 'zhanghe', 'sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai'];
+const LEGEND = ['huangzhong', 'zhouyu', 'ganning', 'xuchu', 'machao', 'sunce', 'taishici', 'zhanghe', 'sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie'];
 /** 第二批傳奇（必殺 40 氣勢） */
 const LEGEND2 = ['machao', 'sunce', 'taishici', 'zhanghe'];
 /** 虎符商店的武將（招募池、銅錢都買不到，只能用虎符換；之後的新武將都放這裡） */
-const TIGER = ['sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai'];
+const TIGER = ['sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie'];
 /** 殿堂武將（照 Minecraft 版：六個動作技全部帶上場、每隊最多一名；武鄉侯和臥龍是同一個人，不能同隊） */
-const HALL = ['mulan', 'wuhou', 'libai'];
+const HALL = ['mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie'];
+/** 神殿武將（虎符第四期，比殿堂再高一階：多一個神格、七個動作技全部帶上場；跟殿堂合計每隊最多一名，所以也放在 HALL） */
+const TEMPLE = ['nezha', 'change', 'bajie'];
+/** 神殿換造型：哪吒必殺「三頭六臂」換法相、嫦娥神格好了髮簪月亮亮起、八戒神格冷卻中耳朵垂下；其他時候 null＝本來的樣子 */
+const mythLook = (q) => !q.my ? null : q.h === 'nezha' ? (q.my[0] === 1 ? 'nezha_3' : null) : q.h === 'change' ? (q.my[4] <= 0 ? 'change_g' : null) : q.h === 'bajie' ? (q.my[4] > 0 ? 'bajie_d' : null) : null;
 const personOf = (h) => h === 'wuhou' ? 'zhuge' : h;
 /** 殿堂換造型（照 Minecraft 版）：木蘭必殺第二段「還鄉」換紅妝、李白醉意 80 以上大醉（兩頰鼻頭泛紅）；其他時候 null＝本來的樣子 */
-const hallLook = (q) => q.h === 'mulan' && q.ml && q.ml[0] === 2 ? 'mulan_h' : q.h === 'libai' && q.tb && q.tb[0] >= 80 ? 'libai_d' : null;
+const hallLook = (q) => q.h === 'mulan' && q.ml && q.ml[0] === 2 ? 'mulan_h' : q.h === 'libai' && q.tb && q.tb[0] >= 80 ? 'libai_d' : mythLook(q);
 /** 必殺只要 40 氣勢的武將（按鈕光圈照這個算）；后羿 50、殿堂花木蘭 65（6 星滿十二轉 52）、武鄉侯 75、李白 45 */
-const ULT40 = [...LEGEND2, 'sunwukong', 'erlang'];
-const ULT_COST = { houyi: 50, mulan: 65, wuhou: 75, libai: 45 };
+const ULT40 = [...LEGEND2, 'sunwukong', 'erlang', 'nezha'];
+const ULT_COST = { houyi: 50, mulan: 65, wuhou: 75, libai: 45, change: 50, bajie: 45 };
 const ultCostOf = (h, q) => q && q.ml && h === 'mulan' ? q.ml[5] : ULT40.includes(h) ? 40 : ULT_COST[h] || 100;
 const FAC = { '蜀': '#2f7a43', '魏': '#3a5fb0', '吳': '#b8322a', '群': '#7a4bb0', '客串': '#c89a2a' };
 const STAT = ['速度', '中投', '三分', '切入', '傳球', '防守', '籃板'];
@@ -1491,6 +1503,11 @@ function faceCanvas(id) {
   else if (id === 'mulan_h') { px(0, 0, L.hair, 8, 1); px(0, 1, L.skin, 8, 1); px(0, 1, L.hair, 2, 1); px(6, 1, L.hair, 2, 1); px(0, 2, L.hair, 1, 6); px(7, 2, L.hair, 1, 6); px(1, 0, 0xe84a6a); px(3, 1, 0xf6c840, 2, 1); px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(1, 4, 0xf6f2ea); px(2, 4, 0x2a1810); px(5, 4, 0x2a1810); px(6, 4, 0xf6f2ea); px(1, 5, 0xf4a8a0); px(6, 5, 0xf4a8a0); px(3, 6, 0xd0283a, 2, 1); }
   // 李白：白玉蓮花冠露一點、兩鬢垂髮、細長眉、笑眼、兩頰微紅、八字小鬍兩端下垂、下巴短鬚；大醉（libai_d）兩頰更紅、鼻頭也紅
   else if (id.startsWith('libai')) { const bl = id === 'libai_d' ? 0xe88a80 : 0xf4c4b0; px(3, 0, 0xe6f4ea, 2, 1); px(0, 2, L.hair, 1, 6); px(7, 2, L.hair, 1, 6); px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(1, 4, 0xf8f4ec); px(2, 4, 0x2a1c14); px(5, 4, 0x2a1c14); px(6, 4, 0xf8f4ec); px(1, 5, bl); px(6, 5, bl); px(2, 5, L.hair, 4, 1); px(2, 6, L.hair); px(5, 6, L.hair); px(3, 6, 0x8a3a2c, 2, 1); px(3, 7, L.hair, 2, 1); if (id === 'libai_d') px(3, 4, bl, 2, 1); }
+  // 神殿：哪吒（雙髻綁紅頭繩、齊瀏海、眉心火焰印、紅臉頰、歪嘴笑）、嫦娥（中分長髮垂到下巴、月牙髮飾、花鈿、柳葉眉、粉頰、紅唇）、
+  // 豬八戒（整張粉紅豬臉、頭頂黑鬃、兩隻大耳朵、小眼睛、大豬鼻、兩顆小獠牙）
+  if (id.startsWith('nezha')) { px(0, 0, L.hair, 8, 2); px(0, 0, 0xd8242c); px(7, 0, 0xd8242c); px(3, 2, 0xd8242c, 2, 1); px(1, 5, 0xf6a8a0); px(6, 5, 0xf6a8a0); px(3, 6, L.skin, 2, 1); px(3, 6, 0x9a3a32, 2, 1); px(5, 5, 0x9a3a32); }
+  else if (id.startsWith('change')) { px(0, 0, L.hair, 8, 2); px(0, 2, L.hair, 1, 6); px(7, 2, L.hair, 1, 6); px(1, 2, L.hair, 2, 1); px(5, 2, L.hair, 2, 1); px(6, 0, id === 'change_g' ? 0xffffff : 0xfff2c4); px(3, 2, 0xe84a6a, 2, 1); px(1, 3, L.skin, 6, 1); px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(1, 4, 0xffffff); px(2, 4, 0x3a2030); px(5, 4, 0x3a2030); px(6, 4, 0xffffff); px(1, 5, 0xf8c0c0); px(6, 5, 0xf8c0c0); px(3, 6, 0xd04a58, 2, 1); }
+  else if (id.startsWith('bajie')) { px(0, 0, L.skin, 8, 8); px(2, 0, L.hair, 4, 1); px(3, 1, L.hair, 2, 1); if (id === 'bajie_d') { px(0, 2, 0xd89a8c, 1, 4); px(7, 2, 0xd89a8c, 1, 4); } else { px(0, 0, 0xe08a8a, 2, 2); px(6, 0, 0xe08a8a, 2, 2); } px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(2, 4, 0x1a1010); px(5, 4, 0x1a1010); px(2, 5, 0xf6c4b6, 4, 2); px(3, 5, 0x7a3a3a); px(4, 6, 0x7a3a3a); px(1, 7, 0x8a3a3a, 6, 1); px(2, 7, 0xfff6e8); px(5, 7, 0xfff6e8); }
   // 李白的影子（libai_s）：整張頭像照亮度換成墨色（跟 3D 模型一樣用 inkOf）
   if (id === 'libai_s') { const d = g.getImageData(0, 0, 8, 8), a = d.data; for (let i = 0; i < a.length; i += 4) { const c = inkOf((a[i] << 16) | (a[i + 1] << 8) | a[i + 2]); a[i] = c >> 16; a[i + 1] = (c >> 8) & 255; a[i + 2] = c & 255; } g.putImageData(d, 0, 0); }
   return cv;
@@ -1502,6 +1519,337 @@ const HM_GOLD = 0xd6aa4f, HM_GOLD_L = 0xf5dc98, HM_DARK = 0x15110e;
 function shadeC(c, k) { const r = Math.min(255, ((c >> 16) & 255) * k | 0), g = Math.min(255, ((c >> 8) & 255) * k | 0), b = Math.min(255, (c & 255) * k | 0); return (r << 16) | (g << 8) | b; }
 /** 影子的顏色（李白 libai_s）：照原本的亮度換成深藍，亮的地方偏月光藍（照 Minecraft 版 inkOf） */
 function inkOf(c) { const l = (((c >> 16) & 255) * 0.3 + ((c >> 8) & 255) * 0.59 + (c & 255) * 0.11) / 255; return (((18 + 46 * l) | 0) << 16) | (((26 + 70 * l) | 0) << 8) | ((58 + 120 * l) | 0); }
+/**
+ * 虎符第四期・神殿三人的模型（網頁版自己畫，部位座標跟 heroBoxes 一樣）：會先把一般武將的方塊清掉、全部重畫。
+ * 哪吒：雙髻綁紅頭繩、齊瀏海、眉心火焰印、紅球衣胸前蓮花紋、荷葉短裙、混天綾繞腰繞肩（兩端當披風往後飄）、左前臂套乾坤圈、腳下風火輪、火尖槍；
+ *   nezha_3（必殺三頭六臂）：頭兩側再長兩張怒臉，背後多兩雙手（上面舉金磚、乾坤圈，中間平伸握陰陽劍）。
+ * 嫦娥：高髻＋兩側小環、金簪、月牙髮飾（change_g 亮起來）、花鈿、珍珠耳墜、長髮披到背上、月白交領上衣、藍腰帶打結、玉珮、長裙、廣袖、披帛。
+ * 豬八戒：豬頭（大豬鼻、小獠牙、小眼睛、濃眉）、頭頂到後頸一排黑鬃、兩隻大耳朵（bajie_d 垂下）、黑僧衣敞開露出大肚子、背後土黃袈裟田字格、
+ *   左肩搭袈裟、佛珠、腰繩、袈裟下面露出小尾巴、綁腿、九齒釘耙。
+ */
+function mythBoxes(kind, B, add, sym, L, hw, hd, home) {
+  for (const k in B) B[k].length = 0;
+  const skin = L.skin, hair = L.hair, skinD = shadeC(skin, 0.86), skinL = shadeC(skin, 1.06);
+  const team = home ? 0x1d2740 : 0xeeeee8, pants = home ? 0x182033 : 0xdcdcd4;
+  const GOLD = 0xf0c040, GOLD_L = 0xffe27a, GOLD_D = 0xa8801c;
+  // 一圈方框（平躺，套在手臂、腳上）：y0～y1 高、外半徑 R、厚 T
+  const ring = (p, y0, y1, R, T, c) => { add(p, -R, y0, R - T, R, y1, R, c); add(p, -R, y0, -R, R, y1, -R + T, c); add(p, -R, y0, -R + T, -R + T, y1, R - T, c); add(p, R - T, y0, -R + T, R, y1, R - T, c); };
+  if (kind.startsWith('nezha')) {
+    const RED = 0xc8202a, RED_D = 0x8a1218, SASH = 0xff4a3a, SASH_L = 0xff8a6a, LOTUS = 0xf7a8c0, LOTUS_L = 0xffe0ea, LOTUS_D = 0xe07898,
+      LEAF = 0x5aa860, LEAF_D = 0x3a7a40, LEAF_L = 0x8acc78, FLAME = 0xff7a1e, FLAME_L = 0xffd24a, STEEL = 0xdfe4ec, INK = 0x1a0e0a, three = kind === 'nezha_3';
+    // ── 頭：大眼睛（眼白、深褐瞳、亮點）、眼尾一抹紅、往上挑的劍眉、眉心火焰印、紅臉頰、歪嘴笑 ──
+    add('head', -4, 0, -4, 4, 8, 4, skin);
+    sym('head', 0.85, 3.1, 4, 2.75, 4.9, 4.06, 0xffffff);
+    sym('head', 1.15, 3.1, 4.04, 2.45, 4.75, 4.1, 0x3a1a10);
+    sym('head', 1.45, 3.3, 4.08, 2.15, 4.4, 4.14, 0x0a0606);
+    sym('head', 1.2, 4.15, 4.1, 1.55, 4.55, 4.17, 0xffffff);
+    sym('head', 0.75, 4.85, 4, 2.9, 5.1, 4.1, INK);
+    sym('head', 2.75, 4.45, 4, 3.4, 4.95, 4.08, RED);
+    sym('head', 0.75, 5.5, 4, 1.9, 5.85, 4.1, hair); sym('head', 1.8, 5.7, 4, 2.95, 6.1, 4.1, hair);
+    add('head', -0.32, 5.55, 4, 0.32, 6.5, 4.12, RED); add('head', -0.16, 6.5, 4, 0.16, 6.95, 4.12, 0xff6a4a);
+    add('head', -0.32, 2.7, 4, 0.32, 3.25, 4.28, skinD);
+    sym('head', 2.5, 2.25, 4, 3.45, 2.85, 4.05, 0xf6a8a0);
+    add('head', -0.85, 1.45, 4, 0.75, 1.75, 4.1, 0x9a3a32); add('head', 0.55, 1.75, 4, 1.05, 2.0, 4.1, 0x9a3a32);
+    sym('head', 4.0, 2.6, -0.4, 4.45, 4.6, 1.0, skin);
+    // 頭髮：頭頂、後腦、鬢角、一撮一撮的齊瀏海、頭頂一點光澤
+    add('head', -4.25, 6.6, -4.25, 4.25, 8.4, 4.25, hair);
+    add('head', -4.25, 1.2, -4.25, 4.25, 8.4, -3.0, hair);
+    sym('head', 3.65, 3.8, -4.25, 4.25, 8.4, 1.8, hair);
+    for (let i = -3; i <= 3; i++) add('head', i * 1.15 - 0.52, 6.05 + (i & 1) * 0.3, 4.0, i * 1.15 + 0.52, 6.7, 4.32, hair);
+    add('head', -2.6, 8.4, -1.4, 2.6, 8.5, 1.4, shadeC(hair, 2.2));
+    // 雙髻：紅頭繩、金珠、往後飄的髮帶
+    for (const sx of [-1, 1]) {
+      const cx = sx * 2.55;
+      add('head', cx - 1.5, 8.3, -1.7, cx + 1.5, 10.9, 1.3, hair);
+      add('head', cx - 1.1, 10.9, -1.3, cx + 1.1, 11.7, 0.9, hair);
+      add('head', cx - 0.5, 10.3, 1.0, cx + 0.2, 10.7, 1.35, shadeC(hair, 2.2));
+      add('head', cx - 1.6, 8.4, -1.8, cx + 1.6, 9.0, 1.4, SASH);
+      add('head', cx + sx * 1.6 - 0.28, 5.4, -2.2, cx + sx * 1.6 + 0.28, 8.7, -1.6, SASH);
+      add('head', cx + sx * 1.9 - 0.25, 4.2, -2.8, cx + sx * 1.9 + 0.25, 5.6, -2.1, SASH_L);
+      add('head', cx - 0.45, 9.2, 1.3, cx + 0.45, 9.9, 1.6, GOLD);
+    }
+    // 三頭六臂：兩側再長兩個頭（臉朝外、怒眉、緊閉的嘴、頭頂一個小髻）
+    if (three) for (const sx of [-1, 1]) {
+      const ox = sx * 7.3, fx = ox + sx * 3, fz = (z0, z1, y0, y1, c, d) => add('head', fx, y0, z0, fx + sx * (d || 0.08), y1, z1, c);
+      add('head', ox - 3, 0.8, -3, ox + 3, 6.8, 3, skin);
+      add('head', sx * 4, 2.0, -1.4, sx * 4.35, 5.4, 1.4, hair);
+      fz(0.8, 2.4, 2.8, 4.2, 0xffffff); fz(-2.4, -0.8, 2.8, 4.2, 0xffffff);
+      fz(1.1, 2.0, 2.8, 4.0, 0x0a0606, 0.12); fz(-2.0, -1.1, 2.8, 4.0, 0x0a0606, 0.12);
+      fz(0.6, 2.6, 4.3, 4.75, INK, 0.12); fz(-2.6, -0.6, 4.3, 4.75, INK, 0.12);
+      fz(-0.3, 0.3, 4.8, 5.7, RED, 0.12);
+      fz(-1.0, 1.0, 1.5, 1.9, 0x7a2a22, 0.12);
+      fz(1.8, 2.8, 2.0, 2.5, RED, 0.1); fz(-2.8, -1.8, 2.0, 2.5, RED, 0.1);
+      add('head', ox - 3.2, 5.6, -3.2, ox + 3.2, 7.2, 3.2, hair);
+      add('head', sx * 4.1, 0.8, -3.2, sx * 5.0, 7.2, 3.2, hair);
+      add('head', ox - 1.2, 7.2, -1.2, ox + 1.2, 9.0, 1.2, hair);
+      add('head', ox - 1.3, 7.2, -1.3, ox + 1.3, 7.7, 1.3, SASH);
+    }
+    // ── 身體：紅球衣、金領口金下擺、深紅側邊、V 領；胸前一朵蓮花（粉瓣、金蓮蓬、綠葉托） ──
+    add('body', -hw, 0, -hd, hw, 12, hd, RED);
+    add('body', -hw - 0.05, 10.9, -hd - 0.05, hw + 0.05, 12.05, hd + 0.05, GOLD);
+    add('body', -hw - 0.05, -0.05, -hd - 0.05, hw + 0.05, 1.0, hd + 0.05, GOLD);
+    sym('body', hw - 0.7, 1.0, -hd - 0.06, hw + 0.06, 10.9, hd + 0.06, RED_D);
+    add('body', -1.3, 9.8, hd, 1.3, 12.06, hd + 0.08, skin); add('body', -0.6, 9.0, hd, 0.6, 9.9, hd + 0.08, skin);
+    const fz0 = hd + 0.06;
+    add('body', -2.6, 2.6, fz0, 2.6, 3.2, fz0 + 0.1, LEAF);
+    sym('body', 1.8, 2.9, fz0 + 0.04, 3.0, 3.5, fz0 + 0.12, LEAF_L);
+    add('body', -0.6, 3.2, fz0, 0.6, 7.2, fz0 + 0.08, LOTUS);
+    add('body', -0.32, 6.4, fz0 + 0.06, 0.32, 7.6, fz0 + 0.14, LOTUS_L);
+    sym('body', 0.6, 3.2, fz0, 1.55, 6.1, fz0 + 0.08, LOTUS);
+    sym('body', 0.85, 5.2, fz0 + 0.06, 1.25, 6.5, fz0 + 0.12, LOTUS_L);
+    sym('body', 1.5, 3.2, fz0, 2.5, 4.8, fz0 + 0.08, LOTUS_D);
+    add('body', -0.55, 3.2, fz0 + 0.08, 0.55, 3.8, fz0 + 0.16, GOLD);
+    // 混天綾：繞腰一圈在左腰打結（結尾垂下來）、繞過肩膀後面
+    add('body', -hw - 0.3, 0.9, -hd - 0.3, hw + 0.3, 2.5, hd + 0.3, SASH);
+    add('body', -hw - 0.32, 1.5, -hd - 0.32, hw + 0.32, 1.8, hd + 0.32, SASH_L);
+    add('body', hw - 0.4, 0.2, hd - 0.4, hw + 0.9, 3.0, hd + 0.9, SASH);
+    add('body', hw + 0.1, -3.4, hd - 0.2, hw + 0.8, 0.4, hd + 0.5, SASH); add('body', hw, -5.0, hd - 0.1, hw + 0.7, -3.2, hd + 0.4, SASH_L);
+    add('body', -hw - 0.3, 9.4, -hd - 0.45, hw + 0.3, 11.6, -hd - 0.1, SASH);
+    sym('body', hw - 1.6, 11.6, -hd - 0.45, hw + 0.3, 12.5, 0.4, SASH);
+    // 三頭六臂：背後多兩雙手——上面一雙從肩後往上舉（右手金磚、左手乾坤圈），中間一雙往外平伸握陰陽劍
+    if (three) {
+      for (const sx of [-1, 1]) {
+        const ux = sx * (hw + 3.0);
+        add('body', sx * (hw - 1), 9.4, -5.6, sx * (hw + 4.4), 12.6, -1.8, RED);
+        add('body', ux - 1.4, 12.6, -5.4, ux + 1.4, 21.0, -2.8, skin);
+        add('body', ux - 1.5, 17.6, -5.5, ux + 1.5, 18.6, -2.7, GOLD);
+        add('body', ux - 1.2, 21.0, -5.1, ux + 1.2, 22.6, -3.1, skinD);
+        const my0 = 6.4;
+        add('body', sx * hw, my0, -2.2, sx * (hw + 9.0), my0 + 2.6, 0.4, skin);
+        add('body', sx * hw, my0 - 0.2, -2.4, sx * (hw + 2.4), my0 + 2.8, 0.6, RED);
+        add('body', sx * (hw + 5.6), my0 - 0.15, -2.3, sx * (hw + 6.6), my0 + 2.75, 0.5, GOLD);
+        add('body', sx * (hw + 9.0), my0 - 0.1, -2.0, sx * (hw + 10.6), my0 + 2.7, 0.2, skinD);
+        const jx = sx * (hw + 9.8);
+        add('body', jx - 0.3, 9.0, -1.2, jx + 0.3, 17.5, -0.6, sx > 0 ? 0xf4f4f8 : 0x2a2a34);
+        add('body', jx - 0.12, 17.5, -1.05, jx + 0.12, 18.3, -0.75, sx > 0 ? 0xffffff : 0x4a4a5a);
+        add('body', jx - 0.8, 8.8, -1.5, jx + 0.8, 9.4, -0.3, GOLD);
+        add('body', jx - 0.25, 5.4, -1.1, jx + 0.25, 8.8, -0.7, RED_D);
+      }
+      const ux = hw + 3.0;
+      add('body', -ux - 1.6, 22.4, -5.6, -ux + 1.6, 24.6, -2.6, GOLD); add('body', -ux - 1.7, 24.2, -5.7, -ux + 1.7, 24.7, -2.5, GOLD_L);
+      const rx = ux, ry = 25.4, R = 2.8, T = 0.7;
+      add('body', rx - R, ry - R, -4.6, rx + R, ry - R + T, -3.8, GOLD); add('body', rx - R, ry + R - T, -4.6, rx + R, ry + R, -3.8, GOLD);
+      add('body', rx - R, ry - R, -4.6, rx - R + T, ry + R, -3.8, GOLD); add('body', rx + R - T, ry - R, -4.6, rx + R, ry + R, -3.8, GOLD);
+      add('body', rx - R + 0.2, ry + R - 0.5, -4.65, rx + R - 0.2, ry + R - 0.2, -4.55, GOLD_L);
+    }
+    // ── 手：紅短袖金袖口、手臂繞一圈混天綾、金護腕；左前臂套乾坤圈 ──
+    add('arm', -1.9, -10, -1.9, 1.9, 2, 1.9, skin);
+    add('arm', -2.2, -1.4, -2.2, 2.2, 2.3, 2.2, RED);
+    add('arm', -2.25, -1.6, -2.25, 2.25, -1.05, 2.25, GOLD);
+    add('arm', -1.95, -10.6, -1.95, 1.95, -8.6, 1.95, skinD);
+    ring('armML', -6.6, -5.4, 2.45, 0.45, GOLD);
+    ring('armML', -6.15, -5.85, 2.5, 0.08, GOLD_L);
+    // ── 腳：隊服顏色短褲、光著小腿、金腳環、紅布鞋；腳下風火輪（平躺的金輪、十字輪輻、輪緣一叢叢火） ──
+    add('leg', -2.3, -6.5, -2.3, 2.3, 0.5, 2.3, pants);
+    add('leg', -2.35, -6.7, -2.35, 2.35, -6.2, 2.35, GOLD);
+    add('leg', -1.85, -10.5, -1.85, 1.85, -6.5, 1.85, skin);
+    add('leg', -1.95, -10.4, -1.95, 1.95, -9.7, 1.95, GOLD);
+    add('leg', -2.05, -12, -2.1, 2.05, -10.3, 2.8, RED_D);
+    add('leg', -2.1, -12, -2.15, 2.1, -11.6, 2.85, 0x3a1008);
+    add('leg', -0.5, -11.2, 2.8, 0.5, -10.6, 2.95, GOLD);
+    ring('leg', -12, -11.35, 2.75, 0.55, GOLD);
+    add('leg', -0.25, -12, -2.2, 0.25, -11.5, 2.2, GOLD_D); add('leg', -2.2, -12, -0.25, 2.2, -11.5, 0.25, GOLD_D);
+    for (const [x, z] of [[-2.75, -1.0], [2.75, 0.9], [-1.1, 2.75], [1.3, -2.75], [2.75, -1.6], [-2.75, 1.7], [2.0, 2.75], [-1.8, -2.75]]) {
+      add('leg', x - 0.42, -11.4, z - 0.42, x + 0.42, -10.3, z + 0.42, FLAME); add('leg', x - 0.24, -10.3, z - 0.24, x + 0.24, -9.7, z + 0.24, FLAME_L);
+    }
+    // 荷葉短裙：綠葉一圈、深綠的葉緣、淺綠葉脈，上面一圈粉色蓮瓣
+    add('skirt', -hw - 0.3, 8.3, 2.3, hw + 0.3, 12.2, 2.7, LEAF);
+    add('skirt', -hw - 0.3, 8.3, -2.7, hw + 0.3, 12.2, -2.3, LEAF);
+    sym('skirt', hw - 0.1, 8.7, -2.6, hw + 0.3, 12.2, 2.6, LEAF);
+    for (let i = -3; i <= 3; i++) { add('skirt', i * 1.2 - 0.46, 7.7, 2.32, i * 1.2 + 0.46, 8.4, 2.78, LEAF_D); add('skirt', i * 1.2 - 0.46, 7.7, -2.78, i * 1.2 + 0.46, 8.4, -2.32, LEAF_D); }
+    for (let i = -2; i <= 2; i++) add('skirt', i * 1.5 - 0.08, 8.6, 2.7, i * 1.5 + 0.08, 11.6, 2.78, LEAF_L);
+    add('skirt', -hw - 0.4, 11.3, -2.85, hw + 0.4, 12.35, 2.85, LOTUS);
+    for (let i = -3; i <= 3; i++) add('skirt', i * 1.2 - 0.34, 10.6, 2.8, i * 1.2 + 0.34, 11.4, 2.92, i & 1 ? LOTUS_D : LOTUS_L);
+    // 混天綾的兩端（掛在背上當披風，跑起來往後飄）
+    for (const sx of [-1, 1]) for (let k = 0; k < 10; k++) {
+      const y1 = 0.6 - k * 1.45, x = sx * (2.4 + k * 0.32 + Math.sin(k * 0.9) * 0.6), z = -k * 0.14;
+      add('cape', x - 0.75, y1 - 1.55, z - 0.14, x + 0.75, y1, z + 0.14, k % 2 ? SASH_L : SASH);
+    }
+    // 火尖槍：紅桿、金箍、纏柄、紅纓、銀槍頭（中脊）、槍頭兩邊冒火
+    add('weapon', -0.3, -7, -0.3, 0.3, 17.2, 0.3, RED_D);
+    add('weapon', -0.45, -7.6, -0.45, 0.45, -6.7, 0.45, GOLD);
+    for (let k = 0; k < 3; k++) add('weapon', -0.4, -1.3 + k * 0.95, -0.4, 0.4, -0.85 + k * 0.95, 0.4, GOLD_D);
+    add('weapon', -0.4, 7.6, -0.4, 0.4, 8.2, 0.4, GOLD);
+    add('weapon', -0.75, 14.3, -0.75, 0.75, 15.5, 0.75, RED);
+    add('weapon', -0.95, 15.3, -0.95, 0.95, 16.9, 0.95, SASH);
+    add('weapon', -0.55, 16.9, -0.55, 0.55, 17.7, 0.55, GOLD);
+    add('weapon', -0.55, 17.7, -0.16, 0.55, 20.8, 0.16, STEEL);
+    add('weapon', -0.35, 20.8, -0.14, 0.35, 21.9, 0.14, STEEL);
+    add('weapon', -0.14, 21.9, -0.1, 0.14, 22.8, 0.1, 0xffffff);
+    add('weapon', -0.12, 17.9, -0.2, 0.12, 21.5, 0.2, 0x9aa4b4);
+    sym('weapon', 0.55, 17.5, -0.2, 1.3, 18.9, 0.2, FLAME); sym('weapon', 1.0, 18.6, -0.18, 1.5, 19.8, 0.18, FLAME_L); sym('weapon', 0.5, 18.9, -0.15, 0.9, 20.1, 0.15, FLAME_L);
+  } else if (kind.startsWith('change')) {
+    const WHITE = 0xf4f6fb, WHITE_D = 0xdde3ee, BLUE = 0x9cc4ec, BLUE_D = 0x6a94c4, BLUE_L = 0xd6ebff, JADE = 0x8fd8ae, JADE_D = 0x5aa880, PINK = 0xf6b8c8, CORD = 0xd04a58, INK = 0x1a0e14;
+    const lit = kind === 'change_g', MOON = lit ? 0xffffff : 0xcfc6a8;
+    // ── 頭：杏眼（往下的長睫毛、眼尾上挑）、柳葉眉、花鈿、粉頰、紅唇、珍珠耳墜 ──
+    add('head', -4, 0, -4, 4, 8, 4, skin);
+    sym('head', 0.85, 3.35, 4, 2.75, 4.3, 4.06, 0xffffff);
+    sym('head', 1.25, 3.35, 4.04, 2.3, 4.3, 4.1, 0x3a2030);
+    sym('head', 1.5, 3.5, 4.08, 2.05, 4.15, 4.14, 0x0a0608);
+    sym('head', 1.3, 3.95, 4.1, 1.58, 4.25, 4.17, 0xffffff);
+    sym('head', 0.75, 4.3, 4, 2.95, 4.55, 4.1, INK);
+    sym('head', 2.65, 4.0, 4, 3.25, 4.4, 4.08, INK);
+    sym('head', 0.85, 5.15, 4, 2.55, 5.38, 4.08, hair); sym('head', 2.45, 4.98, 4, 3.15, 5.22, 4.08, hair);
+    add('head', -0.3, 5.7, 4, 0.3, 6.25, 4.1, 0xe84a6a); add('head', -0.14, 6.25, 4, 0.14, 6.55, 4.1, 0xf07a8a);
+    add('head', -0.28, 2.6, 4, 0.28, 3.15, 4.22, skinD);
+    sym('head', 2.45, 2.35, 4, 3.4, 2.85, 4.05, 0xf8c0c0);
+    add('head', -0.7, 1.4, 4, 0.7, 1.8, 4.1, CORD); add('head', -0.42, 1.8, 4, 0.42, 2.0, 4.1, 0xe87888);
+    sym('head', 4.0, 2.6, -0.4, 4.4, 4.5, 1.0, skin);
+    sym('head', 4.12, 1.0, 0.1, 4.55, 2.5, 0.55, 0xeef4fc);
+    // 頭髮：中分、兩邊垂到下巴、後面長髮披到背上
+    add('head', -4.25, 6.5, -4.25, 4.25, 8.4, 4.25, hair);
+    add('head', -4.25, -2.5, -4.3, 4.25, 8.4, -2.7, hair);
+    add('head', -3.5, -3.6, -4.2, 3.5, -2.5, -2.9, hair);
+    sym('head', 3.7, 0.6, -4.25, 4.32, 8.4, 2.2, hair);
+    sym('head', 0.25, 6.0, 4.0, 4.25, 6.75, 4.32, hair);
+    sym('head', 2.5, 4.7, 4.0, 4.25, 6.1, 4.32, hair);
+    sym('head', 3.25, 2.4, 4.0, 4.32, 4.8, 4.3, hair);
+    add('head', -0.16, 6.75, 3.0, 0.16, 8.45, 4.33, skinD);
+    // 高髻、兩側小環、頭頂光澤、金簪橫穿
+    add('head', -2.0, 8.3, -2.8, 2.0, 12.4, 0.5, hair);
+    add('head', -1.5, 12.4, -2.4, 1.5, 13.4, 0.1, hair);
+    add('head', -2.4, 8.3, -3.1, 2.4, 9.3, 0.9, hair);
+    add('head', -0.35, 9.3, 0.5, 0.35, 12.2, 0.62, shadeC(hair, 2.2));
+    sym('head', 2.0, 9.5, -2.0, 3.3, 11.5, -0.6, hair);
+    add('head', -3.3, 10.4, -1.5, 3.3, 10.7, -1.2, GOLD);
+    sym('head', 3.3, 10.2, -1.6, 3.7, 10.9, -1.1, GOLD_L);
+    // 月牙髮飾（右前方）：神格「奔月」好了就亮白、外面一圈月光
+    add('head', 1.5, 11.0, 0.55, 2.0, 13.3, 0.95, MOON);
+    add('head', 2.0, 12.9, 0.55, 2.8, 13.45, 0.95, MOON); add('head', 2.0, 10.9, 0.55, 2.8, 11.45, 0.95, MOON);
+    add('head', 2.8, 13.1, 0.55, 3.15, 13.5, 0.95, MOON); add('head', 2.8, 10.85, 0.55, 3.15, 11.25, 0.95, MOON);
+    if (lit) add('head', 1.2, 10.6, 0.5, 3.4, 13.8, 0.56, 0xfff2a0);
+    // 左邊一朵粉花＋步搖垂珠
+    add('head', -3.4, 9.0, 0.0, -2.3, 10.1, 1.1, PINK); add('head', -3.05, 9.35, 1.1, -2.65, 9.75, 1.2, GOLD);
+    add('head', -3.25, 6.6, -1.0, -3.0, 9.0, -0.75, GOLD_D);
+    add('head', -3.35, 6.0, -1.1, -2.9, 6.6, -0.65, 0xeef4fc);
+    // ── 身體：月白交領上衣（左蓋右的藍領緣）、兩側淺灰、胸前雲紋；藍腰帶（中間一條隊服顏色）正面打結；玉珮垂下來 ──
+    add('body', -hw - 0.1, 0, -hd - 0.1, hw + 0.1, 12.05, hd + 0.1, WHITE);
+    add('body', -1.25, 10.3, hd + 0.1, 1.25, 12.1, hd + 0.16, skin);
+    for (let k = 0; k < 6; k++) { const y0 = 11.4 - k * 0.95; add('body', 2.0 - k * 0.62, y0 - 1.0, hd + 0.12, 2.9 - k * 0.62, y0, hd + 0.3, BLUE); }
+    for (let k = 0; k < 3; k++) { const y0 = 11.4 - k * 0.95; add('body', -2.9 + k * 0.62, y0 - 1.0, hd + 0.1, -2.0 + k * 0.62, y0, hd + 0.24, BLUE_D); }
+    sym('body', hw - 0.4, 5.2, -hd - 0.16, hw + 0.16, 12.05, hd + 0.16, WHITE_D);
+    for (const [x, y] of [[-2.6, 7.4], [-1.8, 6.6], [2.4, 6.2]]) { add('body', x - 0.5, y - 0.2, hd + 0.1, x + 0.5, y + 0.2, hd + 0.18, BLUE_L); add('body', x - 0.2, y + 0.2, hd + 0.1, x + 0.3, y + 0.6, hd + 0.18, BLUE_L); }
+    add('body', -hw - 0.25, 2.8, -hd - 0.25, hw + 0.25, 5.0, hd + 0.25, BLUE_D);
+    add('body', -hw - 0.3, 3.55, -hd - 0.3, hw + 0.3, 4.25, hd + 0.3, team);
+    add('body', -1.3, 3.0, hd + 0.25, 1.3, 4.8, hd + 0.6, BLUE);
+    sym('body', 0.3, 1.2, hd + 0.3, 1.0, 3.2, hd + 0.5, BLUE);
+    add('body', -0.12, -0.6, hd + 0.5, 0.12, 3.0, hd + 0.62, CORD);
+    add('body', -0.9, -2.3, hd + 0.45, 0.9, -0.5, hd + 0.72, JADE);
+    add('body', -0.3, -1.7, hd + 0.7, 0.3, -1.1, hd + 0.78, JADE_D);
+    add('body', -0.55, -2.6, hd + 0.5, 0.55, -2.3, hd + 0.66, GOLD);
+    add('body', -0.28, -4.6, hd + 0.5, 0.28, -2.6, hd + 0.62, CORD);
+    // 長裙：上段月白、下段淺灰藍、藍裙襬＋淺藍滾邊、褶線、正中一片淺藍裙門
+    add('skirt', -hw - 0.3, 6.0, -2.7, hw + 0.3, 12.4, 2.7, WHITE);
+    add('skirt', -hw - 0.55, 1.5, -3.05, hw + 0.55, 6.1, 3.05, WHITE_D);
+    add('skirt', -hw - 0.7, 0.5, -3.2, hw + 0.7, 1.6, 3.2, BLUE);
+    add('skirt', -hw - 0.72, 1.45, -3.22, hw + 0.72, 1.75, 3.22, BLUE_L);
+    for (let i = -3; i <= 3; i++) if (i) add('skirt', i * 1.25 - 0.08, 1.7, 3.05, i * 1.25 + 0.08, 6.0, 3.12, BLUE_L);
+    add('skirt', -1.0, 0.6, 3.1, 1.0, 11.6, 3.22, BLUE_L);
+    // 腳：白褲、藍繡鞋、粉色翹頭
+    add('leg', -2.0, -10.4, -2.0, 2.0, 0.5, 2.0, WHITE_D);
+    add('leg', -1.95, -12, -2.0, 1.95, -10.4, 2.9, BLUE_D);
+    add('leg', -2.0, -12, -2.05, 2.0, -11.6, 2.95, 0xeef4fc);
+    add('leg', -0.6, -11.3, 2.85, 0.6, -10.5, 3.35, PINK);
+    // 廣袖：上臂月白、袖口變寬、藍邊、袖子在手後面垂下來；上臂繞一圈披帛；右手一只玉鐲
+    add('arm', -1.6, -10, -1.6, 1.6, 2, 1.6, skin);
+    add('arm', -2.2, -6.0, -2.2, 2.2, 2.3, 2.2, WHITE);
+    add('arm', -2.6, -9.4, -2.6, 2.6, -6.0, 2.6, WHITE);
+    add('arm', -2.66, -9.9, -2.66, 2.66, -9.3, 2.66, BLUE);
+    add('arm', -2.5, -12.4, -2.6, 2.5, -9.6, -0.7, WHITE);
+    add('arm', -2.55, -12.9, -2.65, 2.55, -12.3, -0.65, BLUE);
+    add('arm', -1.45, -11.0, -1.45, 1.45, -9.6, 1.45, skin);
+    add('arm', -2.25, -2.5, -2.25, 2.25, -1.9, 2.25, BLUE_L);
+    add('armMR', -1.6, -9.8, -1.6, 1.6, -9.35, 1.6, JADE);
+    // 披帛：肩後一條橫帶，兩端從身體兩側垂到膝蓋往後飄
+    add('cape', -4.2, -0.6, -0.15, 4.2, 0.5, 0.15, BLUE_L);
+    for (const sx of [-1, 1]) for (let k = 0; k < 10; k++) {
+      const y1 = 0.2 - k * 1.5, x = sx * (4.0 + Math.sin(k * 0.75) * 0.55 + k * 0.12), z = -k * 0.16;
+      add('cape', x - 0.6, y1 - 1.6, z - 0.12, x + 0.6, y1, z + 0.12, k % 3 === 2 ? BLUE : k % 2 ? 0xe8f2fc : BLUE_L);
+    }
+  } else {
+    const BLK = 0x24232a, BLK_L = 0x3a3844, EARTH = 0xc89a48, EARTH_D = 0x9a7230, BROWN = 0x6a4a2a, BROWN_D = 0x4a3018, STEEL = 0xb8c0cc, STEEL_D = 0x7a8494,
+      SNOUT = 0xf6c4b6, NOSE = 0x7a3a3a, PINK_D = 0xe08a8a, CLOTH = 0xe8e0cc, down = kind === 'bajie_d';
+    // ── 豬頭：腮幫子、往前凸的大豬鼻（兩個鼻孔）、嘴縫、兩顆小獠牙、小眼睛、濃眉、腮紅 ──
+    add('head', -4.2, 0, -4.2, 4.2, 8, 4.2, skin);
+    add('head', -4.6, 0.2, -3.2, 4.6, 3.6, 3.8, skin);
+    add('head', -2.2, 1.3, 4.2, 2.2, 4.4, 6.5, SNOUT);
+    add('head', -2.0, 1.5, 6.5, 2.0, 4.2, 6.72, shadeC(SNOUT, 0.94));
+    sym('head', 0.55, 2.4, 6.7, 1.3, 3.4, 6.84, NOSE);
+    add('head', -2.25, 4.25, 4.2, 2.25, 4.55, 6.45, skinD);
+    add('head', -2.7, 0.85, 4.2, 2.7, 1.3, 5.3, 0x8a3a3a);
+    sym('head', 1.75, 0.95, 5.0, 2.3, 2.2, 5.45, 0xfff6e8);
+    sym('head', 1.3, 4.85, 4.2, 2.5, 5.95, 4.28, 0xffffff);
+    sym('head', 1.55, 4.9, 4.24, 2.25, 5.75, 4.34, 0x1a1010);
+    sym('head', 1.6, 5.4, 4.3, 1.85, 5.65, 4.38, 0xffffff);
+    sym('head', 0.9, 6.15, 4.2, 2.9, 6.7, 4.42, hair);
+    sym('head', 2.9, 2.5, 4.2, 4.0, 3.2, 4.26, 0xf49a9a);
+    // 鬃毛：頭頂一排豎起來、後腦、後頸、額前一撮
+    add('head', -1.7, 8, -4.4, 1.7, 9.0, 3.4, hair);
+    for (let k = 0; k < 7; k++) add('head', -0.7 + (k & 1) * 0.3, 9.0, 2.8 - k * 1.05, 0.6 + (k & 1) * 0.3, 10.0 + (k % 3) * 0.35, 3.6 - k * 1.05, hair);
+    add('head', -4.35, 2.6, -4.45, 4.35, 8.2, -3.5, hair);
+    add('head', -3.4, -1.2, -4.55, 3.4, 2.8, -3.8, hair);
+    add('head', -1.0, 7.4, 4.0, 1.0, 8.6, 4.5, hair);
+    // 大耳朵：神格好了豎起來（往上往外尖）、冷卻中垂在臉旁邊
+    if (!down) {
+      sym('head', 2.8, 7.4, -0.7, 6.0, 9.2, 0.7, skin);
+      sym('head', 3.5, 9.2, -0.6, 6.1, 10.8, 0.6, skin);
+      sym('head', 4.4, 10.8, -0.5, 6.0, 12.0, 0.5, skin);
+      sym('head', 3.6, 7.8, 0.7, 5.6, 10.4, 0.78, PINK_D);
+    } else {
+      sym('head', 4.1, 2.0, -1.2, 5.0, 8.4, 1.8, skin);
+      sym('head', 4.3, 0.6, -0.2, 5.1, 2.4, 2.6, skin);
+      sym('head', 5.0, 2.4, -0.8, 5.08, 7.8, 1.4, PINK_D);
+    }
+    // ── 身體：黑僧衣敞開露出大肚子（肚臍）、胸口、衣襟；左襟土黃袈裟帶＋金環；背後袈裟田字格；腰繩；佛珠；小尾巴 ──
+    add('body', -hw, 0, -hd, hw, 12, hd, BLK);
+    add('body', -3.2, 0.6, hd, 3.2, 8.4, hd + 1.9, skin);
+    add('body', -2.6, 0.2, hd + 1.9, 2.6, 7.8, hd + 2.5, skin);
+    add('body', -2.0, 1.0, hd + 2.5, 2.0, 7.0, hd + 2.75, skinL);
+    add('body', -0.32, 3.6, hd + 2.7, 0.32, 4.25, hd + 2.85, skinD);
+    add('body', -2.0, 8.4, hd, 2.0, 12.05, hd + 0.35, skin);
+    sym('body', 3.1, 0, hd - 0.1, hw + 0.12, 12.05, hd + 0.9, BLK_L);
+    add('body', 3.15, 0.4, hd + 0.85, hw + 0.15, 12.1, hd + 1.05, EARTH);
+    add('body', 3.4, 9.0, hd + 1.0, 4.7, 10.4, hd + 1.2, GOLD);
+    add('body', 3.7, 9.3, hd + 1.15, 4.4, 10.1, hd + 1.25, EARTH_D);
+    add('body', -hw - 0.2, 0.8, -hd - 0.35, hw + 0.2, 12.3, -hd - 0.05, EARTH);
+    for (let i = -2; i <= 2; i++) add('body', i * 2.0 - 0.12, 0.8, -hd - 0.42, i * 2.0 + 0.12, 12.3, -hd - 0.3, EARTH_D);
+    for (let j = 0; j < 4; j++) add('body', -hw - 0.2, 2.2 + j * 2.9, -hd - 0.42, hw + 0.2, 2.45 + j * 2.9, -hd - 0.3, EARTH_D);
+    add('body', -hw - 0.25, 11.2, -hd - 0.4, hw + 0.25, 12.4, hd + 0.2, EARTH);
+    add('body', -hw - 0.15, 0, -hd - 0.15, hw + 0.15, 0.8, hd + 1.0, EARTH_D);
+    add('body', -0.5, -2.6, hd + 1.5, 0.5, 0.3, hd + 1.9, EARTH_D);
+    add('body', -0.7, -3.2, hd + 1.4, 0.7, -2.4, hd + 2.0, EARTH);
+    for (let i = 0; i <= 10; i++) { const u = i / 5 - 1, x = u * 2.7, y = 8.5 + 3.2 * u * u, z = hd + 0.35 + (1 - u * u) * 0.45; add('body', x - 0.45, y - 0.45, z, x + 0.45, y + 0.45, z + 0.8, i % 2 ? BROWN : BROWN_D); }
+    add('body', -0.55, 7.3, hd + 1.9, 0.55, 8.4, hd + 2.6, BROWN);
+    add('body', -0.2, 6.0, hd + 2.4, 0.2, 7.3, hd + 2.7, EARTH);
+    add('body', -0.3, 0.2, -hd - 1.3, 0.3, 0.8, -hd - 0.35, skin); add('body', -0.3, 0.8, -hd - 1.5, 0.3, 1.6, -hd - 1.0, skin); add('body', 0.0, 1.3, -hd - 1.3, 0.6, 1.8, -hd - 0.9, skin);
+    // 手：黑色寬袖、深灰袖口、土黃滾邊、粗粗的粉紅大手（指縫）；袈裟搭在左肩
+    add('arm', -2.2, -10, -2.2, 2.2, 2, 2.2, skin);
+    add('arm', -2.6, -7.0, -2.6, 2.6, 2.5, 2.6, BLK);
+    add('arm', -2.85, -8.5, -2.85, 2.85, -6.8, 2.85, BLK_L);
+    add('arm', -2.9, -8.7, -2.9, 2.9, -8.3, 2.9, EARTH);
+    add('arm', -2.15, -11.1, -2.15, 2.15, -8.5, 2.15, skinD);
+    for (let f = 0; f < 3; f++) add('arm', -1.1 + f * 1.1 - 0.07, -11.15, 2.1, -1.1 + f * 1.1 + 0.07, -10.1, 2.2, shadeC(skin, 0.7));
+    add('armML', -2.95, -1.6, -2.95, 2.95, 2.8, 2.95, EARTH);
+    add('armML', -3.0, -1.0, -3.0, 3.0, -0.7, 3.0, EARTH_D);
+    // 腳：寬褲（隊服顏色）、白綁腿、黑布鞋白鞋底
+    add('leg', -2.6, -8.0, -2.6, 2.6, 0.5, 2.6, pants);
+    add('leg', -2.3, -10.6, -2.3, 2.3, -7.8, 2.3, CLOTH);
+    for (let k = 0; k < 3; k++) add('leg', -2.36, -10.2 + k * 0.9, -2.36, 2.36, -9.95 + k * 0.9, 2.36, EARTH_D);
+    add('leg', -2.4, -12, -2.5, 2.4, -10.4, 3.2, BLK_L);
+    add('leg', -2.45, -12, -2.55, 2.45, -11.6, 3.3, CLOTH);
+    // 九齒釘耙：木桿、金箍、纏柄、鋼耙頭（上下金邊、頂上金雲飾）、九根耙齒（朝 +z）
+    add('weapon', -0.38, -8, -0.38, 0.38, 17, 0.38, BROWN);
+    add('weapon', -0.5, -8.5, -0.5, 0.5, -7.6, 0.5, GOLD);
+    for (let k = 0; k < 3; k++) add('weapon', -0.45, -1.3 + k * 0.95, -0.45, 0.45, -0.85 + k * 0.95, 0.45, BROWN_D);
+    add('weapon', -0.7, 16.4, -0.7, 0.7, 18.0, 0.7, GOLD_D);
+    add('weapon', -3.8, 18.0, -0.7, 3.8, 20.0, 0.7, STEEL);
+    add('weapon', -3.9, 19.6, -0.76, 3.9, 20.2, 0.76, GOLD);
+    add('weapon', -3.9, 17.8, -0.76, 3.9, 18.3, 0.76, GOLD);
+    add('weapon', -1.2, 20.2, -0.4, 1.2, 21.4, 0.4, GOLD); add('weapon', -0.5, 21.4, -0.35, 0.5, 22.2, 0.35, GOLD_L);
+    sym('weapon', 3.8, 18.4, -0.5, 4.4, 19.6, 0.5, GOLD);
+    for (let i = 0; i < 9; i++) { const x = -3.4 + i * 0.85; add('weapon', x - 0.22, 18.35, 0.7, x + 0.22, 19.0, 3.6, STEEL_D); add('weapon', x - 0.16, 18.45, 3.6, x + 0.16, 18.9, 4.3, 0xe8eef4); }
+  }
+}
 /** 一名武將的所有方塊：{ body, head, arm, leg, cape, weapon, skirt }，每個方塊 [x0, y0, z0, x1, y1, z1, 顏色] */
 function heroBoxes(kind, home) {
   // arm＝兩隻手都有；armMR／armML＝只有 Minecraft 版的右手（畫面的 −x）／左手（+x）
@@ -1515,7 +1863,8 @@ function heroBoxes(kind, home) {
   const big = kind === 'zhangfei' || kind === 'dianwei';
   // 許褚「腰大十圍」：全遊戲最寬；xuchu_n＝裸衣（沒袖子、沒護肩胸甲、皮膚泛紅）
   const xc = kind === 'xuchu' || kind === 'xuchu_n', xcN = kind === 'xuchu_n' || kind === 'machao_n';   // 馬超借許褚裸衣也一樣扯掉袖子
-  const bw = xc ? 10 : big ? 9 : 8, bd = xc ? 5.6 : big ? 5 : 4, hw = bw / 2, hd = bd / 2;
+  const pigK = kind.startsWith('bajie');   // 豬八戒：大肚子，全遊戲最寬最厚
+  const bw = xc || pigK ? 10 : big ? 9 : 8, bd = pigK ? 6 : xc ? 5.6 : big ? 5 : 4, hw = bw / 2, hd = bd / 2;
   // 腿：短褲、膝蓋以下、襪子、球鞋
   add('leg', -2.3, -7, -2.3, 2.3, 0.5, 2.3, pants);
   add('leg', -1.9, -10.6, -1.9, 1.9, -7, 1.9, skin);
@@ -2426,6 +2775,7 @@ function heroBoxes(kind, home) {
         }
       break;
     }
+    case 'nezha': case 'nezha_3': case 'change': case 'change_g': case 'bajie': case 'bajie_d': mythBoxes(kind, B, add, sym, L, hw, hd, home); break;
     case 'houyi': {
       // ── 神殿后羿（照 Minecraft 版 YiModel.build 搬）：束高的黑髮插金烏羽、朱紅額繩、麻布短袍、獸皮肩甲、青銅護臂、腰間九根金烏羽、朱紅大弓 ──
       const HEMP = 0xece2cc, HEMP_D = 0xcdbf9e, HEMP_L = 0xf9f3e4, VERM = 0xc8382a, VERM_D = 0x8a2218, VERM_L = 0xe86048,
@@ -3709,7 +4059,7 @@ function heroGeo(kind, home) {
   const { B, bw, bd, hw, hd } = heroBoxes(kind, home);
   // 裙擺掛在腿上（跟著腿擺，跑步不會穿過去）：切成左右兩半、換成腿的座標（胯下在 (±2.05, 12)）
   // 許褚的腿比較開（胯下在 ±2.55）
-  const lx = kind.startsWith('xuchu') ? 2.55 : 2.05;
+  const lx = kind.startsWith('xuchu') || kind.startsWith('bajie') ? 2.55 : 2.05;
   const sk = splitX(B.skirt), legOf = (side) => B.leg.concat(sk.filter(b => (b[0] + b[3]) / 2 * side > 0).map(b => [b[0] - side * lx, b[1] - 12, b[2], b[3] - side * lx, b[4] - 12, b[5], b[6]]));
   let top = 8.35; for (const b of B.head) top = Math.max(top, b[4]);
   // 兩隻手不一樣（甘寧右上臂綁錦緞）時各做一份；畫面的 armL 在 −x＝Minecraft 版的右手
@@ -3737,6 +4087,16 @@ function jerseyDecals(id, team, G) {
     cg.font = `900 30px ${SANS}`; cg.fillText(h.name || '', 60, 17, 116);
     cg.font = '900 138px "Arial Black",Impact,sans-serif'; cg.fillText(num, 60, 90, 116);
     out.cape = [plane(cc, 6, 7.4, 0, -5.2, -0.66, true)];
+    return out;
+  }
+  // 神殿三人（虎符第四期）：名字號碼繡在背後——哪吒在紅球衣上（金字）、嫦娥在長髮下面的月白衣上（深藍字、小一點）、八戒在袈裟上（深褐字、大一點）；前胸沒有號碼
+  const MYD = { nezha: ['#ffe27a', 6.0, -G.hd - 0.1, 1], change: ['#2a4a7a', 7.2, -G.hd - 0.16, 0.8], bajie: ['#4a2a08', 6.0, -G.hd - 0.5, 1.25] }[String(id).replace(/_.*/, '')];
+  if (MYD) {
+    const cc = document.createElement('canvas'); cc.width = 120; cc.height = 148; const cg = cc.getContext('2d');
+    const myH = HMAP[String(id).replace(/_.*/, '')] || h; cg.fillStyle = MYD[0]; cg.textAlign = 'center'; cg.textBaseline = 'middle';
+    cg.font = `900 30px ${SANS}`; cg.fillText(h.name || '', 60, 17, 116);
+    cg.font = '900 138px "Arial Black",Impact,sans-serif'; cg.fillText(num, 60, 90, 116);
+    out.push(plane(cc, 3.6 * MYD[3], 4.4 * MYD[3], 0, MYD[1], MYD[2], true));
     return out;
   }
   // 二郎神、后羿：袍子蓋住球衣，名字和號碼繡在背後（二郎神繡在團花補子上；深紅字，主客隊一樣）；前胸沒有號碼
@@ -3833,6 +4193,12 @@ function buildRig(id, team, tag, bench) {
     const yi = kind === 'houyi';
     backW = part(G.weapon, torso, yi ? 4.0 : 3.0, yi ? 6.2 : 5.6, -G.hd - (yi ? 1.0 : 1.35));
     backW.rotation.z = yi ? -0.14 : -0.3; if (yi) backW.rotation.y = Math.PI / 2; backW.scale.setScalar(yi ? 0.86 : 0.74);
+  }
+  // 神殿：哪吒的火尖槍斜背、八戒的九齒釘耙斜扛在背上（耙齒朝後）；拿到手上時背上那把藏起來
+  if (G.weapon && (kind.startsWith('nezha') || kind.startsWith('bajie'))) {
+    const pg = kind.startsWith('bajie');
+    backW = part(G.weapon, torso, pg ? -2.0 : 2.6, pg ? 4.0 : 4.6, -G.hd - (pg ? 1.3 : 0.9));
+    backW.rotation.z = pg ? 0.42 : -0.38; if (pg) backW.rotation.y = Math.PI; backW.scale.setScalar(pg ? 0.8 : 0.7);
   }
   if (!bench) { const dec = jerseyDecals(kind, team, G); for (const d of dec) torso.add(d); if (dec.head) for (const d of dec.head) head.add(d); if (dec.cape && cape) for (const d of dec.cape) cape.add(d); }
   // 名牌
@@ -4215,6 +4581,11 @@ function handleEvents(s) {
       if (a === s.me && save.cine !== 0) { lgCutIn(type, a, n === 20 ? (type === 'ERLANG' ? '顯聖・法天象地' : '射日・上射十日') : (type === 'ERLANG' ? '顯聖・真假真君' : '射日・下殺猰貐')); ultCam = { a, until: performance.now() + 950 }; ultSfx(true); }
       else { miniBanner(a); ultSfx(a === s.me); }
     }
+    if (type === 'MYTH' && (n % 100 === 21 || n % 100 === 22) && b === 1 && s.p[a]) {   // 神殿三人必殺開場（之後再按必殺換段不再放立繪）
+      const T = n < 200 ? 'NEZHA' : n < 300 ? 'CHANGE' : 'BAJIE';
+      if (a === s.me && save.cine !== 0) { lgCutIn(T, a, text); ultCam = { a, until: performance.now() + 950 }; ultSfx(true); }
+      else { miniBanner(a, text); ultSfx(a === s.me); }
+    }
     if (type === 'REBOUND' && a >= 0) rebOffNext[a] = n === 1;
     const mine = a === s.me;
     switch (type) {
@@ -4415,7 +4786,9 @@ const LG_CUT = { BURN: ['rgba(255,140,40,.82)', 'rgba(70,20,4,.9)'], TALK: ['rgb
   // 虎符第二期：二郎神顯聖（銀金）、后羿射日（朱紅）；開場事件 20／21 的第二個數字是 1 才放（換法相不再放），在 handleEvents 另外判斷
   ERLANG: ['rgba(255,236,170,.82)', 'rgba(40,44,70,.92)'], HOUYI: ['rgba(255,140,60,.84)', 'rgba(70,16,8,.92)'],
   // 虎符第三期殿堂：花木蘭百戰（銀白寒光）、武鄉侯八陣圖（紫金）、李白月下獨酌（月白青）
-  MULAN: ['rgba(214,228,245,.82)', 'rgba(110,20,32,.92)'], WUHOU: ['rgba(200,160,255,.8)', 'rgba(36,18,60,.92)'], LIBAI: ['rgba(220,240,255,.8)', 'rgba(14,30,60,.92)'] };
+  MULAN: ['rgba(214,228,245,.82)', 'rgba(110,20,32,.92)'], WUHOU: ['rgba(200,160,255,.8)', 'rgba(36,18,60,.92)'], LIBAI: ['rgba(220,240,255,.8)', 'rgba(14,30,60,.92)'],
+  // 虎符第四期神殿：哪吒三頭六臂（火紅）、嫦娥廣寒宮（月白）、八戒天蓬元帥（土金＋天河藍）；事件 MYTH 的 21／22、第二個數字是 1 才放（在 handleEvents 另外判斷）
+  NEZHA: ['rgba(255,120,60,.84)', 'rgba(80,10,14,.92)'], CHANGE: ['rgba(220,236,255,.82)', 'rgba(18,26,60,.92)'], BAJIE: ['rgba(255,200,110,.82)', 'rgba(20,40,80,.92)'] };
 /** 必殺開始的事件代號（孫策的 RUSH 1 是招牌孫郎至、2 才是轉鬥千里；殿堂：木蘭 1 百戰、武鄉侯 10 八陣圖、李白 16 舉杯邀明月） */
 const LG_START = { RUSH: 2, ERLANG: -99, HOUYI: -99, MULAN: 1, WUHOU: 10, LIBAI: 16 };
 const LG_CRACK = (() => {
@@ -5455,6 +5828,9 @@ void main() {
     if (q.tb) tbPlayer(s, q, r, ip, t, H, cine, k, hs, enemy);
     else if (H.hid) unhide(r, H);
     if (!q.tb && H.sh) H.sh.root.visible = false;
+    if (q.my) myPlayer(s, q, r, ip, t, H, cine, k, hs, dt, i);
+    else if (H.bjHid) { r.body.visible = true; H.bjHid = false; }
+    if (!hidFromMe) myFx(q, r, ip, fx, t, k, hs, cine);
   }
 
   // ───────── 花木蘭（MatchRender.mlFx）─────────
@@ -5676,6 +6052,7 @@ void main() {
         }
       }
       if (s.rs && (my < 0 || (s.rs[2] >> my & 1))) fanMark(s.rs[0], s.rs[1], t);   // 算無遺策：籃板落點（只有看得到的隊）
+      myGround(s, t);
       if (typeof ball !== 'undefined') ballFx(s, t, bf);
     }
     drawFx(t);
@@ -5851,6 +6228,7 @@ void main() {
     s = s || (typeof cur !== 'undefined' ? cur : null);
     if (!s || !s.p) return;
     if (type === 'TEXT') { if (a >= 0 && text) mlText(a, text); return; }
+    if (type === 'MYTH') { myEv(s, a, b, n, text); return; }
     if (type !== 'MULAN' && type !== 'WUHOU' && type !== 'LIBAI') return;
     const meQ = s.me >= 0 ? s.p[s.me] : null, myT = meQ ? meQ.tm : -1, pa = a >= 0 ? s.p[a] : null;
     const mine = !!pa && a === s.me, ours = !!pa && pa.tm === myT, bMe = !!meQ && b === s.me, an = pa ? hname(a) : '';
@@ -6098,7 +6476,7 @@ void main() {
       if (mx !== 240) { const v = '／' + Math.ceil(mx / 20); if (u.shT !== v) { u.shT = v; u.sh.textContent = v; u.sh.style.color = mx < 240 ? '#ff8a7a' : '#f0c860'; } u.sh.hidden = false; }
       else if (!u.sh.hidden) u.sh.hidden = true;
     }
-    const html = !me ? '' : me.ml ? mlPanel(me, now) : me.wh ? whPanel(s, me, now) : me.tb ? tbPanel(me, now) : '';
+    const html = !me ? '' : me.ml ? mlPanel(me, now) : me.wh ? whPanel(s, me, now) : me.tb ? tbPanel(me, now) : me.my ? myPanel(me, now) : '';
     if (html !== u.html) { u.html = html; u.bar.innerHTML = html; }
     u.bar.hidden = !html;
     // 必殺鈕外圈：木蘭 12 格戰功（滿了閃金）／百戰、紅妝倒數；武鄉侯石陣幾次、護軍石兵；李白這段還剩幾句
@@ -6112,6 +6490,7 @@ void main() {
     } else if (me && me.tb && me.tb[2] > 0) {
       const b = me.tb, full = b[2] === 1 ? (b[11] >= 6 ? 3 : 2) : 2; bg = arc(cl(b[3] / Math.max(full, b[3]), 0, 1) * 100, b[2] === 1 ? '#fff2c4' : '#8aa8ff');
     }
+    if (!bg && me && me.my && me.my[0] > 0) bg = arc(cl(me.my[1] / Math.max(1, me.my[2]), 0, 1) * 100, MY_C[myWho(me)][me.my[0]]);   // 神殿三人：必殺還剩多久
     if (!bg && !cost && now > u.popUntil) { if (!u.ring.hidden) u.ring.hidden = true; }
     else {
       if (now - u.rectAt > 500 || u.ring.hidden) {
@@ -6137,7 +6516,300 @@ void main() {
     if (me.ml && me.ml[0] > 0) return (me.ml[0] === 1 ? '百戰 ' : '紅妝 ') + Math.ceil(me.ml[1] / 20);
     if (me.wh && me.wh[2] > 0) return me.wh[2] === 1 ? '石陣 ' + me.wh[3] : '護軍 ' + me.wh[5];
     if (me.tb && me.tb[2] > 0) return (me.tb[2] === 1 ? '邀月 ' : '對影 ') + me.tb[3] + ' 句';
+    if (me.my && me.my[0] > 0) return MY_PH[myWho(me)][me.my[0]] + ' ' + Math.ceil(me.my[1] / 20);
     return '';
+  }
+
+  // ═════════ 虎符第四期・神殿三人（哪吒、嫦娥、豬八戒）═════════
+  // q.my＝[必殺段 0 沒開 1 2, 剩幾格, 總格數, 可以換段, 神格冷卻剩幾格, …各自的]（各欄位見 Main.java）；
+  // q.mf＝地上的火 [x, z, 剩幾格, 1 火路 2 火線 3 火輪印]、q.mm＝西瓜 [x, z]、q.mp＝西瓜皮 [x, z, 剩幾格]
+  const NZ_FIRE = 0xff6a1e, NZ_GOLD = 0xffd24a, NZ_RED = 0xff3a2a, NZ_LOTUS = 0xf7a8c0, CE_MOON = 0xfff2c4, CE_BLUE = 0xbfe0ff, CE_FROST = 0x9cd4ff,
+    BJ_WATER = 0x4aa8ff, BJ_FOAM = 0xcdeeff, BJ_EARTH = 0xc89a48;
+  const MY_PH = [['哪吒', '三頭六臂', '風火燎原'], ['嫦娥', '滿月當空', '廣寒宮闕'], ['八戒', '天河水軍', '耙開大路']];
+  const MY_C = [['#ff8a6a', '#ffd24a', '#ff7a3a'], ['#cfe6ff', '#fff2c4', '#9cd4ff'], ['#f0c870', '#7ac8ff', '#e2bc6a']];
+  const MY_GOD = ['蓮花化身', '奔月', '天蓬肚皮'], MOON_ZH = ['新月', '上弦', '滿月', '下弦'];
+  const MY_HELP = {
+    121: ['三頭六臂：一人防兩個', '4 格內兩名對手都算被你盯（干擾各八成）', '抄截 +15%、搶籃板範圍 +1 格；持球時六隻手護球，抄不到'],
+    122: ['風火燎原：速度 +25%、加速不耗體力', '晃倒 +15%', '走過的地方留下火線，對手踩到不能加速'],
+    221: ['滿月當空：月相固定滿月、效果加倍', '每次傳球都帶仙藥', '隊友接你的球出手 +10%'],
+    222: ['廣寒宮闕：籃框上升起月宮，對手半場結霜', '對手運球被抄 +10%、加速耗體力 ×1.5', '你抄截範圍 +0.5 格，抄到自動月弧傳給最空的隊友'],
+    321: ['天河水軍：天河水漫進籃下', '對手在水裡速度 −20%、起跳變慢', '你在水裡速度 +15%、籃板 ×1.5'],
+    322: ['耙開大路：持球往籃下推進', '前面 1.5 格的防守者被推到兩邊', '籃框 3 格內出手蓋不到'],
+  };
+  const MYS = { palAt: null };
+  const myWho = (q) => q.h === 'nezha' ? 0 : q.h === 'change' ? 1 : 2;
+  // 月相小圖：新月＝暗、上弦＝右半亮、滿月＝全亮、下弦＝左半亮
+  const moonSvg = (ph, sz) => `<svg viewBox="0 0 20 20" style="width:${sz};height:${sz};flex:none;display:inline-block;vertical-align:middle;filter:drop-shadow(0 0 .3em rgba(255,242,196,.7))"><circle cx="10" cy="10" r="8.5" fill="#2a3050" stroke="#cfe6ff" stroke-width="1"/>`
+    + (ph === 2 ? '<circle cx="10" cy="10" r="8" fill="#fff2c4"/>' : ph === 1 ? '<path d="M10 2a8 8 0 010 16z" fill="#fff2c4"/>' : ph === 3 ? '<path d="M10 2a8 8 0 000 16z" fill="#fff2c4"/>' : '') + '</svg>';
+  function moonHtml(sx, sy, u, ppm, m) {   // 嫦娥名牌上方的月相（所有人都看得到）
+    const s = Math.max(16 * u, innerHeight * 0.026);
+    return `<div style="position:fixed;pointer-events:none;left:${(sx - s / 2).toFixed(1)}px;top:${(sy - s).toFixed(1)}px;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px">${moonSvg(m.d, '100%')}</div>`;
+  }
+  Object.assign(KIT, {
+    // 玉兔：白身、粉耳內、紅眼、短尾，抱著搗藥的杵（原點在腳下、臉朝 +z）
+    rabbit: () => boxGeo([
+      [-0.09, 0.02, -0.12, 0.09, 0.16, 0.1, 0xf8f8fc], [-0.07, 0.1, 0.06, 0.07, 0.24, 0.18, 0xf8f8fc],
+      [-0.06, 0.24, 0.08, -0.03, 0.4, 0.11, 0xf8f8fc], [0.03, 0.24, 0.08, 0.06, 0.4, 0.11, 0xf8f8fc],
+      [-0.055, 0.26, 0.105, -0.035, 0.38, 0.115, 0xf6b8c8], [0.035, 0.26, 0.105, 0.055, 0.38, 0.115, 0xf6b8c8],
+      [-0.05, 0.17, 0.18, -0.03, 0.19, 0.185, 0xd8243c], [0.03, 0.17, 0.18, 0.05, 0.19, 0.185, 0xd8243c], [-0.015, 0.14, 0.18, 0.015, 0.16, 0.19, 0xf6b8c8],
+      [-0.04, 0.06, -0.16, 0.04, 0.12, -0.12, 0xffffff], [-0.08, 0, 0.02, -0.03, 0.04, 0.1, 0xeef0f6], [0.03, 0, 0.02, 0.08, 0.04, 0.1, 0xeef0f6],
+      [0.08, 0.04, 0.1, 0.1, 0.22, 0.12, 0xd8c8a0]]),
+    // 三十六變・大石頭：灰石三層、青苔，藏不住的豬耳朵和小尾巴
+    bjRock: () => boxGeo([
+      [-0.7, 0, -0.6, 0.7, 0.9, 0.6, 0x8e8b82], [-0.55, 0.9, -0.5, 0.6, 1.35, 0.45, 0x9a978e], [-0.35, 1.35, -0.3, 0.4, 1.6, 0.3, 0xa8a49a],
+      [-0.75, 0, -0.65, 0.2, 0.35, 0.0, 0x7a776e], [0.3, 0.5, 0.58, 0.55, 0.75, 0.64, 0x6a8a4a], [-0.4, 1.1, 0.42, -0.2, 1.25, 0.5, 0x6a8a4a],
+      [-0.42, 1.55, -0.05, -0.22, 1.85, 0.05, 0xf2b8a8], [0.2, 1.55, -0.05, 0.4, 1.85, 0.05, 0xf2b8a8],
+      [-0.05, 0.4, -0.72, 0.05, 0.5, -0.6, 0xf2b8a8], [-0.05, 0.5, -0.8, 0.12, 0.58, -0.7, 0xf2b8a8]]),
+    // 三十六變・大樹：蟠桃樹（樹幹、三層樹冠、兩顆蟠桃），樹幹上露出一個豬鼻子
+    bjTree: () => boxGeo([
+      [-0.22, 0, -0.22, 0.22, 1.7, 0.22, 0x6a4a2a], [-0.3, 0, -0.3, 0.3, 0.25, 0.3, 0x5a3a1c],
+      [-0.8, 1.5, -0.8, 0.8, 2.3, 0.8, 0x3f8a46], [-0.6, 2.3, -0.6, 0.6, 2.75, 0.6, 0x4f9a52], [-0.35, 2.75, -0.35, 0.35, 3.0, 0.35, 0x5fae60],
+      [-0.95, 1.7, -0.3, -0.8, 2.1, 0.3, 0x3a7a40], [0.8, 1.8, -0.4, 0.95, 2.2, 0.2, 0x3a7a40],
+      [0.3, 1.55, 0.6, 0.45, 1.7, 0.82, 0xf7a0a8], [-0.5, 2.0, 0.65, -0.35, 2.15, 0.84, 0xf7a0a8], [0.32, 1.66, 0.7, 0.36, 1.72, 0.76, 0x4a8a3a],
+      [-0.12, 0.95, 0.22, 0.12, 1.12, 0.3, 0xf6c4b6], [-0.07, 1.0, 0.3, -0.03, 1.06, 0.31, 0x7a3a3a], [0.03, 1.0, 0.3, 0.07, 1.06, 0.31, 0x7a3a3a]]),
+    // 西瓜（一整顆，深綠條紋、蒂頭）、地上的西瓜皮、八戒手上那一片
+    melon: () => {
+      const L = [[-0.18, 0, -0.22, 0.18, 0.3, 0.22, 0x2e7a34], [-0.02, 0.3, -0.02, 0.02, 0.36, 0.02, 0x5a3a1c]];
+      for (const x of [-0.12, -0.04, 0.04, 0.12]) L.push([x - 0.025, -0.002, -0.225, x + 0.025, 0.305, 0.225, 0x1a4a1e]);
+      return boxGeo(L);
+    },
+    peel: () => boxGeo([[-0.2, 0, -0.07, 0.2, 0.025, 0.07, 0x2e7a34], [-0.18, 0.025, -0.05, 0.18, 0.04, 0.05, 0xd83a3a], [-0.17, 0.02, -0.06, 0.17, 0.035, 0.065, 0xe8f0c8],
+      [-0.08, 0.04, -0.01, -0.06, 0.046, 0.01, 0x1a1a1a], [0.05, 0.04, 0.0, 0.07, 0.046, 0.02, 0x1a1a1a]]),
+    slice: () => boxGeo([[-0.12, 0, -0.03, 0.12, 0.04, 0.03, 0x2e7a34], [-0.1, 0.04, -0.025, 0.1, 0.1, 0.025, 0xe03a3a], [-0.06, 0.1, -0.02, 0.06, 0.15, 0.02, 0xe03a3a],
+      [-0.02, 0.15, -0.015, 0.02, 0.18, 0.015, 0xe03a3a], [-0.05, 0.08, 0.025, -0.03, 0.1, 0.03, 0x1a1a1a], [0.03, 0.06, 0.025, 0.05, 0.08, 0.03, 0x1a1a1a]]),
+    // 乾坤圈（飛出去的那個）：八段金圈
+    qkRing: () => {
+      const L = [], R = 0.3;
+      for (let i = 0; i < 8; i++) L.push([-0.125, R - 0.04, -0.04, 0.125, R + 0.04, 0.04, i % 2 ? 0xffe27a : 0xf0c040, new THREE.Matrix4().makeRotationZ(i * Math.PI / 4)]);
+      return boxGeo(L);
+    },
+    // 廣寒宮：雲台、四根白柱、殿身、門、匾額、兩層藍瓦屋頂（翹角）、金頂，旁邊一棵桂樹（原點在台基底部中心）
+    moonPalace: () => boxGeo([
+      [-1.2, -0.08, -0.7, 1.2, 0.0, 0.7, 0x9cc4ec], [-1.1, 0, -0.6, 1.1, 0.12, 0.6, 0xbcd8f0],
+      ...[-0.8, -0.27, 0.27, 0.8].map(x => [x - 0.06, 0.12, 0.3, x + 0.06, 0.8, 0.42, 0xf4f8ff]),
+      [-0.9, 0.12, -0.45, 0.9, 0.8, 0.28, 0xd6e8fa], [-0.25, 0.12, 0.27, 0.25, 0.6, 0.3, 0x6a94c4], [-0.12, 0.62, 0.42, 0.12, 0.72, 0.45, 0xf0d890],
+      [-1.2, 0.8, -0.65, 1.2, 0.92, 0.65, 0x9cc4ec], [-1.32, 0.86, -0.72, -1.15, 1.0, 0.72, 0x9cc4ec], [1.15, 0.86, -0.72, 1.32, 1.0, 0.72, 0x9cc4ec],
+      [-0.95, 0.92, -0.5, 0.95, 1.12, 0.5, 0x7aa8dc], [-0.6, 1.12, -0.32, 0.6, 1.32, 0.32, 0x9cc4ec], [-0.7, 1.3, -0.38, 0.7, 1.38, 0.38, 0x7aa8dc],
+      [-0.05, 1.38, -0.05, 0.05, 1.6, 0.05, 0xf0d890], [-0.1, 1.55, -0.1, 0.1, 1.65, 0.1, 0xf0d890],
+      [-1.05, 0.12, -0.3, -0.98, 0.7, -0.23, 0x8a6a4a], [-1.25, 0.6, -0.5, -0.8, 0.95, -0.05, 0xe6d49a]]),
+    // 廣寒宮闕的冰柱（繞著嫦娥一圈）
+    icePillar: () => boxGeo([[-0.16, 0, -0.16, 0.16, 0.08, 0.16, 0xbcd8f0], [-0.11, 0.08, -0.11, 0.11, 1.5, 0.11, 0xe4f2ff], [-0.18, 1.5, -0.18, 0.18, 1.62, 0.18, 0xbcd8f0],
+      [-0.115, 0.5, -0.115, 0.115, 0.54, 0.115, 0x9cc4ec], [-0.115, 1.1, -0.115, 0.115, 1.14, 0.115, 0x9cc4ec]]),
+  });
+  // 一條飄動的光點線（混天綾纏人）
+  function rope(x0, y0, z0, x1, y1, z1, t, c) {
+    for (let j = 1; j < 14; j++) { const u = j / 14, w = Math.sin(u * Math.PI) * 0.16 * Math.sin(t * 14 + j * 0.9); gB(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + w, z0 + (z1 - z0) * u, 0.085, 220, j & 1 ? c : 0xff8a6a); }
+  }
+  function myPlayer(s, q, r, ip, t, H, cine, k, hs, dt, i) {
+    const m = q.my, x = ip.x, y = r.root.position.y, z = ip.z, f = r.root.rotation.y, fx0 = Math.sin(f), fz0 = Math.cos(f), rx = Math.cos(f), rz = -Math.sin(f), st = q.st;
+    if (q.h === 'nezha') {
+      // 風火輪：兩腳下一圈火（跑起來、衝刺、風火燎原時更旺）
+      const hot = m[0] === 2 ? 1 : st === 'DASH' || m[8] ? 0.85 : 0.3 + Math.min(0.45, (ip.spd || 0) / 10);
+      for (const sd of [-1, 1]) {
+        const lx = 2.05 * P * k * sd, px = x + rx * lx, pz = z + rz * lx, py = Math.max(0.03, y + 0.04), fl = 0.85 + 0.15 * Math.sin(t * 23 + sd * 2 + i);
+        gF(px, py, pz, 0.3 * k * fl, 150 * hot, NZ_FIRE);
+        rF(px, py + 0.01, pz, 0.26 * k, 200 * hot, NZ_GOLD);
+        for (let j = 0; j < 3; j++) { const a = t * 9 + j * 2.1 + sd; gB(px + Math.cos(a) * 0.2 * k, py + 0.06 + ((t * 2 + j * 0.33) % 1) * 0.25 * hot, pz + Math.sin(a) * 0.2 * k, 0.07 * k, 200 * hot, j ? NZ_FIRE : NZ_GOLD); }
+      }
+      // 神格「蓮花化身」好了：腳邊浮一朵小蓮花
+      if (m[4] <= 0 && !m[0]) { const lx = x + rx * 0.42 * k - fx0 * 0.1, lz = z + rz * 0.42 * k - fz0 * 0.1, b2 = 0.06 + 0.03 * Math.sin(t * 3 + i); gF(lx, 0.03, lz, 0.2, 0x90, NZ_LOTUS); gB(lx, b2 + 0.05, lz, 0.09, 0xd0, 0xffe0ea); gB(lx, b2, lz, 0.16, 0x70, NZ_LOTUS); }
+      if (m[0] === 1) {   // 三頭六臂：金光一圈、六點金光繞著轉
+        r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.22 + Math.sin(t * 12 + i) * 0.06);
+        dR(x, 0.034, z, 1.6 * k, 0xa0, NZ_GOLD); gF(x, 0.03, z, 1.4 * k, 0x40, NZ_GOLD);
+        for (let j = 0; j < 6; j++) { const a = t * 1.8 + j * TAU / 6; gB(x + Math.sin(a) * 1.5 * k, 0.25, z + Math.cos(a) * 1.5 * k, 0.12, 0xb0, NZ_GOLD); }
+      } else if (m[0] === 2) {   // 風火燎原：身上冒火
+        r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.26 + Math.sin(t * 15 + i) * 0.07);
+        for (let j = 0; j < 4; j++) { const ph = (t * 1.6 + j / 4) % 1; gB(x + Math.sin(j * 2.3 + t) * 0.3 * k, y + 0.3 + ph * 1.8 * k, z + Math.cos(j * 2.3 + t) * 0.25 * k, (0.22 - ph * 0.15) * k, 220 * (1 - ph), j & 1 ? NZ_FIRE : NZ_GOLD); }
+      }
+      // 乾坤圈丟出去：0.4 秒轉著飛到落點
+      if (m[10] < 9) {
+        const u = Math.min(1, m[10] / 8), hx = x + (m[11] - x) * u, hz = z + (m[12] - z) * u, hy = 1.1 + Math.sin(u * Math.PI) * 0.8;
+        const pr = prop('qkRing'); pr.position.set(hx, hy, hz); pr.rotation.set(0.3, t * 16, 0);
+        gB(hx, hy, hz, 0.45, 0xb0, NZ_GOLD);
+      }
+      // 混天綾纏住對手：紅綾從哪吒拉到對方身上
+      if (m[13] < 16 && m[14] >= 0 && s.p[m[14]] && typeof rigs !== 'undefined') { const rt = rigs[m[14]]; if (rt && rt.ip) rope(x + rx * 0.3 * k, y + 1.1 * hs, z + rz * 0.3 * k, rt.ip.x, rt.root.position.y + 0.9 * rt.k * 0.9, rt.ip.z, t, NZ_RED); }
+      // 蓮花化身：腳下蓮花一瓣一瓣開
+      if (m[9] < 30) {
+        const u = m[9] / 30, a = 255 * (1 - u);
+        for (let j = 0; j < 8; j++) { const an = j * TAU / 8 + u; gF(x + Math.sin(an) * 0.7 * k, 0.03, z + Math.cos(an) * 0.7 * k, 0.4 * k, a * 0.6, NZ_LOTUS); gB(x + Math.sin(an) * (0.4 + u) * k, y + (0.6 + u * 1.2) * hs, z + Math.cos(an) * (0.4 + u) * k, 0.1, a, 0xffe0ea); }
+        gF(x, 0.031, z, 0.5 * k, a * 0.7, 0xffe0ea); rF(x, 0.032, z, (0.6 + u) * k, a, 0x7ad070);
+      }
+      // 火尖槍翻江衝籃中：身後拖火尾
+      if (m[8]) for (let j = 1; j < 6; j++) gB(x - fx0 * j * 0.3, y + 0.8 * hs, z - fz0 * j * 0.3, (0.35 - j * 0.05) * k, 200 - j * 30, j & 1 ? NZ_FIRE : NZ_GOLD);
+    } else if (q.h === 'change') {
+      if (!cine) mark(x, y + H.ly + 0.3, z, moonHtml, m[5]);
+      // 神格「奔月」好了：髮簪上的月亮發光
+      if (m[4] <= 0) { const gx = x + rx * 2.3 * P * k + fx0 * 0.75 * P * k, gz = z + rz * 2.3 * P * k + fz0 * 0.75 * P * k; gB(gx, y + 36 * P * k, gz, 0.16 + 0.03 * Math.sin(t * 6 + i), 0xd0, CE_MOON); }
+      // 飛（招牌奔月飛、神格奔月）：月光拖尾
+      if (m[8]) { for (let j = 1; j < 7; j++) gB(x - fx0 * j * 0.25, y + (0.9 - j * 0.04) * hs, z - fz0 * j * 0.25, (0.3 - j * 0.035) * k, 220 - j * 28, j & 1 ? CE_MOON : CE_BLUE); gF(x, 0.03, z, 0.9 * k, 0x50, CE_BLUE); }
+      // 霓裳迴旋：袖子甩出一圈
+      if (m[11] < 10) { const u = m[11] / 10; rF(x, 0.035, z, (0.6 + u * 0.9) * k, 220 * (1 - u), CE_BLUE); for (let j = 0; j < 10; j++) { const a = t * 10 + j * TAU / 10; gB(x + Math.sin(a) * 0.75 * k, y + 0.9 * hs, z + Math.cos(a) * 0.75 * k, 0.08, 200 * (1 - u), j & 1 ? 0xffffff : CE_BLUE); } }
+      // 清輝照路：照的那一下記住方向，往前一條月光慢慢淡掉
+      if (m[10] < 60) {
+        if (m[10] <= 2 && (!H.ceL || t - H.ceL.t > 1)) H.ceL = { x, z, dx: fx0, dz: fz0, t };
+        const L = H.ceL; if (L) { const a = 160 * (1 - (m[10] / 60) * (m[10] / 60)); for (let d = 0.5; d < 6; d += 0.45) gF(L.x + L.dx * d, 0.028, L.z + L.dz * d, 0.5, a * (1 - d / 7), CE_MOON); }
+      }
+      // 仙藥好了：手邊一顆發光的藥丸
+      if (m[7]) { const px = x + rx * 0.45 * k, pz = z + rz * 0.45 * k, py = y + (0.95 + 0.05 * Math.sin(t * 4)) * hs; gB(px, py, pz, 0.1, 0xe0, 0xfff6c8); gB(px, py, pz, 0.22, 0x60, 0xffe08a); }
+      // 月宮清冷：身邊結霜、雪花往下飄
+      if (m[9] > 0) { dR(x, 0.034, z, 1.4 * k, 0x90, CE_FROST); for (let j = 0; j < 6; j++) { const ph = (t * 0.7 + j / 6) % 1, a = j * 1.7; gB(x + Math.sin(a) * 1.1 * k, y + (1.8 - ph * 1.6) * hs, z + Math.cos(a) * 1.1 * k, 0.06, 200 * (1 - ph), 0xffffff); } }
+      // 必殺：滿月當空＝頭上一輪月亮、腳下月光；廣寒宮闕＝身邊一圈冰柱
+      if (m[0] === 1) { const my2 = y + 2.5 * hs + 0.1 * Math.sin(t * 2); gB(x, my2, z, 0.42, 0xe0, CE_MOON); gB(x, my2, z, 0.9, 0x50, CE_MOON); gF(x, 0.03, z, 1.8, 0x46, CE_MOON); rF(x, 0.034, z, 1.6, 0x80, CE_MOON); r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.18 + Math.sin(t * 9 + i) * 0.05); }
+      else if (m[0] === 2) { for (let j = 0; j < 6; j++) { const a = j * TAU / 6 + t * 0.35; prop('icePillar').position.set(x + Math.sin(a) * 1.5, 0, z + Math.cos(a) * 1.5); } dR(x, 0.034, z, 1.6, 0xb0, CE_FROST); gF(x, 0.03, z, 1.7, 0x50, CE_BLUE); }
+      // 玉兔：跟在嫦娥左後方，動起來一跳一跳
+      { const R = H.rab || (H.rab = { x, z, f }), tx = x - fx0 * 0.55 * k + rx * 0.5 * k, tz = z - fz0 * 0.55 * k + rz * 0.5 * k, dx = tx - R.x, dz = tz - R.z, d = Math.hypot(dx, dz), kk = Math.min(1, dt * 7);
+        if (d > 3) { R.x = tx; R.z = tz; } else { R.x += dx * kk; R.z += dz * kk; }
+        R.f = d > 0.04 ? Math.atan2(dx, dz) : R.f + (f - R.f) * Math.min(1, dt * 3);
+        const hop = d > 0.04 ? Math.abs(Math.sin(t * 13)) * 0.13 : Math.max(0, Math.sin(t * 2.2)) * 0.02;
+        const rb = prop('rabbit'); rb.position.set(R.x, hop, R.z); rb.rotation.y = R.f; rb.scale.setScalar(k);
+        if (m[7]) gB(R.x, hop + 0.3, R.z, 0.12, 0x80, 0xfff6c8); }
+    } else {
+      // 打盹、睡覺：頭上冒 Z
+      if ((m[5] || m[8] > 0) && !cine) { const n = m[8] > 0 ? 3 : 2; for (let j = 0; j < n; j++) { const ph = (t * 0.6 + j / n) % 1; text(x + 0.25 + ph * 0.35, y + H.ly + 0.1 + ph * 0.7, z, 14 + ph * 14 + (m[8] > 0 ? 6 : 0), 'Z', `rgba(200,220,255,${(1 - ph).toFixed(2)})`, null); } }
+      // 三十六變：人藏起來，換成大石頭或大樹（豬耳朵、豬鼻子藏不住）
+      const mo = m[7];
+      if (mo) {
+        if (!H.bjHid || H.bjMo !== mo) fxAdd(BURST, x, 1.0, z, 0xe8e0d0, 1.6, 0.5);
+        r.body.visible = false; H.bjHid = true; H.bjMo = mo;
+        const p2 = prop(mo === 1 ? 'bjRock' : 'bjTree'); p2.position.set(x, 0, z); p2.rotation.y = f; p2.scale.setScalar(k * 0.92);
+      } else if (H.bjHid) { r.body.visible = true; H.bjHid = false; H.bjMo = 0; fxAdd(BURST, x, 1.0, z, 0xe8e0d0, 1.4, 0.4); }
+      // 吃西瓜：手上一片西瓜
+      if (m[12] < 24 && !mo) { const sl = prop('slice'); sl.position.set(x + fx0 * 7.6 * P * k, y + 24.5 * P * k, z + fz0 * 7.6 * P * k); sl.rotation.y = f; sl.scale.setScalar(k * 1.2); }
+      // 倒打一耙回勾準備中：身後一道耙光
+      if (m[9] > 0) for (let j = 0; j < 7; j++) { const a = f + Math.PI + (j - 3) * 0.25; gB(x + Math.sin(a) * 1.0 * k, y + 0.9 * hs, z + Math.cos(a) * 1.0 * k, 0.1, 160, 0xdfe8f2); }
+      // 耙開大路：往籃框一條犁開的土路
+      if (m[0] === 2) {
+        const dx = -x, dz = RIM_Z - z, L2 = Math.hypot(dx, dz) || 1, ux = dx / L2, uz = dz / L2;
+        for (let d = 0.4; d < Math.min(L2, 7); d += 0.35) { gF(x + ux * d, 0.027, z + uz * d, 0.42, 0x55, BJ_EARTH); dR(x + ux * d - uz * 0.35, 0.029, z + uz * d + ux * 0.35, 0.12, 0x70, 0x7a5a2a); dR(x + ux * d + uz * 0.35, 0.029, z + uz * d - ux * 0.35, 0.12, 0x70, 0x7a5a2a); }
+        r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.2 + Math.sin(t * 10 + i) * 0.05);
+      } else if (m[0] === 1) r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.18 + Math.sin(t * 8 + i) * 0.05);
+    }
+  }
+  // 身上的狀態（誰都可能中）：T 被混天綾纏住、G 被清輝照著、I 寒氣、O 泡在天河水裡、X 東海翻騰淹水、M 吃了仙藥
+  function myFx(q, r, ip, fx, t, k, hs, cine) {
+    if (!fx || cine) return;
+    const x = ip.x, y = r.root.position.y, z = ip.z;
+    if (has(fx, 'T')) for (let j = 0; j < 6; j++) { const a = t * 6 + j * 1.05; gB(x + Math.sin(a) * 0.34 * k, y + (0.35 + j * 0.13) * hs, z + Math.cos(a) * 0.34 * k, 0.08, 220, NZ_RED); }
+    if (has(fx, 'G')) { gF(x, 0.03, z, 0.75 * k, 0x80, CE_MOON); gB(x, y + 0.2, z, 0.3 * k, 0x50, CE_MOON); }
+    if (has(fx, 'I')) { dR(x, 0.033, z, 0.6 * k, 0xa0, CE_FROST); for (let j = 0; j < 3; j++) { const a = t * 2 + j * 2.1; gB(x + Math.sin(a) * 0.3, y + 0.3 + j * 0.25, z + Math.cos(a) * 0.3, 0.05, 200, 0xffffff); } }
+    if (has(fx, 'O')) { const ph = (t * 1.5) % 1; rF(x, 0.04, z, (0.3 + ph * 0.6) * k, 200 * (1 - ph), BJ_FOAM); gB(x + Math.sin(t * 9) * 0.2, 0.15 + Math.abs(Math.sin(t * 7)) * 0.2, z, 0.06, 200, BJ_FOAM); }
+    if (has(fx, 'X')) dG(x, 0.024, z, 0.7 * k, 0x50, BJ_WATER);
+    if (has(fx, 'M')) for (let j = 0; j < 3; j++) { const ph = (t * 0.8 + j / 3) % 1; gB(x + Math.sin(j * 2.1 + t) * 0.3, y + (0.3 + ph * 1.4) * hs, z + Math.cos(j * 2.1 + t) * 0.3, 0.06, 220 * (1 - ph), 0xfff2a0); }
+  }
+  // 地上與天上：火路、火線、火輪印、西瓜、西瓜皮、乾坤圈鎖籃框、東海翻騰、滿月當空、廣寒宮闕（月宮從籃框後面升起）、天河水軍
+  function myGround(s, t) {
+    let lock = 0, flood = 0, water = 0, pal = 0, moon = 0;
+    for (const q of s.p) {
+      if (!q.my) continue;
+      const m = q.my;
+      if (Array.isArray(q.mf)) for (const mk of q.mf) {
+        const kk = Math.min(1, mk[2] / 10), fl = Math.sin(t * 16 + mk[0] * 5 + mk[1] * 3);
+        if (mk[3] === 3) { rF(mk[0], 0.03, mk[1], 0.55, 220 * kk, NZ_FIRE); gF(mk[0], 0.028, mk[1], 0.5, 110 * kk, NZ_GOLD); gB(mk[0], 0.12 + 0.05 * fl, mk[1], 0.12 * kk, 200 * kk, NZ_FIRE); }
+        else { const w = mk[3] === 1 ? 0.48 : 0.34; gF(mk[0], 0.03, mk[1], w * kk + 0.08, 150 * kk, NZ_FIRE); gB(mk[0], 0.16 + 0.07 * fl, mk[1], (0.17 + 0.05 * fl) * kk, 210 * kk, 0xff9030); gB(mk[0], 0.36 + 0.1 * fl, mk[1], 0.09 * kk, 170 * kk, NZ_GOLD); }
+      }
+      if (q.mm) { const p = prop('melon'); p.position.set(q.mm[0], 0.03 * Math.abs(Math.sin(t * 3)), q.mm[1]); p.rotation.y = 0.6; gF(q.mm[0], 0.025, q.mm[1], 0.45, 0x60, 0x7ad070); }
+      if (q.mp) { const p = prop('peel'); p.position.set(q.mp[0], 0.005, q.mp[1]); p.rotation.y = 1.1; }
+      if (q.h === 'nezha') { if (m[7] > 0) lock = 1; if (m[6] > 0) flood = Math.max(flood, m[6]); }
+      else if (q.h === 'change') { if (m[0] === 1) moon = 1; else if (m[0] === 2) pal = 1; }
+      else if (q.h === 'bajie' && m[0] === 1 && m[11] > 0) water = Math.max(water, m[11]);
+    }
+    if (lock) {   // 乾坤圈鎖：自家籃框套一圈金圈
+      rF(0, RIM_Y + 0.01, RIM_Z, 0.42, 230, NZ_GOLD); gB(0, RIM_Y, RIM_Z, 0.5, 0x50, NZ_GOLD);
+      for (let j = 0; j < 6; j++) { const a = t * 4 + j * TAU / 6; gB(Math.sin(a) * 0.42, RIM_Y + 0.02, RIM_Z + Math.cos(a) * 0.42, 0.07, 220, NZ_GOLD); }
+    }
+    if (flood) {   // 東海翻騰：半場淹水、浪花
+      const kk = Math.min(1, flood / 10);
+      for (let gx = -6; gx <= 6; gx += 3) for (let gz = 1.5; gz <= 13.5; gz += 3) { const w = Math.sin(t * 2 + gx * 0.7 + gz * 0.5); dG(gx, 0.022, gz, 2.3, (0x38 + 0x12 * w) * kk, 0x2a6ac8); }
+      for (let j = 0; j < 8; j++) { const ph = (t * 0.45 + j / 8) % 1, px = -6 + (j * 1.7) % 12, pz = 2 + (j * 3.1) % 11; rF(px, 0.03, pz, 0.3 + ph * 1.4, 150 * (1 - ph) * kk, BJ_FOAM); gB(px, 0.1 + ph * 0.25, pz, 0.08, 180 * (1 - ph) * kk, 0xffffff); }
+    }
+    if (moon) {   // 滿月當空：籃框後上方一輪大月亮、場上淡淡的月光
+      gB(0, 6.0, 0.3, 1.05, 0xf0, CE_MOON); gB(0, 6.0, 0.3, 2.3, 0x40, CE_MOON); gB(-0.3, 6.2, 0.32, 0.22, 0x30, 0xd8c890); gB(0.35, 5.8, 0.32, 0.16, 0x30, 0xd8c890);
+      gF(0, 0.02, 6, 6.5, 0x26, CE_MOON);
+    }
+    if (pal) {   // 廣寒宮闕：月宮從籃框後面升起、後面一輪月亮、對手半場結霜
+      if (MYS.palAt == null) MYS.palAt = t;
+      const rise = cl((t - MYS.palAt) / 1.3, 0, 1), ry = RIM_Y + 0.9 + 1.1 * (rise * rise * (3 - 2 * rise));
+      const pp = prop('moonPalace'); pp.position.set(0, ry, 0.45); pp.scale.setScalar(1.15);
+      gB(0, ry + 1.2, 0.1, 1.5, 0xc0, CE_MOON); gB(0, ry + 1.2, 0.1, 2.6, 0x40, CE_BLUE);
+      for (let j = 0; j < 6; j++) { const a = t * 0.8 + j * TAU / 6; gB(Math.sin(a) * 1.6, ry + 0.4 + 0.2 * Math.sin(t * 2 + j), 0.45 + Math.cos(a) * 0.6, 0.12, 0xc0, 0xffffff); }
+      for (let gx = -6; gx <= 6; gx += 3) for (let gz = 1.5; gz <= 13.5; gz += 3) dG(gx, 0.022, gz, 2.0, 0x30 * rise, CE_FROST);
+      for (let j = 0; j < 10; j++) { const ph = (t * 0.25 + j / 10) % 1, px = -6.5 + (j * 1.37) % 13, pz = 1.5 + (j * 2.9) % 12; gB(px + Math.sin(t + j) * 0.3, 3.2 - ph * 3.1, pz, 0.05, 200 * (1 - ph) * rise, 0xffffff); }
+    } else MYS.palAt = null;
+    if (water) {   // 天河水軍：天河水漫進籃下
+      const R = water;
+      dG(0, 0.024, RIM_Z, R * 1.05, 0x48, BJ_WATER); gF(0, 0.028, RIM_Z, R * 0.95, 0x55, BJ_WATER); rF(0, 0.034, RIM_Z, R, 0xd0, 0x9ad8ff);
+      for (let j = 0; j < 3; j++) { const ph = (t * 0.5 + j / 3) % 1; rF(0, 0.035, RIM_Z, R * ph, 140 * (1 - ph), BJ_FOAM); }
+      for (let j = 0; j < 10; j++) { const a = t * 0.8 + j * TAU / 10; gB(Math.sin(a) * R, 0.12 + Math.abs(Math.sin(t * 5 + j)) * 0.3, RIM_Z + Math.cos(a) * R, 0.1, 180, BJ_FOAM); }
+    }
+  }
+  // 事件：特效＋提示字（n＝100 起哪吒、200 起嫦娥、300 起八戒；21／22 換段、第二個數字 1＝開場（立繪在 handleEvents 放））
+  function myEv(s, a, b, n, text) {
+    const meQ = s.me >= 0 ? s.p[s.me] : null, myT = meQ ? meQ.tm : -1, pa = a >= 0 ? s.p[a] : null;
+    if (!pa) return;
+    const mine = a === s.me, ours = pa.tm === myT, bMe = !!meQ && b === s.me, an = hname(a), c = n % 100, w = n < 200 ? 0 : n < 300 ? 1 : 2;
+    const COL = [NZ_FIRE, CE_BLUE, BJ_EARTH][w], tc = MY_C[w][0];
+    if (c === 21 || c === 22) {
+      fxAt(a, PILLAR, 0, COL, 1.3, 1.1); fxAt(a, RING, 0, COL, 4.2, 0.9); fxAt(a, BURST, 1.6, COL, 1.8, 0.7); shake(0.06);
+      if (b !== 1) say(`${mine ? '' : an + '　'}換：${text}`, tc);
+      if (mine) { HELP.k = 'my' + n; HELP.at = performance.now(); }
+      return;
+    }
+    switch (n) {
+      case 101: fxAt(a, PILLAR, 0, NZ_LOTUS, 1.1, 1.0); fxAt(a, RING, 0, 0x7ad070, 2.6, 0.8); if (ours) say(`${an}「蓮花化身」`, '#ffb0c8'); break;
+      case 102: fxAt(a, BURST, 1.0, NZ_FIRE, 1.2, 0.35); break;
+      case 103: fxAt(a, RING, 0, NZ_FIRE, 2.0, 0.4); fxAt(a, BURST, 1.0, NZ_GOLD, 1.4, 0.4); break;
+      case 104: case 106: if (b >= 0) fxAt(b, BURST, 1.2, NZ_GOLD, 1.5, 0.5); fxAt(a, RING, 0, NZ_GOLD, 1.6, 0.4);
+        if (bMe) big('乾坤圈！', n === 106 ? '球被打掉了' : '傳球被截下', '#ffd24a'); break;
+      case 107: if (b >= 0) fxAt(b, RING, 0, NZ_RED, 1.4, 0.6); if (bMe) big('被混天綾纏住！', '傳球變慢、不能加速、不能起跳', '#ff8a7a'); break;
+      case 108: if (b >= 0) fxAt(b, BURST, 1.0, NZ_RED, 1.2, 0.5); break;
+      case 109: break;
+      case 110: case 111: fxAt(a, BURST, 1.6, NZ_FIRE, 1.6, 0.5); shake(0.05); break;
+      case 112: fxAdd(RING, 0, RIM_Y, RIM_Z, NZ_GOLD, 1.6, 0.8); say(`${an}「乾坤圈鎖」：${ours ? '對手' : '我方'}上籃、扣籃變難進`, '#ffd24a'); break;
+      case 113: fxAt(a, RING, 0, 0x5ab8ff, 3.0, 0.7); fxAt(a, BURST, 0.5, 0x9ad8ff, 1.4, 0.5); break;
+      case 130: shake(0.08); fxAt(a, PILLAR, 0, NZ_GOLD, 1.0, 0.8); if (b >= 0 && b !== pa.tm) fxAt(b, BURST, 1.2, NZ_GOLD, 1.8, 0.6); say(`${an}收尾「乾坤一擲」`, '#ffd24a'); break;
+      case 131: if (mine) pop(text || '鬧海'); fxAt(a, RING, 0, 0x5ab8ff, 1.4, 0.5); break;
+      case 132: shake(0.12); say(`${an}「東海翻騰」！${ours ? '對手' : '我方'}半場淹水 5 秒`, '#5ab8ff', ours ? 'big' : 'bad'); break;
+      case 201: fxAt(a, STARSFX, 2.0, CE_MOON, 0.6, 1.0); if (ours) say(`月相：${text}`, '#fff2c4'); break;
+      case 202: if (mine) say('仙藥好了：下一次傳球一起送給隊友', '#fff2c4'); break;
+      case 203: case 209: fxAt(a, PILLAR, 0, CE_MOON, 1.0, 0.9); fxAt(a, RING, 0, CE_BLUE, 2.2, 0.6); break;
+      case 204: case 205: fxAt(a, RING, 0, CE_BLUE, 1.8, 0.4); break;
+      case 206: fxAt(a, RING, 0, CE_MOON, 2.4, 0.6); if (b >= 0) fxAt(b, PILLAR, 0, CE_MOON, 0.7, 0.8); break;
+      case 207: if (b >= 0) fxAt(b, STARSFX, 1.8, 0xffffff, 0.5, 0.9); if (bMe) big('被玉兔絆了一跤！', '', '#cfe6ff'); break;
+      case 208: if (b >= 0) { fxAt(b, PILLAR, 0, 0xfff2a0, 0.9, 0.8); fxAt(b, BURST, 1.4, 0xfff2a0, 1.2, 0.6); } if (bMe) big('吃下仙藥！', text, '#fff2a0'); break;
+      case 210: fxAt(a, RING, 0, CE_FROST, 3.0, 0.8); break;
+      case 230: fxAt(a, BURST, 1.6, CE_MOON, 2.0, 0.8); fxAt(a, RING, 0, CE_MOON, 4.0, 1.0); say(`${an}收尾「天涯共此時」`, '#fff2c4'); break;
+      case 301: fxAt(a, RING, 0, 0xffb0c8, 2.2, 0.5); if (b >= 0) fxAt(b, BURST, 1.0, 0xffffff, 1.0, 0.4); if (bMe) big('被肚皮彈開！', '天蓬肚皮', '#ffb0c8'); break;
+      case 303: fxAt(a, RING, 0, BJ_EARTH, 1.4, 0.35); break;
+      case 304: case 316: fxAt(a, RING, 0, 0xdfe8f2, 1.8, 0.4); break;
+      case 305: fxAdd(BURST, 0, 0.3, 7, 0x7ad070, 1.0, 0.4); if (ours || mine) say('場邊滾進一顆西瓜！', '#7ad070'); break;
+      case 306: fxAt(a, BURST, 1.6, 0xe03a3a, 1.0, 0.5); if (mine) say(text || '吃西瓜：體力 +30、氣勢 +8', '#7ad070'); break;
+      case 307: if (b >= 0) fxAt(b, STARSFX, 1.2, 0xffffff, 0.5, 0.9); if (bMe) big('踩到西瓜皮！', '滑了一跤', '#7ad070'); break;
+      case 308: fxAt(a, BURST, 0.3, 0xe6d4a8, 1.4, 0.4); break;
+      case 309: case 310: fxAt(a, BURST, 1.0, 0xe8e0d0, 1.8, 0.5); break;
+      case 311: shake(0.09); fxAt(a, RING, 0, BJ_EARTH, 3.0, 0.6); break;
+      case 313: if (b >= 0) fxAt(b, BURST, 1.2, 0xdfe8f2, 1.2, 0.4); break;
+      case 314: fxAt(a, BURST, 1.6, BJ_EARTH, 1.4, 0.4); break;
+      case 330: fxAt(a, STARSFX, 1.0, 0xc8dcff, 0.6, 1.4); say(`${an}收尾「吃飽睡覺」…`, '#c8dcff'); break;
+      case 331: fxAt(a, BURST, 1.4, 0xffffff, 1.0, 0.4); fxAt(a, RING, 0, BJ_EARTH, 3.0, 0.7); if (ours) say(`${an}睡醒了：${text || '體力回滿'}`, '#f0c870'); break;
+    }
+  }
+  // 自己操作神殿三人時右上角的狀態條
+  function myPanel(q, now) {
+    const m = q.my, w = myWho(q), ph = m[0], c = MY_C[w][ph], sec = Math.ceil(m[1] / 20), cd = Math.ceil(m[4] / 20);
+    const bg = ph ? 'rgba(28,20,34,.82)' : 'rgba(16,18,24,.75)';
+    let r1 = `<b class="ti" style="color:${c}">${ph ? `${MY_PH[w][ph]}　${sec} 秒` : MY_PH[w][0]}</b>`;
+    if (ph) r1 += `<i class="tb"><i style="width:${(cl(m[1] / Math.max(1, m[2]), 0, 1) * 100).toFixed(1)}%;background:${c}"></i></i>`;
+    r1 += `<span class="tip" style="color:${cd > 0 ? '#8a8478' : MY_C[w][0]}">神格「${MY_GOD[w]}」${cd > 0 ? ` ${cd} 秒` : '好了'}</span>`;
+    let r2 = '';
+    if (w === 0) {
+      let d = ''; for (let i = 0; i < 3; i++) d += `<i class="c" style="background:${i < m[5] ? '#5ab8ff' : '#2a2d36'}"></i>`;
+      r2 = `<b class="num" style="color:#9ad8ff">鬧海</b><span>${d}</span>` + (m[6] > 0 ? `<span class="tip" style="color:#5ab8ff">東海翻騰 ${Math.ceil(m[6] / 20)} 秒</span>` : `<span class="tip">${ph ? '晃倒、抄截、封蓋、扣進漲一格' : '必殺中晃倒、抄截、封蓋、扣進會漲潮'}</span>`);
+    } else if (w === 1) r2 = `${moonSvg(m[5], '2.3vmin')}<b class="num" style="color:#fff2c4">${MOON_ZH[m[5]] || ''}</b><span class="tip" style="color:${m[7] ? '#fff2a0' : '#8a8478'}">${m[7] ? '仙藥好了：下一傳一起送出去' : '玉兔搗藥中'}</span>`;
+    else r2 = `<b class="num" style="color:#e2bc6a">拱 ${m[6]}／3</b><span class="tip" style="margin-left:1vmin;color:#efe3c8">籃板 ${m[10]}${m[10] >= 10 ? '・淨壇使者' : ''}</span>` + (m[8] > 0 ? '<span class="tip" style="color:#c8dcff">吃飽睡覺中…</span>' : m[5] ? '<span class="tip" style="color:#c8dcff">偷懶打盹 Zzz</span>' : '');
+    if (ph && m[3]) r2 += `<span class="tip" style="color:${c}">必殺鈕＝換「${MY_PH[w][3 - ph]}」</span>`;
+    const k = (w + 1) * 100 + 20 + ph, help = ph && helpOn('my' + k, now) && MY_HELP[k] ? helpBox(MY_HELP[k], c) : '';
+    return box(bg, c, r1, r2) + help;
   }
 
   // ═════════ 比賽結束、離開、換場：全部收掉 ═════════
@@ -6154,6 +6826,7 @@ void main() {
       const H = r && r.hfx; if (!H) continue;
       if (H.fanM && H.fanM.parent) H.fanM.parent.remove(H.fanM);
       if (H.hid) r.root.visible = true;
+      if (H.bjHid) r.body.visible = true;
       if (H.lift && r.label) r.label.position.y = 32 * P * r.k * (r.eyBig || 1) + 0.42;
       r.hfx = null;
     }
@@ -7289,7 +7962,7 @@ function animRig(r, q, ip, dt, time) {
   // 背身：背對籃框、壓低重心、外側手往後架開防守者、內側手低運球、轉頭從肩膀後面看籃框
   let splay = 0, hy = 0, drop = 0, face = ip.f, dribUp = -1;
   let hx = 0, capeT = null, wkStaff = false, wkRoll = null;   // 抬頭低頭、披風角度、孫悟空拿出金箍棒、翻雲蓋頂的翻跟斗
-  const post = holder && st === 'NORMAL' && !air && an === 'post';
+  const post = holder && st === 'NORMAL' && !air && (an === 'post' || an === 'bj_post');   // 八戒拱豬背打也是背身
   const deny = !holder && st === 'NORMAL' && !air && q.sh && cur.off !== q.tm;
   if (post) {
     face = Math.atan2(ip.x, ip.z - 1.575);
@@ -7570,6 +8243,169 @@ function animRig(r, q, ip, dt, time) {
   if (q.h === 'taishici' && st === 'SHOOT' && an !== 'shoot' && an !== 'shoot_three') {   // 引弓、回馬箭、遠步引弓、釘柱一箭（核心動作名 shoot_stepback／tc_fade／tc_pull）
     if (tt < 3) { la = -1.55; lz = -0.15; ra = -1.35; rz = 0.85; }   // 先比一個拉弓的手勢再出手
     if (r.tcAt !== q.as) { r.tcAt = q.as; fxBurst(ip.x, ip.y + 1.6 * kk0, ip.z, 0x4fe0d0, 1.1, 0.3); }
+  }
+  // 虎符第四期・神殿三人的專屬動作：每一招都有自己的動作（哪吒 nz_、嫦娥 ce_、八戒 bj_、踩到西瓜皮 slip）
+  // tt＝這個動作開始幾格（1 格＝0.05 秒）；網頁的 armR（ra／rz）＝角色左手，哪吒的火尖槍、乾坤圈和八戒的釘耙都在這隻手
+  if (q.my || an === 'slip') {
+    const u = (a0, a1) => clamp((tt - a0) / (a1 - a0), 0, 1), e = (v) => v * v * (3 - 2 * v), io = (a0, a1, b0, b1) => e(u(a0, a1)) * (1 - e(u(b0, b1)));
+    switch (an) {
+      // ───── 哪吒 ─────
+      case 'nz_spear': if (st === 'CROSS') {   // 火尖槍：弓步往前直刺
+        const k1 = io(0, 2, 5, 7);
+        ra = lerp(ra, -1.62, k1); rz = lerp(rz, 0.1, k1); la = lerp(la, 0.5, k1); lean = lerp(lean, 0.55, k1); ll = lerp(ll, -0.7, k1); rl = lerp(rl, 0.55, k1); drop = -0.1 * k1; wkStaff = true;
+      } break;
+      case 'nz_back': if (st === 'CROSS') {   // 回馬槍：原地轉一圈，槍從背後反刺
+        face += e(u(0, 6)) * Math.PI * 2; hardFace = true; ra = -1.6; rz = 0.15; la = 0.4; lean = 0.45; ll = -0.5; rl = 0.4; wkStaff = true;
+      } break;
+      case 'nz_rush': if (st === 'DASH') {   // 火尖槍翻江：踩風火輪衝鋒，槍尖朝前、另一手往後
+        ra = -1.5; rz = 0.05; la = 1.0; lz = -0.25; lean = 0.62; ll = -0.35; rl = 0.3; drop = -0.06; wkStaff = true;
+      } break;
+      case 'nz_rush_dunk': if (st === 'DUNK') {   // 翻江衝到籃下：槍往後一甩，單手把球砸進
+        la = lerp(-2.4, -3.1, e(u(0, 4))); lz = 0.1; ra = 0.75; rz = 0.35; ll = -1.1; rl = -0.35; lean = 0.25; wkStaff = true;
+      } break;
+      case 'nz_dunk': if (st === 'DUNK') {   // 踏輪飛扣：先縮腿起跳，半空踩輪再蹬一次（二段跳），雙手掄下
+        if (tt < 4) { const k1 = e(u(0, 3)); ll = -1.3 * k1; rl = -1.3 * k1; la = ra = lerp(-0.4, 0.8, k1); lean = 0.15; }
+        else if (tt < 7) { const k1 = e(u(4, 6)); ll = lerp(-1.3, 0.35, k1); rl = lerp(-1.3, 0.2, k1); la = ra = lerp(0.8, -3.0, k1); lean = -0.1; }
+        else { const k1 = e(u(7, 10)); la = ra = lerp(-3.0, -1.6, k1); ll = -0.5; rl = 0.1; lean = 0.35 * k1; }
+        if (tt >= 4 && r.nzStomp !== q.as) { r.nzStomp = q.as; fxBurst(ip.x, ip.y + 0.15, ip.z, 0xff7a1e, 1.6, 0.35); fxBurst(ip.x, ip.y + 0.1, ip.z, 0xffd24a, 1.0, 0.3); }
+      } break;
+      case 'nz_reb_dunk': if (st === 'DUNK') {   // 翻江補扣：抓著籃板轉一圈捲起浪，雙手補扣
+        face += e(u(0, 6)) * Math.PI * 2; hardFace = true; la = ra = -2.95; lz = -0.25; rz = 0.25; ll = -0.9; rl = -0.6; lean = 0.1;
+        if (r.nzWave !== q.as) { r.nzWave = q.as; fxRing(ip.x, ip.z, 0x5ab8ff, 2.2, 0.45); }
+      } break;
+      case 'nz_lotus': if (tt < 20) {   // 神格・蓮花化身：雙手合十、微蹲
+        const k1 = io(0, 3, 16, 20);
+        la = lerp(la, -1.35, k1); ra = lerp(ra, -1.35, k1); lz = lerp(lz, 0.55, k1); rz = lerp(rz, -0.55, k1); lean = lerp(lean, 0, k1); ll = lerp(ll, 0, k1); rl = lerp(rl, 0, k1); drop = -0.06 * k1;
+      } break;
+      case 'nz_ring': if (tt < 8) {   // 乾坤圈：套圈的手從後面甩到前面丟出去
+        const k1 = u(0, 5); ra = lerp(1.2, -1.9, e(k1)); rz = 0.2; la = 0.3; lean = 0.3 * k1; side = -0.12 * k1;
+      } break;
+      case 'nz_sash': if (tt < 10) {   // 混天綾（防守）：手往旁邊一甩，紅綾飛出去
+        const k1 = io(0, 4, 7, 10);
+        la = lerp(la, -1.2, k1); lz = lerp(lz, -1.5, k1); ra = lerp(ra, -0.5, k1); rz = lerp(rz, 1.2, k1); side = 0.1 * k1;
+      } break;
+      case 'nz_pull': if (tt < 10) {   // 混天綾拉隊友：手往前伸出去、再用力往懷裡一扯，身體往後仰
+        if (tt < 3) { const k1 = e(u(0, 3)); la = lerp(la, -1.55, k1); lz = lerp(lz, -0.7, k1); lean = lerp(lean, 0.25, k1); }
+        else { const k1 = e(u(3, 7)) * (1 - e(u(8, 10))); la = lerp(-1.55, 0.45, k1); lz = lerp(-0.7, -0.15, k1); ra = lerp(ra, 0.35, k1); lean = lerp(0.25, -0.22, k1); ll = lerp(ll, 0.35, k1); rl = lerp(rl, -0.25, k1); }
+      } break;
+      case 'nz_pass': if (st === 'PASS') {   // 圈轉傳：扭腰側甩，球走弧線
+        const k1 = e(u(0, 4)); la = lerp(0.6, -1.2, k1); lz = lerp(-0.6, -1.3, k1); face += lerp(-0.55, 0.35, k1); side = 0.15 * (1 - k1); lean = 0.15;
+      } break;
+      case 'nz_lock': if (tt < 14) {   // 乾坤圈鎖：仰頭把乾坤圈往自家籃框高高拋上去
+        const k1 = e(u(0, 5)) * (1 - e(u(11, 14)));
+        ra = lerp(1.0, -3.0, e(u(0, 5))) * (tt < 11 ? 1 : 1 - e(u(11, 14))); rz = 0.2; la = lerp(la, -0.6, k1); hx = lerp(hx, -0.45, k1); lean = lerp(lean, -0.12, k1); drop = 0.04 * k1;
+      } break;
+      case 'nz_sea': if (tt < 16) {   // 東海翻騰：雙手從低處往上一撈，掀起大浪
+        const k1 = e(u(0, 8)) * (1 - e(u(13, 16)));
+        la = ra = lerp(0.4, -2.7, k1); lz = lerp(-0.4, -1.0, k1); rz = lerp(0.4, 1.0, k1); drop = lerp(-0.14, 0.05, k1); hx = -0.3 * k1; lean = lerp(0.3, -0.1, k1);
+      } break;
+      case 'nz_arms': if (tt < 18) {   // 三頭六臂：張開雙臂挺胸，法相現身
+        const k1 = io(0, 4, 14, 18);
+        la = lerp(la, -1.25, k1); ra = lerp(ra, -1.25, k1); lz = lerp(lz, -1.45, k1); rz = lerp(rz, 1.45, k1); hx = lerp(hx, -0.22, k1); lean = lerp(lean, -0.1, k1); ll = lerp(ll, -0.2, k1); rl = lerp(rl, 0.2, k1);
+      } break;
+      case 'nz_wind': if (tt < 18) {   // 風火燎原：壓低身體、槍尖指前，準備衝刺
+        const k1 = io(0, 3, 14, 18);
+        ra = lerp(ra, -1.55, k1); rz = lerp(rz, 0.1, k1); la = lerp(la, 0.95, k1); ll = lerp(ll, -0.95, k1); rl = lerp(rl, 0.6, k1); lean = lerp(lean, 0.5, k1); drop = -0.15 * k1; wkStaff = true;
+      } break;
+      // ───── 嫦娥 ─────
+      case 'ce_moon': if (st === 'DASH') {   // 神格・奔月：身體往後仰、雙手往上，飄起來脫困
+        la = ra = -2.6; lz = -0.65; rz = 0.65; lean = -0.35; ll = 0.3; rl = 0.12; hx = -0.3;
+      } break;
+      case 'ce_fly': if (st === 'DASH') {   // 嫦娥奔月：往籃框飛，雙手像翅膀張開、雙腳併攏往後
+        la = ra = -0.4; lz = -1.25; rz = 1.25; ll = 0.42; rl = 0.25; lean = 0.5;
+      } break;
+      case 'ce_fly_shot':   // 奔月飛在空中出手：單手推出，腳還是併攏往後
+        ra = -2.4; rz = 0.1; la = -0.8; lz = -1.1; ll = 0.4; rl = 0.25; lean = 0.25; break;
+      case 'ce_air_pass': if (st === 'PASS') {   // 飛在空中傳球：側身一撥
+        const k1 = e(u(0, 4)); ra = lerp(-0.6, -1.6, k1); rz = lerp(0.3, 1.0, k1); la = -0.5; lz = -1.1; ll = 0.4; rl = 0.25; lean = 0.35;
+      } break;
+      case 'ce_jump': if (st === 'SHOOT' || st === 'GATHER') {   // 奔月跳投：最高點懸停，雙腳併攏微彎、另一隻袖子往外飄
+        ra = -2.95; rz = 0.05; la = -1.0; lz = -0.95; ll = 0.22; rl = 0.34; lean = -0.08; hx = -0.12;
+      } break;
+      case 'ce_spin': if (st === 'CROSS') {   // 霓裳迴旋：雙手平伸轉一圈
+        face += e(u(0, 7)) * Math.PI * 2; hardFace = true; la = ra = -0.3; lz = -1.35; rz = 1.35; ll = -0.2; rl = 0.15; lean = 0.05;
+      } break;
+      case 'ce_spin2': if (st === 'CROSS') {   // 霓裳羽衣：雙手高舉轉兩圈、單腳點地
+        face += e(u(0, 7)) * Math.PI * 4; hardFace = true; la = ra = -2.55; lz = -0.55; rz = 0.55; ll = -0.55; rl = 0.05; lean = -0.05; drop = 0.04;
+      } break;
+      case 'ce_lob': if (st === 'PASS') {   // 月弧傳：雙手捧球往頭上高高拋出，抬頭踮腳
+        const k1 = e(u(0, 5)); la = ra = lerp(-1.4, -3.05, k1); lz = -0.2; rz = 0.2; hx = -0.42 * k1; drop = 0.05 * k1; lean = -0.08;
+      } break;
+      case 'ce_light': if (tt < 14) {   // 清輝照路：一手高舉，月光照向隊友
+        const k1 = io(0, 3, 10, 14);
+        ra = lerp(ra, -2.8, k1); rz = lerp(rz, 0.15, k1); la = lerp(la, -0.4, k1); lz = lerp(lz, -0.5, k1); hx = lerp(hx, -0.35, k1);
+      } break;
+      case 'ce_rabbit': if (tt < 12) {   // 玉兔絆腳：彎腰往前下方一指，叫玉兔衝出去
+        const k1 = io(0, 3, 9, 12);
+        ra = lerp(ra, -0.95, k1); rz = lerp(rz, 0.25, k1); la = lerp(la, 0.35, k1); hx = lerp(hx, 0.35, k1); lean = lerp(lean, 0.3, k1); drop = -0.08 * k1;
+      } break;
+      case 'ce_cold': if (tt < 16) {   // 月宮清冷：雙手先在胸前交叉，再往兩邊一展，寒氣散開
+        if (tt < 6) { const k1 = e(u(0, 3)); la = ra = lerp(la, -1.4, k1); lz = lerp(lz, 0.75, k1); rz = lerp(rz, -0.75, k1); hx = 0.15 * k1; drop = -0.06 * k1; }
+        else { const k1 = e(u(6, 9)) * (1 - e(u(13, 16))); la = ra = lerp(-1.4, -0.6, k1); lz = lerp(0.75, -1.35, k1); rz = lerp(-0.75, 1.35, k1); hx = -0.15 * k1; }
+      } break;
+      case 'ce_frost':   // 廣寒寒氣（防守對方持球時）：一掌往前推出寒氣、另一手往旁邊張開
+        la = -1.45 + Math.sin(time * 3) * 0.06; lz = 0.12; ra = -0.45; rz = 0.7; lean = 0.15; break;
+      case 'ce_ult': if (tt < 20) {   // 滿月當空：雙手捧向月亮、抬頭
+        const k1 = io(0, 4, 16, 20);
+        la = lerp(la, -2.75, k1); ra = lerp(ra, -2.75, k1); lz = lerp(lz, -0.45, k1); rz = lerp(rz, 0.45, k1); hx = lerp(hx, -0.5, k1); lean = lerp(lean, -0.12, k1);
+      } break;
+      case 'ce_palace': if (tt < 20) {   // 廣寒宮闕：一手從身側慢慢往上托起（月宮升起），另一手橫在身前
+        const k1 = io(0, 8, 16, 20);
+        la = lerp(0.3, -2.9, e(u(0, 8))) * (tt < 16 ? 1 : 1 - e(u(16, 20))); lz = -0.35 * k1; ra = lerp(ra, -1.2, k1); rz = lerp(rz, -0.6, k1); hx = lerp(hx, -0.35, k1); drop = lerp(-0.08, 0.03, e(u(0, 8))) * k1;
+      } break;
+      // ───── 豬八戒 ─────
+      case 'bj_post': if (holder && st === 'NORMAL') {   // 拱豬背打：雙手張開撐住、屁股往後一拱一拱
+        const p2 = Math.max(0, Math.sin(time * 12)); lean = -0.2 - 0.12 * p2; drop = -0.1; la = ra = -0.6; lz = -0.75; rz = 0.75; ll = -0.35; rl = 0.3;
+      } break;
+      case 'bj_hook': if (st === 'SHOOT' || st === 'GATHER') {   // 轉身勾射：單手從身側掄上去
+        ra = -2.6; rz = 0.9; la = -0.9; lz = -0.4; side = 0.12; lean = 0.05;
+      } break;
+      case 'bj_dunk': if (st === 'DUNK') {   // 釘耙扣：雙手舉過頭，像砸釘耙一樣整個人砸下來，兩腿大開
+        const k1 = e(u(3, 8)); la = ra = lerp(-3.1, -1.1, k1); lz = -0.2; rz = 0.2; lean = lerp(-0.2, 0.45, k1); splay = 0.4; ll = -0.5; rl = -0.5;
+      } break;
+      case 'bj_put_dunk': if (st === 'DUNK') {   // 淨壇補扣：單手一塞、另一手抱著肚子，膝蓋縮起
+        la = -3.05; lz = 0.1; ra = -0.55; rz = -0.6; ll = -0.85; rl = -0.85; lean = 0.15;
+      } break;
+      case 'bj_rake': if (tt < 12) {   // 九齒釘耙（搶籃板）：釘耙往前上方一伸，勾住球往懷裡拉
+        const k1 = e(u(0, 3)), k2 = e(u(4, 9)); ra = lerp(lerp(ra, -2.5, k1), 0.15, k2); rz = lerp(0.9, 0.2, k2); la = lerp(-1.8, -1.0, k2); lean = lerp(0.35, -0.15, k2); wkStaff = true;
+      } break;
+      case 'bj_rake_back': if (tt < 12) {   // 倒打一耙（防守）：回身一耙往後掃
+        const k1 = e(u(0, 6)); face += Math.PI * k1; hardFace = true; la = ra = lerp(-2.4, 0.9, k1); lz = 0.2; rz = -0.2; lean = lerp(0.1, -0.35, k1); wkStaff = true;
+      } break;
+      case 'bj_rake_arm': if (tt < 16) {   // 倒打一耙・回勾準備：釘耙藏在身後、壓低身子等對手經過
+        const k1 = io(0, 3, 13, 16); ra = lerp(ra, 0.95, k1); rz = lerp(rz, 0.45, k1); la = lerp(la, -0.6, k1); lean = lerp(lean, 0.25, k1); drop = -0.1 * k1; wkStaff = true;
+      } break;
+      case 'bj_back_pass': if (st === 'PASS') {   // 倒打一耙・背傳：一手把球從肩後拋出去，一手釘耙往旁邊掃
+        const k1 = e(u(0, 4)); la = lerp(-1.2, -3.3, k1); lz = 0.1; hx = -0.3 * k1; lean = -0.22 * k1; ra = lerp(-0.4, -1.0, k1); rz = lerp(0.4, 1.4, k1); wkStaff = true;
+      } break;
+      case 'bj_hand': if (st === 'PASS') {   // 一團和氣（手遞手）：彎腰雙手把球捧給隊友
+        const k1 = e(u(0, 3)); la = ra = lerp(-0.6, -1.1, k1); lz = 0.35; rz = -0.35; lean = 0.25 * k1; hx = 0.25 * k1;
+      } break;
+      case 'bj_box': if (tt < 10) {   // 肚皮卡位：往後仰挺出大肚子，雙手往後張開
+        const k1 = io(0, 2, 7, 10); lean = lerp(lean, -0.38, k1); la = lerp(la, 0.55, k1); ra = lerp(ra, 0.55, k1); lz = lerp(lz, -0.9, k1); rz = lerp(rz, 0.9, k1); drop = -0.06 * k1; ll = lerp(ll, -0.2, k1); rl = lerp(rl, 0.2, k1);
+      } break;
+      case 'bj_belly': if (tt < 10) {   // 神格・天蓬肚皮：雙手叉腰、肚子一挺把人彈回去
+        const k1 = io(0, 2, 7, 10), bo = Math.sin(clamp(tt / 6, 0, 1) * Math.PI) * 0.08; la = lerp(la, 0.3, k1); ra = lerp(ra, 0.3, k1); lz = lerp(lz, -0.95, k1); rz = lerp(rz, 0.95, k1); lean = lerp(lean, -0.3, k1); drop = bo * k1;
+      } break;
+      case 'bj_eat': if (tt < 24) {   // 吃西瓜：雙手捧到嘴邊、頭一點一點
+        const k1 = io(0, 3, 20, 24);
+        la = lerp(la, -1.85, k1); ra = lerp(ra, -1.85, k1); lz = lerp(lz, 0.5, k1); rz = lerp(rz, -0.5, k1); hx = lerp(hx, 0.15 + Math.sin(time * 14) * 0.08, k1);
+      } break;
+      case 'bj_water': if (tt < 20) {   // 天河水軍：釘耙舉過頭，再往地上一插，天河水湧出來
+        const k1 = e(u(0, 5)), k2 = e(u(6, 10)), k3 = 1 - e(u(16, 20));
+        ra = lerp(lerp(ra, -3.0, k1), -0.45, k2) * k3; rz = 0.15; la = lerp(la, -2.3, k1) * k3; hx = lerp(-0.3, 0.15, k2) * k3; drop = -0.08 * k2 * k3; wkStaff = true;
+        if (tt >= 8 && r.bjW !== q.as) { r.bjW = q.as; fxRing(ip.x, ip.z, 0x4aa8ff, 2.8, 0.5); }
+      } break;
+      case 'bj_road': if (tt < 20) {   // 耙開大路：弓步壓低，雙手把釘耙往前推
+        const k1 = io(0, 3, 16, 20);
+        la = lerp(la, -1.1, k1); ra = lerp(ra, -1.1, k1); lz = lerp(lz, 0.2, k1); rz = lerp(rz, -0.2, k1); lean = lerp(lean, 0.55, k1); drop = -0.12 * k1; ll = lerp(ll, -0.75, k1); rl = lerp(rl, 0.6, k1); wkStaff = true;
+      } break;
+      case 'bj_nap': if (st === 'NORMAL' && !holder) { hx = 0.5; la = ra = 0.05; lz = -0.1; rz = 0.1; side = Math.sin(time * 1.6) * 0.04; lean = 0.08; } break;   // 偷懶打盹：低頭晃
+      case 'bj_sleep': if (st === 'STUN') { roll = -1.45; la = ra = -2.4; lz = -0.6; rz = 0.6; ll = -0.25; rl = 0.1; side = 0; } break;   // 吃飽睡覺：仰躺大字
+      case 'slip': if (st === 'STUN') {   // 踩到西瓜皮：往後滑倒、腳朝天
+        const k1 = e(u(0, 3)); roll = -1.25 * k1; ll = lerp(ll, -1.5, k1); rl = lerp(rl, -1.2, k1); la = ra = lerp(la, -2.6, k1); lz = -0.4 * k1; rz = 0.4 * k1; side = 0;
+      } break;
+    }
   }
   // 后羿、二郎神（還有被細犬咬住的人）的專屬動作：照 Minecraft 版的姿勢算（EYP）；軀幹扭轉、頭歪、單腳張開、整個人以腰為軸傾斜另外記
   let tw = 0, tzz = 0, hz = 0, lgzL = 0, lgzR = 0, ayL = 0, ayR = 0, wrx = 0, wrz = 0, eyP = null;
@@ -7939,7 +8775,7 @@ function talText(id, sd, k) {
   if (nd.k === 'card') return sd[6] || '成功率 +3%';
   return sd[0] === 'SIGNATURE' ? '成功率 +3%、冷卻 −0.5 秒' : '成功率 +3%';
 }
-function slotsN(id) { if (HALL.includes(id)) return 6; if (TIGER.includes(id)) return 5; const lv = hs(id).lv; return lv >= 20 ? 5 : lv >= 10 ? 4 : 3; }   // 虎符武將的動作技一開始就全部帶上場（殿堂三名照 Minecraft 版六個）
+function slotsN(id) { if (TEMPLE.includes(id)) return 7; if (HALL.includes(id)) return 6; if (TIGER.includes(id)) return 5; const lv = hs(id).lv; return lv >= 20 ? 5 : lv >= 10 ? 4 : 3; }   // 虎符武將的動作技一開始就全部帶上場（殿堂三名照 Minecraft 版六個）
 function actions(id) { return HMAP[id].skills.filter(s => s[0] === 'ACTION'); }
 function equipped(id) {
   const n = slotsN(id), acts = actions(id).map(s => s[3]), eq = hs(id).eq.filter(x => acts.includes(x)).slice(0, n);
@@ -8030,12 +8866,13 @@ function loadSave() {
       if (!s.tg) s.tg = { luck: 0, day: '' };
       if (!s.tgGift) { s.tgGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; s.tgNew = true; }   // 12/16 虎符奪寶＋孫悟空開放：送奪寶券
       if (!s.tg2Gift) { s.tg2Gift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.tgNew) s.tg2New = true; }   // 12/16 第二期「小聖施威降大聖」（二郎神、后羿）開放：再送奪寶券
-      if (!s.tg3Gift) { s.tg3Gift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.tgNew) { s.tg3New = true; delete s.tg2New; } }   // 第三期「千古風流人物」（殿堂花木蘭、武鄉侯、李白）開放：再送奪寶券
+      if (!s.tg3Gift) { s.tg3Gift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.tgNew) { s.tg3New = true; delete s.tg2New; } }
+      if (!s.tg4Gift) { s.tg4Gift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.tgNew) { s.tg4New = true; delete s.tg3New; delete s.tg2New; } }   // 第四期「醉鬧蟠桃會」（神殿哪吒、嫦娥、豬八戒）開放：再送奪寶券   // 第三期「千古風流人物」（殿堂花木蘭、武鄉侯、李白）開放：再送奪寶券
       for (const it of s.inv) if (it.lv >= 5 && it.c !== 'b' && it.d == null) rollThird(it);
       return s;
     }
   } catch (_) {}
-  const s = { v: 1, name: '主公', lv: 1, exp: 0, coin: 2000, gem: 500, mat: 0, pmat: 1000, pess: 50, potV2: 1, main: 'zhaoyun', diff: 1, minutes: 4, nid: 1, inv: [], traits: {}, heroes: {}, games: 0, wins: 0, welcome: true, own: {}, gch: { pity: {}, flag: 0 }, tok: 10, lgGift: 1, lgNew: true, rwV2: 1, lg2Gift: 1, tg: { luck: 0, day: '' }, tgGift: 1, tg2Gift: 1, tkt: TG_GIFT, tgNew: true };
+  const s = { v: 1, name: '主公', lv: 1, exp: 0, coin: 2000, gem: 500, mat: 0, pmat: 1000, pess: 50, potV2: 1, main: 'zhaoyun', diff: 1, minutes: 4, nid: 1, inv: [], traits: {}, heroes: {}, games: 0, wins: 0, welcome: true, own: {}, gch: { pity: {}, flag: 0 }, tok: 10, lgGift: 1, lgNew: true, rwV2: 1, lg2Gift: 1, tg: { luck: 0, day: '' }, tgGift: 1, tg2Gift: 1, tg4Gift: 1, tkt: TG_GIFT, tgNew: true };
   for (const c of PCK) s.inv.push(rollItem(s, c, 1));
   giveStarter(s);
   return s;
@@ -8294,6 +9131,11 @@ function openLobby() {
   if (save.lg2New && !save.welcome) {
     delete save.lg2New; persist();
     modal('<h2>第二批傳奇登場！</h2><div class="sum">馬超、孫策、太史慈、張郃加入網頁版，必殺都改成<b>氣勢 40 就能開</b>（只扣 40、剩下的保留），張郃的「巧變無窮」持續 <b>25 秒</b>。<br>每人各有<b>網頁版專屬的新機制</b>：馬超的割鬚棄袍、孫策的所向皆破、太史慈的釘柱一箭、張郃的街亭・斷其汲道。<br>到大廳的「武將招募」抽三個新的限定池（潼關・錦馬超、渡江・孫郎至、巧變・張郃，各池第 80 抽必中），太史慈用銅錢購買。開放紀念已送 <b>招募令 10 張</b>。</div>', [['去招募', () => { hgSel = 3; show('hgacha'); renderHGacha(); }], ['好', null, true]]);
+    return;
+  }
+  if (save.tg4New && !save.welcome) {
+    delete save.tg4New; persist();
+    modal(`<h2>虎符奪寶第四期：醉鬧蟠桃會</h2><div class="sum">奪寶背景換成<b>天宮蟠桃園、廣寒宮</b>，轉盤機率和幸運值都不變。<b>虎符商店</b>上架三位<b>神殿武將</b>（各 ${TG_SHOP[0].join} 虎符入隊、每升一星 ${TG_SHOP[0].star}；比殿堂再高一階：七個動作技全部帶上場，還多一個「神格」；殿堂和神殿合計每隊最多一名）：<br><b>哪吒</b>：神格「蓮花化身」被晃倒、撞倒、定住時散成蓮花瓣重組。必殺「三頭六臂」氣勢 40 就能開、25 秒，必殺鈕切換「三頭六臂」（一人防兩個、六隻手護球）和「風火燎原」（速度 +25%、留火線）；必殺中晃倒、抄截、封蓋、扣進「鬧海」，滿 3 格「東海翻騰」。<br><b>嫦娥</b>：神格「奔月」被包夾時往後飄起脫困。必殺「廣寒宮」氣勢 50 就能開、30 秒，切換「滿月當空」（每次傳球都帶仙藥）和「廣寒宮闕」（籃框上升起月宮、對手半場結霜）；場上月相每 45 秒換一相，玉兔每 20 秒搗好一顆仙藥。<br><b>豬八戒</b>：神格「天蓬肚皮」晃倒、撞倒他的人反被彈回去。必殺「天蓬元帥」氣勢 45 就能開、25 秒，切換「天河水軍」（天河水漫進籃下）和「耙開大路」（持球推開防守者、籃下蓋不到）；收尾「吃飽睡覺」，場邊還會滾進西瓜給他吃（西瓜皮讓對手滑倒）。<br>新羈絆：射日奔月（后羿＋嫦娥）、取經路上（孫悟空＋八戒）、廣寒舊事（八戒＋嫦娥）、天兵天將（哪吒＋二郎神）；哪吒對上孫悟空「三頭六臂鬥大聖」。<br>第四期紀念已送 <b>奪寶券 ${TG_GIFT} 張</b>。</div>`, [['去奪寶', () => { hgMode = 1; show('hgacha'); renderHGacha(); }], ['好', null, true]]);
     return;
   }
   if (save.tg3New && !save.welcome) {
@@ -8809,10 +9651,14 @@ const TG_SLOTS = [
   { k: 'TACTIC', n: 1, w: 6, lb: ['兵法書', '×1'], tx: '兵法書 ×1', col: '#ffd24a' },
 ];
 // 虎符商店：招募池抽不到、銅錢也買不到的武將（之後的新武將都放這裡）＋名將秘卷
-const TG_SHOP = [{ id: 'mulan', join: 15, star: 6 }, { id: 'wuhou', join: 15, star: 6 }, { id: 'libai', join: 15, star: 6 },
+const TG_SHOP = [{ id: 'nezha', join: 15, star: 6 }, { id: 'change', join: 15, star: 6 }, { id: 'bajie', join: 15, star: 6 },
+  { id: 'mulan', join: 15, star: 6 }, { id: 'wuhou', join: 15, star: 6 }, { id: 'libai', join: 15, star: 6 },
   { id: 'erlang', join: 15, star: 6 }, { id: 'houyi', join: 15, star: 6 }, { id: 'sunwukong', join: 15, star: 6 }];
 const TG_SCROLL = 3;
 const TG_TXT = {
+  nezha: '神殿武將（七個動作技全帶，多一個神格；殿堂和神殿合計每隊最多一名）。神格「蓮花化身」：被晃倒、撞倒、定住、減速，或體力掉到 10 以下，身體散成蓮花瓣 0.5 秒原地重組，負面狀態全清、體力回到 60（冷卻 25 秒）。必殺「三頭六臂」氣勢 40 就能開（只扣 40）、25 秒，必殺鈕切換「三頭六臂」（同時盯兩個人、抄截 +15%、持球六隻手護球）和「風火燎原」（速度 +25%、加速不耗體力、晃倒 +15%、走過留火線）；時間到收尾「乾坤一擲」。持球變向＝火尖槍（刺完再按＝回馬槍），防守 F＝乾坤圈／混天綾，籃下踏輪飛扣二段跳，招牌火尖槍翻江衝到籃下扣、防守乾坤圈鎖套住籃框。鬧海：必殺中每次晃倒、抄截、封蓋、扣進漲一格，滿 3 格「東海翻騰」：對手 5 秒變慢、運球容易被抄。',
+  change: '神殿武將。神格「奔月」：持球被包夾或被逼到邊線時按變向，往後上方飄起脫困，空中可以投、傳（冷卻 20 秒）。必殺「廣寒宮」氣勢 50 就能開（只扣 50）、30 秒，必殺鈕切換「滿月當空」（固定滿月、每次傳球都帶仙藥、隊友接她的球出手 +10%）和「廣寒宮闕」（籃框上方升起月宮、對手半場結霜、抄到球自動月弧傳）；時間到收尾「天涯共此時」全隊體力 +30、氣勢 +10。月相輪轉：場上的月亮每 45 秒換一相（新月傳球安全、對手搶籃板變差；上弦三分 +8%、對手三分 −4%；滿月命中 +6%、對手命中 −7%；下弦抄截 +12%）。玉兔每 20 秒搗好一顆仙藥，跟著下一次傳球送給隊友。變向＝霓裳迴旋（連轉兩次＝霓裳羽衣），按住傳球＝月弧傳，F＝玉兔絆腳／清輝照路，招牌三分線外嫦娥奔月飛向籃框、誰都蓋不到。',
+  bajie: '神殿武將。神格「天蓬肚皮」：晃倒、撞倒、讓他站不穩都無效，反而被大肚子彈回去（冷卻 18 秒，耳朵豎起來＝好了）。必殺「天蓬元帥」氣勢 45 就能開（只扣 45）、25 秒，必殺鈕切換「天河水軍」（天河水漫進籃下，對手在水裡變慢、起跳慢，八戒籃板 ×1.5）和「耙開大路」（持球推開前面的防守者、籃框 3 格內蓋不到）；時間到收尾「吃飽睡覺」，醒來體力回滿、全隊氣勢 +10。按住加速＝拱豬背打（之後出手變勾射），F＝三十六變（防守變大石頭、進攻變大樹擋拆），九齒釘耙勾走對手的籃板，籃下釘耙扣，招牌倒打一耙（背傳／回身勾球）。吃西瓜：場邊每 40 秒滾進一顆西瓜，八戒吃了體力 +30、氣勢 +8，西瓜皮讓對手滑一跤。',
   mulan: '殿堂武將（六個動作技全帶、每隊最多一名殿堂）。必殺「將軍百戰死・壯士十年歸」氣勢 65 就能開（只扣 65；6 星滿十二轉只要 52）：先穿銀白戎裝「百戰」8 秒（頂人一定頂得動、籃板封蓋大增），再卸甲換紅妝「還鄉」10 秒，換裝那一下周圍對手呆住。得分、籃板、抄截、助攻累積「策勳十二轉」，動作技連著接疊「機杼」。按住背身鈕＝雄兔撲朔頂人，投籃鈕往下滑＝背身勾射，籃下按變向＝雌兔迷離（自動背身轉身）。網頁版新增「四市備馬」：前場分東、西、南、北四市，在哪一市得分、籃板、抄截、助攻、蓋火鍋就買到那一市的東西（駿馬、鞍韉、轡頭、長鞭），四樣買齊＝備馬出征 8 秒：速度 +25%、加速不耗體力、持球撞開擋路的人、籃下上籃灌籃命中 +12%、不會被撞倒。',
   wuhou: '殿堂武將，不能跟臥龍諸葛亮同隊。必殺「八陣圖」氣勢 75 就能開（只扣 75）：籃框周圍落下 8 根石兵，對手只能走生門；之後石兵繞著我方轉，替全隊擋抄截和封蓋。球場分三路插旗（天下三分）、頭上七星燈替好球重判、北斗七星位投進三分算 4 分。傳球鈕往上滑＝孔明燈，擋拆鈕＝奇門遁甲換位，招牌舌戰群儒封住對手的招。網頁版新增「草船借箭」：對手每投丟一球借 2 萬支箭（八陣圖中 4 萬），借滿 10 萬＝十萬箭還曹：我方接下來 3 次出手（誰投都算，60 秒內用完）干擾減半、三分命中 +5%。',
   libai: '殿堂武將。必殺「月下獨酌」氣勢 45 就能開（只扣 45）：「舉杯邀明月」醉意滿、投進或助攻不換球權，「對影成三人」可以從影子出手（投籃鈕往下滑）。頭上酒葫蘆顯示醉意，越醉越準；每次持球照順序做到「起承轉合」就成詩。擋拆鈕點一下留彩雲、再點瞬間回去，按住＝喝酒；籃板時按住傳球＝銀河點傳；招牌持球攬明月、沒球拔劍四顧。網頁版新增「絕句」：投進三分寫一句、成詩寫兩句，四句寫滿＝一首絕句（〈靜夜思〉〈早發白帝城〉〈望廬山瀑布〉〈黃鶴樓送孟浩然之廣陵〉輪流寫）：全隊氣勢 +15、李白醉意加滿、6 秒內全隊命中 +5%。',
@@ -8899,10 +9745,60 @@ function tgWheelSvg() {
 /** 天宮背景（像素風）：夜空轉金霞、雲海、凌霄寶殿、蟠桃枝（只畫一次） */
 let TG_SKY = null;
 /**
+ * 第四期「醉鬧蟠桃會」背景（像素風，只畫一次）：天宮的黃昏——天上一道天河（八戒天蓬元帥的水軍），右上一輪大月亮、月裡廣寒宮和桂樹（嫦娥），
+ * 左邊雲上的蟠桃園（桃樹結滿粉紅蟠桃、一顆被啃了一口），天空劃過兩道風火輪的火痕（哪吒），底下一片雲海、蓮花浮在雲上
+ */
+function tgSky() {
+  if (TG_SKY) return TG_SKY;
+  const W = 192, H = 96, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const mix = (a, b, t) => { const p = x => [x >> 16 & 255, x >> 8 & 255, x & 255], A = p(a), B = p(b); return `rgb(${A.map((v, k) => Math.round(v + (B[k] - v) * t)).join(',')})`; };
+  const box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  const disk = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); };
+  let sd = 41; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  // 天空：上面深紫藍、往下轉成桃紅、地平線一抹金
+  for (let y = 0; y < 76; y++) { const t = y / 76; g.fillStyle = t < 0.55 ? mix(0x1a1440, 0x5a3478, t / 0.55) : mix(0x5a3478, 0xf0a07a, (t - 0.55) / 0.45); g.fillRect(0, y, W, 1); }
+  for (let k = 0; k < 50; k++) box(rnd() * W | 0, rnd() * 36 | 0, 1, 1, rnd() < 0.3 ? '#fff6c8' : 'rgba(255,255,255,.55)');
+  // 天河：從左上斜到右邊的一條星河（淡藍光帶＋密密的星點＋水波）
+  for (let x = 0; x < W; x++) {
+    const cy = 8 + x * 0.16 + Math.sin(x * 0.07) * 3;
+    for (let d = -5; d <= 5; d++) { const a = 0.16 * (1 - Math.abs(d) / 6); g.fillStyle = `rgba(150,200,255,${a.toFixed(3)})`; g.fillRect(x, cy + d | 0, 1, 1); }
+    if (rnd() < 0.5) box(x, cy + (rnd() * 8 - 4) | 0, 1, 1, rnd() < 0.4 ? '#ffffff' : '#bfe0ff');
+    if (x % 9 === 0) box(x, cy | 0, 3, 1, 'rgba(220,240,255,.55)');
+  }
+  // 大月亮（右上）：月暈、月面、月裡的廣寒宮（屋頂兩層、柱子）＋一棵桂樹
+  for (let r = 24; r > 13; r -= 2) disk(158, 24, r, `rgba(255,246,210,${(0.03 + (24 - r) * 0.008).toFixed(3)})`);
+  disk(158, 24, 13, '#fff6dc');
+  box(150, 28, 3, 2, '#efe2b8'); box(165, 17, 3, 3, '#efe2b8'); box(160, 33, 2, 1, '#efe2b8');
+  box(151, 25, 12, 1, '#9cc4ec'); box(153, 24, 8, 1, '#9cc4ec'); box(155, 23, 4, 1, '#7aa8dc'); box(156, 22, 2, 1, '#f0d890');
+  box(152, 26, 10, 4, '#d6e8fa'); for (const x of [153, 156, 158, 161]) box(x, 26, 1, 4, '#f4f8ff'); box(156, 28, 2, 2, '#6a94c4');
+  box(165, 25, 1, 5, '#8a6a4a'); disk(166, 24, 2.6, '#e6d49a'); box(164, 22, 3, 2, '#d8c088');
+  // 兩道風火輪的火痕（從左上往右下劃過，前頭一顆火輪）
+  for (const [x0, y0, len] of [[30, 30, 46], [70, 18, 34]]) {
+    for (let k = 0; k < len; k++) { const x = x0 + k, y = y0 + k * 0.32 + Math.sin(k * 0.5) * 0.8, a = k / len; box(x, y | 0, 1, 1, `rgba(255,${120 + (a * 100 | 0)},40,${(0.2 + a * 0.6).toFixed(2)})`); if (k % 3 === 0) box(x, (y | 0) - 1, 1, 1, `rgba(255,210,80,${(a * 0.5).toFixed(2)})`); }
+    const hx = x0 + len, hy = y0 + len * 0.32 | 0; disk(hx, hy, 2.6, '#ff7a1e'); disk(hx, hy, 1.4, '#ffe27a'); box(hx - 3, hy, 7, 1, '#f0c040'); box(hx, hy - 3, 1, 7, '#f0c040');
+  }
+  // 遠處的仙山、南天門的柱子剪影
+  g.fillStyle = '#6a3a6a'; g.beginPath(); g.moveTo(0, 80); for (let x = 0; x <= W; x += 4) g.lineTo(x, 72 - Math.abs(Math.sin(x * 0.05 + 1)) * 9); g.lineTo(W, 80); g.fill();
+  box(98, 56, 3, 18, '#4a2a52'); box(112, 56, 3, 18, '#4a2a52'); box(95, 53, 23, 3, '#5a3260'); box(93, 51, 27, 2, '#6a3a6a'); box(104, 55, 5, 2, '#f0c040');
+  // 雲海：一層一層的白雲（底下帶粉、上緣亮）
+  for (let y = 74; y < H; y++) box(0, y, W, 1, mix(0xf6d8e4, 0xe8c8dc, (y - 74) / 22));
+  for (let k = 0; k < 22; k++) { const x = rnd() * W | 0, y = 72 + (rnd() * 20 | 0), w = 10 + (rnd() * 18 | 0); box(x, y, w, 3, '#fff4fa'); box(x + 2, y - 1, w - 4, 1, '#ffffff'); box(x + 1, y + 3, w - 2, 1, 'rgba(200,150,190,.5)'); }
+  // 左邊雲上的蟠桃園：三棵桃樹（深褐樹幹、綠葉、粉紅蟠桃），一顆被啃了一口
+  for (const [tx, ty, sz] of [[14, 70, 1.1], [36, 74, 0.9], [58, 71, 1]]) {
+    box(tx - 1, ty - 14 * sz | 0, 3, 14 * sz | 0, '#5a3a1c');
+    disk(tx, ty - 18 * sz, 9 * sz, '#3f8a46'); disk(tx - 5 * sz, ty - 15 * sz, 6 * sz, '#4f9a52'); disk(tx + 5 * sz, ty - 16 * sz, 6 * sz, '#358040'); disk(tx + 1, ty - 22 * sz, 5 * sz, '#5fae60');
+    for (const [px, py] of [[-5, -16], [3, -20], [6, -13], [-2, -11], [-7, -21]]) { const x = tx + px * sz, y = ty + py * sz; disk(x, y, 1.8, '#f7a0a8'); box(x - 1 | 0, y - 1 | 0, 1, 1, '#ffd8dc'); box(x | 0, y - 2.5 | 0, 1, 1, '#4a8a3a'); }
+  }
+  disk(66, 62, 2.4, '#f7a0a8'); box(67, 60, 2, 2, '#f6d8e4'); box(66, 59, 1, 1, '#4a8a3a');
+  // 雲上的蓮花（哪吒）：粉瓣、金心
+  for (const [lx, ly] of [[84, 86], [128, 90], [176, 84]]) { box(lx - 3, ly, 7, 2, '#5aa860'); box(lx - 2, ly - 2, 2, 2, '#f7a8c0'); box(lx + 1, ly - 2, 2, 2, '#f7a8c0'); box(lx - 1, ly - 4, 3, 3, '#ffe0ea'); box(lx, ly - 2, 1, 1, '#f0c040'); }
+  return (TG_SKY = cv);
+}
+/**
  * 第三期「千古風流人物」背景（像素風，只畫一次）：大江東去的月夜——天上一輪滿月（李白），江心一葉孤帆，
  * 岸邊魚腹浦的八陣石堆（武鄉侯，江流石不轉），右邊山脊上的烽火台和一匹駿馬的剪影（木蘭），江面浪花映著月光
  */
-function tgSky() {
+function tgSkyV3() {   // 第三期「千古風流人物」的大江月夜背景（留著，之後回鍋可以用）
   if (TG_SKY) return TG_SKY;
   const W = 192, H = 96, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
   const mix = (a, b, t) => { const p = x => [x >> 16 & 255, x >> 8 & 255, x & 255], A = p(a), B = p(b); return `rgb(${A.map((v, k) => Math.round(v + (B[k] - v) * t)).join(',')})`; };
@@ -9023,8 +9919,8 @@ function renderTG(res) {
   const ban = $('tgBan');
   ban.innerHTML = `<div class="tgwheel">${tgWheelSvg()}<div class="hub">虎符<br>奪寶<small>${full ? '必出 ×5' : `${luck}／${TG_LUCK}`}</small></div></div>
     <div class="tginfo">
-      <h2>千古風流人物</h2>
-      <div class="sub">第三期・大江東去　新虎符殿堂武將：花木蘭、武鄉侯諸葛亮、李白</div>
+      <h2>醉鬧蟠桃會</h2>
+      <div class="sub">第四期・蟠桃園　新虎符神殿武將：哪吒、嫦娥、豬八戒</div>
       <div class="hint">轉一次用<b>奪寶券 1 張</b>或<b>元寶 ${TG_GEM1}</b>：軍糧、銅錢、潛能材料、技能書、將印、招募令，還有<b style="color:#ffe27a">虎符</b>。虎符拿到下面的<b>虎符商店</b>換武將。</div>
       <div class="tgluck${full ? ' full' : ''}"><span>幸運值</span><span class="bar2"><i style="width:${luck / TG_LUCK * 100}%"></i></span><b>${full ? '滿了！下一轉必出虎符 ×5' : `${luck}／${TG_LUCK}`}</b></div>
       <div class="btnrow"><button class="sbtn" id="tg1">轉一次　<i class="ic tkt"></i>1</button><button class="sbtn" id="tg10">轉十次　<i class="ic tkt"></i>10</button></div>
