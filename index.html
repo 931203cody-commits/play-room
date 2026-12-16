@@ -733,7 +733,7 @@ tr.me td{color:#ffe08a}
 <section id="hgacha" class="screen" hidden>
   <div class="wrap">
     <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>武將招募</h1>
-      <div class="lb-cur"><span class="pill" title="招募令"><i class="ic tok"></i><b data-cur="tok">0</b></span><span class="pill" title="元寶"><i class="ic gem"></i><b data-cur="gem">0</b></span><span class="pill" title="銅錢"><i class="ic coin"></i><b data-cur="coin">0</b></span></div></div>
+      <div class="lb-cur"><span class="pill" title="招募令"><i class="ic tok"></i><b data-cur="tok">0</b></span><span class="pill" title="元寶"><i class="ic gem"></i><b data-cur="gem">0</b></span><span class="pill" title="銅錢"><i class="ic coin"></i><b data-cur="coin">0</b></span><span class="pill" title="軍糧"><i class="ici" data-ic="food"></i><b data-cur="food">0</b></span></div></div>
     <div class="hgtabs" id="hgTabs"></div>
     <div class="hgban" id="hgBan"></div>
     <div class="gres" id="hgRes"></div>
@@ -4805,6 +4805,7 @@ const HG_TXT = {
   zhanghe: '必殺「巧變無窮」網頁版氣勢 40 就能開、持續 25 秒：空中一直接段（換手、拉桿、戰斧、凌空回旋）。網頁版新增「街亭・斷其汲道」：蓋空對手或扣進時，對手全隊斷水 5 秒（體力不回、加速耗體力加倍），同一次必殺斷水 3 次＝「街亭大破」，對手全隊體力 −10。',
 };
 const HG_RATE = 0.015, HG_PITY = 80, HG_FLAG = 120, HG_TOK_GEM = 100, HG_TOK10_GEM = 900, HG_DUP_COIN = 20000;
+const HG_FOOD = [3, 10];   // 沒中傳奇時的軍糧：小包、大包
 const HG_SHOP = [{ id: 'xuchu', join: 30000, star: 20000 }, { id: 'taishici', join: 30000, star: 20000 }];
 let hgSel = 0;
 const hgStars = (n) => '★'.repeat(n) + '☆'.repeat(6 - n);
@@ -4821,8 +4822,11 @@ function hgDrawOne(bn) {
   g.pity[bn.id] = (g.pity[bn.id] || 0) + 1; g.flag = (g.flag || 0) + 1;
   if (g.pity[bn.id] >= HG_PITY || Math.random() < HG_RATE) { g.pity[bn.id] = 0; return hgGain(bn.id); }
   const r = Math.random();
-  if (r < 0.5) { save.coin += 300; return { tx: '銅錢 300', col: '#e8b33c' }; }
-  if (r < 0.65) { save.coin += 800; return { tx: '銅錢 800', col: '#ffd24a' }; }
+  // 12/16 加軍糧（從銅錢撥出來）：銅錢 300 30%、800 10%、軍糧 ×3 20%、軍糧 ×10 5%、兵法書 18%、動作書 10%、退回 7%
+  if (r < 0.3) { save.coin += 300; return { tx: '銅錢 300', col: '#e8b33c' }; }
+  if (r < 0.4) { save.coin += 800; return { tx: '銅錢 800', col: '#ffd24a' }; }
+  if (r < 0.6) { save.food = (save.food || 0) + HG_FOOD[0]; return { tx: `軍糧 ×${HG_FOOD[0]}`, col: ICOL.food }; }
+  if (r < 0.65) { save.food = (save.food || 0) + HG_FOOD[1]; return { tx: `軍糧大包 ×${HG_FOOD[1]}`, col: '#ffc860' }; }
   if (r < 0.83) { save.books.TACTIC = (save.books.TACTIC || 0) + 1; return { tx: '兵法書 ×1', col: BOOK.TACTIC[1] }; }
   if (r < 0.93) { const b = ['SHOOT', 'DRIVE', 'PASS', 'DEFENSE', 'REBOUND'][Math.random() * 5 | 0]; save.books[b] = (save.books[b] || 0) + 1; return { tx: BOOK[b][0] + ' ×1', col: BOOK[b][1] }; }
   save.tok = (save.tok || 0) + 1; return { tx: '退回招募令', col: '#ff7a5a' };
@@ -4866,7 +4870,7 @@ function renderHGacha(res) {
     const btn = n >= 6 ? '<button class="sbtn sec" disabled>已滿星</button>' : `<button class="sbtn" data-hgbuy="${s.id}"${save.coin < cost ? ' disabled' : ''}>${n ? '升星' : '招募'}　<i class="ic coin"></i>${fmt(cost)}</button>`;
     return `<div class="hgitem" style="--hc:${hex(LOOK[s.id].acc)}"><canvas data-face="${s.id}" width="8" height="8"></canvas><div class="tx"><b>傳奇・${hh.name}「${hh.title}」　<span style="color:#ffd24a">${n ? hgStars(n) : '未擁有'}</span></b><span class="hint">${HG_TXT[s.id] || ''}</span><div class="btnrow">${btn}</div></div></div>`;
   }).join('');
-  $('hgNote').textContent = `機率：傳奇 1.5%，每個池子第 ${HG_PITY} 抽一定中（各池分開算）；沒中會拿銅錢、兵法書、動作書，或退回招募令。每抽得 1 面令旗（所有池子共用），${HG_FLAG} 面可以直接換目前這個池子的傳奇。重複抽到會升星（最多 6 星、每星全能力 +1，6 星有額外效果），滿星再抽到換銅錢 ${fmt(HG_DUP_COIN)}＋名將秘卷。招募令：每贏一場 +1（輸了 30% 機率 +1），也可以用元寶換。`;
+  $('hgNote').textContent = `機率：傳奇 1.5%，每個池子第 ${HG_PITY} 抽一定中（各池分開算）；沒中會拿銅錢（40%）、軍糧（25%：${HG_FOOD[0]} 個或大包 ${HG_FOOD[1]} 個）、兵法書（18%）、動作書（10%），或退回招募令（7%）。每抽得 1 面令旗（所有池子共用），${HG_FLAG} 面可以直接換目前這個池子的傳奇。重複抽到會升星（最多 6 星、每星全能力 +1，6 星有額外效果），滿星再抽到換銅錢 ${fmt(HG_DUP_COIN)}＋名將秘卷。招募令：每贏一場 +1（輸了 30% 機率 +1），也可以用元寶換。`;
   document.querySelectorAll('#hgacha canvas[data-face]').forEach(cv => { if (HMAP[cv.dataset.face]) faceTo(cv, cv.dataset.face); });
   document.querySelectorAll('#hgTabs [data-hg]').forEach(b => b.addEventListener('click', () => { hgSel = +b.dataset.hg; renderHGacha(); }));
   $('hg1').onclick = () => hgDraw(1); $('hg10').onclick = () => hgDraw(10);
