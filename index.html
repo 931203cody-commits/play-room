@@ -478,6 +478,7 @@ tr.me td{color:#ffe08a}
 .lb-opts{display:flex;flex-direction:column;gap:1vmin;padding:1.2vmin 1.6vmin;border-radius:1.2vmin;background:rgba(10,12,22,.78);border:1px solid rgba(255,255,255,.14);pointer-events:auto}
 .optrow{display:flex;align-items:center;gap:1.2vmin;font-size:clamp(11px,2.2vmin,15px);color:var(--dim);white-space:nowrap}
 .optrow .chip{padding:.5vmin 1.6vmin;font-size:clamp(11px,2.2vmin,15px)}
+.optrow .vibNo{opacity:.7;font-size:clamp(10px,1.9vmin,13px)}
 .lb-go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4vmin;width:42vmin;min-width:180px;height:17vmin;min-height:70px;border:none;border-radius:1.4vmin;background:linear-gradient(180deg,#ffbe45,#e8701a 55%,#b8430a);box-shadow:0 .8vmin 0 #6e2405,0 1.2vmin 3vmin rgba(0,0,0,.55),inset 0 .4vmin 0 rgba(255,255,255,.45);cursor:pointer;transform:skewX(-10deg);color:#fff}
 .lb-go>*{transform:skewX(10deg)}
 .lb-go .t1{font-size:clamp(24px,6.2vmin,44px);font-weight:900;letter-spacing:.6vmin;text-shadow:0 .4vmin 0 #8a2e06;line-height:1.1}
@@ -755,6 +756,7 @@ tr.me td{color:#ffe08a}
       <div class="optrow"><span>時間</span><span id="mins" class="row"></span></div>
       <div class="optrow"><span>畫質</span><span id="gfxs" class="row"></span></div>
       <div class="optrow"><span>必殺特寫</span><span id="cines" class="row"></span></div>
+      <div class="optrow"><span>震動</span><span id="vibs" class="row"></span></div>
       <div class="optrow"><span>兌換碼</span><span class="row"><button class="chip" id="rdBtn">輸入</button></span></div>
     </div>
     <button class="lb-go" id="goBtn"><span class="t1">開始比賽</span><span class="t2" id="goSub">3 對 3・人機對戰</span></button>
@@ -4735,10 +4737,34 @@ function ultSfx(mine) {
     }
   } catch (_) {}
 }
+// ───────── 手機震動：只有自己操控的球員觸發（安卓瀏覽器支援；iPhone 的瀏覽器不支援網頁震動） ─────────
+const CAN_VIB = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+const VIB = { block: [45, 45, 75], reb: 35, steal: 35, dunk: 55, hurt: 15, ult: [80, 50, 140], test: [40, 60, 40] };
+let vibUntil = 0, vibPri = 0;
+/** 震一下：pri 越大越重要；上一下還沒震完時，比較不重要的不蓋掉它。 */
+function vib(pat, pri) {
+  if (!CAN_VIB || save.vib === 0 || document.hidden) return;
+  const now = performance.now();
+  if (now < vibUntil && pri < vibPri) return;
+  vibUntil = now + (Array.isArray(pat) ? pat.reduce((x, y) => x + y, 0) : pat) + 60; vibPri = pri;
+  try { navigator.vibrate(pat); } catch (_) {}
+}
+function vibEvent(type, a, b, n, text, s) {
+  if (s.me == null || s.me < 0) return;
+  if (a === s.me) {
+    if (type === 'BLOCK') vib(VIB.block, 4);
+    else if (type === 'ULT_START') vib(VIB.ult, 5);
+    else if (type === 'STEAL') vib(VIB.steal, 3);
+    else if (type === 'REBOUND') vib(VIB.reb, 2);
+    else if (type === 'SCORE' && text === '灌籃') vib(VIB.dunk, 3);
+    else if (((type === 'ERLANG' || type === 'HOUYI') && (n === 20 || n === 21) && b === 1) || (type === 'MYTH' && (n % 100 === 21 || n % 100 === 22) && b === 1)) vib(VIB.ult, 5);   // 傳奇、神殿的必殺開場
+  } else if (b === s.me && a >= 0 && (type === 'BLOCK' || type === 'STEAL')) vib(VIB.hurt, 1);   // 被蓋、被抄：輕輕一下
+}
 function handleEvents(s) {
   slideTeleports(s);
   for (const [type, a, b, n, text] of s.ev) {
     if (type === 'POP') { spawnPop(a, b, n, text); continue; }
+    vibEvent(type, a, b, n, text, s);
     arenaEvent(type, a, n, s);
     lgEvent(type, a, n, s);
     HFX.ev(type, a, b, n, text, s);
@@ -9512,7 +9538,7 @@ function chips(el, list, key) {
   el.innerHTML = '';
   list.forEach(([v, t]) => {
     const c = document.createElement('button'); c.className = 'chip' + (save[key] === v ? ' sel' : ''); c.textContent = t;
-    c.addEventListener('click', () => { save[key] = v; if (key === 'gfx') delete save.gfxLo; persist(); renderLobby(); });
+    c.addEventListener('click', () => { save[key] = v; if (key === 'gfx') delete save.gfxLo; if (key === 'vib' && v) vib(VIB.test, 9); persist(); renderLobby(); });
     el.appendChild(c);
   });
 }
@@ -9675,13 +9701,16 @@ function renderLobby() {
   $('lbFac').textContent = h.fac; $('lbFac').style.background = FAC[h.fac] || '#888';
   $('lbPow').textContent = power(save.main);
   const free = freeItems().length; $('potBadge').hidden = free <= 0; $('potBadge').textContent = free > 99 ? '99+' : String(free);
-  const tk = (save.tok || 0) + (save.tkt || 0); $('hgBadge').hidden = tk <= 0;   // 招募令＋奪寶券 $('hgBadge').textContent = tk > 99 ? '99+' : String(tk);
+  const tk = (save.tok || 0) + (save.tkt || 0); $('hgBadge').hidden = tk <= 0; /* 招募令＋奪寶券 */ $('hgBadge').textContent = tk > 99 ? '99+' : String(tk);
   chips($('diffs'), [[0, '新兵'], [1, '校尉'], [2, '將軍'], [3, '霸王']], 'diff');
   chips($('mins'), [[2, '2 分'], [3, '3 分'], [4, '4 分']], 'minutes');
   if (save.gfx == null) save.gfx = 0;
   chips($('gfxs'), [[0, '自動'], [1, '高'], [2, '低']], 'gfx'); applyQuality();
   if (save.cine == null) save.cine = 1;
   chips($('cines'), [[1, '開'], [0, '關']], 'cine');   // 自己開必殺時鏡頭拉近＋立繪；關掉只剩上方小橫幅
+  if (save.vib == null) save.vib = 1;
+  if (CAN_VIB) chips($('vibs'), [[1, '開'], [0, '關']], 'vib');   // 蓋火鍋、搶籃板、抄截、灌籃、放必殺時手機震一下
+  else $('vibs').innerHTML = '<span class="vibNo">這台裝置的瀏覽器不支援</span>';
   $('goSub').textContent = `3 對 3・人機對戰・${['新兵', '校尉', '將軍', '霸王'][save.diff]}`;
   curPills(); ensureLobbyRig();
 }
@@ -11394,7 +11423,7 @@ $('g1').addEventListener('click', () => doGacha(1));
 $('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
-window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate };
+window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, vibEvent, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate };
 // ───────── 連線同步計算：跨裝置一致性測試（網址加 ?synctest）─────────
 // 這台裝置用同一份比賽核心把固定的幾場比賽跑一遍，跟電腦上 Java 算出的標準答案（sync-expect.json）逐段比對。
 // 全部一致＝這台裝置跟電腦算得一模一樣，連線時兩邊各自算也不會分岔。不會讀寫存檔。
