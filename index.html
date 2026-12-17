@@ -757,6 +757,7 @@ tr.me td{color:#ffe08a}
       <div class="optrow"><span>畫質</span><span id="gfxs" class="row"></span></div>
       <div class="optrow"><span>必殺特寫</span><span id="cines" class="row"></span></div>
       <div class="optrow"><span>震動</span><span id="vibs" class="row"></span></div>
+      <div class="optrow"><span>音效</span><span id="snds" class="row"></span></div>
       <div class="optrow"><span>兌換碼</span><span class="row"><button class="chip" id="rdBtn">輸入</button></span></div>
     </div>
     <button class="lb-go" id="goBtn"><span class="t1">開始比賽</span><span class="t2" id="goSub">3 對 3・人機對戰</span></button>
@@ -4472,7 +4473,7 @@ function enterHud(tags) {
   $('meHero').textContent = me.name; $('meRole').textContent = me.title + '・' + (POS[me.pos] || '');
   const sig = me.skills.find(s => s[0] === 'SIGNATURE'), ult = me.skills.find(s => s[0] === 'ULTIMATE');
   $('sigNm').textContent = sig ? sig[1] : ''; $('ultNm').textContent = ult ? ult[1] : '';
-  sigBase = hudCache.sigNm = sig ? sig[1] : ''; ultBase = ult ? ult[1] : ''; lgReset();
+  sigBase = hudCache.sigNm = sig ? sig[1] : ''; ultBase = ult ? ult[1] : ''; lgReset(); SFX.reset();
   $('sigIc').innerHTML = ico('sig'); $('crossIc').innerHTML = ico('cross'); $('pauseIc').innerHTML = ico('pause');
   faceTo($('ultPf'), myHero); hudCache.pf = myHero;
   Object.assign(camS, { x: 0, y: 6.8, z: 17.5, tx: 0, ty: 0.9, tz: 4.2, fov: 45 });
@@ -4722,7 +4723,7 @@ function miniBanner(a, name) {
 }
 /** 必殺音效（網頁音訊合成）：自己開＝往上衝的蓄力聲；別人開＝兩聲低沉號角提醒 */
 function ultSfx(mine) {
-  if (typeof sfxOn === 'function' && !sfxOn()) return;
+  if (!sfxOn() || SFX.ready()) return;   // 音檔載好後由 SFX 放每名武將專屬的必殺聲
   try {
     lgAC = lgAC || new (window.AudioContext || window.webkitAudioContext)();
     if (lgAC.state === 'suspended') lgAC.resume();
@@ -4760,8 +4761,450 @@ function vibEvent(type, a, b, n, text, s) {
     else if (((type === 'ERLANG' || type === 'HOUYI') && (n === 20 || n === 21) && b === 1) || (type === 'MYTH' && (n % 100 === 21 || n % 100 === 22) && b === 1)) vib(VIB.ult, 5);   // 傳奇、神殿的必殺開場
   } else if (b === s.me && a >= 0 && (type === 'BLOCK' || type === 'STEAL')) vib(VIB.hurt, 1);   // 被蓋、被抄：輕輕一下
 }
+// ───────── 音效：照 Minecraft 版 Sfx.java 搬過來（音檔是 tools/sfx.py 自己合成的，轉成 m4a 放在 sfx/） ─────────
+// 大部分從比賽事件來；球落地、打板、接球、起跳落地、急停吱聲看前後兩格差在哪。只在自己這台播，不影響比賽。
+// 手機一定要先點一下畫面才能出聲：第一次點擊時建立音訊、開始下載（約 1.7 MB）；載好之前必殺照舊用合成聲。
+function sfxOn() { return save.snd !== 0; }
+const SFX = (() => {
+  /** 代號：有幾個變化（0＝只有一個檔，檔名就是代號；其他是 代號_1～n 隨機挑）。 */
+  const IDS = { arrow: 0, ball: 4, bark: 0, bells: 0, blink: 0, board: 2, bow: 0, bow_draw: 0, buzzer: 0, catch: 3, clash: 0, cleave: 0,
+    crowd_aww: 0, crowd_big: 0, crowd_cheer: 0, crowd_clap: 0, crowd_ooh: 0, drum_start: 0, dunk: 2, eye: 0, fire: 0, gong_end: 0, horn: 0, horn_low: 0,
+    jump: 2, lamp: 0, land: 2, land_big: 0, lose: 0, net: 3, pass: 2, perfect: 0, pluck: 5, pour: 0, react: 0, rim: 3, rope: 0, rush: 0, sig: 0,
+    slap: 2, sling: 0, squeak: 5, steal: 2, step: 4, stone: 0, string: 0, sunfall: 0, swing: 2, tick: 0, tick_hi: 0, tree: 0, wall: 0, whistle: 0,
+    whistle2: 0, win: 0, wing: 0, ult_caocao: 0, ult_dianwei: 0, ult_erlang: 0, ult_ganning: 0, ult_guanyu: 0, ult_houyi: 0, ult_huangzhong: 0,
+    ult_libai: 0, ult_lubu: 0, ult_machao: 0, ult_mulan: 0, ult_mulan2: 0, ult_off: 0, ult_sunce: 0, ult_sunwukong: 0, ult_taishici: 0, ult_wuhou: 0,
+    ult_xuchu: 0, ult_zhangfei: 0, ult_zhanghe: 0, ult_zhangliao: 0, ult_zhaoyun: 0, ult_zhouyu: 0, ult_zhuge: 0 };
+  // 球場尺寸（Court.java）
+  const RY = 3.05, RZ = 1.575, BZ = 1.2, HW = 7.5, DEP = 14, BR = 0.12;
+  const BIG = ['zhangfei', 'dianwei', 'xuchu', 'lubu'];   // 大個子：落地、吱聲比較低沉（RebRender.one）
+  const PENTA = [0.75, 0.84, 0.94, 1.12, 1.26, 1.5, 1.68, 1.0, 1.89, 2.0];   // 后羿十種起跳各一個音
+  const BUF = {}, lastAt = {}, pls = new Map(), timers = [], cnt = {};   // cnt：每個聲音播了幾次（測試用）
+  let ac = null, master = null, state = 0, nOk = 0, nAll = 0;   // state：0 還沒載、1 載入中、2 好了
+  let crowdUntil = 0, crowdLv = 0, lastSec = -1, lastClock = -1, streakTeam = -1, streak = 0, intro = false, burnAt = 0, dribK = null;
+  // 比賽最常用的先下載（開場鼓、哨音、球聲、觀眾），必殺和特殊招式的放後面
+  const FIRST = ['drum_start', 'whistle', 'ball', 'catch', 'net', 'rim', 'dunk', 'pass', 'steal', 'slap', 'jump', 'land', 'land_big', 'step', 'squeak',
+    'crowd_clap', 'crowd_cheer', 'crowd_big', 'crowd_ooh', 'crowd_aww', 'board', 'tick', 'tick_hi', 'buzzer', 'sig', 'perfect', 'react', 'swing', 'gong_end', 'win', 'lose'];
+  const files = () => {
+    const ids = FIRST.concat(Object.keys(IDS).filter(id => !FIRST.includes(id))), f = [];
+    for (const id of ids) { const n = IDS[id]; if (!n) f.push(id); else for (let i = 1; i <= n; i++) f.push(id + '_' + i); }
+    return f;
+  };
+  function ctx() {
+    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); master = ac.createGain(); master.gain.value = 1; master.connect(ac.destination); }
+    return ac;
+  }
+  /** 在點擊、按鍵裡呼叫：建立／喚醒音訊（手機規定要在點擊裡），第一次順便開始下載音檔。 */
+  function unlock() {
+    if (!sfxOn()) return;
+    try { const c = ctx(); if (c && c.state === 'suspended') c.resume(); } catch (_) {}
+    if (state === 0 && ac) load();
+  }
+  async function load() {
+    state = 1;
+    const list = files(), c = ac; nAll = list.length; let k = 0;
+    const one = async (f) => {
+      try {
+        const r = await fetch('sfx/' + f + '.m4a'); if (!r.ok) return;
+        const ab = await r.arrayBuffer();
+        BUF[f] = await new Promise((ok, no) => { const p = c.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); });
+        nOk++;
+      } catch (_) {}
+    };
+    const work = async () => { while (k < list.length) await one(list[k++]); };
+    await Promise.all(Array.from({ length: 8 }, work));
+    state = 2;
+  }
+  const j = (p, amt) => p * (1 + (Math.random() * 2 - 1) * amt);   // 隨機一點點高低，連續的聲音才不會一模一樣
+  function emit(id, vol, pitch, pan) {
+    if (!sfxOn() || !ac || document.hidden) return;
+    const v = Math.min(1, vol * 1.1); if (v < 0.01) return;
+    const now = performance.now(); if (lastAt[id] && now - lastAt[id] < 40) return;   // 同一個聲音不要同一瞬間疊兩次
+    const n = IDS[id]; if (n === undefined) return;
+    const b = BUF[n ? id + '_' + (1 + Math.floor(Math.random() * n)) : id]; if (!b) return;
+    lastAt[id] = now;
+    cnt[id] = (cnt[id] || 0) + 1;
+    try {
+      const src = ac.createBufferSource(); src.buffer = b; src.playbackRate.value = clamp(pitch, 0.5, 2);
+      const g = ac.createGain(); g.gain.value = v; src.connect(g);
+      if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(master); } else g.connect(master);
+      src.start();
+    } catch (_) {}
+  }
+  const V3 = new THREE.Vector3();
+  /** 不分左右（必殺、哨音、觀眾、介面）。 */
+  const play = (id, vol, pitch) => emit(id, vol, pitch, 0);
+  /** 在球場座標 (x, y, z)：照畫面上的位置分左右聲道。 */
+  function at(id, vol, pitch, x, y, z) { let pan = 0; try { V3.set(x, y, z).project(camera); pan = clamp(V3.x * 0.7, -0.75, 0.75); } catch (_) {} emit(id, vol, pitch, pan); }
+  const later = (sec, fn) => { timers.push(setTimeout(fn, sec * 1000)); };
+  /** 觀眾：小聲的不要蓋在大聲的上面。lv：1 拍手、2 歡呼、3 沸騰。 */
+  function crowd(id, lv, vol) {
+    if (save.snd === 1) return;   // 大廳選「無觀眾」
+    const now = performance.now(); if (now < crowdUntil && lv <= crowdLv) return;
+    crowdLv = lv; crowdUntil = now + (lv >= 3 ? 2200 : 1200); play(id, vol, j(1, 0.04));
+  }
+  function reset() {
+    for (const t of timers) clearTimeout(t); timers.length = 0; pls.clear();
+    crowdUntil = 0; crowdLv = 0; lastSec = lastClock = -1; streakTeam = -1; streak = 0; intro = false; burnAt = 0; dribK = null;
+  }
+
+  // ───── 每一格 ─────
+  function step(p, s) {
+    if (!ac || state === 0 || !sfxOn()) return;   // 還在下載也照放（載好的先出聲）
+    for (const e of s.ev) ev(s, e);
+    if (s.ph === 'INTRO' && !intro) {
+      intro = true; play('drum_start', 0.7, 1);
+      // 神殿武將登場：二郎神低沉號角＋天眼「叮」、后羿拉弓放箭；網頁版的哪吒、嫦娥、八戒、左慈一聲號角＋鈴
+      if (s.p.some(q => q.h === 'erlang')) { later(0.15, () => play('horn_low', 0.45, 1)); later(1.25, () => { play('eye', 0.5, 1); play('land_big', 0.5, 0.8); }); }
+      if (s.p.some(q => q.h === 'houyi')) { later(0.2, () => play('bow_draw', 0.6, 0.9)); later(1.25, () => { play('bow', 0.7, 0.9); play('land_big', 0.4, 0.8); }); }
+      if (s.p.some(q => TEMPLE.includes(q.h))) { later(0.3, () => play('horn_low', 0.4, 1.1)); later(1.1, () => play('bells', 0.45, 1)); }
+    }
+    if (!p || p === s || s.t <= p.t || s.t - p.t > 4) { pls.clear(); dribK = null; return; }
+    if (p.ph === 'INTRO' && s.ph === 'LIVE') play('whistle', 0.4, 1);
+    clock(s); ball(p, s); dribble(s);
+    for (const b of s.p) { const a = p.p[b.id]; if (a && a.id === b.id) player(s, a, b, s.t - p.t); }
+  }
+  /** 進攻時間最後 5 秒、比賽最後 10 秒：滴、滴、滴。 */
+  function clock(s) {
+    if (s.ph !== 'LIVE') { lastSec = -1; return; }
+    const hold = s.bm === 'HELD' || s.bm === 'PASS';
+    const sec = hold ? Math.floor((s.sc + 19) / 20) : 99, c = s.sd ? 99 : Math.floor((s.clk + 19) / 20);
+    if (sec !== lastSec && sec <= 5 && sec > 0 && lastSec > 0) play(sec <= 2 ? 'tick_hi' : 'tick', sec <= 2 ? 0.5 : 0.36, 1);
+    else if (c !== lastClock && c <= 10 && c > 0 && lastClock > 0) play(c <= 3 ? 'tick_hi' : 'tick', c <= 3 ? 0.55 : 0.4, 1);
+    lastSec = sec; lastClock = c;
+  }
+  function ball(p, s) {
+    const a = p.bm, b = s.bm, bx = s.bx, by = s.by, bz = s.bz;
+    if (a === 'LOOSE' && b === 'LOOSE') {
+      const drop = p.by - by;
+      if (by <= BR + 0.004 && drop > 0.05) at('ball', Math.min(0.85, 0.12 + drop * 1.7), j(0.98, 0.03), bx, by, bz);
+      if (Math.abs(bz - (BZ + 0.01)) < 0.002 && by > 2.2) at('board', Math.min(0.85, 0.35 + Math.abs(p.bz - bz) * 2.5), j(1, 0.04), bx, by, bz);
+      const wx = HW - BR, z1 = DEP - BR;
+      if ((Math.abs(bx) > wx - 0.004 && Math.abs(p.bx) < wx - 0.03) || (bz < BR + 0.004 && p.bz > BR + 0.03) || (bz > z1 - 0.004 && p.bz < z1 - 0.03)) at('wall', 0.4, j(1, 0.05), bx, by, bz);
+    }
+    const h = b === 'HELD' && s.bh >= 0 ? s.p[s.bh] : null;
+    if (h && a !== 'HELD' && !(h.an || '').startsWith('reb_')) at('catch', a === 'PASS' ? 0.5 : 0.35, j(1, 0.05), h.x, 1.2, h.z);
+    if (a === 'HELD' && b === 'SHOT') at('catch', 0.2, j(1.5, 0.05), bx, by, bz);
+  }
+  /** 運球：核心的球高是 0.2＋0.75×身材×|sin(格數×0.45)|，每半圈落地一次；球真的在運（高度對得上）才出聲。 */
+  function dribble(s) {
+    const h = s.bm === 'HELD' && s.bh >= 0 && s.ph !== 'CINE' && s.ph !== 'END' ? s.p[s.bh] : null, d = h && HMAP[h.h];
+    if (!d) { dribK = null; return; }
+    const k = (d.scale || 1) * 0.85;
+    let off = 9;
+    for (const o of [0, -1, 1]) if (Math.abs(s.by - (0.2 + 0.75 * k * Math.abs(Math.sin((s.t + o) * 0.45)))) < 0.012) { off = o; break; }
+    if (off === 9) { dribK = null; return; }
+    const n = Math.floor((s.t + off) * 0.45 / Math.PI);
+    if (dribK != null && n > dribK) {
+      const spd = h.an === 'dribble_run' ? 1.12 : h.an === 'dribble_walk' ? 1 : 0.85;
+      at('ball', (h.id === s.me ? 0.5 : 0.36) * spd, j(1.02, 0.035), s.bx, 0.1, s.bz);
+    }
+    dribK = n;
+  }
+  function player(s, a, b, dt) {
+    let q = pls.get(b.id); if (!q) { q = { vx: 0, vz: 0, walked: 0, squeakAt: 0, anim: '', has: false }; pls.set(b.id, q); }
+    const mine = b.id === s.me, big = BIG.includes(b.h), me = mine ? 1 : 0.5;
+    let vx = (b.x - a.x) * 20 / dt, vz = (b.z - a.z) * 20 / dt, v = Math.hypot(vx, vz);
+    const o = Math.hypot(q.vx, q.vz), jump = Math.hypot(b.x - a.x, b.z - a.z) > 1.2, live = s.ph === 'LIVE';
+    if (jump) { vx = vz = v = 0; }
+    if (a.y <= 0.02 && b.y > 0.03 && live) at('jump', 0.34 * me, j(big ? 0.85 : 1, 0.05), b.x, 0, b.z);
+    if (a.y > 0.04 && b.y <= 0.02) {
+      if (big || (a.an || '').includes('dunk')) at('land_big', 0.5 * (mine ? 1 : 0.7), j(1, 0.05), b.x, 0, b.z);
+      else at('land', 0.42 * me, j(1, 0.05), b.x, 0, b.z);
+    }
+    if (q.has && a.y <= 0.02 && b.y <= 0.02 && live && !jump) {
+      // 急停、急轉：球鞋吱一聲
+      const now = performance.now(), cos = v > 0.5 && o > 0.5 ? (vx * q.vx + vz * q.vz) / (v * o) : 1;
+      const cut = o > 3.2 && v > 1.5 && cos < 0.55, stop = o > 4.2 && v < 1.6;
+      if ((cut || stop) && now > q.squeakAt) { q.squeakAt = now + 420; at('squeak', (mine ? 0.3 : 0.13) * (0.75 + Math.random() * 0.5), j(big ? 0.88 : 1, 0.08), b.x, 0, b.z); }
+      q.walked += v * dt / 20;
+      if (q.walked > 1.15) { q.walked = 0; if (v > 2) at('step', mine ? 0.17 : 0.06, j(big ? 0.8 : 1, 0.1), b.x, 0, b.z); }
+    }
+    const an = b.an || '';
+    if (an !== q.anim) {
+      if (an === 'gn_bell') at('bells', 0.55, j(1, 0.04), b.x, 1.5, b.z);
+      else if ((an === 'fallen' || an === 'stagger') && q.has) at('land_big', 0.4, 1.15, b.x, 0, b.z);
+      else if (an === 'reb_catch') { at('catch', 0.85 * (mine ? 1 : 0.6), big ? 0.78 : 0.92, b.x, 2.5, b.z); if (big) at('ball', 0.4, 0.85, b.x, 2.5, b.z); }
+      else if (an === 'reb_scoop') at('catch', 0.5 * me, 0.9, b.x, 0.4, b.z);
+    }
+    q.anim = an; q.vx = vx; q.vz = vz; q.has = true;
+  }
+
+  // ───── 事件 ─────
+  function ev(s, e) {
+    const [type, a, b, n, text] = e;
+    if (type === 'POP') return;
+    const pa = a >= 0 ? s.p[a] : null, my = myTm(s), mine = !!pa && a === s.me, ours = !!pa && pa.tm === my;
+    const x = pa ? pa.x : 0, z = pa ? pa.z : 7, t = text || '';
+    switch (type) {
+      case 'SCORE': {
+        if (b === streakTeam) streak++; else { streakTeam = b; streak = 1; }
+        const dunk = t === '灌籃', our = b === my || s.me < 0;
+        if (dunk) at('dunk', 0.95, j(1, 0.03), 0, RY, RZ); else at('net', 0.8, j(1, 0.05), 0, RY, RZ);
+        let lv = dunk || n >= 4 || streak === 3 || t === '超遠三分' ? 3 : n === 3 ? 2 : 1; if (!our) lv--;
+        const id = lv >= 3 ? 'crowd_big' : lv === 2 ? 'crowd_cheer' : 'crowd_clap', v = (lv >= 3 ? 0.55 : lv === 2 ? 0.45 : 0.32) * (our ? 1 : 0.75), l2 = Math.max(1, lv);
+        later(0.12, () => crowd(id, l2, v)); break;
+      }
+      case 'MISS': if (n === 1) { at('swing', 0.35, 0.8, 0, 3, RZ); later(0.25, () => crowd('crowd_aww', 1, 0.4)); } else at('rim', 0.7, j(1, 0.05), 0, RY, RZ); break;
+      case 'BLOCK': at('slap', 0.95, j(1, 0.03), x, 2.4, z); if (t.startsWith('完美')) later(0.06, () => play('perfect', 0.45, 0.9)); later(0.1, () => crowd('crowd_ooh', 2, 0.55)); break;
+      case 'STEAL': at('steal', 0.75, j(1, 0.04), x, 1.2, z); later(0.15, () => crowd('crowd_ooh', 1, 0.3)); break;
+      case 'ANKLE': at('squeak', 0.45, 0.85, x, 0, z); if (n === 0) later(0.12, () => crowd('crowd_ooh', 2, 0.5)); break;
+      case 'PASS': at('pass', n === 1 ? 0.34 : 0.42, j(n === 1 ? 0.8 : 1.05, 0.05), x, 1.4, z); break;
+      case 'TEXT': text2(t, mine, x, z); break;
+      case 'ULT_START': { const id = ult(s); later(0.1, () => play(id, 0.85, 1)); break; }   // 特寫的畫面比事件晚一點點
+      case 'SIG': if (!s.cine) at('sig', 0.6, sigPitch(pa), x, 1.2, z); break;
+      case 'REACT_OPEN': if (mine) play('react', 0.7, 1); break;
+      case 'REACT_RESULT': if (mine && n <= 1) play('perfect', n === 0 ? 0.6 : 0.35, n === 0 ? 1.1 : 0.85); break;
+      case 'CLASH': play('clash', 0.85, 1); break;
+      case 'SHOT_CLOCK': play('buzzer', 0.4, 1.12); later(0.2, () => crowd('crowd_aww', 1, 0.35)); break;
+      case 'OUT': case 'TURNOVER': play('whistle', 0.35, 1); break;
+      case 'TIMEOUT': play('whistle2', 0.4, 1); break;
+      case 'OVERTIME': later(0.8, () => play('drum_start', 0.75, 1)); break;
+      case 'BUZZER': play('buzzer', 0.5, 1); break;
+      case 'END': {
+        const win = s.me < 0 || a === my;
+        play('gong_end', 0.8, 1);
+        later(0.35, () => { crowdUntil = 0; crowd(win ? 'crowd_big' : 'crowd_clap', 3, win ? 0.65 : 0.35); });
+        later(0.9, () => play(win ? 'win' : 'lose', win ? 0.6 : 0.5, 1)); break;
+      }
+      case 'BURN': if (n === 0) play('ult_off', 0.25, 1); else burn(n === 2, x, z); break;
+      case 'CLONE': play(n === 1 ? 'ult_sunwukong' : 'ult_off', n === 1 ? 0.8 : 0.4, 1); break;
+      case 'FEINT': at('swing', 0.3, j(1.1, 0.08), x, 1, z); break;
+      case 'TALK': if (n === 1) play('ult_zhouyu', 0.8, 1); else if (n === 2) play('pluck', 0.5, 1.3); else play('ult_off', 0.4, 1); break;
+      case 'RAID':
+        if (n === 1) play('ult_ganning', 0.8, 1);
+        else if (n === 2) { play('bells', 0.6, 1); play('sig', 0.6, 0.85); }
+        else if (n === 3) at('bells', 0.5, 1.15, x, 1.5, z);
+        else play('ult_off', 0.4, 1);
+        break;
+      case 'DUEL': play(n === 1 ? 'ult_taishici' : 'ult_off', n === 1 ? 0.8 : 0.4, 1); break;
+      case 'NAKED': if (n === 1) play('ult_xuchu', 0.85, 1); else if (n === 3) at('arrow', 0.6, 1, x, 1.5, z); else if (n === 0) play('ult_off', 0.4, 1); break;
+      case 'FURY': if (n === 1) play('ult_machao', 0.8, 1); else if (n === 4) at('sig', 0.55, 0.9, x, 1.2, z); else if (n === 5) play('horn', 0.55, 1); else if (n === 0) play('ult_off', 0.4, 1); break;
+      case 'RUSH': if (n === 1) at('rush', 0.6, 1, x, 1, z); else if (n === 2) play('ult_sunce', 0.85, 1); else if (n === 4) at('blink', 0.5, 1, x, 1, z); else if (n === 3) play('ult_off', 0.4, 1); break;
+      case 'MULAN':
+        if (n === 1) play('ult_mulan', 0.8, 1); else if (n === 2) play('ult_mulan2', 0.75, 1);
+        else if (n === 3) play('tick', 0.3, 0.8 + 0.04 * Math.min(12, b)); else if (n === 4) play('horn', 0.6, 1);
+        else if (n === 5) at('clash', 0.5, 1.1, x, 2, z); else if (n === 0) play('ult_off', 0.4, 1);
+        break;
+      case 'WUHOU': wuhou(n, b, x, z); break;
+      case 'LIBAI': libai(n, b, x, z); break;
+      case 'ZHANGHE': zhanghe(n, b, x, z); break;
+      case 'ERLANG': erlang(n, b, ours, x, z); break;
+      case 'HOUYI': houyi(n, b, ours, x, z); break;
+      case 'MYTH': myth(s, n, b, mine, x, z); break;
+    }
+  }
+  /** 黃忠氣勢回得快，十秒左右就再點一次：完整的必殺聲 30 秒最多一次，其他時候只放弓弦＋點火。 */
+  function burn(again, x, z) {
+    const now = performance.now();
+    if (again || burnAt === 0 || now - burnAt > 30000) { burnAt = now; play('ult_huangzhong', 0.8, again ? 1.08 : 1); return; }
+    at('arrow', 0.35, 1, x, 1.5, z); later(0.08, () => at('fire', 0.4, j(1, 0.04), x, 1, z));
+  }
+  function text2(t, mine, x, z) {
+    if (mine && t.startsWith('完美出手')) play('perfect', 0.5, 1);
+    else if (['連珠疾矢！', '仰天射！', '回馬箭！', '遠步引弓！', '穿掌一箭！'].includes(t)) at('arrow', 0.6, j(1, 0.06), x, 2, z);
+    else if (t === '筋斗雲！' || t === '翻雲蓋頂！') at('blink', 0.55, 0.9, x, 1, z);
+    else if (t.startsWith('破浪直突') || t === '反向直突！' || t.startsWith('渡江交叉步') || t === '關山度若飛！' || t === '千里足！') at('rush', 0.45, j(1.1, 0.05), x, 1, z);
+    else if (t === '錦帆空接！') at('board', 0.8, 1, 0, 3.3, BZ);
+    else if (t === '迴帆戲敵！') at('bells', 0.5, 1, x, 1.2, z);
+    else if (t === '倒曳牛尾！' || t.startsWith('大丈夫')) at('land_big', 0.6, 0.85, x, 0, z);
+    else if (t === '不敢動！') at('sig', 0.5, 0.7, x, 1, z);
+    else if (t === '上當了！' || t === '被戲耍了！' || t === '撲空跌倒！') later(0.1, () => crowd('crowd_ooh', 1, 0.32));
+  }
+  function wuhou(n, b, x, z) {
+    switch (n) {
+      case 10: play('ult_wuhou', 0.85, 1); break;
+      case 13: case 18: at('stone', 0.7, 1, x, 0, z); break;
+      case 11: case 12: case 14: case 20: at('stone', 0.55, j(1.15, 0.05), x, 1, z); break;
+      case 1: case 15: play('pluck', 0.5, 1 + 0.12 * clamp(b, 0, 2)); break;
+      case 2: case 16: play('lamp', 0.5, 0.8); break;
+      case 17: play('lamp', 0.6, 1.2); play('perfect', 0.45, 0.9); break;
+      case 21: play('lamp', 0.5, 1.1); break;
+      case 4: case 23: at('pass', 0.4, 0.7, x, 1.4, z); break;
+      case 5: case 3: at('pluck', 0.5, 1.25, x, 1.4, z); break;
+      case 6: play('blink', 0.65, 0.9); break;
+      case 7: at('fire', 0.5, 1.1, x, 0.5, z); break;
+      case 9: play('sig', 0.65, 0.8); break;
+      case 24: play('horn', 0.5, 0.85); break;
+      case 0: play('ult_off', 0.4, 1); break;
+    }
+  }
+  function libai(n, b, x, z) {
+    switch (n) {
+      case 16: play('ult_libai', 0.8, 1); break;
+      case 2: play('pluck', 0.55, [0.9, 1.0, 1.2, 1.35][clamp(b, 0, 3)]); break;
+      case 3: play('pluck', 0.6, 1.35); later(0.11, () => play('pluck', 0.6, 1.6)); later(0.22, () => play('perfect', 0.4, 0.9)); break;
+      case 4: case 5: case 7: at('blink', 0.5, n === 4 ? 0.85 : 1.05, x, 1, z); break;
+      case 11: at('pour', 0.6, 1, x, 1.2, z); break;
+      case 8: at('rush', 0.4, 0.8, x, 1, z); break;
+      case 9: at('swing', 0.4, 1.1, x, 1, z); break;
+      case 10: case 20: play('perfect', 0.5, 1.15); break;
+      case 12: case 13: play('perfect', 0.5, 0.8); break;
+      case 14: at('steal', 0.6, 1.1, x, 2, z); break;
+      case 15: at('clash', 0.5, 1.25, x, 1.2, z); break;
+      case 17: case 18: case 22: play('horn', 0.4, 1.2); break;
+      case 19: at('swing', 0.45, 0.8, x, 2, z); break;
+      case 0: play('ult_off', 0.4, 1); break;
+    }
+  }
+  function zhanghe(n, b, x, z) {
+    switch (n) {
+      case 1: play('ult_zhanghe', 0.8, 1); break;
+      case 2: at('swing', 0.55, 0.9 + 0.14 * clamp(b, 0, 5), x, 2, z); break;
+      case 3: at('slap', 0.6, 1.15, x, 2, z); break;
+      case 5: case 6: case 9: at('swing', 0.5, 1.15, x, 1.6, z); break;
+      case 8: at('ball', 0.5, 1.15 + 0.1 * clamp(b, 0, 3), x, 2.8, z); break;
+      case 10: case 11: play('horn', 0.5, 1.1); break;
+      case 12: at('land_big', 0.6, 0.95, x, 0, z); break;
+      case 13: at('jump', 0.6, 1.2, x, 1, z); break;
+      case 0: play('ult_off', 0.4, 1); break;
+    }
+  }
+  /** 二郎神：天眼「叮」、彈弓「啪」、劈山、細犬的叫聲、法相的低沉號角。假球的聲音跟真的一樣，不會洩底。 */
+  function erlang(n, b, ours, x, z) {
+    switch (n) {
+      case 20: if (b === 1) play('ult_erlang', 0.85, 1); else { play('horn_low', 0.7, 1); later(0.1, () => at('stone', 0.5, 0.75, x, 0, z)); } break;
+      case 21: if (b === 1) play('ult_erlang', 0.85, 1.12); else play('eye', 0.6, 0.8); break;
+      case 2: at('eye', 0.4, 1.35, x, 1.8, z); break;
+      case 3: at('wing', 0.65, b === 1 ? 1.2 : b === 2 ? 0.95 : 0.8, x, 2, z); break;
+      case 4: if (ours) at('sling', 0.6, 1, x, 1.6, z); break;   // 對手聽不到彈弓聲，才不會一聽就知道是假球
+      case 6: play('eye', 0.45, b === 1 ? 1 : b === 2 ? 1.19 : 1.5); break;
+      case 7: play('eye', 0.6, 1); later(0.09, () => play('eye', 0.6, 1.26)); later(0.18, () => play('eye', 0.65, 1.5)); break;
+      case 8: if (ours) at('wing', 0.5, 1.35, x, 1.6, z); break;
+      case 9: at('sling', 0.55, 1.3, x, 1.5, z); break;
+      case 10: case 11: if (ours) at('blink', 0.4, n === 10 ? 1.25 : 0.95, x, 1, z); break;
+      case 12: at('slap', 0.7, 0.9, x, 2.6, z); at('wing', 0.7, 1.05, x, 2.4, z); break;
+      case 13: at('wing', 0.4, 1.15, x, 2.6, z); break;
+      case 14: at('bark', 0.75, 1, x, 0.6, z); break;
+      case 15: at('bark', 0.5, 1.2, x, 0.6, z); break;
+      case 16: at('cleave', 0.85, 1, x, 0.5, z); break;
+      case 18: at('wing', 0.8, 0.85, x, 2.4, z); later(0.06, () => at('rush', 0.55, 0.9, x, 2, z)); break;
+      case 19: play('eye', 0.6, 0.72); at('clash', 0.45, 1.3, x, 1.6, z); break;
+      case 22: at('bark', 0.85, 0.9, x, 0.6, z); later(0.16, () => at('bark', 0.7, 1.05, x, 0.6, z)); break;
+      case 24: at('land_big', 0.85, 0.7, x, 0, z); break;
+      case 0: play('ult_off', 0.4, 1); break;
+    }
+  }
+  /** 后羿：起跳＝弓弦（十種起跳十個音）、射落太陽、樹長出來、繩子拉球、放箭。 */
+  function houyi(n, b, ours, x, z) {
+    switch (n) {
+      case 1: at('string', 0.4, PENTA[((b % 10) + 10) % 10], x, 1.4, z); break;
+      case 2: play('sunfall', 0.6, 1); break;
+      case 3: at('rope', 0.7, 1, x, 1.6, z); break;
+      case 4: at('tree', 0.75, 1, x, 1, z); break;
+      case 5: at('bow_draw', 0.6, 1, x, 1.5, z); break;
+      case 6: case 9: at('bow', 0.8, 1, x, 1.5, z); later(0.1, () => at('slap', 0.6, 0.8, x, 2.4, z)); break;
+      case 7: case 8: case 15: at('bow', 0.65, n === 15 ? 1.12 : 1.05, x, 1.5, z); break;
+      case 10: if (ours) at('rush', 0.35, 1.1, x, 0.6, z); break;
+      case 12: at('string', 0.45, 2, x, 2, z); break;
+      case 13: at('string', 0.4, 0.75, x, 1.8, z); break;
+      case 14: later(0.9, () => play('gong_end', 0.5, 1)); break;
+      case 20: if (b === 1) play('ult_houyi', 0.85, 1); else { at('bow_draw', 0.7, 1.1, x, 1.5, z); later(0.45, () => at('bow', 0.8, 1.1, x, 1.5, z)); } break;
+      case 21: if (b === 1) play('ult_houyi', 0.85, 0.94); else { at('bow_draw', 0.7, 0.85, x, 1.5, z); later(0.45, () => at('bow', 0.8, 0.85, x, 1.5, z)); } break;
+      case 22: at('bow', 0.8, 0.8, x, 1.6, z); later(0.05, () => play('eye', 0.35, 0.7)); break;
+      case 0: play('ult_off', 0.4, 1); break;
+    }
+  }
+  /**
+   * 神殿四名（只有網頁版）：Minecraft 版沒有他們的音檔，用現有的聲音拼。
+   * 哪吒＝火焰＋衝刺＋號角、嫦娥＝鈴聲＋翅膀、八戒＝低沉號角＋重落地＋石頭、左慈＝閃現＋倒酒＋高音鈴。
+   */
+  function myth(s, n, b, mine, x, z) {
+    const c = n % 100, w = n < 200 ? 0 : n < 300 ? 1 : n < 400 ? 2 : 3;
+    const tg = b >= 0 && s.p[b] ? s.p[b] : null, tx = tg ? tg.x : x, tz = tg ? tg.z : z;
+    if (c === 21 || c === 22) {   // 必殺開場（b＝1）／必殺中換段
+      const up = c === 22 ? 1.08 : 1;
+      if (b === 1) {
+        if (w === 0) { play('fire', 0.8, 0.9 * up); later(0.05, () => play('rush', 0.7, 0.85)); later(0.18, () => play('horn', 0.6, 1.1 * up)); }
+        else if (w === 1) { play('bells', 0.7, up); later(0.1, () => play('wing', 0.6, 1.2)); later(0.32, () => play('perfect', 0.5, 1.2 * up)); }
+        else if (w === 2) { play('horn_low', 0.75, 0.9 * up); later(0.22, () => play('land_big', 0.85, 0.75)); later(0.4, () => play('stone', 0.5, 0.8)); }
+        else { play('blink', 0.7, 0.85 * up); later(0.15, () => play('pour', 0.6, 1)); later(0.35, () => play('bells', 0.5, 1.4 * up)); }
+      } else play(['fire', 'bells', 'land_big', 'blink'][w], 0.55, 1.1 * up);
+      return;
+    }
+    switch (n) {
+      // 哪吒
+      case 101: at('bells', 0.5, 1.25, x, 1.2, z); later(0.08, () => play('perfect', 0.35, 1.1)); break;   // 蓮花化身
+      case 102: at('fire', 0.55, 1.15, x, 1.2, z); at('swing', 0.45, 1.1, x, 1.2, z); break;              // 火尖槍
+      case 103: at('swing', 0.5, 0.9, x, 1.2, z); later(0.06, () => at('fire', 0.45, 1.05, x, 1, z)); break;   // 回馬槍
+      case 104: case 106: at('clash', 0.6, 1.2, tx, 1.4, tz); break;                                   // 乾坤圈截球／打掉
+      case 105: at('swing', 0.35, 1.3, x, 1.4, z); break;                                              // 乾坤圈沒打中
+      case 107: at('rope', 0.6, 1.15, tx, 1.2, tz); break;                                             // 混天綾纏住
+      case 108: at('rope', 0.55, 0.95, tx, 1.2, tz); break;                                            // 混天綾拉人
+      case 109: at('fire', 0.35, 1.2, x, 0.2, z); break;                                               // 火輪印
+      case 110: case 111: at('fire', 0.6, 0.95, x, 2, z); at('rush', 0.45, 1, x, 1.5, z); break;       // 翻江補扣、火尖槍翻江
+      case 112: at('clash', 0.6, 0.85, 0, RY, RZ); later(0.08, () => play('eye', 0.4, 1.2)); break;    // 乾坤圈鎖籃框
+      case 113: at('pour', 0.6, 0.8, x, 0.5, z); break;                                                // 翻江
+      case 130: play('clash', 0.8, 0.8); later(0.1, () => at('land_big', 0.6, 0.9, x, 0, z)); break;   // 收尾「乾坤一擲」
+      case 131: at('pour', 0.35, 1.15, x, 0.5, z); break;                                              // 鬧海
+      case 132: play('pour', 0.8, 0.7); later(0.12, () => play('horn_low', 0.6, 1)); later(0.3, () => crowd('crowd_ooh', 2, 0.45)); break;   // 東海翻騰
+      // 嫦娥
+      case 201: play('pluck', 0.4, 1.2); break;                                                        // 換月相
+      case 202: if (mine) play('perfect', 0.4, 1.3); break;                                            // 仙藥好了
+      case 203: case 209: at('wing', 0.6, 1.2, x, 1.5, z); later(0.1, () => at('blink', 0.45, 1.2, x, 2, z)); break;   // 奔月
+      case 204: case 205: at('wing', 0.4, 1.3, x, 1.2, z); break;                                      // 霓裳迴旋／霓裳羽衣
+      case 206: at('bells', 0.45, 1.15, tx, 1, tz); break;                                             // 清輝照路
+      case 207: at('land', 0.6, 1.2, tx, 0, tz); break;                                                // 玉兔絆腳
+      case 208: at('perfect', 0.5, 1.2, tx, 1, tz); break;                                             // 仙藥
+      case 210: at('wing', 0.4, 0.7, x, 1, z); break;                                                  // 月宮清冷
+      case 230: play('bells', 0.7, 0.9); later(0.25, () => play('perfect', 0.5, 1)); break;            // 收尾「天涯共此時」
+      // 八戒
+      case 301: at('ball', 0.7, 0.6, x, 1, z); break;                                                  // 天蓬肚皮彈開
+      case 303: at('land', 0.45, 0.75, x, 0, z); break;                                                // 拱
+      case 304: case 316: at('swing', 0.5, 0.8, x, 1.2, z); break;                                     // 倒打一耙
+      case 305: play('ball', 0.45, 0.65); break;                                                       // 西瓜滾進來
+      case 306: at('catch', 0.5, 0.7, x, 1.2, z); later(0.12, () => at('pour', 0.35, 1.4, x, 1.2, z)); break;   // 吃西瓜
+      case 307: at('squeak', 0.6, 0.8, tx, 0, tz); later(0.1, () => at('land', 0.55, 0.9, tx, 0, tz)); break;   // 踩到西瓜皮
+      case 308: at('squeak', 0.45, 0.7, x, 0, z); break;                                               // 滑壘
+      case 309: at('tree', 0.6, 1, x, 1, z); break;                                                    // 變大樹
+      case 310: at('stone', 0.6, 1, x, 0.5, z); break;                                                 // 變石頭
+      case 311: case 314: at('land_big', 0.7, 0.85, x, 0, z); break;                                   // 釘耙扣、淨壇補扣
+      case 312: at('pluck', 0.4, 0.9, tx, 1.2, tz); break;                                             // 一團和氣
+      case 313: at('slap', 0.6, 0.85, tx, 2, tz); break;                                               // 九齒釘耙
+      case 315: at('pass', 0.45, 0.8, x, 1.4, z); break;                                               // 倒打一耙・背傳
+      case 330: play('horn_low', 0.45, 1.3); break;                                                    // 收尾「吃飽睡覺」
+      case 331: play('horn', 0.5, 1); break;                                                           // 睡飽了
+      // 左慈
+      case 401: at('blink', 0.55, 0.9, x, 1, z); break;                                                // 緩步難追：散成青氣
+      case 402: at('blink', 0.5, 1.2, x, 1, z); later(0.06, () => at('catch', 0.4, 1.3, tx, 1.2, tz)); break;   // 柑子掉包
+      case 403: play('eye', 0.45, 1.1); break;                                                         // 眇目窺破
+      case 404: at('rope', 0.5, 1.3, tx, 1.2, tz); break;                                              // 千里取薑
+      case 405: at('swing', 0.5, 1.2, x, 1.2, z); break;                                               // 拂塵掃球
+      case 406: at('string', 0.45, 1.1, x, 1.4, z); break;                                             // 盤中釣魚
+      case 407: case 416: at('wing', 0.55, 1.25, tx, 1.8, tz); break;                                  // 白鴿啄走、擲杯化鳩
+      case 408: at('blink', 0.45, 1.05, tx, 1, tz); break;                                             // 探囊取物
+      case 409: at('blink', 0.55, 0.95, x, 1, z); later(0.05, () => at('steal', 0.6, 1, x, 1.2, z)); break;   // 化羊現身抄截
+      case 410: case 411: case 417: at('blink', 0.5, n === 417 ? 0.8 : 1.1, x, 1, z); break;           // 現身、羊群幻影、化羊遁形
+      case 412: at('steal', 0.55, 1.1, tx, 1.2, tz); break;                                            // 分身抄截
+      case 413: play('perfect', 0.45, 1.05); break;                                                    // 仙術點化
+      case 414: at('wing', 0.5, 1.15, x, 1.8, z); break;                                               // 白鴿傳書
+      case 415: at('pour', 0.6, 1, x, 1.2, z); break;                                                  // 一升酒
+      case 430: play('wing', 0.7, 0.85); later(0.15, () => play('bells', 0.55, 1.2)); break;           // 收尾「騎鶴而去」
+      default: if (n >= 450 && n <= 458) at('blink', 0.45, 1 + 0.04 * (n - 450), x, 1.4, z);        // 仙術投籃出手
+    }
+  }
+  /** 原本八名有特寫的必殺照特寫放，其他人放招牌聲（傳奇、神殿各自的必殺事件另外有專屬聲）。 */
+  function ult(s) {
+    const id = s.cine ? s.cine.id : '';
+    return { zg_ult: 'ult_zhuge', zy_ult: 'ult_zhaoyun', gy_ult: 'ult_guanyu', zl_ult: 'ult_zhangliao', lb_ult: 'ult_lubu', zf_ult: 'ult_zhangfei', cc_ult: 'ult_caocao', dw_ult: 'ult_dianwei' }[id] || 'sig';
+  }
+  /** 每名武將的招牌聲高低不一樣（照 Java 的 String.hashCode）。 */
+  function sigPitch(pa) {
+    if (!pa) return 1;
+    let h = 0; for (const ch of pa.h) h = (h * 31 + ch.charCodeAt(0)) | 0;
+    return 0.88 + (((h % 9) + 9) % 9) * 0.035;
+  }
+  return {
+    unlock, reset, step, crowd,
+    ready: () => state === 2 && sfxOn(),
+    test: (withCrowd) => { unlock(); setTimeout(() => { play('net', 0.7, 1); if (withCrowd) later(0.15, () => { crowdUntil = 0; crowd('crowd_clap', 1, 0.4); }); }, state === 2 ? 0 : 600); },
+    stat: () => ({ state, ok: nOk, all: nAll, ctx: ac ? ac.state : 'none', cnt: Object.assign({}, cnt) }),
+    clearLog: () => { for (const k in cnt) delete cnt[k]; },
+  };
+})();
+['pointerdown', 'touchend', 'keydown'].forEach(t => document.addEventListener(t, () => SFX.unlock(), true));
 function handleEvents(s) {
   slideTeleports(s);
+  SFX.step(prev, s);
   for (const [type, a, b, n, text] of s.ev) {
     if (type === 'POP') { spawnPop(a, b, n, text); continue; }
     vibEvent(type, a, b, n, text, s);
@@ -5026,6 +5469,7 @@ function lgCutIn(type, a, name) {
 }
 /** 甘寧的銅鈴聲（網頁音訊合成，不用音檔） */
 function lgBell() {
+  if (!sfxOn() || SFX.ready()) return;   // 音檔載好後由 SFX 放銅鈴聲
   try {
     lgAC = lgAC || new (window.AudioContext || window.webkitAudioContext)();
     if (lgAC.state === 'suspended') lgAC.resume();
@@ -9538,7 +9982,7 @@ function chips(el, list, key) {
   el.innerHTML = '';
   list.forEach(([v, t]) => {
     const c = document.createElement('button'); c.className = 'chip' + (save[key] === v ? ' sel' : ''); c.textContent = t;
-    c.addEventListener('click', () => { save[key] = v; if (key === 'gfx') delete save.gfxLo; if (key === 'vib' && v) vib(VIB.test, 9); persist(); renderLobby(); });
+    c.addEventListener('click', () => { save[key] = v; if (key === 'gfx') delete save.gfxLo; if (key === 'vib' && v) vib(VIB.test, 9); if (key === 'snd' && v) SFX.test(v === 2); persist(); renderLobby(); });
     el.appendChild(c);
   });
 }
@@ -9711,6 +10155,8 @@ function renderLobby() {
   if (save.vib == null) save.vib = 1;
   if (CAN_VIB) chips($('vibs'), [[1, '開'], [0, '關']], 'vib');   // 蓋火鍋、搶籃板、抄截、灌籃、放必殺時手機震一下
   else $('vibs').innerHTML = '<span class="vibNo">這台裝置的瀏覽器不支援</span>';
+  if (save.snd == null) save.snd = 2;
+  chips($('snds'), [[2, '開'], [1, '無觀眾'], [0, '關']], 'snd');   // 2 全開、1 只關觀眾（進球歡呼、火鍋「喔～」）、0 全關；選開的時候試放一聲
   $('goSub').textContent = `3 對 3・人機對戰・${['新兵', '校尉', '將軍', '霸王'][save.diff]}`;
   curPills(); ensureLobbyRig();
 }
@@ -11423,7 +11869,7 @@ $('g1').addEventListener('click', () => doGacha(1));
 $('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
-window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, vibEvent, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate };
+window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, vibEvent, SFX, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate };
 // ───────── 連線同步計算：跨裝置一致性測試（網址加 ?synctest）─────────
 // 這台裝置用同一份比賽核心把固定的幾場比賽跑一遍，跟電腦上 Java 算出的標準答案（sync-expect.json）逐段比對。
 // 全部一致＝這台裝置跟電腦算得一模一樣，連線時兩邊各自算也不會分岔。不會讀寫存檔。
