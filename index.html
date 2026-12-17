@@ -171,6 +171,7 @@ tr.me td{color:#ffe08a}
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--dim);background:var(--bg);z-index:60}
 .bubble{position:fixed;transform:translate(-50%,-100%);padding:.4vmin 1.4vmin;border-radius:1.4vmin;background:#fff;color:#222;font-size:2.4vmin;font-weight:700;white-space:nowrap;pointer-events:none}
 .bubble.rbgo{background:#1f7a3e;color:#d8ffe2;font-weight:900;font-size:2.8vmin;border:2px solid #6cf08a;box-shadow:0 0 2vmin rgba(108,240,138,.7);animation:rbp .35s ease-in-out infinite alternate}
+.bubble.rbhold{background:#6a4d08;color:#fff0c0;font-weight:900;font-size:2.4vmin;border:2px solid #ffd24a;box-shadow:0 0 1.6vmin rgba(255,210,74,.6)}
 @keyframes rbp{from{transform:translate(-50%,-100%) scale(1)}to{transform:translate(-50%,-100%) scale(1.12)}}
 /* 頭上跳字：招名（金）、成功（青）、沒成功（灰），往上飄再淡出 */
 #pops{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
@@ -892,7 +893,7 @@ tr.me td{color:#ffe08a}
 <div id="ltoast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="core.js?v=0016e6cbd6de"></script>
+<script src="core.js?v=87e4c825936b"></script>
 <script>
 "use strict";
 (function () {
@@ -9431,6 +9432,11 @@ function animRig(r, q, ip, dt, time) {
     la = -1.15 + Math.sin(time * 7) * 0.12; lz = -0.95;
     ra = -0.4 + Math.sin(time * 7 + 1.5) * 0.1; rz = 1.15;
     ll = 0.1 + ph * 0.18 * slide; rl = -0.1 - ph * 0.18 * slide;
+  } else if (q.rh === 2 && !holder && st === 'NORMAL' && !air) {
+    // 已經按了籃板、核心在等最好的起跳時機（Reb.pending）：蹲低預備、雙手舉到胸前，看得出來有按到（12/17 使用者：按了沒跳）
+    const bob = Math.sin(time * 10) * 0.04;
+    lean = 0.26; drop = -0.12 + bob; splay = Math.max(splay, 0.24);
+    la = ra = -1.75 + bob * 2; lz = -0.25; rz = 0.25;
   }
   // ───── 動作技的動作（核心給的動作名稱）─────
   // 上籃、灌籃出手那格核心會把動作改名成「xxx_finish」：計時接著原本的動作算，轉身上籃才不會轉兩圈
@@ -10171,9 +10177,10 @@ function updateScene(dt, time) {
   });
   // 籃板：現在按搶得到 → 自己頭上提示（放頭上才不會被身體擋住）
   const mq = myP();
-  if (mq && mq.rh === 1 && !mq.say && rigs[cur.me]) {
+  if (mq && (mq.rh === 1 || mq.rh === 2) && !mq.say && rigs[cur.me]) {
+    // 綠＝現在按搶得到；黃＝已經按了，正在等最好的起跳時機（在空中、動作中按的也記住了），時間到自己跳
     const r = rigs[cur.me], v = new THREE.Vector3(r.ip.x, r.ip.y + 32 * P * r.k + 0.8, r.ip.z).project(camera);
-    if (v.z <= 1) html += `<div class="bubble rbgo" style="left:${(v.x + 1) / 2 * innerWidth}px;top:${(1 - v.y) / 2 * innerHeight}px">按籃板！</div>`;
+    if (v.z <= 1) html += `<div class="bubble ${mq.rh === 1 ? 'rbgo' : 'rbhold'}" style="left:${(v.x + 1) / 2 * innerWidth}px;top:${(1 - v.y) / 2 * innerHeight}px">${mq.rh === 1 ? '按籃板！' : '瞄準時機…'}</div>`;
   }
   if (bub.innerHTML !== html) bub.innerHTML = html;
 }
@@ -12581,6 +12588,34 @@ async function syncTestPage() {
   draw(verdict, `<p>結果代碼：<b style="font-size:22px;letter-spacing:2px">${code}</b></p><p style="opacity:.8">請把「全部一致」或「不一致」和結果代碼回報給我。</p>`);
 }
 
+// ───────── 新版本提示：GitHub Pages 讓手機把頁面留 10 分鐘，遊戲開著也不會自己換新 ─────────
+// deploy.ps1 每次發布把 PAGE_V 和 ver.txt 寫成同一個發布編號（14 位數）；手機定時抓 ver.txt（只有十幾個字），比較新就在大廳問要不要更新
+const PAGE_V = '20261217100614';
+let vcNew = '', vcAt = 0, vcAskAt = 0;
+async function vcCheck() {
+  if (PAGE_V === '0' || location.protocol === 'file:') return;
+  const now = Date.now();
+  if (!vcNew && now - vcAt > 110000) {
+    vcAt = now;
+    try {
+      const r = await fetch('ver.txt?nc=' + now, { cache: 'no-store' });
+      const v = r.ok ? (await r.text()).trim() : '';
+      // 已經用 ?v=這個編號 重新載入過還是舊頁面（伺服器還沒換好）：不再問同一個編號，免得一直跳
+      if (/^\d{14}$/.test(v) && v > PAGE_V && new URLSearchParams(location.search).get('v') !== v) vcNew = v;
+    } catch (_) {}
+  }
+  if (vcNew && !running && now - vcAskAt > 600000 && $('modal').hidden && !$('lobby').hidden) {
+    vcAskAt = now;
+    modal('<h2>籃壇三國有新版本</h2><div class="sum">網站剛更新了。按「立即更新」重新載入就是最新版，存檔不會不見。</div>',
+      [['等一下', null, 1], ['立即更新', () => { persist(); location.replace(location.pathname + '?v=' + vcNew); return false; }]]);
+  }
+}
+function vcStart() {
+  setTimeout(vcCheck, 3000);
+  setInterval(() => { if (!document.hidden) vcCheck(); }, 20000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { vcAt = 0; vcCheck(); } });   // 從背景切回來馬上問一次
+}
+
 window.onLtReady = function () {
   if (/[?&]synctest/.test(location.search)) { syncTestPage(); return; }   // 一致性測試：不載入存檔、不進大廳
   HEROES = JSON.parse(LT.heroes());
@@ -12589,6 +12624,7 @@ window.onLtReady = function () {
   fillIcons();
   $('loading').hidden = true;
   openLobby();
+  vcStart();
 };
 try { main([]); } catch (e) { $('loading').textContent = '載入失敗：' + e.message; }
 requestAnimationFrame(frame);
