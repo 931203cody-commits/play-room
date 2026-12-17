@@ -892,7 +892,7 @@ tr.me td{color:#ffe08a}
 <div id="ltoast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="core.js?v=8fbaa82de9b9"></script>
+<script src="core.js?v=ed185ce3b4ca"></script>
 <script>
 "use strict";
 (function () {
@@ -5709,7 +5709,7 @@ function wkReset() {
   for (const r of rigs) { r.wkG = null; r.wkHist = null; }
 }
 // ───────── 虎符第二期：二郎神（細犬、劈山走道、法天象地、真假真君、梅山七聖）、后羿（十日、扶桑、金烏火圈、繩箭）的場上畫面 ─────────
-const EY = { mat: {}, dogs: {}, lanes: {}, seven: [], sevenT: 0, suns: null, sunBits: 0, falls: [], trees: {}, crows: [], ropes: {}, dusk: 0 };
+const EY = { mat: {}, dogs: {}, lanes: {}, seven: [], sevenT: 0, trees: {}, crows: [], ropes: {}, dusk: 0 };
 const eyMat = (c) => EY.mat[c] || (EY.mat[c] = toon({ color: c }));
 /** 一個方塊（單位＝Minecraft 版的 1/16 格，整組再縮放） */
 function eyBox(g, x0, y0, z0, x1, y1, z1, c) {
@@ -5768,7 +5768,7 @@ function eyFx(q, r, ip, fx, spawn, t, i) {
 /** 地上與天上：細犬、劈山走道、七聖幻影、十個太陽、扶桑樹、金烏火圈、繩子 */
 function eyGround(s, t, dt) {
   const seen = {};
-  let seven = null, sun = null, dusk = 0;
+  let seven = null, dusk = 0;
   s.p.forEach((q, i) => {
     const r = rigs[i]; if (!r) return;
     // 細犬
@@ -5801,7 +5801,6 @@ function eyGround(s, t, dt) {
       const f = clamp(q.el[2] / 10, 0, 1); L.lm.opacity = 0.22 * f + 0.05 * Math.sin(t * 9); L.em.opacity = 0.85 * f;
     }
     if (q.er && q.er[10] > 0) seven = { team: q.tm, left: q.er[10] };
-    if (q.yi && q.yi[3] === 1) sun = q.yi;
     if (q.yi && q.yi[3]) { let n = 0; for (let k = 0; k < 10; k++) if (q.yi[0] >> k & 1) n++; dusk = Math.max(dusk, n >= 9 ? 1 : n / 12); }
     // 扶桑樹
     if (q.yt) {
@@ -5861,24 +5860,7 @@ function eyGround(s, t, dt) {
     g.root.rotation.y = Math.atan2(g.root.position.x - RIM_X, g.root.position.z - RIM_Z);
     g.mat.opacity = 0.32 * clamp(seven.left / 10, 0, 1) + 0.08 * Math.sin(t * 8 + k);
   });
-  // 上射十日：天上十個太陽，射下的掉下來
-  if (sun && !EY.suns) {
-    EY.suns = []; for (let k = 0; k < 10; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: FX_GLOW, color: 0xffc040, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending })); sp.layers.set(1); sp.renderOrder = 3; scene.add(sp); EY.suns.push(sp); }
-  }
-  if (EY.suns) EY.suns.forEach((sp, k) => {
-    const down = sun && (sun[0] >> k & 1);
-    if (sun && down && !(EY.sunBits >> k & 1)) EY.falls.push({ k, t0: t });
-    sp.visible = !!sun && !down;
-    if (sp.visible) { sp.position.set((k - 4.5) * 1.5, 6.2 + Math.sin(k * 1.7) * 0.5 + Math.sin(t * 2 + k) * 0.08, -3.5); const fl = 1.6 + 0.15 * Math.sin(t * 9 + k); sp.scale.set(fl, fl, 1); }
-  });
-  EY.sunBits = sun ? sun[0] : 0;
-  EY.falls = EY.falls.filter(f => {
-    const u = t - f.t0; if (u > 1.2) return false;
-    if (EY.suns) { const sp = EY.suns[f.k]; sp.visible = true; sp.position.set((f.k - 4.5) * 1.5, 6.2 - u * u * 4, -3.5); sp.material.color.setHex(u < 0.3 ? 0xffffff : 0x803010); sp.material.opacity = 1 - u / 1.2; }
-    if (u < 0.05) fxBurst((f.k - 4.5) * 1.5, 6.2, -3.5, 0xffd24a, 2, 0.5);
-    return true;
-  });
-  if (EY.suns && !EY.falls.length) EY.suns.forEach(sp => { sp.material.color.setHex(0xffc040); sp.material.opacity = 1; });
+  // 十個太陽、射落的金烏、夕陽改在 HFX.yiCourt（照 Minecraft 版 YiRender）
   // 九日盡落：天色變黃昏
   EY.dusk = lerp(EY.dusk, dusk, 0.05);
   if (scene.fog && scene.fog.color) { if (EY.fog0 == null) EY.fog0 = scene.fog.color.getHex(); scene.fog.color.setHex(EY.fog0).lerp(new THREE.Color(0xc0602a), EY.dusk * 0.5); }
@@ -6180,7 +6162,7 @@ const HFX = (() => {
   // ───────── 模組狀態 ─────────
   let B = null, PMAT = null, PAPER = null, UI = null, TX = [], TXO = [];
   const POOL = {}, FXL = [], TW = [], TS = [], TT = [], ST0 = {}, PH = {}, SHL = [], HELP = { k: '', at: 0 }, V = {};
-  const api = { ground, player, marks, hud, ev, reset, ultLabel, toasts: true };
+  const api = { ground, player, marks, hud, ev, reset, ultLabel, toasts: true, get yi() { return YI; }, get batch() { return B; } };   // yi：測試用（看后羿的金烏、餘燼）
 
   // ═════════ 光暈、光環批次（Minecraft 的 glowFlat／glowBill／decal）═════════
   const CAP = 2048;
@@ -6470,6 +6452,7 @@ void main() {
     else if (H.bjHid) { r.body.visible = true; H.bjHid = false; }
     if (!hidFromMe) myFx(q, r, ip, fx, t, k, hs, cine);
     zcFx(s, q, r, ip, t, H, k, hs, cine || hidFromMe, i);
+    if (q.h === 'houyi' || has(fx, 'A')) yiPlayer(s, q, r, ip, fx, t, k, hs, cine || hidFromMe);   // 后羿：留一日、射日火星、射程圈；踩到餘燼的人腳下冒火星
   }
 
   // ───────── 花木蘭（MatchRender.mlFx）─────────
@@ -6692,6 +6675,7 @@ void main() {
       }
       if (s.rs && (my < 0 || (s.rs[2] >> my & 1))) fanMark(s.rs[0], s.rs[1], t);   // 算無遺策：籃板落點（只有看得到的隊）
       myGround(s, t);
+      yiCourt(s, t, dt || 1 / 60);   // 后羿：十個太陽、金烏、餘燼、夕陽
       if (typeof ball !== 'undefined') ballFx(s, t, bf);
     }
     drawFx(t);
@@ -6808,6 +6792,7 @@ void main() {
     if (has(bf, 'F')) { gB(bx, by, bz, 0.4, 0x90, WATER); gF(bx, 0.034, bz, 0.6, 0x70, WATER); }   // 如魚得水的傳球
     TS.forEach((q) => { const age = (t - q.t) / 0.45; gB(q.x, q.y, q.z, 0.26 * (1 - age) + 0.05, 220 * (1 - age), age < 0.4 ? 0xfff0b0 : GOLD); });
     if (has(bf, 'S')) gB(bx, by, bz, 0.45, 0xc0, GOLD);   // 北斗四分球
+    yiBall(t, bf, bx, by, bz);   // 后羿：帶火的太陽球
     // 李白
     if (has(bf, 'M')) {   // 攬明月：球變成月亮
       const p = 0.92 + 0.08 * Math.sin(t * 6);
@@ -6868,6 +6853,7 @@ void main() {
     if (!s || !s.p) return;
     if (type === 'TEXT') { if (a >= 0 && text) mlText(a, text); return; }
     if (type === 'MYTH') { myEv(s, a, b, n, text); return; }
+    if (type === 'HOUYI') { yiEv(s, a, b, n); return; }
     if (type !== 'MULAN' && type !== 'WUHOU' && type !== 'LIBAI') return;
     const meQ = s.me >= 0 ? s.p[s.me] : null, myT = meQ ? meQ.tm : -1, pa = a >= 0 ? s.p[a] : null;
     const mine = !!pa && a === s.me, ours = !!pa && pa.tm === myT, bMe = !!meQ && b === s.me, an = pa ? hname(a) : '';
@@ -7684,9 +7670,247 @@ void main() {
     return box(bg, c, r1, r2) + help;
   }
 
+  // ═════════ 神殿后羿（照 Minecraft 版 YiRender）：十個太陽、射上天的箭、墜落的三足金烏、餘燼、羽毛、九日盡落的夕陽、留一日、帶火的球 ═════════
+  const YI_SUN = 0xffb52a, YI_SUN_L = 0xffeeb0, YI_EMBER = 0xff7a1e, YI_RED = 0xe0401c, YI_DUST = 0xc8b48c, YI_LEAF = 0xe8b030,
+    YI_ROPE = 0xfffaf0, YI_JADE = 0x9ff0c8, YI_CROW = 0x1c1614, YI_WIND = 0xcfe6f0, YI_SHAFT = 0xd8c8a0;
+  const YI = { falls: [], arrows: [], bits: [], ashes: [], trail: [], crows: [], sky: 0, lastT: 0, geo: null };
+  const YI_UP = new THREE.Vector3(0, 1, 0), YI_DIR = new THREE.Vector3();
+  const yiH = (i, salt) => { const v = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const yiSm = (x) => { x = cl(x, 0, 1); return x * x * (3 - 2 * x); };
+  const yiNow = () => performance.now() / 1000;
+  /** 第 k 個太陽在天上的位置：籃框後面排成一道弧 */
+  function yiSunAt(k) { const a = (k - 4.5) * 0.235; return [Math.sin(a) * 9.6, YI_SKY_Y + Math.cos(a) * 3.3, RIM_Z - 4.2]; }
+  const YI_SKY_Y = -0.6;
+  // 一般混色、面向鏡頭的光（網頁版加的）：看台的觀眾顏色很亮，只有加法光的話橘紅色會被洗成一片淡黃白，墊一層實色才看得出火的顏色
+  const nB = (x, y, z, r, a, c) => put('nG', x, y, z, r, a, c, true);
+  /** 一個太陽：外圈紅光、橘色火圈、慢慢轉的八道光芒、白金色的核心 */
+  function yiSun(x, y, z, r, t, a) {
+    nB(x, y, z, r * 1.6, 0x70 * a, YI_RED); nB(x, y, z, r * 1.15, 0xa0 * a, YI_EMBER);
+    gB(x, y, z, r * 2.1, 0x60 * a, YI_RED);
+    gB(x, y, z, r * 1.35, 0xc0 * a, YI_EMBER);
+    for (let i = 0; i < 8; i++) { const an = t * 0.5 + i * Math.PI / 4, q = r * (0.98 + 0.1 * Math.sin(t * 3 + i * 2)); gB(x + Math.sin(an) * q, y + Math.cos(an) * q, z, r * 0.3, 0xb0 * a, YI_SUN); }
+    gB(x, y, z, r * 0.95, 0xff * a, YI_SUN);
+    gB(x, y, z, r * 0.6, 0xff * a, YI_SUN_L);
+  }
+  // 三足金烏（照 YiRender.crow，單位＝1/0.062 格）：黑羽、金喙、紅眼、三隻金腳、尾羽和翅膀邊緣著火；翅膀另外一組才能拍
+  KIT.yiFthC = () => boxGeo([[-1, -0.2, -1.7, 1, 0.2, 1.7, YI_CROW]]);
+  KIT.yiFthE = () => boxGeo([[-1, -0.2, -1.7, 1, 0.2, 1.7, YI_EMBER]]);
+  // 白羽箭：原點在箭尖、朝 +y（箭桿、白羽、火色箭頭）
+  KIT.yiArrow = () => boxGeo([[-0.014, -0.75, -0.014, 0.014, 0, 0.014, YI_SHAFT], [-0.036, -0.75, -0.036, 0.036, -0.58, 0.036, 0xffffff], [-0.03, -0.06, -0.03, 0.03, 0.05, 0.03, YI_EMBER]]);
+  function yiCrow() {
+    if (!PMAT) { PMAT = toon({ vertexColors: true }); PAPER = new THREE.MeshBasicMaterial({ color: 0xffc060, transparent: true, opacity: 0.38, blending: THREE.AdditiveBlending, depthWrite: false }); }
+    if (!YI.geo) {
+      const body = [[-1.6, -1.4, -3.4, 1.6, 1.4, 3.0, YI_CROW], [-1.2, 0.4, 2.6, 1.2, 2.8, 5.0, YI_CROW], [-0.45, 1.0, 5.0, 0.45, 1.8, 7.0, YI_SUN],
+        [-1.3, 1.7, 3.8, -0.9, 2.2, 4.4, YI_RED], [0.9, 1.7, 3.8, 1.3, 2.2, 4.4, YI_RED], [-1.9, -0.5, -7.2, 1.9, 0.2, -3.2, YI_CROW], [-1.5, -0.6, -8.8, 1.5, 0.1, -7.2, YI_EMBER]];
+      for (let i = -1; i <= 1; i++) {
+        const o = Math.abs(i) * 0.5;
+        body.push([i - 0.2, -3.6, -0.6 + o, i + 0.2, -1.2, -0.2 + o, YI_SUN], [i - 0.4, -3.9, -0.7 + o, i + 0.4, -3.5, 0.9 + o, YI_SUN]);
+      }
+      const wing = (sd) => [[Math.min(0, sd * 5), -0.3, -2.6, Math.max(0, sd * 5), 0.3, 1.6, YI_CROW], [Math.min(sd * 5, sd * 9), -0.25, -3.6, Math.max(sd * 5, sd * 9), 0.25, 0.8, YI_CROW],
+        [Math.min(sd * 0.5, sd * 5), -0.2, -4.0, Math.max(sd * 0.5, sd * 5), 0.2, -2.6, YI_RED], [Math.min(sd * 5, sd * 9), -0.2, -5.2, Math.max(sd * 5, sd * 9), 0.2, -3.6, YI_EMBER],
+        [Math.min(sd * 9, sd * 10.4), -0.2, -4.4, Math.max(sd * 9, sd * 10.4), 0.2, -0.6, YI_SUN]];
+      YI.geo = { body: boxGeo(body), wl: boxGeo(wing(-1)), wr: boxGeo(wing(1)) };
+    }
+    const g = new THREE.Group(); g.rotation.order = 'YXZ'; g.scale.setScalar(0.078);   // Minecraft 版 0.062；網頁鏡頭比較遠，放大一點手機才看得清楚
+    const m = new THREE.Mesh(YI.geo.body, PMAT); m.castShadow = true; g.add(m);
+    const wings = [-1, 1].map(sd => { const w = new THREE.Group(); w.position.set(sd * 1.5, 0.9, 0.5); const wm = new THREE.Mesh(sd < 0 ? YI.geo.wl : YI.geo.wr, PMAT); wm.castShadow = true; w.add(wm); g.add(w); return w; });
+    scene.add(g);
+    return { g, wings };
+  }
+  function yiFeathers(x, y, z, n, t) {
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.39996 + t, r = 0.5 + 0.9 * yiH(i, 31);
+      YI.bits.push({ x, y, z, vx: Math.sin(a) * r, vy: 1.4 + 1.3 * yiH(i, 33), vz: Math.cos(a) * r, g: 2.6, t0: t, life: 1.1 + 0.4 * yiH(i, 35), size: 0.045, c: i % 3 === 0 ? YI_EMBER : YI_CROW, glow: false });
+      if (i % 2 === 0) YI.bits.push({ x, y, z, vx: Math.sin(a) * r * 1.5, vy: 1.6, vz: Math.cos(a) * r * 1.5, g: 3, t0: t, life: 0.7, size: 0.13, c: YI_SUN, glow: true });
+    }
+    while (YI.bits.length > 360) YI.bits.shift();
+  }
+  function yiSand(x, z, n, v, t) {
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.39996 + t, r = v * (0.4 + 0.6 * yiH(i, 51));
+      YI.bits.push({ x: x + Math.sin(a) * 0.15, y: 0.08, z: z + Math.cos(a) * 0.15, vx: Math.sin(a) * r, vy: 0.4 + 0.6 * yiH(i, 57), vz: Math.cos(a) * r, g: 1.6, t0: t, life: 0.45 + 0.2 * yiH(i, 61), size: 0.26, c: YI_DUST, glow: true });
+    }
+    while (YI.bits.length > 360) YI.bits.shift();
+  }
+  /** 天上、地上：必殺時籃框後面升起還沒射下來的太陽＋地上一片紅光；九日盡落＝夕陽；墜落的金烏、餘燼、箭、羽毛沙塵 */
+  function yiCourt(s, t, dt) {
+    let ult = null, nine = null, any = false;
+    for (const q of s.p) {
+      if (q.h !== 'houyi' || !q.yi) continue;
+      any = true;
+      if (q.yi[3] > 0) ult = q;
+      let n = 0; for (let k = 0; k < 10; k++) if (q.yi[0] >> k & 1) n++;
+      if (n >= 9) nine = q;
+    }
+    if (!any && !YI.falls.length && !YI.arrows.length && !YI.bits.length && !YI.ashes.length && !YI.trail.length) { YI.sky = 0; for (const c of YI.crows) c.g.visible = false; return; }
+    YI.sky += Math.max(-dt / 0.6, Math.min(dt / 0.8, (ult ? 1 : 0) - YI.sky));
+    if (YI.sky > 0.01) {
+      const e = yiSm(YI.sky);
+      dG(0, 0.0215, 7, 17, 0x58 * e, 0x5a1404);
+      const suns = ult ? ult.yi[0] : 0;
+      for (let k = 0; k < 10; k++) if (!(suns >> k & 1)) {
+        const q = yiSunAt(k), y = q[1] - (1 - e) * 3.4 + Math.sin(t * 1.3 + k * 1.7) * 0.12;
+        yiSun(q[0], y, q[2], (0.88 + 0.06 * Math.sin(t * 4 + k)) * e, t + k, e);   // Minecraft 版 0.72；網頁鏡頭比較遠，放大兩成
+      }
+    } else if (nine) {
+      dG(0, 0.0215, 7, 17, 0x40, 0x602008);
+      const q = yiSunAt(2);   // Minecraft 版在正中間；網頁鏡頭從正面看籃框，正中間會被籃板和進攻計時器擋住，改放左邊（西邊的天空）
+      yiSun(q[0], q[1] + 0.4, q[2], 1.7, t, 0.9);   // Minecraft 版壓低 1.5 格；網頁鏡頭看下去會被看台整顆擋住
+    }
+    // 餘燼：焦黑的地、一閃一閃的火、往上飄的火星
+    YI.ashes = YI.ashes.filter(a => {
+      const age = t - a.t0; if (age > 4) return false;
+      const f = Math.min(1, (4 - age) / 1.2);
+      dG(a.x, 0.032, a.z, 0.85, 190 * f, 0x160a04);
+      for (let i = 0; i < 7; i++) {
+        const an = i * 2.39996, r = 0.12 + 0.5 * yiH(i, 5), px = a.x + Math.sin(an) * r, pz = a.z + Math.cos(an) * r;
+        gF(px, 0.037, pz, 0.14, (120 + 90 * Math.sin(t * 7 + i * 2)) * f, i % 3 === 0 ? YI_SUN : YI_EMBER);
+        const q = (t * 0.8 + yiH(i, 9)) % 1;
+        gB(px, 0.05 + q * 0.55, pz, 0.12 * (1 - q), 200 * (1 - q) * f, YI_EMBER);
+      }
+      return true;
+    });
+    // 墜落的金烏：先在天上亮一下（箭還在飛），再拍著著火的翅膀打轉摔到籃框附近
+    let nc = 0;
+    YI.falls = YI.falls.filter(f => {
+      const a = t - f.t0 - 0.16;
+      if (a < 0) { yiSun(f.x0, f.y0, f.z0, 0.9, t, 1); return true; }
+      const u = a / 0.95;
+      if (u >= 1) {
+        YI.ashes.push({ x: f.x1, z: f.z1, t0: t });
+        fxAdd(RING, f.x1, 0.03, f.z1, YI_EMBER, 1.8, 0.45); fxAdd(BURST, f.x1, 0.3, f.z1, YI_SUN, 1.1, 0.4);
+        yiFeathers(f.x1, 0.3, f.z1, 9, t); shake(0.04);
+        return false;
+      }
+      const w = u * u, x = f.x0 + (f.x1 - f.x0) * u + Math.sin(a * 9) * 0.25 * (1 - u), y = f.y0 * (1 - w) + 0.25 * w, z = f.z0 + (f.z1 - f.z0) * u;
+      nB(x, y, z, 1.25, 0x70, YI_RED); nB(x, y, z, 0.95, 0xc8, YI_EMBER); gB(x, y, z, 1.0, 0x80, YI_EMBER);   // 火光比 Minecraft 版大、以實色為主：金烏本身會擋住中間，看台又亮，只用加法光會變一團淡黃白
+      for (let i = 1; i <= 6; i++) {   // 火尾巴
+        const v = Math.max(0, u - i * 0.08), q = v * v, tx = f.x0 + (f.x1 - f.x0) * v, ty = f.y0 * (1 - q) + 0.25 * q, tz = f.z0 + (f.z1 - f.z0) * v;
+        gB(tx, ty, tz, 0.6 - i * 0.06, 150 - i * 20, i < 3 ? YI_SUN : YI_RED);
+        nB(tx, ty, tz, 0.66 - i * 0.06, 210 - i * 26, i < 3 ? YI_EMBER : YI_RED);
+      }
+      const c = YI.crows[nc] || (YI.crows[nc] = yiCrow()); nc++;
+      c.g.visible = true; c.g.position.set(x, y, z); c.g.rotation.set(0.9 + Math.sin(a * 13) * 0.5, a * 5, 0);
+      const flap = Math.sin(a * 22) * 0.8; c.wings[0].rotation.z = -flap; c.wings[1].rotation.z = flap;
+      return true;
+    });
+    for (let i = nc; i < YI.crows.length; i++) YI.crows[i].g.visible = false;
+    // 箭：白色的軌跡＋箭身
+    YI.arrows = YI.arrows.filter(a => {
+      const u = (t - a.t0) / a.life; if (u > 1.6) return false;
+      if (u < 0) return true;
+      const v = Math.min(1, u), dx = a.x1 - a.x0, dy = a.y1 - a.y0, dz = a.z1 - a.z0;
+      for (let i = 0; i < 9; i++) {
+        const q = v - i * 0.07; if (q < 0) break;
+        gB(a.x0 + dx * q, a.y0 + dy * q, a.z0 + dz * q, 0.13 - i * 0.011, (200 - i * 20) * Math.min(1, (1.6 - u) / 0.6), i < 2 ? YI_SUN_L : YI_ROPE);
+      }
+      if (u <= 1) {
+        const m = prop('yiArrow'); m.position.set(a.x0 + dx * v, a.y0 + dy * v, a.z0 + dz * v);
+        YI_DIR.set(dx, dy, dz); if (YI_DIR.lengthSq() > 1e-6) m.quaternion.setFromUnitVectors(YI_UP, YI_DIR.normalize());
+      }
+      return true;
+    });
+    // 沙塵、羽毛：發光的點，或打轉的小羽毛
+    YI.bits = YI.bits.filter(k => {
+      const a = t - k.t0; if (a < 0) return true;
+      if (a >= k.life) return false;
+      const y = Math.max(0.03, k.y + k.vy * a - k.g * a * a * 0.5), drag = k.glow ? 1 - 0.35 * a : 1, x = k.x + k.vx * a * drag, z = k.z + k.vz * a * drag, f = 1 - a / k.life;
+      if (k.glow) gB(x, y, z, k.size * (k.c === YI_DUST ? 0.7 + a * 1.4 : 0.5 + 0.5 * f), (k.c === YI_DUST ? 110 : 230) * f, k.c);
+      else {
+        const m = prop(k.c === YI_CROW ? 'yiFthC' : 'yiFthE');
+        m.position.set(x, y, z); m.rotation.order = 'YXZ'; m.rotation.set(a * 6 + k.z * 5, k.t0 * 7 + k.x * 9 + a * 4, 0);
+        m.scale.setScalar(Math.max(1e-3, k.size * Math.min(1, f * 3)));
+      }
+      return true;
+    });
+  }
+  /** 后羿身上：留一日（最後一個太陽停在背後的弓上）、上射十日身邊往上的火星、下殺猰貐腳下的射程圈；任何人踩到餘燼：腳下火星 */
+  function yiPlayer(s, q, r, ip, fx, t, k, hs, cine) {
+    if (cine) return;
+    const x = ip.x, y = r.root.position.y, z = ip.z;
+    if (has(fx, 'A')) for (let i = 0; i < 6; i++) {
+      const a = i * 1.05 + t * 3, qq = (t * 1.6 + i / 6) % 1;
+      gB(x + Math.sin(a) * 0.3, y + 0.05 + qq * 0.5, z + Math.cos(a) * 0.3, 0.17 * (1 - qq), 220 * (1 - qq), i % 2 === 0 ? YI_EMBER : YI_RED);
+    }
+    const Y = q.h === 'houyi' && q.yi; if (!Y) return;
+    const f = ip.f || 0, fx0 = Math.sin(f), fz0 = Math.cos(f);
+    if (Y[9] > 0) {
+      yiSun(x - fx0 * 0.34 * hs, y + 1.35 * hs, z - fz0 * 0.34 * hs, 0.3 + 0.03 * Math.sin(t * 8), t * 2, Y[9] < 40 ? 0.6 + 0.4 * Math.sin(t * 18) : 1);
+      rF(x, 0.036, z, 0.95 * k, 0xd0, YI_SUN);
+    }
+    if (Y[3] === 1) for (let i = 0; i < 9; i++) {
+      const qq = (t * 0.9 + i / 9) % 1, a = i * 2.39996 + t * 1.4;
+      gB(x + Math.sin(a) * 0.5 * k, y + 0.1 + qq * 2.1 * hs, z + Math.cos(a) * 0.5 * k, 0.17 * (1 - qq * 0.6), 190 * (1 - qq), i % 3 === 0 ? YI_SUN : YI_EMBER);
+    }
+    if (Y[3] === 2) rF(x, 0.036, z, 1.1 * k * (1 + 0.04 * Math.sin(t * 6)), Y[8] > 0 ? 0xd0 : 0x60, Y[8] > 0 ? YI_SUN : YI_RED);
+  }
+  /** 帶火的球：火尾巴中間亮、往兩邊像翅膀散開；留一日那一球本身就是一顆小太陽 */
+  function yiBall(t, bf, bx, by, bz) {
+    const last = has(bf, 'Y'), hot = last || has(bf, 'U');
+    if (hot) rec(YI.trail, bx, by, bz, t, 0, 0.5); else trim(YI.trail, t, 0.5);
+    YI.trail.forEach((q, i) => {
+      const a = (t - q.t) / 0.5;
+      gB(q.x, q.y, q.z, (last ? 0.5 : 0.32) * (1 - a) + 0.05, 210 * (1 - a), a < 0.25 ? YI_SUN_L : a < 0.55 ? YI_SUN : YI_EMBER);
+      if (i % 2 === 1) nB(q.x, q.y, q.z, (last ? 0.34 : 0.22) * (1 - a) + 0.04, 150 * (1 - a), a < 0.4 ? YI_EMBER : YI_RED);
+      if ((i + 1) % 4 === 0) for (const sd of [-1, 1]) gB(q.x + sd * a * 0.5, q.y - a * 0.2, q.z, 0.16 * (1 - a), 170 * (1 - a), YI_RED);
+    });
+    if (last) yiSun(bx, by, bz, 0.4, t * 2, 1);
+    else if (hot) { nB(bx, by, bz, 0.36, 0x90, YI_EMBER); gB(bx, by, bz, 0.48, 0xc0, YI_EMBER); gB(bx, by, bz, 0.3, 0xc0, YI_SUN); }
+  }
+  /** 事件（照 YiRender.onEv）：起跳光圈、射落太陽、九日盡落、彤弓、登扶桑、繳大風、放箭、射腳邊、射日開場、留一日 */
+  function yiEv(s, ai, bi, n) {
+    const a = ai >= 0 ? s.p[ai] : null; if (!a) return;
+    const b = bi >= 0 ? s.p[bi] : null, t = yiNow(), R = typeof rigs !== 'undefined' ? rigs[ai] : null, hs = (R ? R.k : 1) * 0.9;
+    const bl = typeof ball !== 'undefined' ? ball.position : { x: 0, y: 1, z: 5 };
+    const bow = () => { const f = a.f || 0; return [a.x + Math.sin(f) * 0.5, (a.y || 0) + 1.35 * hs, a.z + Math.cos(f) * 0.5]; };
+    const shoot = (x, y, z, life) => { const q = bow(); YI.arrows.push({ x0: q[0], y0: q[1], z0: q[2], x1: x, y1: y, z1: z, t0: t, life }); fxAdd(BURST, q[0], q[1], q[2], YI_SUN_L, 0.6, 0.22); };
+    const ay = (v) => (a.y || 0) + v * hs;
+    switch (n) {
+      case 0: fxAdd(BURST, a.x, ay(1.5), a.z, YI_SUN, 1.6, 0.6); fxAdd(RING, a.x, 0.03, a.z, YI_SUN_L, 2.0, 0.5); break;
+      case 1: {   // 起跳：腳下一圈，帶火的那幾種是火色；丁、丙、辛揚沙，戊揚起一大片
+        const Y = a.yi, kind = Y ? Y[2] : -1;
+        fxAdd(RING, a.x, 0.03, a.z, kind >= 0 && !(Y[0] >> kind & 1) ? YI_EMBER : YI_DUST, 1.2, 0.35);
+        if (bi === 3 || bi === 2 || bi === 7) yiSand(a.x, a.z, 7, 1.3, t);
+        if (bi === 4) yiSand(a.x, a.z, 14, 2.2, t);
+        break;
+      }
+      case 2: case 14: {   // 射落太陽：一支箭從籃框射上天，金烏掉下來
+        if (n === 14) { shake(0.1); fxAdd(PILLAR, a.x, 0, a.z, YI_SUN, 1.5, 1.2, 0, hs); break; }
+        const kk = cl(bi, 0, 9), q = yiSunAt(kk);
+        YI.arrows.push({ x0: 0, y0: RIM_Y, z0: RIM_Z, x1: q[0], y1: q[1], z1: q[2], t0: t, life: 0.16 });
+        YI.falls.push({ x0: q[0], y0: q[1], z0: q[2], x1: cl(q[0] * 0.75, -6.5, 6.5), z1: RIM_Z + 0.8 + 2.2 * yiH(kk, 91), t0: t });
+        break;
+      }
+      case 3: fxAdd(BURST, a.x, ay(1.3), a.z, YI_JADE, 0.9, 0.35); break;
+      case 4: fxAdd(RING, a.x, 0.03, a.z, YI_SUN, 2.2, 0.6); shake(0.06); break;
+      case 5: fxAdd(RING, a.x, 0.03, a.z, YI_WIND, 3.0, 0.5); break;
+      case 6: case 8: case 9:
+        shoot(bl.x, bl.y, bl.z, 0.1);
+        fxAdd(BURST, bl.x, bl.y, bl.z, n === 8 ? YI_EMBER : YI_SUN_L, 1.3, 0.4, 0.1);
+        yiFeathers(bl.x, bl.y, bl.z, 5, t + 0.1); shake(0.06);
+        break;
+      case 7: shoot(bl.x + 0.5, bl.y + 0.4, bl.z - 0.4, 0.14); break;
+      case 10: yiSand(a.x, a.z, 8, 1.4, t); break;
+      case 11: fxAdd(RING, a.x, 0.03, a.z, YI_LEAF, 2.4, 0.4); break;
+      case 12: fxAdd(BURST, a.x, ay(2.1), a.z, YI_SUN, 0.9, 0.3); break;
+      case 13: fxAdd(BURST, a.x, ay(1.9), a.z, YI_SUN_L, 0.8, 0.3); break;
+      case 15:
+        if (!b) break;
+        shoot(b.x, 0.08, b.z, 0.11);
+        fxAdd(RING, b.x, 0.03, b.z, YI_RED, 1.2, 0.45, 0.11);
+        yiSand(b.x, b.z, 8, 1.5, t + 0.11);
+        break;
+      case 20: fxAdd(PILLAR, a.x, 0, a.z, YI_EMBER, 1.5, 1.1, 0, hs); fxAdd(RING, a.x, 0.03, a.z, YI_SUN, 4.0, 0.9); shake(0.1); break;
+      case 21: fxAdd(PILLAR, a.x, 0, a.z, YI_RED, 1.3, 0.9, 0, hs); fxAdd(RING, a.x, 0.03, a.z, YI_RED, 3.2, 0.7); shake(0.06); break;
+      case 22: fxAdd(BURST, a.x, ay(2.2), a.z, YI_SUN_L, 2.0, 0.5); fxAdd(RING, a.x, 0.03, a.z, YI_SUN, 3.0, 0.6); shake(0.08); break;
+    }
+  }
+
   // ═════════ 比賽結束、離開、換場：全部收掉 ═════════
   function reset() {
     FXL.length = 0; TW.length = 0; TS.length = 0; TT.length = 0; TX = []; TXO = [];
+    YI.falls.length = 0; YI.arrows.length = 0; YI.bits.length = 0; YI.ashes.length = 0; YI.trail.length = 0; YI.sky = 0;
+    for (const c of YI.crows) c.g.visible = false;
     for (const k in ST0) delete ST0[k];
     for (const k in PH) delete PH[k];
     HELP.k = ''; HELP.at = 0;
@@ -11869,7 +12093,7 @@ $('g1').addEventListener('click', () => doGacha(1));
 $('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
-window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, get save() { return save; }, inp, joy, vibEvent, SFX, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate };
+window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, scr(x, y, z) { const v = new THREE.Vector3(x, y, z).project(camera); return [Math.round((v.x + 1) / 2 * innerWidth), Math.round((1 - v.y) / 2 * innerHeight)]; }, get save() { return save; }, inp, joy, vibEvent, SFX, HFX, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate };
 // ───────── 連線同步計算：跨裝置一致性測試（網址加 ?synctest）─────────
 // 這台裝置用同一份比賽核心把固定的幾場比賽跑一遍，跟電腦上 Java 算出的標準答案（sync-expect.json）逐段比對。
 // 全部一致＝這台裝置跟電腦算得一模一樣，連線時兩邊各自算也不會分岔。不會讀寫存檔。
