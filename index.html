@@ -652,6 +652,27 @@ tr.me td{color:#ffe08a}
 .tgban{position:relative;border-radius:1.6vmin;overflow:hidden;border:2px solid #e8b830;padding:2.4vmin 3vmin;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3vmin;align-items:center;box-shadow:0 0 3vmin rgba(255,190,60,.25)}
 .tgban>canvas.sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .tgban>*:not(.sky){position:relative;z-index:1}
+/* 春節活動「年獸來襲」：大廳紅燈籠、活動畫面、比賽中鞭炮春聯提示、紅包／招募券／年糕圖示 */
+.nnlant{position:absolute;top:calc(env(safe-area-inset-top,0px) + 1.6vmin);width:clamp(30px,6vmin,46px);height:clamp(40px,8vmin,62px);pointer-events:none;z-index:2;animation:nnSway 3.2s ease-in-out infinite;transform-origin:50% -1.6vmin}
+.nnlant::before{content:"";position:absolute;left:50%;top:-1.6vmin;width:2px;height:1.8vmin;background:#b08a3a;transform:translateX(-50%)}
+.nnlant i{position:absolute;inset:0;border-radius:45%;background:radial-gradient(circle at 50% 40%,#ff6a3a,#c8101a 70%);box-shadow:0 0 3vmin rgba(255,80,40,.6)}
+.nnlant i::before,.nnlant i::after{content:"";position:absolute;left:25%;right:25%;height:12%;background:#e8b830;border-radius:2px}
+.nnlant i::before{top:-5%}.nnlant i::after{bottom:-5%}
+.nnlant b{position:absolute;inset:0;display:grid;place-items:center;color:#ffe08a;font-weight:900;font-size:clamp(14px,3vmin,22px)}
+@keyframes nnSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.nnhud{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 12.5vmin);transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:.8vmin;pointer-events:none;z-index:3;max-width:92vw}
+.nnhud span{padding:.3vmin 1.3vmin;border-radius:1vmin;background:rgba(110,8,14,.8);border:1px solid #e8b830;color:#ffe9a0;font-weight:900;font-size:clamp(11px,2.1vmin,15px);white-space:nowrap}
+.nnhud span.hot{background:rgba(200,32,42,.94);color:#fff;animation:nnBlink .5s ease-in-out infinite alternate}
+@keyframes nnBlink{to{filter:brightness(1.4)}}
+.nnban{background:radial-gradient(120% 140% at 0% 0%,rgba(232,48,40,.6),#2a0608 72%);--hc:#ffd24a}
+.nnlv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(260px,46vmin,380px)),1fr));gap:1.2vmin}
+.nnlv .hgitem.done{border-color:#e8b830;background:rgba(232,184,48,.08)}
+.nndays{display:flex;flex-wrap:wrap;gap:1vmin}
+.nndays .d{flex:1 1 calc(14% - 1vmin);min-width:clamp(70px,13vmin,104px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4vmin;padding:1vmin;border-radius:1vmin;border:1px solid rgba(255,255,255,.16);background:rgba(200,32,42,.16);font-size:clamp(11px,2vmin,14px)}
+.nndays .d.got{opacity:.55}.nndays .d.today{border-color:#ffd24a;box-shadow:0 0 2vmin rgba(255,210,74,.45)}
+.ic.hb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='3' width='18' height='26' rx='2.5' fill='%23d8202a' stroke='%237a0a10' stroke-width='1.5'/%3E%3Cpath d='M7 10 Q16 17 25 10' fill='none' stroke='%23e8b830' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='14' r='3.2' fill='%23ffd24a' stroke='%23a87a10' stroke-width='1'/%3E%3C/svg%3E")}
+.ic.nnt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' rx='3' fill='%23c8202a' stroke='%236a0a06' stroke-width='1.5'/%3E%3Crect x='6' y='10' width='20' height='12' rx='1.5' fill='none' stroke='%23ffd24a' stroke-width='1.2'/%3E%3Cpath d='M10 16 Q15 11 20 16 Q15 21 10 16Z M20 16 L23 13 L23 19Z' fill='%23ffd24a'/%3E%3C/svg%3E")}
+.ic.nng{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='10' width='22' height='15' rx='4' fill='%23f4ecd8' stroke='%23a89060' stroke-width='1.5'/%3E%3Crect x='8' y='6' width='16' height='7' rx='2.5' fill='%23fff8e8' stroke='%23a89060' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='18' r='3' fill='%23d8202a'/%3E%3C/svg%3E")}
 .tgwheel{position:relative;width:clamp(200px,44vmin,340px);aspect-ratio:1;max-width:100%}
 .tgwheel svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1vmin 2vmin rgba(0,0,0,.55))}
 .tgwheel .rot{transform-box:view-box;transform-origin:0 0}   /* viewBox 以 (0,0) 為圓心：view-box 的參考框從原點起算，所以原點設 0 0 */
@@ -689,6 +710,7 @@ tr.me td{color:#ffe08a}
 <div id="lgNight"></div>
 
 <div id="hud" class="layer" hidden>
+  <div id="nnHud" class="nnhud" hidden></div>
   <div id="board">
     <div class="tm home"><span class="dot" id="pos0"></span><span id="n0">你的隊</span><b id="s0">0</b></div>
     <div class="mid"><div id="clock">4:00</div><div id="shot">24</div></div>
@@ -731,6 +753,7 @@ tr.me td{color:#ffe08a}
 </div>
 
 <section id="lobby" class="lobby" hidden>
+  <div class="nnlant" id="nnL1" hidden style="left:31%"><i></i><b>福</b></div><div class="nnlant" id="nnL2" hidden style="left:64%"><i></i><b>春</b></div>
   <div class="lb-top">
     <div class="lb-me">
       <canvas id="lbAva" width="8" height="8"></canvas>
@@ -749,6 +772,7 @@ tr.me td{color:#ffe08a}
     <button class="side" data-go="roster"><i class="sic" data-ic="roster"></i><span>武將培養</span><em class="badge" id="rosBadge" hidden></em></button>
     <button class="side" data-go="pot"><i class="sic" data-ic="pot"></i><span>潛能</span><em class="badge" id="potBadge" hidden></em></button>
     <button class="side" data-go="hgacha"><i class="sic" data-ic="hero"></i><span>武將招募</span><em class="badge" id="hgBadge" hidden></em><small class="qkcd2" id="qkCd" hidden></small></button>
+    <button class="side" data-go="nian" id="nnSide" hidden><i class="sic" data-ic="nian"></i><span>年獸來襲</span><em class="badge" id="nnBadge" hidden></em><small class="qkcd2" id="nnCd" hidden></small></button>
     <button class="side" data-go="gacha"><i class="sic" data-ic="gacha"></i><span>特質招募</span></button>
     <button class="side" data-go="rank"><i class="sic" data-ic="rank"></i><span>排位</span><em class="badge" id="rkBadge" hidden></em></button>
     <button class="side" data-go="net"><i class="sic" data-ic="net"></i><span>連線對戰</span></button>
@@ -848,6 +872,24 @@ tr.me td{color:#ffe08a}
   </div>
 </section>
 
+<section id="nianScr" class="screen" hidden>
+  <div class="wrap">
+    <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>年獸來襲</h1>
+      <div class="lb-cur"><span class="pill" title="紅包"><i class="ic hb"></i><b data-cur="hb">0</b></span><span class="pill" title="年年有餘招募券"><i class="ic nnt"></i><b data-cur="nnt">0</b></span><span class="pill" title="招募令"><i class="ic tok"></i><b data-cur="tok">0</b></span></div></div>
+    <div class="hgban nnban" id="nnBan"></div>
+    <h2>年獸來襲（挑戰關）</h2>
+    <div class="nnlv" id="nnLv"></div>
+    <h2>每日拜年</h2>
+    <div class="nndays" id="nnDays"></div>
+    <h2>春節限定招募「年年有餘」</h2>
+    <div class="hgban nnban" id="nnGBan"></div>
+    <div class="gres" id="nnRes"></div>
+    <h2>紅包兌換</h2>
+    <div class="hgshop" id="nnShop"></div>
+    <div class="hint" id="nnNote"></div>
+  </div>
+</section>
+
 <section id="helpScr" class="screen" hidden>
   <div class="wrap">
     <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>玩法說明</h1></div>
@@ -865,6 +907,7 @@ tr.me td{color:#ffe08a}
     <div class="detail"><b>技能天賦</b>：必殺、招牌、被動和每個動作技都有一條 6 格的天賦線，自己挑先點哪個技能。三格「成功率 +3%」（招牌還會縮短冷卻）、兩格「能力 +1」（照技能種類加，例如投籃技加中投、三分），最後一格「技能卡」解鎖這招的特殊效果。點亮用對應的技能書（投籃、切入、傳球、防守、籃板書；必殺和招牌用兵法書、被動用心得）加銅錢，後面幾格要武將等級，技能卡要武將 Lv25 和一本名將秘卷。動作技可以自己挑要帶哪幾個上場。</div>
     <div class="detail"><b>獎勵</b>：每場比賽拿球隊經驗、武將經驗、銅錢、元寶、潛能、技能書和軍糧；贏球、難度高、時間長拿得多。將軍、霸王贏球有機會拿將印和名將秘卷。球隊升級送元寶 50、將印 1、潛能材料 1000、潛能精華 100、軍糧 10。</div>
     <div class="detail"><b>虎符奪寶</b>：「武將招募」上方切到虎符奪寶。轉盤轉一次用奪寶券 1 張（或元寶 80、十次 720），會轉到軍糧、銅錢、潛能材料、潛能精華、技能書、將印、招募令或虎符；每轉一次幸運值 +1，滿 60 下一轉一定是虎符 ×5。奪寶券：每天第一場勝利 +1、球隊升一級 +1。虎符到「虎符商店」換招募池抽不到、銅錢也買不到的武將（目前有齊天大聖・孫悟空、二郎神、后羿、殿堂武將花木蘭、武鄉侯、李白、神殿武將哪吒、嫦娥、豬八戒，各 15 虎符入隊、每升一星 6 虎符；現在是第四期「醉鬧蟠桃會」），也能用 3 虎符換名將秘卷。</div>
+    <div class="detail"><b>春節活動「年獸來襲」</b>：除夕 2027/2/5 00:00 到元宵 2/20 23:59（台灣時間），大廳左邊「年獸來襲」。你的 3 人隊打年獸＋兩隻小妖「祟」：每 20 秒場邊冒出一串鞭炮，撿起來按擋拆鈕（電腦 F）丟向年獸，炸到他受驚 1.5 秒、球掉出來；你隊每進一球自家籃架貼一副春聯（最多 3 副），年獸靠近會變慢。小年、除夕、初一三關，打完初一開「年年有餘」無限層。打贏拿紅包，拿去換年獸入隊（300）、年糕（年獸升星）和其他材料；大年初一到初七每天登入領紅包袋。</div>
     <div class="detail">規則：3 對 3 半場，時間到分數高的贏，平手延長 1 分鐘，再平手驟死。隊友與對手隨機。</div>
   </div>
 </section>
@@ -907,7 +950,7 @@ tr.me td{color:#ffe08a}
 <div id="ltoast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="core.js?v=86b6aa43d6ab"></script>
+<script src="core.js?v=b5d6127d7fca"></script>
 <script>
 "use strict";
 (function () {
@@ -980,24 +1023,33 @@ const LOOK = {
   qikai_g:   { skin: 0xf0c29a, hair: 0x18181c, head: 0xc9ced4, trim: 0xe8b84a, extra: 0x2fae84, num: 15, acc: 0x3ad89a },
   qikai_p:   { skin: 0xf0c29a, hair: 0x18181c, head: 0xc9ced4, trim: 0xe8b84a, extra: 0x4ac43a, num: 15, acc: 0x7ae05a },
   hongtang:  { skin: 0x160606, hair: 0x160606, head: 0xe8b84a, trim: 0xe8b84a, extra: 0xe2121a, num: 9, acc: 0xe8141e },
+  // 春節限定・神殿年獸「除夕凶獸」（網頁版自己畫，取材民間故事，不參考其他遊戲）：青黑色長鬃毛、骨白獨角（尖端泛青光）、金色大眼、寬嘴兩根獠牙、四爪獸掌、粗尾巴、破爛深青背心、赤腳獸爪；號碼 12＝一年十二個月
+  // nian_y＝年關（鬃毛尖端冒青色鬼火、眼睛更亮）、nian_l＝新春・瑞獸（金紅鬃毛像舞獅、獨角繫紅綢、脖子紅項圈掛金鈴、紅底金邊背心、胸前倒福）
+  nian:      { skin: 0x2e4a4a, hair: 0x16262a, head: 0xe8e0c8, trim: 0x8a9a7a, extra: 0x1e4048, num: 12, acc: 0x5af0d0 },
+  nian_y:    { skin: 0x2e4a4a, hair: 0x16262a, head: 0xe8e0c8, trim: 0x8a9a7a, extra: 0x1e4048, num: 12, acc: 0x5af0d0 },
+  nian_l:    { skin: 0x2e4a4a, hair: 0xe8502a, head: 0xe8e0c8, trim: 0xf0c040, extra: 0xc8202a, num: 12, acc: 0xffd24a },
+  // 年獸來襲的小妖「祟」（只在挑戰關出現；壓歲錢原本叫「壓祟」）：矮小黑影、紫邊破斗篷連兜帽、兩點紅眼、咧嘴尖牙、細長爪
+  sui:       { skin: 0x1a1420, hair: 0x0e0a12, head: 0x2a2030, trim: 0x6a3a7a, extra: 0x1a1420, num: 4, acc: 0xff3a4a },
 };
 /** 傳奇武將（限定招募、銅錢購買、虎符商店），不在免費名單裡 */
-const LEGEND = ['huangzhong', 'zhouyu', 'ganning', 'xuchu', 'machao', 'sunce', 'taishici', 'zhanghe', 'sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'zuoci', 'caoren', 'kuafu', 'qikai', 'hongtang'];
+const LEGEND = ['huangzhong', 'zhouyu', 'ganning', 'xuchu', 'machao', 'sunce', 'taishici', 'zhanghe', 'sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'zuoci', 'caoren', 'kuafu', 'qikai', 'hongtang', 'nian'];
 /** 第二批傳奇（必殺 40 氣勢） */
 const LEGEND2 = ['machao', 'sunce', 'taishici', 'zhanghe'];
 /** 虎符商店的武將（招募池、銅錢都買不到，只能用虎符換；之後的新武將都放這裡） */
 const TIGER = ['sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'caoren', 'kuafu'];
 /** 殿堂武將（照 Minecraft 版：六個動作技全部帶上場、每隊最多一名；武鄉侯和臥龍是同一個人，不能同隊） */
-const HALL = ['mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'zuoci', 'kuafu'];
+const HALL = ['mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'zuoci', 'kuafu', 'nian'];
 /** 神殿武將（虎符第四期，比殿堂再高一階：多一個神格、七個動作技全部帶上場；跟殿堂合計每隊最多一名，所以也放在 HALL） */
-const TEMPLE = ['nezha', 'change', 'bajie', 'zuoci', 'kuafu'];
+const TEMPLE = ['nezha', 'change', 'bajie', 'zuoci', 'kuafu', 'nian'];
 /** 限時聯動・器鎧（來源：B站器鎧廚俠）：業火器鎧、紅湯器鎧；七個動作技全部帶上場，跟殿堂、神殿合計每隊最多一名（業火＋紅湯同隊例外＝羈絆「好久不見」） */
 const ARMOR = ['qikai', 'hongtang'];
+/** 春節限定（限定招募「年年有餘」、紅包兌換）：年獸；名額照神殿算 */
+const SPRING = ['nian'];
 const capped = (h) => HALL.includes(h) || ARMOR.includes(h);
 /** 這名武將能不能加進這隊（只看名額：殿堂／神殿／器鎧合計一名，業火、紅湯可以湊一對） */
 const capOk = (list, h) => !capped(h) || list.every(x => !capped(x) || (ARMOR.includes(x) && ARMOR.includes(h) && x !== h));
 /** 神殿換造型：哪吒必殺「三頭六臂」換法相、嫦娥神格好了髮簪月亮亮起、八戒神格冷卻中耳朵垂下、夸父神格冷卻中耳朵上的黃蛇盤起來睡；其他時候 null＝本來的樣子 */
-const mythLook = (q) => !q.my ? null : q.h === 'nezha' ? (q.my[0] === 1 ? 'nezha_3' : null) : q.h === 'change' ? (q.my[4] <= 0 ? 'change_g' : null) : q.h === 'bajie' ? (q.my[4] > 0 ? 'bajie_d' : null) : q.h === 'kuafu' ? (q.my[26] ? null : 'kuafu_d')
+const mythLook = (q) => !q.my ? null : q.h === 'nezha' ? (q.my[0] === 1 ? 'nezha_3' : null) : q.h === 'change' ? (q.my[4] <= 0 ? 'change_g' : null) : q.h === 'bajie' ? (q.my[4] > 0 ? 'bajie_d' : null) : q.h === 'kuafu' ? (q.my[26] ? null : 'kuafu_d') : q.h === 'nian' ? (q.my[27] > 0 ? 'nian_l' : q.my[8] ? 'nian_y' : null)
   // 業火：還沒變身＝人類形態業東浪；變身中照原作換三次（廚器拿在手上→腰上多一條腰帶→黑色緊身衣浮出金線→銀甲）；下鍋的蒜苗、青椒形態換配色
   : q.h === 'qikai' ? (!q.my[6] ? 'qikai_h' : qkHenLook(q.my[7] * (q.my[8] ? 1 : 4)) || (q.my[11] === 2 ? 'qikai_g' : q.my[11] === 3 ? 'qikai_p' : null)) : null;
 /** 業火「以器化鎧」變身中的造型（T＝0～120 格；短版 30 格快轉 4 倍）：九段的說明見 qkHenFx */
@@ -1050,8 +1102,8 @@ const personOf = (h) => h === 'wuhou' ? 'zhuge' : h;
 const hallLook = (q) => q.h === 'mulan' && q.ml && q.ml[0] === 2 ? 'mulan_h' : q.h === 'libai' && q.tb && q.tb[0] >= 80 ? 'libai_d' : mythLook(q);
 /** 必殺只要 40 氣勢的武將（按鈕光圈照這個算）；后羿 50、殿堂花木蘭 65（6 星滿十二轉 52）、武鄉侯 75、李白 45 */
 const ULT40 = [...LEGEND2, 'sunwukong', 'erlang', 'nezha', 'caoren'];
-const ULT_COST = { houyi: 50, mulan: 65, wuhou: 75, libai: 45, change: 50, bajie: 45, zuoci: 50, kuafu: 45 };
-const ultCostOf = (h, q) => ARMOR.includes(h) ? (q && q.my ? q.my[5] : h === 'qikai' ? 30 : 50) : q && q.ml && h === 'mulan' ? q.ml[5] : ULT40.includes(h) ? 40 : ULT_COST[h] || 100;
+const ULT_COST = { houyi: 50, mulan: 65, wuhou: 75, libai: 45, change: 50, bajie: 45, zuoci: 50, kuafu: 45, nian: 50 };
+const ultCostOf = (h, q) => ARMOR.includes(h) || h === 'nian' ? (q && q.my ? q.my[5] : h === 'qikai' ? 30 : 50) : q && q.ml && h === 'mulan' ? q.ml[5] : ULT40.includes(h) ? 40 : ULT_COST[h] || 100;
 const FAC = { '蜀': '#2f7a43', '魏': '#3a5fb0', '吳': '#b8322a', '群': '#7a4bb0', '客串': '#c89a2a' };
 const STAT = ['速度', '中投', '三分', '切入', '傳球', '防守', '籃板'];
 const POS = { PG: '控球後衛', SG: '得分後衛', SF: '小前鋒', PF: '大前鋒', C: '中鋒' };
@@ -1610,6 +1662,10 @@ function faceCanvas(id) {
   else if (id.startsWith('qikai')) { px(0, 0, 0xc9ced4, 8, 8); px(0, 0, 0xe8b84a, 2, 2); px(1, 2, 0xe8b84a, 2, 1); px(6, 0, 0xeef0f2, 2, 1); px(0, 2, 0x3aff6a); px(1, 3, 0xe8141e, 2, 2); px(5, 3, 0xe8141e, 2, 2); px(0, 3, 0xe8141e); px(7, 3, 0xe8141e); px(1, 3, 0xff8a7a); px(3, 2, 0xeef0f2, 2, 4); px(2, 6, 0x2e3034, 4, 1); px(3, 7, 0x18181c, 2, 1); if (id === 'qikai_g') { px(0, 1, 0x2fae84, 1, 5); px(7, 1, 0x2fae84, 1, 5); } if (id === 'qikai_p') { px(2, 0, 0x4ac43a, 4, 1); px(3, 0, 0x2c8e2a, 1, 1); } }
   else if (id === 'hongtang') { px(0, 0, 0xe2121a, 8, 8); px(1, 1, 0xe8b84a, 6, 6); px(3, 0, 0xf8dc86, 2, 2); px(3, 2, 0x3aff6a, 2, 1); px(1, 3, 0xd2f06a, 2, 1); px(5, 3, 0xd2f06a, 2, 1); px(0, 2, 0xff3c2e, 1, 1); px(7, 2, 0xff3c2e, 1, 1); px(3, 4, 0x160606, 2, 2); px(2, 6, 0x160606, 4, 1); px(1, 7, 0xe8b84a, 6, 1); }
   else if (id.startsWith('kuafu')) { px(0, 0, L.hair, 8, 2); px(1, 0, 0x4a3020); px(5, 0, 0x4a3020); px(0, 2, L.head, 8, 1); px(3, 2, 0xffd23a, 2, 1); px(0, 3, L.hair, 1, 4); px(7, 3, L.hair, 1, 4); px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(1, 4, 0xf6f1e6); px(2, 4, 0x8a5a1a); px(5, 4, 0x8a5a1a); px(6, 4, 0xf6f1e6); px(3, 5, 0x9a6038, 2, 1); px(3, 6, 0x6a2a1a, 2, 1); px(1, 7, 0x4a3020, 6, 1); if (id === 'kuafu_d') { px(0, 6, 0xe8c020, 1, 2); px(7, 6, 0xe8c020, 1, 2); } else { px(0, 5, 0xe8c020, 1, 3); px(7, 5, 0xe8c020, 1, 3); px(0, 4, 0xa88410); px(7, 4, 0xa88410); } }
+  // 年獸：整張青黑獸臉、頭頂鬃毛＋正中骨白獨角（尖端青光）、兩側長鬃、粗眉、金色大眼直瞳、寬鼻、寬嘴兩根獠牙、下巴鬃毛；
+  // 年關（nian_y）鬃毛冒青色鬼火、眼睛更亮；瑞獸（nian_l）金紅鬃毛、獨角繫紅綢、下巴金鈴；祟：黑色兜帽、兩點紅眼、咧嘴尖牙
+  else if (id.startsWith('nian')) { const yr = id === 'nian_y', lk = id === 'nian_l', EY = yr ? 0xfff07a : 0xffc83a; px(0, 0, L.skin, 8, 8); px(0, 0, L.hair, 8, 2); px(0, 2, L.hair, 1, 6); px(7, 2, L.hair, 1, 6); px(3, 0, yr ? 0x9afff0 : 0x5af0d0, 2, 1); px(3, 1, L.head, 2, 1); if (lk) { px(2, 1, 0xd8202a); px(5, 1, 0xd8202a); px(0, 0, 0xffd24a); px(7, 0, 0xffd24a); } if (yr) { px(1, 0, 0x5af0d0); px(6, 1, 0x5af0d0); px(0, 3, 0x5af0d0); px(7, 4, 0x5af0d0); } px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(1, 4, EY, 2, 1); px(5, 4, EY, 2, 1); px(2, 4, 0x1a0e06); px(5, 4, 0x1a0e06); px(3, 5, 0x0e1416, 2, 1); px(1, 6, 0x4a0e16, 6, 1); px(2, 6, 0xf6f0e0, 1, 2); px(5, 6, 0xf6f0e0, 1, 2); px(1, 7, L.hair); px(6, 7, L.hair); if (lk) px(3, 7, 0xffd24a, 2, 1); }
+  else if (id === 'sui') { px(0, 0, L.skin, 8, 8); px(0, 0, L.hair, 8, 3); px(0, 3, L.hair, 1, 5); px(7, 3, L.hair, 1, 5); px(3, 0, L.head, 2, 1); px(1, 4, 0x5a1020); px(6, 4, 0x5a1020); px(2, 4, 0xff3a4a); px(5, 4, 0xff3a4a); px(2, 6, 0x8a1a2a, 4, 1); px(2, 6, 0xe8e0e8); px(4, 6, 0xe8e0e8); }
   // 李白的影子（libai_s）：整張頭像照亮度換成墨色（跟 3D 模型一樣用 inkOf）
   if (id === 'libai_s') { const d = g.getImageData(0, 0, 8, 8), a = d.data; for (let i = 0; i < a.length; i += 4) { const c = inkOf((a[i] << 16) | (a[i + 1] << 8) | a[i + 2]); a[i] = c >> 16; a[i + 1] = (c >> 8) & 255; a[i + 2] = c & 255; } g.putImageData(d, 0, 0); }
   return cv;
@@ -2048,6 +2104,114 @@ function mythBoxes(kind, B, add, sym, L, hw, hd, home) {
     }
     add('weapon', 1.9, 22.4, -0.6, 2.8, 22.8, 0.6, LEAF); add('weapon', -2.5, 21.2, -0.5, -1.7, 21.6, 0.6, LEAF);
     add('weapon', -1.95, 20.2, -0.7, -0.75, 21.4, 0.5, 0xf49a6a); add('weapon', -1.6, 20.5, 0.5, -1.0, 21.1, 0.58, 0xe86a5a);
+  } else if (kind.startsWith('nian')) {
+    // 春節限定・年獸「除夕凶獸」（網頁版自己畫，取材民間故事：海底凶獸、頭上一支獨角、身形巨大；不參考其他遊戲）：
+    // 青黑獸頭（往前凸的寬口鼻、金色大眼直瞳、粗眉骨、尖耳）、額頭正中一支往後彎的骨白獨角（兩道環紋、尖端泛青光）、寬嘴上下獠牙；青黑長鬃毛蓋住頭頂、兩頰、後腦一路披到背上；
+    // 破爛的深青色背心（前襟敞開露出淺色胸毛、補丁、下襬撕成一條一條）、撕破的短褲、粗壯獸臂（肩上鬃毛、前臂背面一排鬃毛、手腕一圈毛、獸掌四爪）、赤腳獸爪；
+    // 身後一條粗尾巴（背上一排鬃毛、尾端一撮鬃毛；掛在 cape，animRig 甩）
+    // nian_y＝年關：鬃毛尖端冒青色鬼火、眼睛更亮；nian_l＝新春・瑞獸：鬃毛金紅（像舞獅）、獨角繫紅綢、脖子紅項圈掛金鈴、紅底金邊背心（胸前倒福另外貼）、尾巴綁紅綢
+    const yr = kind === 'nian_y', lk = kind === 'nian_l', SK_L = shadeC(skin, 1.3), SK_D = shadeC(skin, 0.72), HAIR_L = lk ? 0xffb030 : shadeC(hair, 1.9), TIP = yr ? 0x5af0d0 : lk ? 0xffd24a : HAIR_L,
+      HORN = L.head, HORN_D = shadeC(L.head, 0.78), HORN_T = 0x5af0d0, EYE = yr ? 0xfff07a : 0xffc83a, FANG = 0xf6f0e0, MOUTH = 0x3a0a10, CLAW = 0xe8e0c8, CLAW_D = 0xb8ae94,
+      VEST = L.extra, VEST_D = shadeC(L.extra, 0.72), TRIM = L.trim, RED = 0xd8202a, RED_D = 0x9a121a;
+    // ── 頭：往前凸的口鼻（鼻頭、鼻孔）、下顎、嘴縫、上獠牙往下突出、下排小尖牙、金色大眼直瞳、粗眉骨、兩頰陰影、尖耳 ──
+    add('head', -4, 0, -4, 4, 8, 4, skin);
+    add('head', -2.7, 0.4, 4, 2.7, 3.6, 5.7, SK_L);
+    add('head', -1.5, 3.0, 5.6, 1.5, 3.8, 6.0, 0x0e1416); sym('head', 0.5, 3.1, 6.0, 1.15, 3.5, 6.06, 0x040606);
+    add('head', -2.7, -0.6, 3.6, 2.7, 0.4, 5.5, SK_D);
+    add('head', -2.5, 0.35, 5.66, 2.5, 0.95, 5.74, MOUTH);
+    sym('head', 1.6, -0.2, 5.3, 2.15, 1.3, 5.8, FANG); sym('head', 1.75, -0.45, 5.4, 2.0, -0.2, 5.7, FANG);
+    sym('head', 0.55, 0.35, 5.3, 0.95, 1.1, 5.62, FANG);
+    sym('head', 0.8, 4.1, 4, 3.1, 5.6, 4.08, EYE); sym('head', 1.75, 4.15, 4.08, 2.15, 5.55, 4.14, 0x1a0e06); sym('head', 2.45, 5.0, 4.1, 2.75, 5.35, 4.16, 0xffffff);
+    sym('head', 0.5, 5.6, 4, 3.5, 6.4, 4.5, SK_D); sym('head', 0.6, 5.8, 4.45, 1.6, 6.5, 4.62, hair);
+    sym('head', 3.0, 1.8, 4, 3.8, 3.6, 4.06, SK_D);
+    sym('head', 3.4, 7.0, -1.2, 4.9, 9.2, 0.4, skin); sym('head', 3.55, 7.2, 0.4, 4.6, 8.7, 0.5, 0x6a2a3a);
+    // 獨角：額頭正中長出來、往後彎三段、兩道環紋、尖端青光；瑞獸綁紅綢（兩條綢尾垂在兩邊）
+    add('head', -0.75, 7.4, 2.4, 0.75, 9.6, 3.9, HORN);
+    add('head', -0.78, 8.3, 2.36, 0.78, 8.55, 3.94, HORN_D); add('head', -0.7, 9.1, 2.3, 0.7, 9.3, 3.8, HORN_D);
+    add('head', -0.58, 9.5, 1.0, 0.58, 11.0, 2.7, HORN);
+    add('head', -0.45, 10.8, -0.6, 0.45, 11.9, 1.2, HORN_D);
+    add('head', -0.32, 11.5, -2.0, 0.32, 12.2, -0.4, HORN_T);
+    if (lk) { add('head', -0.85, 9.3, 1.0, 0.85, 9.9, 2.9, RED); add('head', 0.8, 8.6, 1.8, 1.25, 9.6, 2.3, RED); add('head', -1.25, 8.7, 1.6, -0.8, 9.6, 2.1, RED_D); }
+    // 鬃毛：頭頂、後腦一路披到背、兩側往後梳、兩頰下方像獅子的鬍鬚、下巴、額前幾撮（正中留給獨角）、頭頂一撮一撮往上翹（尖端：年關青色鬼火、瑞獸金色）、後腦髮尾分岔
+    add('head', -4.4, 6.4, -4.6, 4.4, 8.6, 3.0, hair);
+    add('head', -4.7, -4.2, -4.9, 4.7, 8.4, -3.3, hair);
+    sym('head', 3.9, -2.6, -4.7, 4.9, 7.6, 2.6, hair);
+    sym('head', 2.6, -2.2, 3.0, 3.9, 0.8, 4.6, hair);
+    add('head', -2.2, -2.0, 3.0, 2.2, -0.5, 5.0, hair);
+    for (const xx of [-3.3, -2.1, 2.1, 3.3]) add('head', xx - 0.6, 6.0, 3.0, xx + 0.6, 7.6, 4.35, hair);
+    [[-3.7, 1.0], [-2.3, 1.6], [2.3, 1.6], [3.7, 1.0], [-3.0, -1.6], [-1.0, -2.4], [1.0, -2.4], [3.0, -1.6], [0, -3.6]].forEach(([xx, zz], i) => { const h2 = 9.4 + (i % 3) * 0.5; add('head', xx - 0.6, 8.6, zz - 0.7, xx + 0.6, h2, zz + 0.7, i % 2 ? hair : HAIR_L); add('head', xx - 0.3, h2, zz - 0.35, xx + 0.3, h2 + 0.6, zz + 0.35, TIP); });
+    for (let j = 0; j < 6; j++) { const xx = -4.0 + j * 1.6; add('head', xx - 0.6, -5.4 + (j % 2) * 0.9, -4.8, xx + 0.6, -4.0, -3.4, j % 2 ? hair : HAIR_L); add('head', xx - 0.35, -6.0 + (j % 2) * 0.9, -4.5, xx + 0.35, -5.3 + (j % 2) * 0.9, -3.7, TIP); }
+    for (let j = -1; j <= 1; j++) add('head', j * 2.6 - 0.25, -3.6, -4.98, j * 2.6 + 0.25, 7.8, -4.88, HAIR_L);
+    // ── 身體：獸身（淺色胸毛、胸毛下緣一撮一撮）、破爛背心（前襟敞開、滾邊、補丁、下襬撕成條）、隊服顏色腰帶、披到背上的鬃毛、肩上的鬃毛 ──
+    add('body', -hw, 0, -hd, hw, 12, hd, skin);
+    add('body', -2.3, 3.4, hd, 2.3, 10.6, hd + 0.14, SK_L);
+    for (let j = 0; j < 4; j++) add('body', -2.0 + j * 1.05, 2.7 - (j & 1) * 0.5, hd + 0.05, -1.3 + j * 1.05, 3.6, hd + 0.16, SK_L);
+    sym('body', 1.9, 0.8, hd, hw + 0.16, 10.2, hd + 0.2, VEST);
+    sym('body', hw, 0.8, -hd - 0.16, hw + 0.16, 10.2, hd + 0.2, VEST);
+    add('body', -hw - 0.16, 0.8, -hd - 0.2, hw + 0.16, 10.2, -hd, VEST);
+    sym('body', 1.9, 0.8, hd + 0.2, 2.3, 10.2, hd + 0.26, lk ? GOLD : TRIM);
+    sym('body', 2.8, 6.0, hd + 0.2, 3.6, 7.0, hd + 0.26, VEST_D);
+    for (let j = 0; j < 7; j++) { const xx = -hw + 0.1 + j * 1.27, dl = (j * 5 % 3) * 0.35; add('body', xx, -0.3 - dl, -hd - 0.2, xx + 0.9, 0.8, -hd, j & 1 ? VEST_D : VEST); }
+    sym('body', 2.0, -0.4, hd + 0.02, 2.9, 0.8, hd + 0.2, VEST); sym('body', 3.2, -0.9, hd + 0.02, 4.0, 0.8, hd + 0.2, VEST_D);
+    add('body', -hw - 0.25, 0, -hd - 0.25, hw + 0.25, 1.1, hd + 0.25, team);
+    add('body', -hw - 0.5, 6.4, -hd - 0.7, hw + 0.5, 12.6, -0.8, hair);
+    sym('body', hw - 1.4, 8.8, -hd - 0.5, hw + 0.7, 12.8, hd + 0.4, hair);
+    for (let j = 0; j < 6; j++) { const xx = -hw + 0.2 + j * 1.6; add('body', xx - 0.5, 5.4 + (j & 1) * 0.6, -hd - 0.9, xx + 0.5, 6.6, -hd - 0.3, j & 1 ? hair : HAIR_L); add('body', xx - 0.25, 4.9 + (j & 1) * 0.6, -hd - 0.8, xx + 0.25, 5.5 + (j & 1) * 0.6, -hd - 0.4, TIP); }
+    if (lk) {   // 瑞獸：紅項圈（金邊）、紅繩掛一顆金鈴（鈴口、鈴舌）
+      add('body', -2.9, 11.0, -hd - 0.35, 2.9, 12.2, hd + 0.4, RED); add('body', -2.95, 11.0, hd + 0.4, 2.95, 11.25, hd + 0.45, GOLD);
+      add('body', -0.15, 9.8, hd + 0.5, 0.15, 11.0, hd + 0.7, RED_D);
+      add('body', -0.85, 8.2, hd + 0.35, 0.85, 9.8, hd + 1.4, GOLD); add('body', -0.95, 8.1, hd + 0.3, 0.95, 8.4, hd + 1.5, GOLD_D); add('body', -0.2, 7.9, hd + 0.8, 0.2, 8.2, hd + 1.0, 0x5a3a10); add('body', -0.6, 9.3, hd + 1.4, 0.6, 9.5, hd + 1.44, GOLD_L);
+    }
+    // ── 腳：撕破的短褲（隊服顏色、褲腳一高一低）、毛茸茸的小腿（後面一排毛）、腳踝一圈鬃毛、赤腳獸爪（四根白爪） ──
+    add('leg', -2.35, -5.0, -2.35, 2.35, 0.5, 2.35, pants);
+    add('leg', -2.4, -5.7, -2.4, -0.6, -4.9, 2.4, pants); add('leg', 0.9, -5.4, -2.4, 2.4, -4.9, 2.4, pants);
+    add('leg', -2.05, -10.4, -2.05, 2.05, -5.0, 2.05, skin);
+    add('leg', -2.1, -8.0, -2.2, 2.1, -6.0, -1.4, hair);
+    add('leg', -2.3, -10.6, -2.3, 2.3, -9.5, 2.3, hair);
+    add('leg', -2.2, -12, -2.3, 2.2, -10.5, 3.1, skin); add('leg', -2.22, -12.04, -2.32, 2.22, -11.8, 3.12, SK_D);
+    for (let j = 0; j < 4; j++) { const xx = -1.6 + j * 1.07; add('leg', xx - 0.3, -12, 3.1, xx + 0.3, -11.2, 3.75, CLAW); add('leg', xx - 0.2, -12, 3.75, xx + 0.2, -11.6, 4.0, CLAW_D); }
+    // ── 手：粗壯獸臂（肩上鬃毛、前臂背面一排鬃毛、手腕一圈毛；瑞獸換金手環）、獸掌四根白爪＋拇指爪 ──
+    add('arm', -2.15, -10, -2.15, 2.15, 2, 2.15, skin);
+    add('arm', -2.45, -1.2, -2.45, 2.45, 2.7, 2.45, hair);
+    add('arm', -2.3, -7.6, -2.45, 2.3, -3.2, -1.5, hair); for (let j = 0; j < 3; j++) add('arm', -0.45, -7.4 + j * 1.5, -2.9, 0.45, -6.3 + j * 1.5, -2.4, j & 1 ? hair : HAIR_L);
+    add('arm', -2.3, -9.3, -2.3, 2.3, -8.4, 2.3, lk ? GOLD : hair);
+    add('arm', -2.05, -11.6, -2.05, 2.05, -9.3, 2.05, SK_D);
+    for (const xx of [-1.45, -0.48, 0.48, 1.45]) { add('arm', xx - 0.28, -12.7, 0.8, xx + 0.28, -11.4, 1.5, CLAW); add('arm', xx - 0.18, -13.1, 1.1, xx + 0.18, -12.6, 1.6, CLAW_D); }
+    add('arm', -0.3, -11.0, 2.0, 0.3, -10.2, 2.7, CLAW);
+    // ── 尾巴（cape 的原點在後背頂端 (0, 11.6, -hd-0.2)：從腰後長出來、往後拖、尾端翹起一撮鬃毛）──
+    add('cape', -1.0, -11.6, -1.0, 1.0, -9.6, 0.3, skin);
+    add('cape', -0.9, -12.4, -3.6, 0.9, -10.6, -0.8, skin);
+    add('cape', -0.8, -12.9, -6.2, 0.8, -11.2, -3.4, skin);
+    add('cape', -0.7, -12.7, -8.4, 0.7, -11.1, -6.0, skin);
+    add('cape', -0.65, -11.6, -9.8, 0.65, -9.8, -8.0, skin);
+    add('cape', -0.35, -10.8, -8.2, 0.35, -9.8, -0.8, hair); add('cape', -0.3, -11.3, -9.0, 0.3, -9.6, -7.8, hair);
+    add('cape', -1.4, -10.4, -11.4, 1.4, -7.6, -8.6, hair); add('cape', -1.0, -8.0, -11.0, 1.0, -6.6, -9.0, HAIR_L); add('cape', -0.5, -7.0, -10.6, 0.5, -6.1, -9.4, TIP);
+    if (lk) add('cape', -0.78, -12.8, -7.0, 0.78, -11.0, -6.4, RED);
+  } else if (kind === 'sui') {
+    // 年獸來襲的小妖「祟」（只在挑戰關出現；民間故事：半夜摸小孩頭的小妖，壓歲錢原本叫「壓祟」）：
+    // 矮小黑影、紫邊破斗篷連兜帽（兜帽尖、兩支小角穿出來）、兩點紅眼、咧嘴尖牙、細長手臂長爪、斗篷下襬撕成一條一條像黑煙
+    const HOOD = hair, HOOD_L = shadeC(hair, 1.8), TR = L.trim, EYE = 0xff3a4a, CLAW = 0x8a5a9a;
+    add('head', -4, 0, -4, 4, 8, 4, skin);
+    add('head', -4.4, 2.6, -4.4, 4.4, 8.8, 3.4, HOOD); sym('head', 3.6, -0.4, -4.4, 4.4, 2.6, 3.4, HOOD);
+    add('head', -1.4, 8.6, -3.4, 1.4, 10.0, -0.6, HOOD); add('head', -0.7, 9.8, -4.2, 0.7, 10.8, -2.2, HOOD);
+    sym('head', 2.3, 8.4, 0.6, 3.0, 10.0, 1.4, 0x3a2a40);
+    add('head', -4.45, 8.4, 3.0, 4.45, 8.9, 3.5, TR);
+    sym('head', 1.0, 3.8, 4, 2.4, 4.9, 4.1, EYE); sym('head', 1.4, 4.05, 4.1, 2.0, 4.65, 4.16, 0xffd0d8);
+    add('head', -2.4, 1.6, 4, 2.4, 2.3, 4.06, 0x8a1a2a);
+    for (const xx of [-1.8, -0.6, 0.6, 1.8]) add('head', xx - 0.22, 1.3, 4.04, xx + 0.22, 2.3, 4.12, 0xe8e0e8);
+    add('body', -hw, 0, -hd, hw, 12, hd, skin);
+    add('body', -hw - 0.25, 1.0, -hd - 0.3, hw + 0.25, 12.2, hd + 0.25, HOOD);
+    add('body', -1.0, 1.0, hd + 0.25, 1.0, 11.0, hd + 0.3, skin);
+    sym('body', 1.0, 1.0, hd + 0.25, 1.4, 11.0, hd + 0.34, TR);
+    add('body', -hw - 0.3, 4.0, -hd - 0.35, hw + 0.3, 4.6, hd + 0.35, team);
+    add('skirt', -hw - 0.3, 3.0, -2.4, hw + 0.3, 12.4, 2.4, HOOD);
+    for (let j = 0; j < 8; j++) { const w8 = (hw * 2 + 0.6) / 8, xx = -hw - 0.3 + j * w8, dl = (j * 3 % 4) * 0.8; add('skirt', xx + 0.1, 0.4 + dl, -2.45, xx + w8 - 0.1, 3.0, 2.45, j & 1 ? HOOD : HOOD_L); }
+    add('leg', -1.6, -10.6, -1.6, 1.6, 0.5, 1.6, skin);
+    add('leg', -1.8, -12, -1.8, 1.8, -10.6, 2.4, skin);
+    for (const xx of [-1.1, 0, 1.1]) add('leg', xx - 0.25, -12, 2.4, xx + 0.25, -11.4, 3.1, CLAW);
+    add('arm', -1.5, -11, -1.5, 1.5, 2, 1.5, skin);
+    add('arm', -2.0, -5.5, -2.0, 2.0, 2.3, 2.0, HOOD); add('arm', -2.05, -6.4, -2.05, -0.4, -5.4, 2.05, HOOD_L); add('arm', 0.6, -6.0, -2.05, 2.05, -5.4, 2.05, HOOD);
+    for (const xx of [-1.0, 0, 1.0]) add('arm', xx - 0.22, -13.2, 0.2, xx + 0.22, -11.0, 0.8, CLAW);
   } else if (kind === 'qikai_h' || kind === 'qikai_hd' || kind === 'qikai_hb') {
     // ── 限時聯動・器鎧廚俠（來源：B站器鎧廚俠）：業火器鎧變身前的人類形態「業東浪」（照第一集 2:36～3:00；變身中 qikai_hd＝廚器拿在手上、qikai_hb＝腰上多一條腰帶）──
     // 黑色頭巾帽（額頭一圈棕色帶、後腦打結）、圓臉、短鬢角；棕色燈芯絨工作外套敞開（兩個胸袋、翻領、袖口反摺、下擺蓋到大腿）、白 T、卡其工作褲、棕色工作靴；腰間掛黑色廚器（綠色鏡頭）
@@ -2316,7 +2480,7 @@ function heroBoxes(kind, home) {
   const GOLD = HM_GOLD, GOLD_L = HM_GOLD_L, DARK = HM_DARK;
   const cap = kind === 'guanyu' || kind === 'zhangfei' || kind === 'lubu' ? head : hair;
   const jersey = home ? 0x1d2740 : 0xeeeee8, pants = home ? 0x182033 : 0xdcdcd4, shoe = home ? 0x101010 : 0xf2f2f2, sole = home ? 0xe8e8e8 : 0x30343f;
-  const big = kind === 'zhangfei' || kind === 'dianwei' || kind === 'hongtang';
+  const big = kind === 'zhangfei' || kind === 'dianwei' || kind === 'hongtang' || kind.startsWith('nian');
   // 許褚「腰大十圍」：全遊戲最寬；xuchu_n＝裸衣（沒袖子、沒護肩胸甲、皮膚泛紅）
   const xc = kind === 'xuchu' || kind === 'xuchu_n', xcN = kind === 'xuchu_n' || kind === 'machao_n';   // 馬超借許褚裸衣也一樣扯掉袖子
   const pigK = kind.startsWith('bajie');   // 豬八戒：大肚子，全遊戲最寬最厚
@@ -3232,7 +3396,7 @@ function heroBoxes(kind, home) {
       break;
     }
     case 'nezha': case 'nezha_3': case 'change': case 'change_g': case 'bajie': case 'bajie_d': case 'zuoci': case 'kuafu': case 'kuafu_d':
-    case 'qikai': case 'qikai_h': case 'qikai_hd': case 'qikai_hb': case 'qikai_s': case 'qikai_g': case 'qikai_p': case 'hongtang': mythBoxes(kind, B, add, sym, L, hw, hd, home); break;
+    case 'qikai': case 'qikai_h': case 'qikai_hd': case 'qikai_hb': case 'qikai_s': case 'qikai_g': case 'qikai_p': case 'hongtang': case 'nian': case 'nian_y': case 'nian_l': case 'sui': mythBoxes(kind, B, add, sym, L, hw, hd, home); break;
     case 'caoren': {
       // ── 虎符・曹仁「天人」：魏國鐵兜鍪（金眉庇、藍纓往後飄、頓項護頸）、黑鐵魚鱗甲＋護心鏡、獸面金帶扣、層疊披膊、
       //    招牌的「鐵護臂」（前臂整段黑鐵、三道凸棱、金邊、鉚釘）、甲裙、護脛；方臉濃眉、短鬚八字鬍，守城老將的沉穩相 ──
@@ -4637,7 +4801,7 @@ function heroGeo(kind, home) {
   const { B, bw, bd, hw, hd } = heroBoxes(kind, home);
   // 裙擺掛在腿上（跟著腿擺，跑步不會穿過去）：切成左右兩半、換成腿的座標（胯下在 (±2.05, 12)）
   // 許褚的腿比較開（胯下在 ±2.55）
-  const lx = kind.startsWith('xuchu') || kind.startsWith('bajie') ? 2.55 : 2.05;
+  const lx = kind.startsWith('xuchu') || kind.startsWith('bajie') || kind.startsWith('nian') ? 2.55 : 2.05;
   const sk = splitX(B.skirt), legOf = (side) => B.leg.concat(sk.filter(b => (b[0] + b[3]) / 2 * side > 0).map(b => [b[0] - side * lx, b[1] - 12, b[2], b[3] - side * lx, b[4] - 12, b[5], b[6]]));
   let top = 8.35; for (const b of B.head) top = Math.max(top, b[4]);
   // 兩隻手不一樣（甘寧右上臂綁錦緞）時各做一份；畫面的 armL 在 −x＝Minecraft 版的右手
@@ -4668,13 +4832,22 @@ function jerseyDecals(id, team, G) {
     return out;
   }
   // 神殿三人（虎符第四期）：名字號碼繡在背後——哪吒在紅球衣上（金字）、嫦娥在長髮下面的月白衣上（深藍字、小一點）、八戒在袈裟上（深褐字、大一點）；前胸沒有號碼
-  const MYD = { qikai: ['#26262c', 7.6, -G.hd - 0.42, 1], hongtang: ['#f5d070', 7.4, -G.hd - 0.37, 1], kuafu: ['#4a1a04', 5.8, -G.hd - 0.16, 0.95], zuoci: ['#eafff8', 6.6, -G.hd - 0.16, 0.95], nezha: ['#ffe27a', 6.0, -G.hd - 0.1, 1], change: ['#2a4a7a', 7.2, -G.hd - 0.16, 0.8], bajie: ['#4a2a08', 6.0, -G.hd - 0.5, 1.25] }[String(id).replace(/_.*/, '')];
+  // 祟：黑影小妖，沒有球衣號碼
+  if (id === 'sui') return out;
+  const MYD = { nian: ['#e8e0c8', 3.0, -G.hd - 0.28, 0.8], qikai: ['#26262c', 7.6, -G.hd - 0.42, 1], hongtang: ['#f5d070', 7.4, -G.hd - 0.37, 1], kuafu: ['#4a1a04', 5.8, -G.hd - 0.16, 0.95], zuoci: ['#eafff8', 6.6, -G.hd - 0.16, 0.95], nezha: ['#ffe27a', 6.0, -G.hd - 0.1, 1], change: ['#2a4a7a', 7.2, -G.hd - 0.16, 0.8], bajie: ['#4a2a08', 6.0, -G.hd - 0.5, 1.25] }[String(id).replace(/_.*/, '')];
   if (MYD) {
     const cc = document.createElement('canvas'); cc.width = 120; cc.height = 148; const cg = cc.getContext('2d');
     const myH = HMAP[String(id).replace(/_.*/, '')] || h; cg.fillStyle = MYD[0]; cg.textAlign = 'center'; cg.textBaseline = 'middle';
     cg.font = `900 30px ${SANS}`; cg.fillText(h.name || '', 60, 17, 116);
     cg.font = '900 138px "Arial Black",Impact,sans-serif'; cg.fillText(num, 60, 90, 116);
     out.push(plane(cc, 3.6 * MYD[3], 4.4 * MYD[3], 0, MYD[1], MYD[2], true));
+    // 年獸變成新春・瑞獸時胸前貼一個倒「福」（紅底金字菱形；平常藏起來，swapLook 換到 nian_l 才顯示）
+    if (String(id).startsWith('nian')) {
+      const fc = document.createElement('canvas'); fc.width = fc.height = 96; const fg = fc.getContext('2d');
+      fg.translate(48, 48); fg.rotate(Math.PI / 4); fg.fillStyle = '#c8202a'; fg.fillRect(-31, -31, 62, 62); fg.strokeStyle = '#ffd24a'; fg.lineWidth = 4; fg.strokeRect(-27, -27, 54, 54);
+      fg.rotate(-Math.PI / 4 + Math.PI); fg.fillStyle = '#ffd24a'; fg.font = `900 46px ${SANS}`; fg.textAlign = 'center'; fg.textBaseline = 'middle'; fg.fillText('福', 0, 3);
+      const fu = plane(fc, 4.4, 4.4, 0, 5.3, G.hd + 0.33, false); fu.userData.nnFu = true; fu.visible = id === 'nian_l'; out.push(fu);
+    }
     return out;
   }
   // 曹仁：魚鱗甲蓋住球衣、前胸是護心鏡，名字號碼刻在背甲上（金字，主客隊一樣）
@@ -4828,13 +5001,14 @@ function swapLook(r, kind, home) {
   const G = heroGeo(kind, home); r.lookH = home;
   // 花木蘭戎裝 ↔ 紅妝：披風（深紅戰袍 ↔ 粉色披帛）、手上的兵器（劍 ↔ 銅鏡）也換（只限木蘭，其他武將換造型的行為不變）
   const mlSwap = kind.startsWith('mulan') || String(r.look).startsWith('mulan');
-  for (const [gp, geo] of [[r.legL, G.legL], [r.legR, G.legR], [r.torso, G.body], [r.armL, G.armL], [r.armR, G.armR], [r.head, G.head], ...(mlSwap ? [[r.cape, G.cape], ...r.weapons.map(w => [w, G.weapon])] : [])]) {
+  for (const [gp, geo] of [[r.legL, G.legL], [r.legR, G.legR], [r.torso, G.body], [r.armL, G.armL], [r.armR, G.armR], [r.head, G.head], ...(mlSwap ? [[r.cape, G.cape], ...r.weapons.map(w => [w, G.weapon])] : String(kind).startsWith('nian') ? [[r.cape, G.cape]] : [])]) {
     const mm = gp && gp.userData.m; if (!mm || !geo) continue;
     mm.geometry = geo.main;
     const o = mm.children.find(c => c.userData.outline); if (o && geo.out) o.geometry = geo.out;
   }
   // 戎裝的名字號碼繡在戰袍上，換紅妝（披帛）時藏起來
   if (r.cape) for (const c of r.cape.children) if (c.userData.capeTxt === 'mulan') c.visible = kind === 'mulan';
+  for (const c of r.torso.children) if (c.userData.nnFu) c.visible = kind === 'nian_l';   // 年獸瑞獸：胸前倒福
   r.look = kind;
 }
 
@@ -4934,7 +5108,7 @@ function pickTeams() {
   // 器鎧當主將、另一名器鎧也有：自動配成隊友（羈絆「好久不見」）
   if (ARMOR.includes(setup.hero)) { const mate = ARMOR.find(h => h !== setup.hero); if (mate && owned(mate)) home[2] = mate; }
   // 對手有一半機率混一名傳奇（你隊上的人除外）；換掉的那格不能跟對手隊上其他人是同一個人
-  const leg = LEGEND.filter(h => !home.includes(h));
+  const leg = LEGEND.filter(h => !home.includes(h) && (h !== 'nian' || nnOn()));   // 年獸只在春節活動期間才會出現在對手
   if (leg.length && Math.random() < 0.5) {
     const at = Math.random() * 3 | 0, h = leg[Math.random() * leg.length | 0];
     if (!away.some((x, i) => i !== at && personOf(x) === personOf(h))) away[at] = h;
@@ -4951,10 +5125,10 @@ function startMatch(teams) {
   // 潛能：你隊上的武將都帶自己的潛能（隊友也算），對手沒有
   const pots = teams.home.map(id => potStr(id)).concat(teams.away.map(() => '')).join(';');
   // 養成：你隊上的武將照存檔的等級、技能等級、帶上場的動作技；對手照難度
-  const slots = teams.home.map(id => slotStr(id)).concat(teams.away.map(id => aiSlotStr(id))).join(';');
-  const err = LT.start(teams.home.join(','), teams.away.join(','), 0, setup.diff, setup.minutes, (Math.random() * 2147483647) | 0, 1 | (save.cine === 0 ? 2 : 0), pots, slots);
+  const slots = teams.home.map(id => slotStr(id)).concat(teams.away.map(id => teams.nian ? nnSlot(id, teams.nian, teams.home) : aiSlotStr(id))).join(';');
+  const err = LT.start(teams.home.join(','), teams.away.join(','), 0, teams.nian ? 2 : setup.diff, teams.nian ? 4 : setup.minutes, (Math.random() * 2147483647) | 0, 1 | (save.cine === 0 ? 2 : 0) | ((teams.nian | 0) << 4), pots, slots);   // 年獸來襲：固定 4 分鐘，關卡等級放在 easy 第 5 位起
   if (err) { $('goSub').textContent = '開賽失敗，請重新整理'; console.error(err); return; }
-  mcfg = { diff: setup.diff, min: setup.minutes, net: false };
+  mcfg = { diff: teams.nian ? 2 : setup.diff, min: teams.nian ? 4 : setup.minutes, net: false, nian: teams.nian | 0 };
   hideLobbyRig(); rewarded = false; lastRw = null;
   cur = JSON.parse(LT.step()); prev = cur; acc = 0;
   enterHud();
@@ -4968,7 +5142,7 @@ function enterHud(tags) {
   ended = false; paused = false; running = true;
   show('hud');
   const myHero = cur.me >= 0 ? cur.p[cur.me].h : setup.hero;
-  $('n0').textContent = mcfg.net ? '藍隊' : '你的隊'; $('n1').textContent = mcfg.net ? '紅隊' : '對手';
+  $('n0').textContent = mcfg.net ? '藍隊' : '你的隊'; $('n1').textContent = mcfg.net ? '紅隊' : mcfg.nian ? '年獸隊' : '對手';
   const me = HMAP[myHero];
   $('meHero').textContent = me.name; $('meRole').textContent = me.title + '・' + (POS[me.pos] || '');
   const sig = me.skills.find(s => s[0] === 'SIGNATURE'), ult = me.skills.find(s => s[0] === 'ULTIMATE');
@@ -4983,7 +5157,7 @@ function enterHud(tags) {
 let keysUntil = 0;
 
 function show(which) {
-  for (const id of ['hud', 'lobby', 'roster', 'potScr', 'gacha', 'hgacha', 'helpScr', 'netScr', 'rkScr', 'pauseScr', 'endScr']) $(id).hidden = true;
+  for (const id of ['hud', 'lobby', 'roster', 'potScr', 'gacha', 'hgacha', 'helpScr', 'netScr', 'rkScr', 'pauseScr', 'endScr', 'nianScr']) $(id).hidden = true;
   if (which === 'hud') $('hud').hidden = false;
   else if (which === 'pause') { $('hud').hidden = false; $('pauseScr').hidden = false; }
   else $(which).hidden = false;
@@ -5628,11 +5802,11 @@ const SFX = (() => {
    * 哪吒＝火焰＋衝刺＋號角、嫦娥＝鈴聲＋翅膀、八戒＝低沉號角＋重落地＋石頭、左慈＝閃現＋倒酒＋高音鈴。
    */
   function myth(s, n, b, mine, x, z) {
-    const c = n % 100, w = n < 200 ? 0 : n < 300 ? 1 : n < 400 ? 2 : n < 500 ? 3 : n < 600 ? 4 : n < 700 ? 5 : 6;
+    const c = n % 100, w = n < 200 ? 0 : n < 300 ? 1 : n < 400 ? 2 : n < 500 ? 3 : n < 600 ? 4 : n < 700 ? 5 : n < 800 ? 6 : 7;
     const tg = b >= 0 && s.p[b] ? s.p[b] : null, tx = tg ? tg.x : x, tz = tg ? tg.z : z;
     if (c === 21 || c === 22 || (c === 23 && w === 5)) {   // 必殺開場（b＝1）／必殺中換段（業火有三段）
       const up = c === 22 ? 1.08 : c === 23 ? 1.14 : 1;
-      if (w >= 5) {   // 器鎧：業火大火收汁（刀聲＋開火）、紅湯九宮格／紅油沸騰（下鍋＋滾）
+      if (w === 5 || w === 6) {   // 器鎧：業火大火收汁（刀聲＋開火）、紅湯九宮格／紅油沸騰（下鍋＋滾）
         if (b === 1) { play('fire', 0.8, 0.85 * up); later(0.08, () => play(w === 5 ? 'swing' : 'land_big', 0.7, w === 5 ? 1.1 : 0.8)); later(0.3, () => play(w === 5 ? 'horn' : 'pour', 0.55, 1.0 * up)); }
         else play(w === 5 ? (c === 22 ? 'rope' : 'swing') : 'pour', 0.55, 1.1 * up);
         return;
@@ -5642,8 +5816,9 @@ const SFX = (() => {
         else if (w === 1) { play('bells', 0.7, up); later(0.1, () => play('wing', 0.6, 1.2)); later(0.32, () => play('perfect', 0.5, 1.2 * up)); }
         else if (w === 2) { play('horn_low', 0.75, 0.9 * up); later(0.22, () => play('land_big', 0.85, 0.75)); later(0.4, () => play('stone', 0.5, 0.8)); }
         else if (w === 3) { play('blink', 0.7, 0.85 * up); later(0.15, () => play('pour', 0.6, 1)); later(0.35, () => play('bells', 0.5, 1.4 * up)); }
+        else if (w === 7) { play('horn_low', 0.85, 0.7 * up); later(0.2, () => play(c === 22 ? 'land_big' : 'eye', 0.7, 0.75)); later(0.45, () => play(c === 22 ? 'rush' : 'horn_low', 0.55, 0.6 * up)); }   // 年獸：守夜（天黑、金眼一睜）／闖門（撞門）
         else { play('rush', 0.75, 0.8 * up); later(0.12, () => play(c === 22 ? 'pour' : 'fire', 0.65, 0.9)); later(0.32, () => play('horn', 0.55, 0.95 * up)); }   // 夸父逐日：腳下一蹬、太陽升起／大口喝河水
-      } else play(['fire', 'bells', 'land_big', 'blink', c === 22 ? 'pour' : 'rush'][w], 0.55, 1.1 * up);
+      } else play(['fire', 'bells', 'land_big', 'blink', c === 22 ? 'pour' : 'rush', 'fire', 'pour', c === 22 ? 'land_big' : 'horn_low'][w], 0.55, 1.1 * up);
       return;
     }
     switch (n) {
@@ -5745,6 +5920,29 @@ const SFX = (() => {
       case 709: play('bells', 0.5, 0.8); break;                                                          // 好久不見
       case 710: if (b === 1) { at('fire', 0.8, 0.85, x, 2, z); later(0.1, () => at('land_big', 0.7, 0.8, x, 0, z)); } else at('pour', 0.6, 0.7, x, 0.3, z); break;   // 火球灌籃／紅油鍋
       case 730: play('pour', 0.7, 0.8); break;                                                           // 收尾「收鍋」
+      // 年獸（春節限定）
+      case 801: at('slap', 0.55, 0.7, x, 1.4, z); later(0.05, () => at('catch', 0.4, 0.6, x, 1.4, z)); break;   // 吞
+      case 802: case 803: play('perfect', 0.45, 0.8); break;                                                     // 飽年、歲歲年年
+      case 804: at('clash', 0.6, 0.6, x, 2, z); later(0.04, () => at('catch', 0.55, 0.7, x, 2, z)); break;      // 血盆大口「喀」
+      case 805: at('land', 0.65, 0.7, tx, 0.5, tz); break;                                                       // 獨角衝撞
+      case 806: at('pour', 0.55, 0.75, x, 0, z); break;                                                          // 海底潛行
+      case 807: at('pour', 0.65, 1.0, x, 0.3, z); later(0.08, () => at('land', 0.5, 0.8, x, 0, z)); break;      // 冒出
+      case 808: at('horn_low', 0.85, 0.75, x, 1.6, z); later(0.1, () => at('horn', 0.5, 0.55, x, 1.6, z)); break;   // 怒吼
+      case 810: play('horn_low', 0.9, 0.6); later(0.25, () => play('gong_end', 0.4, 0.7)); break;              // 守歲年關
+      case 811: at('eye', 0.4, 0.8, x, 1.5, z); break;                                                           // 怕紅
+      case 812: at('squeak', 0.5, 0.7, x, 1, z); break;                                                          // 受驚
+      case 813: at('wall', 0.7, 0.8, x, 1, z); later(0.1, () => at('rush', 0.6, 0.8, x, 1, z)); break;          // 破門而入
+      case 814: at('pour', 0.6, 0.6, x, 1.4, z); if (b === 1) later(0.15, () => at('catch', 0.5, 0.7, x, 1.4, z)); break;   // 吞年
+      case 815: at('swing', 0.6, 0.7, x, 0.6, z); break;                                                         // 掃尾
+      case 816: at('rush', 0.55, 1.0, x, 0.8, z); later(0.1, () => at('steal', 0.45, 0.8, tx, 1, tz)); break;   // 守夜撲食
+      case 830: play('fire', 0.8, 1.2); for (let j = 0; j < 8; j++) later(0.08 + j * 0.11, () => play('clash', 0.35 + Math.random() * 0.2, 1.6 + Math.random() * 0.5)); later(1.1, () => crowd('crowd_cheer', 2, 0.5)); break;   // 爆竹一聲除舊歲：一串劈哩啪啦
+      case 831: play('bells', 0.4, 0.9); break;                                                                  // 明年再來
+      case 840: play('fire', 0.35, 1.5); break;                                                                  // 場邊冒出鞭炮
+      case 841: at('catch', 0.45, 1.2, x, 1, z); break;                                                          // 撿到鞭炮
+      case 842: for (let j = 0; j < 6; j++) later(j * 0.07, () => at('clash', 0.4 + Math.random() * 0.2, 1.7 + Math.random() * 0.4, tx, 1, tz)); later(0.3, () => at('squeak', 0.5, 0.6, tx, 1, tz)); break;   // 鞭炮炸到年獸
+      case 843: play('perfect', 0.4, 1.1); break;                                                                // 貼春聯
+      case 850: at('blink', 0.5, 0.7, x, 1, z); break;                                                           // 祟祟作怪
+      case 851: at('slap', 0.4, 1.4, tx, 1.8, tz); break;                                                        // 摸頭
       default: if (n >= 450 && n <= 458) at('blink', 0.45, 1 + 0.04 * (n - 450), x, 1.4, z);        // 仙術投籃出手
     }
   }
@@ -5787,7 +5985,7 @@ function handleEvents(s) {
       else { miniBanner(a, '以器化鎧'); ultSfx(a === s.me); }
     }
     if (type === 'MYTH' && (n % 100 === 21 || n % 100 === 22 || n % 100 === 23) && b === 1 && s.p[a]) {   // 神殿、器鎧必殺開場（之後再按必殺換段不再放立繪）
-      const T = n < 200 ? 'NEZHA' : n < 300 ? 'CHANGE' : n < 400 ? 'BAJIE' : n < 500 ? 'ZUOCI' : n < 600 ? 'KUAFU' : n < 700 ? 'QIKAI' : 'HONGTANG';
+      const T = n < 200 ? 'NEZHA' : n < 300 ? 'CHANGE' : n < 400 ? 'BAJIE' : n < 500 ? 'ZUOCI' : n < 600 ? 'KUAFU' : n < 700 ? 'QIKAI' : n < 800 ? 'HONGTANG' : 'NIAN';
       if (a === s.me && save.cine !== 0) { lgCutIn(T, a, text); ultCam = { a, until: performance.now() + 950 }; ultSfx(true); }
       else { miniBanner(a, text); ultSfx(a === s.me); }
     }
@@ -5838,7 +6036,8 @@ function updateHud() {
   setText('jumpTx', rx0 ? '跳' : rb ? '籃板' : offense ? '跳' : '抄截'); setIco('jumpIc', rx0 ? 'jump' : rb ? 'rebound' : offense ? 'jump' : 'steal');
   // 籃板提示：綠光＝現在按搶得到；黃光＝已經按了，時間到會自己跑過去跳
   for (const id of ['bShoot', 'bJump']) { const el = $(id); el.classList.toggle('rbgo', me.rh === 1); el.classList.toggle('rbwait', me.rh === 2); }
-  setText('fTx', offense ? '擋拆' : '卡位'); setIco('fIc', offense ? 'screen' : 'boxout');
+  setText('fTx', me.nn && me.nn[1] ? '丟鞭炮' : offense ? '擋拆' : '卡位'); setIco('fIc', offense ? 'screen' : 'boxout');
+  nnHudTick(s, me);   // 年獸來襲：鞭炮、春聯、年關提示
   // 傳奇武將：按鈕名字換成這一下會出的招；接招時間內外圈倒數光；投籃鈕下面寫「往下滑／往旁滑」會出的招
   const lb = me.lb, lwin = me.lw || [0, 0, 0], atk = !rx0 && !rb && (hasBall || offense);
   if (lb) {
@@ -6016,7 +6215,7 @@ const LG_CUT = { BURN: ['rgba(255,140,40,.82)', 'rgba(70,20,4,.9)'], TALK: ['rgb
   // 限定招募神殿：左慈擲杯戲曹（青煙）
   ZUOCI: ['rgba(120,236,206,.82)', 'rgba(8,40,38,.92)'], KUAFU: ['rgba(255,196,60,.86)', 'rgba(80,24,8,.92)'],
   // 限時聯動・器鎧（來源：B站器鎧廚俠）：業火（火橘＋黑）、紅湯（紅油＋金）
-  QIKAI: ['rgba(255,120,40,.86)', 'rgba(20,20,26,.94)'], HONGTANG: ['rgba(232,40,28,.86)', 'rgba(70,40,6,.94)'] };
+  QIKAI: ['rgba(255,120,40,.86)', 'rgba(20,20,26,.94)'], HONGTANG: ['rgba(232,40,28,.86)', 'rgba(70,40,6,.94)'], NIAN: ['rgba(90,240,208,.84)', 'rgba(8,22,30,.94)'] };
 /** 必殺開始的事件代號（孫策的 RUSH 1 是招牌孫郎至、2 才是轉鬥千里；殿堂：木蘭 1 百戰、武鄉侯 10 八陣圖、李白 16 舉杯邀明月） */
 const LG_START = { RUSH: 2, ERLANG: -99, HOUYI: -99, MULAN: 1, WUHOU: 10, LIBAI: 16 };
 const LG_CRACK = (() => {
@@ -6344,7 +6543,7 @@ function eyFx(q, r, ip, fx, spawn, t, i) {
     r.eyBig = lerp(r.eyBig || 1, big ? 1.8 : 1, 0.12);
     if (e[0]) r.aura.material.opacity = Math.max(r.aura.material.opacity, (big ? 0.3 : 0.2) + Math.sin(t * 13 + i) * 0.06);
     if (big && spawn && Math.random() < 0.5) lgFlame(ip.x + (Math.random() - 0.5) * 0.9, ip.y + 0.2 + Math.random() * 2.6, ip.z + (Math.random() - 0.5) * 0.7, Math.random() < 0.5 ? 0xffd24a : 0xfff0b0, 0.6, 0.5);
-  } else if (r.eyBig && r.eyBig !== 1) r.eyBig = lerp(r.eyBig, 1, 0.2);
+  } else if (q.h === 'nian' && q.my) r.eyBig = lerp(r.eyBig || 1, (q.nr ? 1.6 : 1) * (q.my[8] ? 1.15 : 1), 0.08);   /* 年獸：挑戰關首領 1.6 倍、年關再放大 1.15 倍 */ else if (r.eyBig && r.eyBig !== 1) r.eyBig = lerp(r.eyBig, 1, 0.2);
   const big = r.eyBig || 1; if (Math.abs(r.body.scale.x - r.k * big) > 1e-4) { r.body.scale.setScalar(r.k * big); r.label.position.y = 32 * P * r.k * big + 0.42; }
   // 看起來像誰：換形＝變成那個人（連隊服）；真假真君＝全隊都像二郎神（自己隊服）；名牌在變身時藏起來
   const lk = q.lk != null && s.p[q.lk];
@@ -7044,6 +7243,7 @@ void main() {
     if (!hidFromMe) myFx(q, r, ip, fx, t, k, hs, cine);
     zcFx(s, q, r, ip, t, H, k, hs, cine || hidFromMe, i);
     kfFx(s, q, r, ip, t, H, k, hs, cine || hidFromMe, i);
+    nnFx(s, q, r, ip, t, H, k, hs, cine || hidFromMe, i);
     qzFx(s, q, r, ip, t, H, k, hs, cine || hidFromMe, i);
     if (q.h === 'houyi' || has(fx, 'A')) yiPlayer(s, q, r, ip, fx, t, k, hs, cine || hidFromMe);   // 后羿：留一日、射日火星、射程圈；踩到餘燼的人腳下冒火星
     if (q.h === 'caoren' || has(fx, 'c') || has(fx, 'k') || has(fx, 'h')) crPlayer(s, q, r, ip, fx, t, k, hs, cine || hidFromMe, H);   // 曹仁：護臂金光、轉身蓋城牆紋；被樊城蓋過、被卡位、曹氏宗親
@@ -7749,11 +7949,11 @@ void main() {
     BJ_WATER = 0x4aa8ff, BJ_FOAM = 0xcdeeff, BJ_EARTH = 0xc89a48, ZC_QI = 0x5adcc0, ZC_QI_L = 0xb8ffe8, ZC_WINE = 0xf0b040, ZC_ORANGE = 0xff9a2a;
   const ZC_KIND = ['騰雲跳投', '縮地成寸', '金雞獨立', '回眸盲投', '擲杯化鳩', '釣竿勾射', '分身虛投', '鯉躍灌籃', '騎鶴灌籃'];
   const MY_PH = [['哪吒', '三頭六臂', '風火燎原'], ['嫦娥', '滿月當空', '廣寒宮闕'], ['八戒', '天河水軍', '耙開大路'], ['左慈', '仙術滿堂', '滿城左慈'], ['夸父', '逐日', '飲河'],
-    ['業火器鎧', '綠刃・一刀出菜', '蒜苗飛踢', '爆炒連斬'], ['紅湯器鎧', '九宮格', '紅油沸騰']];
+    ['業火器鎧', '綠刃・一刀出菜', '蒜苗飛踢', '爆炒連斬'], ['紅湯器鎧', '九宮格', '紅油沸騰'], ['年獸', '凶年・守夜', '凶年・闖門'], ['祟', '祟祟作怪', '祟祟作怪']];
   const MY_C = [['#ff8a6a', '#ffd24a', '#ff7a3a'], ['#cfe6ff', '#fff2c4', '#9cd4ff'], ['#f0c870', '#7ac8ff', '#e2bc6a'], ['#7affd8', '#b8ffe8', '#5adcc0'], ['#ffc83a', '#ffd23a', '#6ab8e8'],
-    ['#ffb04a', '#5ae0a0', '#7ad87a', '#ff7a2a'], ['#ff7a5a', '#ff9a3a', '#ff4a2a']];
+    ['#ffb04a', '#5ae0a0', '#7ad87a', '#ff7a2a'], ['#ff7a5a', '#ff9a3a', '#ff4a2a'], ['#5af0d0', '#9ab8ff', '#ff6a3a'], ['#c8a0ff', '#ff5a6a', '#ff5a6a']];
   // 器鎧（第 6、7 個）這一格是 F 鍵的戰術技，不是神格
-  const MY_GOD = ['蓮花化身', '奔月', '天蓬肚皮', '緩步難追', '一步千里', '掃描食材', '下料'], MOON_ZH = ['新月', '上弦', '滿月', '下弦'];
+  const MY_GOD = ['蓮花化身', '奔月', '天蓬肚皮', '緩步難追', '一步千里', '掃描食材', '下料', '怒吼', '摸頭'], MOON_ZH = ['新月', '上弦', '滿月', '下弦'];
   const MY_HELP = {
     121: ['三頭六臂：一人防兩個', '4 格內兩名對手都算被你盯（干擾各八成）', '抄截 +15%、搶籃板範圍 +1 格；持球時六隻手護球，抄不到'],
     122: ['風火燎原：速度 +25%、加速不耗體力', '晃倒 +15%', '走過的地方留下火線，對手踩到不能加速'],
@@ -7770,9 +7970,11 @@ void main() {
     623: ['爆炒連斬', '全場被你切過的人，切塊直接疊滿', '你每次出手命中再 +（守你那人的切塊 ×2%）'],
     721: ['九宮格：禁區冒出 3×3 紅油格', '對手在格子裡每秒疊 1 辣、每 2 秒疊 1 麻', '你在籃框 6 格內時，投丟的球都往你那邊彈'],
     722: ['紅油沸騰：全身冒紅油', '你在禁區出手被蓋 ×0.5', '每次出手，周圍 3 格的對手當場沸騰一次'],
+    821: ['凶年・守夜：天色整個變黑，只看得到你的金眼', '對手傳球偏 0.5 格、運球被抄 +20%；你吞的氣勢 ×1.5', '每 3 秒自動撲向 4 格內的持球者（抄截 25%）'],
+    822: ['凶年・闖門：持球按招牌＝破門而入', '每 5 秒就能再闖一次', '每撞倒一人就吞他一口'],
   };
   const MYS = { palAt: null };
-  const myWho = (q) => q.h === 'nezha' ? 0 : q.h === 'change' ? 1 : q.h === 'zuoci' ? 3 : q.h === 'kuafu' ? 4 : q.h === 'qikai' ? 5 : q.h === 'hongtang' ? 6 : 2;
+  const myWho = (q) => q.h === 'nezha' ? 0 : q.h === 'change' ? 1 : q.h === 'zuoci' ? 3 : q.h === 'kuafu' ? 4 : q.h === 'qikai' ? 5 : q.h === 'hongtang' ? 6 : q.h === 'nian' ? 7 : q.h === 'sui' ? 8 : 2;
   // 月相小圖：新月＝暗、上弦＝右半亮、滿月＝全亮、下弦＝左半亮
   const moonSvg = (ph, sz) => `<svg viewBox="0 0 20 20" style="width:${sz};height:${sz};flex:none;display:inline-block;vertical-align:middle;filter:drop-shadow(0 0 .3em rgba(255,242,196,.7))"><circle cx="10" cy="10" r="8.5" fill="#2a3050" stroke="#cfe6ff" stroke-width="1"/>`
     + (ph === 2 ? '<circle cx="10" cy="10" r="8" fill="#fff2c4"/>' : ph === 1 ? '<path d="M10 2a8 8 0 010 16z" fill="#fff2c4"/>' : ph === 3 ? '<path d="M10 2a8 8 0 000 16z" fill="#fff2c4"/>' : '') + '</svg>';
@@ -8107,6 +8309,118 @@ void main() {
         dG(x, 0.025, z, 1.7 * k, 0x50, KF_WATER); rF(x, 0.034, z, (1.2 + 0.2 * Math.sin(t * 3)) * k, 0x90, 0xbfe6ff);
         for (let j = 0; j < 12; j++) { const ph = (t * 0.9 + j / 12) % 1, a = j * 2.4 + t * 4, rr = (1.6 - ph * 1.45) * k; gB(x + Math.sin(a) * rr + fx0 * 0.3 * ph, y + ph * 1.85 * hs, z + Math.cos(a) * rr + fz0 * 0.3 * ph, (0.13 - ph * 0.06) * k, 220 * (0.4 + 0.6 * ph), j & 1 ? KF_WATER : 0xd8f0ff); }
       }
+    } else if (q.h === 'nian') {
+      // ── 年獸（my 欄位見 Main.java）：K＝含挑戰關、年關放大後的身形；eyY 眼睛高、mY 嘴巴高、(mx, mz) 嘴巴前面 ──
+      const K = k * (r.eyBig || 1), eyY = y + 28.7 * P * K, mY = y + 25.2 * P * K, mx = x + fx0 * 6 * P * K, mz = z + fz0 * 6 * P * K;
+      const eyeAt = (sd) => [x + fx0 * 4.1 * P * K + rx * sd * 1.95 * P * K, z + fz0 * 4.1 * P * K + rz * sd * 1.95 * P * K];
+      // 海底潛行：身體沉到地下（模型藏起來），只剩一片背鰭劃開地面的水紋；起點一圈漣漪、身後兩道白浪
+      const div = st === 'DASH' && q.an === 'nn_dive' && !cine;
+      if (div !== !!H.nnDiv) { r.body.visible = !div; H.nnDiv = div; }
+      if (div) {
+        const fn = prop('nnFin'); fn.position.set(x, 0, z); fn.rotation.y = f; fn.scale.setScalar(1.5 * K);
+        dG(x, 0.026, z, 1.3 * K, 0xa0, NN_DARK); rF(x, 0.03, z, (0.8 + 0.25 * Math.sin(t * 9)) * K, 0xc0, NN_WATER); gF(x, 0.03, z, 1.0 * K, 0x50, NN_WATER);
+        for (let j = 1; j < 7; j++) { const px = x - fx0 * j * 0.35, pz = z - fz0 * j * 0.35, w = 0.15 + j * 0.07; gB(px + rx * w, 0.08, pz + rz * w, 0.08, 220 - j * 28, NN_FOAM); gB(px - rx * w, 0.08, pz - rz * w, 0.08, 220 - j * 28, NN_FOAM); }
+      }
+      if (m[14] < 16 && !cine) { const u = m[14] / 16; rF(m[15], 0.03, m[16], (0.4 + u * 1.6) * K, 220 * (1 - u), NN_WATER); rF(m[15], 0.031, m[16], (0.2 + u * 0.9) * K, 200 * (1 - u), NN_FOAM); }
+      // 冒出來：一圈浪花往外擴、水花往上噴；出海（冒出後 2 秒）身上一直滴水
+      if (m[17] < 16 && !cine) {
+        const u = m[17] / 16, a = 230 * (1 - u);
+        rF(x, 0.033, z, (0.5 + u * 1.8) * K, a, NN_WATER); gF(x, 0.03, z, 1.4 * K, a * 0.5, NN_WATER);
+        for (let j = 0; j < 10; j++) { const an = j * TAU / 10, d = (0.3 + u * 1.0) * K; gB(x + Math.sin(an) * d, 0.1 + Math.sin(u * Math.PI) * (0.8 + (j % 3) * 0.3), z + Math.cos(an) * d, 0.08, a, j & 1 ? 0xffffff : NN_WATER); }
+      }
+      if (m[32] > 0 && !cine) for (let j = 0; j < 3; j++) { const ph = (t * 1.5 + j / 3) % 1; gB(x + Math.sin(j * 2.1) * 0.3 * K, y + (26 - ph * 24) * P * K, z + Math.cos(j * 2.1) * 0.25 * K, 0.05, 200 * (1 - ph), NN_FOAM); }
+      // 年關：腳下一圈青光、鬃毛冒青色鬼火往上飄、眼睛發金光；開始那一下一圈暗波往外擴（低吼）
+      if (m[8] && !cine) {
+        dR(x, 0.034, z, 1.1 * K, 0x70, NN_TEAL); gF(x, 0.03, z, 1.0 * K, 0x30, NN_TEAL);
+        for (let j = 0; j < 6; j++) { const ph = (t * 1.1 + j / 6) % 1, an = j * 1.9 + t * 0.6; gB(x + Math.sin(an) * 0.42 * K - fx0 * 0.15 * K, y + (27 + ph * 12) * P * K, z + Math.cos(an) * 0.4 * K - fz0 * 0.15 * K, (0.13 - ph * 0.08) * K, 220 * (1 - ph), j & 1 ? NN_TEAL : NN_GHOST); }
+        for (const sd of [-1, 1]) { const e2 = eyeAt(sd); gB(e2[0], eyY, e2[1], 0.07 * K, 0xff, NN_GOLD); }
+      }
+      if (m[9] < 24 && !cine) { const u = m[9] / 24; dR(x, 0.03, z, (1 + u * 9) * K, 200 * (1 - u), NN_DARK); rF(x, 0.034, z, (0.8 + u * 8) * K, 160 * (1 - u), NN_TEAL); }
+      // 吞：一道青光從被吞的人身上被吸進嘴裡
+      if (m[10] < 14 && m[11] >= 0 && !cine && typeof rigs !== 'undefined' && rigs[m[11]] && rigs[m[11]].ip) {
+        const vr = rigs[m[11]], v = vr.ip, vy = vr.root.position.y + 1.1 * vr.k, u = m[10] / 14;
+        for (let j = 0; j < 9; j++) { const ph = (u * 1.6 + j / 9) % 1, w = Math.sin(ph * Math.PI) * 0.25 * Math.sin(j * 2); gB(lerp(v.x, mx, ph) + rx * w, lerp(vy, mY, ph) + Math.abs(w) * 0.5, lerp(v.z, mz, ph) + rz * w, 0.09, 230 * (1 - u * 0.6), j & 1 ? NN_TEAL : 0xffffff); }
+        gB(mx, mY, mz, 0.3 * K, 0xc0 * (1 - u), NN_TEAL);
+      }
+      // 怕紅：一下紅光往外閃；受驚：頭上一圈金星亂轉
+      if (m[12] < 14 && !cine) { const u = m[12] / 14; gB(x, eyY + 0.3 * K, z, 0.35 * K * (1 + u), 200 * (1 - u), NN_RED); rF(x, 0.034, z, (0.6 + u) * K, 200 * (1 - u), NN_RED); }
+      if (m[13] < 30 && !cine) { const a = 230 * (1 - m[13] / 30); for (let j = 0; j < 5; j++) { const an = t * 7 + j * TAU / 5; gB(x + Math.sin(an) * 0.45 * K, eyY + 0.5 * K + Math.cos(an * 2) * 0.05, z + Math.cos(an) * 0.45 * K, 0.08, a, j & 1 ? NN_GOLD : 0xffffff); } }
+      // 怒吼：嘴前一圈一圈聲波往外擴（青、白交錯），聲波上有一排光點往前推
+      if (m[18] < 18 && !cine) {
+        const u = m[18] / 18;
+        for (let j = 0; j < 3; j++) { const v = u * 1.4 - j * 0.2; if (v <= 0 || v >= 1) continue; rF(x, 0.04, z, 0.5 + v * 4.2, 230 * (1 - v), j & 1 ? NN_TEAL : 0xffffff); for (let s2 = 0; s2 < 10; s2++) { const an = f + (s2 - 4.5) * 0.18; gB(mx + Math.sin(an) * v * 3.6, mY + Math.sin(s2 * 1.3) * 0.15 * v, mz + Math.cos(an) * v * 3.6, 0.08, 200 * (1 - v), NN_TEAL); } }
+      }
+      // 掃尾：背後一道弧形的青光（尾巴掃過去的軌跡）
+      if (m[19] < 10 && !cine) { const u = m[19] / 10; for (let j = 0; j < 9; j++) { const an = f + Math.PI + (j - 4) * 0.35 * (0.4 + u), d = 1.3 * K; gB(x + Math.sin(an) * d, y + 0.35 * K, z + Math.cos(an) * d, 0.09, 220 * (1 - u), j & 1 ? NN_GHOST : NN_TEAL); } rF(x, 0.034, z, (0.6 + u * 1.2) * K, 200 * (1 - u), NN_TEAL); }
+      // 血盆大口：嘴前上下兩排白牙一合（「喀」），中間一團紅光
+      if (m[20] < 12 && !cine) { const u = m[20] / 12, op = Math.max(0, 1 - u * 2.2) * 0.5 + 0.08, a = 240 * (1 - u); for (let j = 0; j < 6; j++) { const w = (j - 2.5) * 0.11 * K, px = mx + fx0 * 0.15 + rx * w, pz = mz + fz0 * 0.15 + rz * w; gB(px, mY + op * K, pz, 0.07, a, 0xffffff); gB(px, mY - op * K, pz, 0.07, a, 0xffffff); } gB(mx + fx0 * 0.15, mY, mz + fz0 * 0.15, 0.4 * K, 0x90 * (1 - u), NN_RED); }
+      // 獨角衝撞：獨角尖端一團青光往前頂
+      if (m[21] < 10 && !cine) { const u = m[21] / 10; gB(x + fx0 * (0.5 + u * 0.4) * K, y + 31 * P * K, z + fz0 * (0.5 + u * 0.4) * K, 0.25 * K, 230 * (1 - u), NN_TEAL); }
+      // 招牌「吞年」：四周的光點一圈一圈旋進嘴裡，地上一片暗影
+      if (q.an === 'nn_suck' && m[22] < 20 && !cine) { const u = m[22] / 20; for (let j = 0; j < 16; j++) { const ph = (u * 2 + j / 16) % 1, an = j * 2.4 + ph * 3, d = (1 - ph) * 3.6; gB(mx + Math.sin(an) * d, mY - 0.6 * (1 - ph) + Math.sin(j) * 0.2, mz + Math.cos(an) * d, 0.1 * (0.5 + ph), 230 * ph, j & 1 ? NN_TEAL : 0xffffff); } dR(x, 0.03, z, 4 * (1 - u * 0.3), 0x60 * (1 - u), NN_DARK); }
+      // 招牌「破門而入」：身後拖一條紅金光、獨角發青光
+      if (m[23] && !cine) { for (let j = 1; j < 7; j++) gB(x - fx0 * j * 0.3, y + 0.9 * K - j * 0.05, z - fz0 * j * 0.3, (0.5 - j * 0.06) * K, 200 - j * 28, j & 1 ? NN_RED : NN_GOLD); gB(x + fx0 * 0.5 * K, y + 30 * P * K, z + fz0 * 0.5 * K, 0.22 * K, 0xe0, NN_TEAL); }
+      // 守夜撲食：往持球者撲過去的三道爪痕
+      if (m[24] < 12 && !cine && m[25] >= 0 && typeof rigs !== 'undefined' && rigs[m[25]] && rigs[m[25]].ip) { const tp = rigs[m[25]].ip, u = m[24] / 12, a = 240 * (1 - u); for (let c2 = -1; c2 <= 1; c2++) for (let j = 0; j < 8; j++) { const v = j / 7, px = lerp(x, tp.x, 0.5 + v * 0.5), pz = lerp(z, tp.z, 0.5 + v * 0.5); gB(px + rx * c2 * 0.18, 1.3 - v * 0.6 + c2 * 0.05, pz + rz * c2 * 0.18, 0.06, a, c2 ? NN_GOLD : 0xffffff); } }
+      // 必殺：守夜＝全場變暗（updateLegends 的 night），只剩他的金眼和鬼火；闖門＝紅金氣光、腳下一圈金
+      if (m[0] === 1 && !cine) {
+        r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.12 + Math.sin(t * 6 + i) * 0.04);
+        dG(x, 0.025, z, 1.8 * K, 0x80, NN_DARK); rF(x, 0.034, z, (1.3 + 0.1 * Math.sin(t * 4)) * K, 0x90, NN_TEAL);
+        for (const sd of [-1, 1]) { const e2 = eyeAt(sd); gB(e2[0], eyY, e2[1], 0.09 * K, 0xff, NN_GOLD); gB(e2[0], eyY, e2[1], 0.24 * K, 0x80, NN_GOLD); }
+        for (let j = 0; j < 4; j++) { const ph = (t * 0.9 + j / 4) % 1, an = j * 2.7 + t; gB(x + Math.sin(an) * 0.5 * K, y + (8 + ph * 26) * P * K, z + Math.cos(an) * 0.45 * K, (0.16 - ph * 0.08) * K, 200 * (1 - ph), NN_GHOST); }
+      } else if (m[0] === 2 && !cine) {
+        r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.2 + Math.sin(t * 12 + i) * 0.06);
+        gF(x, 0.03, z, 1.3 * K, 0x50, NN_RED); rF(x, 0.034, z, 1.1 * K, 0xa0, NN_GOLD);
+        if ((ip.spd || 0) > 0.5) for (let j = 0; j < 3; j++) { const ph = (t * 2.2 + j / 3) % 1; gB(x - fx0 * ph * 1.1, 0.12 + ph * 0.35, z - fz0 * ph * 1.1, 0.14 * (1 - ph), 200 * (1 - ph), 0xc8a070); }
+      }
+      // 收尾「爆竹一聲除舊歲」：3 秒內滿天煙火、紅紙屑飄下來、腳邊一圈爆竹炸開
+      if (m[29] < 60 && !cine) {
+        const T = m[29] + clamp(acc / DT, 0, 1);
+        for (let j = 0; j < 9; j++) {
+          const u = (T - j * 5) / 22; if (u < 0 || u >= 1) continue;
+          const bx = Math.sin(j * 12.9898) * 5.5, bz = 2.5 + ((j * 7) % 9) * 0.9, by = 3.2 + (j % 3) * 0.9, col = [NN_RED, NN_GOLD, 0xff8ad0, NN_TEAL, 0xffffff][j % 5], a = 255 * (1 - u) * (1 - u);
+          gB(bx, by, bz, 0.4 * (1 - u), a, 0xffffff);
+          for (let s2 = 0; s2 < 12; s2++) { const an = s2 * TAU / 12 + j, d = 0.2 + Math.sqrt(u) * 1.6; gB(bx + Math.cos(an) * d, by + Math.sin(an) * d - u * u * 0.8, bz + Math.sin(an * 1.7) * d * 0.3, 0.08, a, col); }
+        }
+        for (let j = 0; j < 14; j++) { const ph = (T / 40 + j / 14) % 1; gB(Math.sin(j * 4.1) * 6, 4.5 - ph * 4.4, 1.5 + ((j * 5) % 11) * 0.9, 0.07, 230 * (1 - ph), j % 3 ? NN_RED : NN_GOLD); }
+        if (T < 14) for (let j = 0; j < 12; j++) { const an = j * TAU / 12, d = 0.6 + T * 0.12; gB(x + Math.sin(an) * d, 0.15 + Math.random() * 0.4, z + Math.cos(an) * d, 0.1, 230, j & 1 ? NN_FIRE : NN_GOLD); }
+      }
+      // 新春・瑞獸：金色氣光、腳下金圈紅光、脖子上的金鈴一閃一閃、身邊金光往上飄；籃架兩邊貼上春聯
+      if (m[27] > 0 && !cine) {
+        const a = Math.min(1, m[27] / 20);
+        r.aura.material.opacity = Math.max(r.aura.material.opacity, (0.14 + Math.sin(t * 8 + i) * 0.04) * a);
+        rF(x, 0.034, z, 1.0 * K, 0xa0 * a, NN_GOLD); gF(x, 0.03, z, 1.1 * K, 0x40 * a, NN_RED);
+        gB(x + fx0 * 4.2 * P * K, y + 21 * P * K, z + fz0 * 4.2 * P * K, 0.1 * K, 0xd0 * a * (0.7 + 0.3 * Math.sin(t * 9)), 0xfff0a0);
+        for (let j = 0; j < 3; j++) { const ph = (t * 0.8 + j / 3) % 1; gB(x + Math.sin(j * 2.1 + t) * 0.5 * K, y + (0.4 + ph * 1.6) * K, z + Math.cos(j * 2.1 + t) * 0.45 * K, 0.07, 220 * (1 - ph) * a, NN_GOLD); }
+        for (const sd of [-1, 1]) { const cp = prop('nnCouplet'); cp.position.set(sd * 1.7, 0, RIM_Z - 1.0); }
+      }
+      // 明年再來：鬃毛轉回青黑，冒一團青煙
+      if (m[30] < 30 && !cine) { const u = m[30] / 30; rF(x, 0.034, z, (0.5 + u * 1.5) * K, 200 * (1 - u), NN_TEAL); for (let j = 0; j < 6; j++) { const an = j * TAU / 6 + u * 2; gB(x + Math.sin(an) * (0.3 + u * 0.6) * K, y + (28 + u * 8) * P * K, z + Math.cos(an) * (0.3 + u * 0.6) * K, 0.12 * K, 200 * (1 - u), NN_GHOST); } }
+      // 年獸來襲（挑戰關，記在年獸首領身上）：場邊的鞭炮、貼上的春聯、鞭炮炸到年獸
+      if (q.nr && !cine) {
+        const nr = q.nr;
+        if (nr[0]) {
+          const cr = prop('nnCracker'); cr.position.set(nr[1], 0.01, nr[2]); cr.rotation.y = t * 0.6; cr.scale.setScalar(1.6);
+          rF(nr[1], 0.03, nr[2], 0.7 + 0.1 * Math.sin(t * 6), 0xd0, NN_RED); gF(nr[1], 0.03, nr[2], 0.9, 0x60, NN_GOLD); gB(nr[1], 0.95 + 0.08 * Math.sin(t * 4), nr[2], 0.16, 0xe0, NN_GOLD);
+          for (let j = 0; j < 3; j++) { const ph = (t * 2 + j / 3) % 1; gB(nr[1] + Math.sin(j * 2 + t * 5) * 0.1, 0.1 + ph * 0.4, nr[2], 0.04, 230 * (1 - ph), 0xffe08a); }
+        }
+        for (let j = 0; j < nr[3]; j++) {
+          const cx = j === 0 ? -2.6 : j === 1 ? 2.6 : 0, cz = j < 2 ? RIM_Z + 0.8 : RIM_Z + 4.4;
+          if (j < 2) { const cp = prop('nnCouplet'); cp.position.set(cx, 0, cz); cp.scale.setScalar(1.1); } else { const fu = prop('nnFuMat'); fu.position.set(cx, 0.012, cz); }
+          rF(cx, 0.032, cz, 3, 0x40 + 0x20 * Math.sin(t * 3 + j), NN_RED);
+          if (j === nr[3] - 1 && nr[4] < 24) { const u = nr[4] / 24; gB(cx, 1.2, cz, 0.8 * (1 - u), 230 * (1 - u), NN_GOLD); rF(cx, 0.035, cz, 0.5 + u * 2.5, 230 * (1 - u), NN_GOLD); }
+        }
+        if (nr[5] < 30) { const u = nr[5] / 30, a = 240 * (1 - u); for (let j = 0; j < 14; j++) { const an = j * 2.39, d = 0.3 + u * 1.6 * K; gB(x + Math.sin(an) * d, y + 0.3 + Math.sin(u * Math.PI) * (0.6 + (j % 4) * 0.25) * K, z + Math.cos(an) * d, 0.08, a, j % 3 === 0 ? NN_GOLD : j % 3 === 1 ? NN_RED : NN_FIRE); } gB(x, y + 1.0 * K, z, (0.6 + u * 0.8) * K, 0x90 * (1 - u), 0xe8e0d8); }
+      }
+    } else if (q.h === 'sui') {
+      // ── 小妖「祟」：身邊一團黑煙、兩點紅眼發光；祟祟作怪（m[34]）黑煙變濃、身上一層暗紫光 ──
+      const on = !!m[34], ey = y + 28.5 * P * k, a = on ? 1 : 0.6;
+      if (!cine) {
+        dG(x, 0.026, z, 0.8 * k, 0x60 * a, 0x0a0610);
+        for (let j = 0; j < (on ? 6 : 3); j++) { const ph = (t * 0.8 + j / 6) % 1, an = j * 2.3 + t * 0.7; nB(x + Math.sin(an) * 0.35 * k - fx0 * ph * 0.3, y + (0.2 + ph * 1.2) * k, z + Math.cos(an) * 0.3 * k - fz0 * ph * 0.3, (0.22 - ph * 0.1) * k, 150 * (1 - ph) * a, 0x14101a); }
+        for (const sd of [-1, 1]) gB(x + fx0 * 4.1 * P * k + rx * sd * 1.7 * P * k, ey, z + fz0 * 4.1 * P * k + rz * sd * 1.7 * P * k, 0.06 * (on ? 1.4 : 1), 0xff, 0xff3a4a);
+        if (on) r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.12 + Math.sin(t * 9 + i) * 0.04);
+      }
     } else if (q.h === 'qikai') {
       // ───── 業火器鎧（來源：B站器鎧廚俠）─────
       const ar = !!m[6], full = !!m[8], T = (Math.min(999, m[7]) + clamp(acc / DT, 0, 1)) * (full ? 1 : 4), HEN = ar && T < 120, top = y + H.ly + 0.25 + (q.say ? 0.4 : 0), fm = m[11];
@@ -8294,6 +8608,46 @@ void main() {
     if (kz[4] > 0) { const a = Math.min(1, kz[4] / 10); rF(x, 0.034, z, 0.75 * k, 0xb0 * a, KF_SUN); gB(x, y + 1.1 * hs, z, 0.4 * k, 0x50 * a, KF_SUN); }
     // 被一步千里貼身（追日影）：夸父巨大的影子罩在他腳下
     if (kz[7] > 0) dG(x, 0.026, z, 1.1 * k, 0x70 * Math.min(1, kz[7] / 8), KF_SHADE);
+  }
+  // ═════════ 春節限定・年獸：年關鬼火、吞、怒吼聲波、海底潛行背鰭、血盆大口、守夜金眼、爆竹煙火、瑞獸金光；挑戰關的鞭炮、春聯 ═════════
+  const NN_TEAL = 0x5af0d0, NN_GHOST = 0x9afff0, NN_GOLD = 0xffc83a, NN_RED = 0xd8202a, NN_WATER = 0x4aa8d8, NN_FOAM = 0xd8f4ff, NN_DARK = 0x0a1a1c, NN_FIRE = 0xff6a2a;
+  // 一串鞭炮（平放：沿 z 一節一節紅色小炮、金色引信，中間一條麻繩、尾端長引信；原點在底部中心）
+  KIT.nnCracker = () => {
+    const L = [];
+    for (let j = 0; j < 8; j++) { const zz = -0.32 + j * 0.09, ox = (j & 1) * 0.03; L.push([-0.05 + ox, 0, zz, 0.03 + ox, 0.07, zz + 0.07, j % 3 ? 0xd8202a : 0xe83a2a], [-0.01 + ox, 0.07, zz + 0.02, 0.01 + ox, 0.09, zz + 0.05, 0xffd24a]); }
+    L.push([-0.012, 0.01, -0.36, 0.012, 0.03, 0.42, 0xc8a060], [-0.01, 0.01, 0.42, 0.01, 0.025, 0.55, 0x3a2a1a]);
+    return boxGeo(L);
+  };
+  // 春聯：木桿＋紅紙（上下金邊），紙上五個金底斗方字（原點在桿底、高約 1.9、正面朝 +z）
+  KIT.nnCouplet = () => {
+    const L = [[-0.04, 0, -0.06, 0.04, 1.9, 0.02, 0x6a4a2a], [-0.2, 0.45, -0.01, 0.2, 1.85, 0.03, 0xd8202a], [-0.21, 1.82, -0.015, 0.21, 1.88, 0.035, 0xffd24a], [-0.21, 0.42, -0.015, 0.21, 0.48, 0.035, 0xffd24a], [-0.12, 0, -0.12, 0.12, 0.05, 0.12, 0x4a3a2a]];
+    for (let j = 0; j < 5; j++) { const yy = 0.58 + j * 0.25; L.push([-0.1, yy, 0.03, 0.1, yy + 0.16, 0.045, 0xffd24a], [-0.06, yy + 0.04, 0.045, 0.06, yy + 0.12, 0.05, 0x8a1010]); }
+    return boxGeo(L);
+  };
+  // 罰球線上的第三副（平貼在地上的「福」字斗方：紅底菱形、金邊、中間金色字塊；原點在中心）
+  KIT.nnFuMat = () => {
+    const L = [], R45 = new THREE.Matrix4().makeRotationY(Math.PI / 4);
+    L.push([-0.42, 0, -0.42, 0.42, 0.012, 0.42, 0xffd24a, R45], [-0.38, 0.004, -0.38, 0.38, 0.018, 0.38, 0xd8202a, R45]);
+    for (const [x0, z0, x1, z1] of [[-0.16, -0.2, 0.16, -0.14], [-0.04, -0.2, 0.04, 0.22], [-0.2, 0.0, 0.2, 0.06], [-0.14, 0.14, 0.14, 0.2]]) L.push([x0, 0.018, z0, x1, 0.024, z1, 0xffd24a]);
+    return boxGeo(L);
+  };
+  // 海底潛行時地面上那片背鰭（原點在地面、朝 +z）
+  KIT.nnFin = () => boxGeo([[-0.05, 0, -0.35, 0.05, 0.18, 0.25, 0x16262a], [-0.045, 0.18, -0.25, 0.045, 0.34, 0.1, 0x16262a], [-0.04, 0.34, -0.15, 0.04, 0.46, 0.0, 0x2a4850], [-0.035, 0.42, -0.12, 0.035, 0.5, -0.04, 0x5af0d0]]);
+  // 年獸對任何人做的事：q.nn＝[0 被怒吼嚇到剩幾格, 1 拿著鞭炮, 2 被吞過了幾格]
+  function nnFx(s, q, r, ip, t, H, k, hs, cine, i) {
+    const nn = q.nn; if (!nn || cine) return;
+    const x = ip.x, y = r.root.position.y, z = ip.z, top = y + H.ly + 0.25 + (q.say ? 0.4 : 0);
+    // 被怒吼嚇到：頭上一圈青白光點抖動、腳下一圈暗影
+    if (nn[0] > 0) { const a = Math.min(1, nn[0] / 10); for (let j = 0; j < 4; j++) { const an = t * 6 + j * TAU / 4; gB(x + Math.sin(an) * 0.3, top + 0.15 + Math.cos(an * 2) * 0.05, z + Math.cos(an) * 0.3, 0.06, 220 * a, j & 1 ? NN_TEAL : 0xffffff); } dG(x, 0.026, z, 0.7 * k, 0x50 * a, NN_DARK); }
+    // 拿著鞭炮：手上垂著一串紅鞭炮、引信冒火星，頭上一點紅光
+    if (nn[1]) {
+      const f = r.root.rotation.y, hx2 = x + Math.cos(f) * 0.34 * k + Math.sin(f) * 0.12, hz2 = z - Math.sin(f) * 0.34 * k + Math.cos(f) * 0.12, cr = prop('nnCracker');
+      cr.position.set(hx2, y + 0.95 * k, hz2); cr.rotation.set(Math.PI / 2, 0, 0); cr.scale.setScalar(0.6);
+      for (let j = 0; j < 3; j++) { const ph = (t * 2.4 + j / 3) % 1; gB(hx2, y + 0.95 * k + 0.04 + ph * 0.2, hz2, 0.04, 230 * (1 - ph), j ? 0xffe08a : NN_FIRE); }
+      gB(x, top + 0.1, z, 0.12, 0xc0, NN_RED);
+    }
+    // 被吞：身上冒出一縷青氣（氣勢被吸走）
+    if (nn[2] < 20) { const u = nn[2] / 20; for (let j = 0; j < 5; j++) { const ph = (u + j / 5) % 1; gB(x + Math.sin(j * 2.3) * 0.2, y + (0.6 + ph * 1.2) * k, z + Math.cos(j * 2.3) * 0.2, 0.07, 200 * (1 - u), NN_TEAL); } }
   }
   // ═════════ 限時聯動・器鎧（來源：B站器鎧廚俠）：業火器鎧、紅湯器鎧 ═════════
   const QK_FIRE = 0xff6a1e, QK_GOLD = 0xffc24a, QK_GREEN = 0x3ae08a, QK_GREEN_L = 0xb8ffd8, QK_LEAF = 0x5ad04a, QK_PEPPER = 0x8ae04a,
@@ -8588,8 +8942,8 @@ void main() {
   function myEv(s, a, b, n, text) {
     const meQ = s.me >= 0 ? s.p[s.me] : null, myT = meQ ? meQ.tm : -1, pa = a >= 0 ? s.p[a] : null;
     if (!pa) return;
-    const mine = a === s.me, ours = pa.tm === myT, bMe = !!meQ && b === s.me, an = hname(a), c = n % 100, w = n < 200 ? 0 : n < 300 ? 1 : n < 400 ? 2 : n < 500 ? 3 : n < 600 ? 4 : n < 700 ? 5 : 6;
-    const COL = [NZ_FIRE, CE_BLUE, BJ_EARTH, ZC_QI, c === 22 ? KF_WATER : KF_SUN, c === 21 ? QK_GREEN : c === 22 ? QK_LEAF : QK_FIRE, c === 21 ? HT_ORANGE : HT_RED][w], tc = MY_C[w][0];
+    const mine = a === s.me, ours = pa.tm === myT, bMe = !!meQ && b === s.me, an = hname(a), c = n % 100, w = n < 200 ? 0 : n < 300 ? 1 : n < 400 ? 2 : n < 500 ? 3 : n < 600 ? 4 : n < 700 ? 5 : n < 800 ? 6 : 7;
+    const COL = [NZ_FIRE, CE_BLUE, BJ_EARTH, ZC_QI, c === 22 ? KF_WATER : KF_SUN, c === 21 ? QK_GREEN : c === 22 ? QK_LEAF : QK_FIRE, c === 21 ? HT_ORANGE : HT_RED, c === 21 ? NN_TEAL : NN_RED][w], tc = MY_C[w][0];
     if (c === 21 || c === 22 || (c === 23 && w === 5)) {
       fxAt(a, PILLAR, 0, COL, 1.3, 1.1); fxAt(a, RING, 0, COL, 4.2, 0.9); fxAt(a, BURST, 1.6, COL, 1.8, 0.7); shake(0.06);
       if (b !== 1) say(`${mine ? '' : an + '　'}換：${text}`, tc);
@@ -8701,6 +9055,30 @@ void main() {
         else { fxAdd(RING, 0, 0.05, 2.55, HT_RED, 4.0, 0.8); say(`${an}「紅油鍋」：${ours ? '對手' : '我方'}在禁區上籃、扣籃變難進`, '#ff6a3a', ours ? '' : 'bad'); } break;
       case 711: fxAt(a, PILLAR, 0, HT_FOOD, 1.2, 1.0); if (ours) say('飽食加倍：九宮格擴大到整個禁區、開場沸騰兩次', '#7ae0a0'); break;
       case 730: fxAt(a, RING, 0, HT_RED, 4.0, 0.8); say(`${an}收尾「收鍋」`, '#ff7a5a', ours ? 'big' : 'bad'); break;
+      // 年獸（春節限定）
+      case 801: if (b >= 0) fxAt(b, BURST, 1.1, NN_TEAL, 1.0, 0.45); fxAt(a, BURST, 1.6, NN_TEAL, 1.1, 0.4); if (bMe) say('被年獸吞了一口：氣勢被吸走', '#5af0d0', 'bad'); break;
+      case 802: fxAt(a, PILLAR, 0, NN_TEAL, 1.0, 0.9); if (mine) say('飽年！下一次必殺只要 35 氣勢', '#9afff0'); break;
+      case 803: fxAt(a, RING, 0, NN_GOLD, 3.0, 0.6); if (ours) say('歲歲年年：全隊氣勢 +5', '#ffd24a'); break;
+      case 804: fxAt(a, BURST, 1.7, 0xffffff, 1.4, 0.4); if (b >= 0) fxAt(b, BURST, 1.4, NN_RED, 1.2, 0.4); shake(0.05); if (bMe) big('血盆大口！', '球被年獸一口咬住', '#ff6a5a'); break;
+      case 805: if (b >= 0) fxAt(b, BURST, 1.0, NN_TEAL, 1.2, 0.4); fxAt(a, RING, 0, NN_TEAL, 1.6, 0.35); break;
+      case 806: fxAt(a, RING, 0, NN_WATER, 1.6, 0.5); break;
+      case 807: fxAt(a, RING, 0, NN_WATER, 3.0, 0.6); fxAt(a, BURST, 0.6, NN_FOAM, 1.6, 0.5); shake(0.05); break;
+      case 808: fxAt(a, RING, 0, NN_TEAL, 5.0, 0.7); shake(0.07); if (b > 0) say(`${an}「怒吼」：嚇到${ours ? '' : '我方'} ${b} 人${ours ? '' : '（投籃 −15%、運球容易被抄）'}`, '#9afff0', ours ? '' : 'bad'); break;
+      case 810: shake(0.1); fxAt(a, RING, 0, NN_DARK, 9, 1.0); fxAt(a, RING, 0, NN_TEAL, 7, 0.9); say(`${an}「守歲年關」！${ours ? '對手' : '我方'}全部站不穩`, '#9afff0', ours ? 'big' : 'bad'); break;
+      case 811: fxAt(a, BURST, 1.6, NN_RED, 1.0, 0.4); if (mine) say('怕紅：吞不到這個人', '#ff8a7a'); break;
+      case 812: fxAt(a, STARSFX, 1.8, 0xffffff, 0.6, 0.9); say(`${an} ${text || '受驚'}！`, '#ffd24a', ours ? 'bad' : 'big'); break;
+      case 813: shake(0.06); fxAt(a, BURST, 1.0, NN_RED, 1.8, 0.4); if (b > 0) say(`${an}「破門而入」：撞倒 ${b} 人`, '#ff8a5a', ours ? 'big' : 'bad'); break;
+      case 814: fxAt(a, RING, 0, NN_TEAL, 4.0, 0.6); if (b === 1) say(`${an}「吞年」：把球吸走了！`, '#9afff0', ours ? 'big' : 'bad'); break;
+      case 815: fxAt(a, RING, 0, NN_TEAL, 1.8, 0.4); break;
+      case 816: if (b >= 0) fxAt(b, BURST, 1.2, NN_GOLD, 1.0, 0.4); break;
+      case 830: shake(0.12); fxAt(a, PILLAR, 0, NN_GOLD, 1.2, 1.2); fxAt(a, RING, 0, NN_RED, 6, 1.0); say(`${an}收尾「爆竹一聲除舊歲」→ 新春・瑞獸！`, '#ffd24a', ours ? 'big' : 'bad'); if (ours) say('恭喜發財：全隊命中 +6%、體力回復 ×1.5、每次得分全隊 +3 氣勢', '#ffe9a0'); break;
+      case 831: fxAt(a, BURST, 1.6, NN_TEAL, 1.2, 0.6); if (ours) say(`${an}：明年再來`, '#9afff0'); break;
+      case 840: if (meQ) say('場邊冒出一串鞭炮！撿起來按 F 丟向年獸', '#ff8a5a'); break;
+      case 841: fxAt(a, BURST, 0.8, NN_RED, 1.0, 0.4); if (!mine && ours) say(`${an} 撿到鞭炮`, '#ff8a5a'); break;
+      case 842: shake(0.08); if (b >= 0) { fxAt(b, BURST, 1.2, NN_RED, 2.0, 0.6); fxAt(b, BURST, 1.0, NN_GOLD, 1.6, 0.5); } say(`${an} 的鞭炮炸到年獸！劈哩啪啦`, '#ffd24a', 'big'); break;
+      case 843: say(`貼上第 ${b + 1} 副春聯：年獸靠近會變慢`, '#ff8a5a'); break;
+      case 850: fxAt(a, BURST, 1.0, 0x8a4aa8, 1.4, 0.5); if (!ours) say(`${an}「祟祟作怪」：小心頭被摸`, '#c8a0ff', 'bad'); break;
+      case 851: if (b >= 0) fxAt(b, BURST, 1.9, 0x8a4aa8, 0.9, 0.4); if (bMe) big('頭被祟摸了！', '球被偷走', '#c8a0ff'); break;
       case 530: shake(0.08); fxAt(a, PILLAR, 0, KF_PINK, 1.2, 1.1); fxAt(a, RING, 0, KF_PINK, 4.5, 0.9); say(`${an}收尾「化為鄧林」：三分線外長出桃林`, '#f6a8c0', ours ? 'big' : 'bad'); break;
       default:
         if (n >= 450 && n <= 458) {   // 仙術投籃出手：記下第幾種，球飛出去時畫專屬特效
@@ -8714,7 +9092,7 @@ void main() {
   function myPanel(q, now) {
     const m = q.my, w = myWho(q), ph = m[0], c = MY_C[w][ph], sec = Math.ceil(m[1] / 20), cd = Math.ceil(m[4] / 20);
     const bg = ph ? 'rgba(28,20,34,.82)' : 'rgba(16,18,24,.75)';
-    let r1 = `<b class="ti" style="color:${c}">${ph ? `${MY_PH[w][ph]}　${sec} 秒` : w === 5 && !m[6] ? '業東浪（人類形態）' : MY_PH[w][0]}</b>`;
+    let r1 = `<b class="ti" style="color:${c}">${ph ? `${MY_PH[w][ph]}　${sec} 秒` : w === 5 && !m[6] ? '業東浪（人類形態）' : w === 7 && m[27] > 0 ? '新春・瑞獸' : w === 7 && m[8] ? '年獸・守歲年關' : MY_PH[w][0]}</b>`;
     if (ph) r1 += `<i class="tb"><i style="width:${(cl(m[1] / Math.max(1, m[2]), 0, 1) * 100).toFixed(1)}%;background:${c}"></i></i>`;
     r1 += `<span class="tip" style="color:${cd > 0 ? '#8a8478' : MY_C[w][0]}">${w >= 5 ? '' : '神格'}「${MY_GOD[w]}」${cd > 0 ? ` ${cd} 秒` : '好了'}</span>`;
     let r2 = '';
@@ -8747,6 +9125,15 @@ void main() {
       if (m[12] > 0) tags.push(`<span class="tip" style="color:#ff6a3a">紅油鍋 ${Math.ceil(m[12] / 20)} 秒</span>`);
       r2 = `<b class="num" style="color:${m[6] >= 80 ? '#ff3a2a' : '#ff8a5a'}">滾度 ${m[6]}</b><span class="tip" style="color:#7ae0a0">食能 ${m[7]}／20</span>` + tags.join('');
     }
+    else if (w === 7) {   // 年獸：吞了幾口、飽年、年關、瑞獸倒數、出海、海底潛行冷卻
+      const tags = [];
+      if (m[8]) tags.push('<span class="tip" style="color:#9afff0">年關：吞 ×2、速度 +10%</span>');
+      if (m[27] > 0) tags.push(`<span class="tip" style="color:#ffd24a">瑞獸 ${Math.ceil(m[27] / 20)} 秒：全隊命中 +6%</span>`);
+      if (m[32] > 0) tags.push('<span class="tip" style="color:#9ad8ff">出海：封蓋 +20%</span>');
+      tags.push(`<span class="tip" style="color:${m[31] > 0 ? '#8a8478' : '#9ad8ff'}">海底潛行${m[31] > 0 ? ' ' + Math.ceil(m[31] / 20) + ' 秒' : '好了'}</span>`);
+      r2 = `<b class="num" style="color:#5af0d0">吞 ${m[6]} 口</b><span class="tip" style="color:${m[7] >= 10 ? '#ffd24a' : '#b8e8e0'}">${m[7] >= 10 ? '飽年：必殺只要 ' + m[5] : '飽年 ' + m[7] + '／10'}</span>` + tags.join('');
+    }
+    else if (w === 8) r2 = `<span class="tip" style="color:#ff8a9a">${m[34] ? '祟祟作怪中' : '摸頭偷球'}</span>`;
     else r2 = `<b class="num" style="color:#e2bc6a">拱 ${m[6]}／3</b><span class="tip" style="margin-left:1vmin;color:#efe3c8">籃板 ${m[10]}${m[10] >= 10 ? '・淨壇使者' : ''}</span>` + (m[8] > 0 ? '<span class="tip" style="color:#c8dcff">吃飽睡覺中…</span>' : m[5] ? '<span class="tip" style="color:#c8dcff">偷懶打盹 Zzz</span>' : '');
     if (ph && m[3]) r2 += `<span class="tip" style="color:${c}">必殺鈕＝換「${MY_PH[w][w === 5 ? ph % 3 + 1 : 3 - ph]}」</span>`;
     const k = (w + 1) * 100 + 20 + ph, help = ph && helpOn('my' + k, now) && MY_HELP[k] ? helpBox(MY_HELP[k], c) : '';
@@ -9204,7 +9591,7 @@ void main() {
       const H = r && r.hfx; if (!H) continue;
       if (H.fanM && H.fanM.parent) H.fanM.parent.remove(H.fanM);
       if (H.hid) r.root.visible = true;
-      if (H.bjHid) r.body.visible = true;
+      if (H.bjHid || H.nnDiv) r.body.visible = true;
       if (H.lift && r.label) r.label.position.y = 32 * P * r.k * (r.eyBig || 1) + 0.42;
       r.hfx = null;
     }
@@ -9242,7 +9629,7 @@ function updateLegends(dt) {
     if (q.hb) beacon = q.hb;
     if (q.zc && q.zc.length) chain = q.zc;
     if (q.xd) duel = { a: i, d: q.xd };
-    if (q.gn && q.gn[0]) night = 1;
+    if ((q.gn && q.gn[0]) || (q.h === 'nian' && q.my && q.my[0] === 1)) night = 1;   /* 年獸「凶年・守夜」也讓全場變暗 */
     if (q.zu && q.zu[0] && spawn && Math.random() < 0.5) lgWind(ip);   // 周瑜談笑間：東南風
     const hide = !!(q.gn && q.gn[6] && q.tm !== my && s.me >= 0);
     r.label.visible = !hide; r.shadow.visible = !hide; lgSmoke(i, hide ? ip : null);
@@ -10339,7 +10726,7 @@ function animRig(r, q, ip, dt, time) {
   if (air && st === 'NORMAL') { ll = -0.5; rl = 0.25; }
   // 背身：背對籃框、壓低重心、外側手往後架開防守者、內側手低運球、轉頭從肩膀後面看籃框
   let splay = 0, hy = 0, drop = 0, face = ip.f, dribUp = -1;
-  let hx = 0, capeT = null, wkStaff = false, wkRoll = null;   // 抬頭低頭、披風角度、孫悟空拿出金箍棒、翻雲蓋頂的翻跟斗
+  let hx = 0, capeT = null, wkStaff = false, wkRoll = null, nnTail = null;   // 抬頭低頭、披風角度、孫悟空拿出金箍棒、翻雲蓋頂的翻跟斗
   const post = holder && st === 'NORMAL' && !air && (an === 'post' || an === 'bj_post');   // 八戒拱豬背打也是背身
   const deny = !holder && st === 'NORMAL' && !air && q.sh && cur.off !== q.tm;
   if (post) {
@@ -10629,7 +11016,7 @@ function animRig(r, q, ip, dt, time) {
   }
   // 虎符第四期・神殿三人的專屬動作：每一招都有自己的動作（哪吒 nz_、嫦娥 ce_、八戒 bj_、踩到西瓜皮 slip）
   // tt＝這個動作開始幾格（1 格＝0.05 秒）；網頁的 armR（ra／rz）＝角色左手，哪吒的火尖槍、乾坤圈和八戒的釘耙都在這隻手
-  if (q.my || an === 'slip' || an.indexOf('zc_') >= 0 || an === 'ht_numb') {
+  if (q.my || an === 'slip' || an.indexOf('zc_') >= 0 || an === 'ht_numb' || an.startsWith('nn_') || an === 'sui_pat') {
     const u = (a0, a1) => clamp((tt - a0) / (a1 - a0), 0, 1), e = (v) => v * v * (3 - 2 * v), io = (a0, a1, b0, b1) => e(u(a0, a1)) * (1 - e(u(b0, b1)));
     switch (an) {
       // ───── 哪吒 ─────
@@ -10979,6 +11366,68 @@ function animRig(r, q, ip, dt, time) {
       case 'ht_ult2': if (tt < 18) {   // 紅油沸騰：右掌往前推（紅油掌），全身冒紅油蒸氣
         const k0 = io(0, 3, 14, 18); la = lerp(la, -1.55, k0); lz = lerp(lz, 0.1, k0); ra = lerp(ra, -0.55, k0); rz = lerp(rz, 0.5, k0); lean = lerp(lean, 0.15, k0); ll = lerp(ll, -0.5, k0); rl = lerp(rl, 0.3, k0); drop = -0.05 * k0;
       } break;
+      // ───── 年獸（春節限定）：尾巴（cape）掃尾時的角度記在 nnTail ─────
+      case 'nn_year': if (tt < 20) {   // 守歲年關：壓低身子、雙爪撐開往下按，仰頭一聲低吼
+        const k0 = io(0, 3, 15, 20); drop = lerp(drop, -0.2, k0); lean = lerp(lean, 0.35, k0); la = lerp(la, -1.0, k0); ra = lerp(ra, -1.0, k0); lz = lerp(lz, -0.7, k0); rz = lerp(rz, 0.7, k0); hx = lerp(hx, -0.6, k0); splay = lerp(splay, 0.35, k0); ll = lerp(ll, -0.4, k0); rl = lerp(rl, 0.3, k0);
+      } break;
+      case 'nn_shaken': if (st === 'STUN') {   // 被年關低吼、海底冒出震到：站不穩、身體晃、手往兩邊亂抓平衡
+        side = Math.sin(tt * 2.2) * 0.22; la = -0.9 + Math.sin(tt * 1.7) * 0.3; ra = -0.9 - Math.sin(tt * 1.7) * 0.3; lz = -0.8; rz = 0.8; lean = -0.12; drop = -0.04;
+      } break;
+      case 'nn_scared': if (st === 'STUN') {   // 年獸受驚（鞭炮、怕火、怕響）：雙爪抱頭往後縮、縮脖子發抖
+        const k1 = e(u(0, 3)), j = Math.sin(tt * 3.1) * 0.06; la = lerp(la, -2.7, k1); ra = lerp(ra, -2.7, k1); lz = lerp(lz, 0.55, k1); rz = lerp(rz, -0.55, k1); lean = lerp(lean, -0.3, k1) + j; drop = -0.12 * k1; hx = 0.35 * k1; side = j;
+      } break;
+      case 'nn_flinch': if (tt < 10) {   // 怕紅：往後一縮、一爪擋在臉前
+        const k0 = io(0, 2, 7, 10); la = lerp(la, -1.9, k0); lz = lerp(lz, 0.4, k0); lean = lerp(lean, -0.3, k0); hx = lerp(hx, 0.3, k0); ra = lerp(ra, -0.3, k0);
+      } break;
+      case 'nn_horn': if (tt < 10) {   // 獨角衝撞：低頭、獨角往前頂，雙爪往後擺
+        const k0 = io(0, 2, 7, 10); hx = lerp(hx, 0.7, k0); lean = lerp(lean, 0.6, k0); la = lerp(la, 0.8, k0); ra = lerp(ra, 0.8, k0); lz = lerp(lz, -0.3, k0); rz = lerp(rz, 0.3, k0); drop = lerp(drop, -0.08, k0);
+      } break;
+      case 'nn_dive': if (st === 'DASH') {   // 海底潛行：模型藏在地下（myPlayer），這裡做往前撲進水裡的姿勢
+        lean = 0.8; la = ra = -2.9; drop = -0.3; ll = rl = 0.4;
+      } break;
+      case 'nn_rise': if (tt < 12) {   // 從地下冒出來：雙爪高舉、身體往上竄、仰頭
+        const k1 = e(u(0, 4)), k0 = 1 - e(u(8, 12)); la = lerp(-2.0, -3.0, k1) * k0 + la * (1 - k0); ra = lerp(-2.0, -3.0, k1) * k0 + ra * (1 - k0); lz = -0.45 * k0; rz = 0.45 * k0; hx = -0.5 * k0; lean = -0.2 * k0; splay = 0.25 * k0;
+      } break;
+      case 'nn_maw': {   // 血盆大口：頭往前伸、往上仰張嘴咬，雙爪往前上方張開像要把球捧進嘴裡
+        const k0 = io(0, 2, 9, 12); la = lerp(la, -2.3, k0); ra = lerp(ra, -2.3, k0); lz = lerp(lz, -0.5, k0); rz = lerp(rz, 0.5, k0); hx = lerp(hx, -0.45, k0); lean = lerp(lean, 0.25, k0);
+      } break;
+      case 'nn_tail': case 'nn_tail2': if (tt < 10) {   // 掃尾：轉身半圈、壓低撐開，尾巴從一邊橫掃到另一邊（第二下反方向）
+        const k0 = io(0, 2, 7, 10), sg = an === 'nn_tail2' ? -1 : 1, sw = Math.sin(e(u(0, 10)) * Math.PI * 2);
+        face += sg * Math.sin(u(0, 10) * Math.PI) * 1.4; lean = lerp(lean, 0.4, k0); drop = lerp(drop, -0.12, k0); la = lerp(la, -0.8, k0); ra = lerp(ra, -0.8, k0); lz = lerp(lz, -0.6, k0); rz = lerp(rz, 0.6, k0);
+        nnTail = sg * 1.5 * sw;
+      } break;
+      case 'nn_pounce': {   // 撲食：四肢往前一撲、空中雙爪張開抱球
+        const k0 = io(0, 2, 9, 12); lean = lerp(lean, 0.7, k0); la = lerp(la, -2.4, k0); ra = lerp(ra, -2.4, k0); lz = lerp(lz, -0.7, k0); rz = lerp(rz, 0.7, k0); ll = lerp(ll, 0.6, k0); rl = lerp(rl, 0.8, k0); hx = lerp(hx, -0.3, k0);
+      } break;
+      case 'nn_roar': if (tt < 18) {   // 怒吼：仰頭、挺胸、雙爪往兩邊張開，身子往後仰、吼的時候全身震
+        const k0 = io(0, 3, 14, 18), sh = Math.sin(tt * 2.6) * 0.05 * k0; hx = lerp(hx, -0.85, k0); lean = lerp(lean, -0.25, k0) + sh; la = lerp(la, -1.2, k0); ra = lerp(ra, -1.2, k0); lz = lerp(lz, -1.1, k0); rz = lerp(rz, 1.1, k0); splay = lerp(splay, 0.35, k0); drop = lerp(drop, -0.06, k0);
+      } break;
+      case 'nn_suck': if (tt < 20) {   // 吞年：張大嘴往前一吸，雙爪往身前收（把東西攏進嘴裡）
+        const k0 = io(0, 3, 16, 20), g = Math.sin(tt * 1.2) * 0.1; hx = lerp(hx, 0.15, k0); lean = lerp(lean, 0.35, k0); la = lerp(la, -1.5 + g, k0); ra = lerp(ra, -1.5 + g, k0); lz = lerp(lz, 0.5, k0); rz = lerp(rz, -0.5, k0); drop = lerp(drop, -0.1, k0); splay = lerp(splay, 0.3, k0);
+      } break;
+      case 'nn_rush': if (st === 'DASH') {   // 破門而入（持球）：低頭獨角朝前、一爪把球夾在胸前、一爪往前開路，大步直衝
+        const s0 = Math.sin(tt * 1.5); lean = 0.6; drop = -0.08; hx = 0.55; ll = -1.1 * s0 - 0.2; rl = 1.1 * s0 - 0.2; ra = -1.0; rz = 0.35; la = -1.6 + 0.3 * s0; lz = -0.2; splay = 0.12;
+        if (r.nnRushFx !== q.as) { r.nnRushFx = q.as; fxBurst(ip.x, 1.0 * kk0, ip.z, 0xd8202a, 2.0, 0.4); fxRing(ip.x, ip.z, 0x5af0d0, 1.8, 0.35); }
+      } break;
+      case 'nn_lunge': if (st === 'DASH') {   // 凶年・守夜的撲抄：整個人往前撲、雙爪往前伸到最長
+        lean = 0.75; drop = -0.12; la = ra = -1.7; lz = -0.25; rz = 0.25; ll = 0.5; rl = -0.9; hx = -0.2;
+      } break;
+      case 'nn_night': if (tt < 18) {   // 凶年・守夜：一爪往上遮住天（天色變黑），低身弓背、金眼往前瞪
+        const k0 = io(0, 3, 14, 18); la = lerp(la, -2.9, k0); lz = lerp(lz, -0.3, k0); ra = lerp(ra, -0.9, k0); rz = lerp(rz, 0.6, k0); lean = lerp(lean, 0.3, k0); drop = lerp(drop, -0.12, k0); hx = lerp(hx, 0.2, k0);
+      } break;
+      case 'nn_break': if (tt < 18) {   // 凶年・闖門：雙爪往前一推（推開大門），一腳往前踏
+        const k1 = e(u(0, 5)), k0 = 1 - e(u(14, 18)); la = lerp(la, lerp(-0.6, -1.6, k1), k0); ra = lerp(ra, lerp(-0.6, -1.6, k1), k0); lz = lerp(lz, -0.35, k0); rz = lerp(rz, 0.35, k0); lean = lerp(lean, 0.45 * k1, k0); ll = lerp(ll, -0.8 * k1, k0); rl = lerp(rl, 0.4 * k1, k0);
+        if (tt >= 4 && r.nnDoor !== q.as) { r.nnDoor = q.as; fxBurst(ip.x, 1.0 * kk0, ip.z, 0xd8202a, 1.8, 0.4); fxBurst(ip.x, 0.9 * kk0, ip.z, 0xffd24a, 1.4, 0.35); }
+      } break;
+      case 'nn_jolt': if (tt < 20) {   // 爆竹一聲除舊歲：嚇得原地跳起來（雙爪抱頭、腳縮起來），落地再抖一抖
+        const k1 = Math.sin(clamp(tt / 10, 0, 1) * Math.PI), k0 = 1 - e(u(16, 20)); drop = lerp(drop, 0.3 * k1, k0); la = lerp(la, -2.8, k0); ra = lerp(ra, -2.8, k0); lz = lerp(lz, 0.5, k0); rz = lerp(rz, -0.5, k0); ll = lerp(ll, -1.0 * k1, k0); rl = lerp(rl, -0.8 * k1, k0); hx = lerp(hx, 0.3, k0); side = Math.sin(tt * 3) * 0.08 * (1 - k1) * k0;
+      } break;
+      case 'nn_throw': if (tt < 12) {   // 丟鞭炮：側身拉手、從肩上把一串鞭炮甩出去
+        const k1 = e(u(0, 3)), k2 = e(u(3, 8)), k0 = 1 - e(u(9, 12)); la = lerp(lerp(la, 0.9, k1), -2.4, k2) * k0 + la * (1 - k0); lz = -0.3 * k0; ra = lerp(ra, -0.5, k0); lean = lerp(-0.15, 0.35, k2) * k0; face += lerp(-0.5, 0.3, k2) * k0;
+      } break;
+      case 'sui_pat': if (tt < 10) {   // 祟摸頭：踮腳、一隻長爪往前上方伸出去拍持球者的頭
+        const k0 = io(0, 2, 7, 10); ra = lerp(ra, -2.4, k0); rz = lerp(rz, 0.1, k0); la = lerp(la, -0.6, k0); lean = lerp(lean, 0.3, k0); hx = lerp(hx, -0.2, k0);
+      } break;
       case 'slip': if (st === 'STUN') {   // 踩到西瓜皮：往後滑倒、腳朝天
         const k1 = e(u(0, 3)); roll = -1.25 * k1; ll = lerp(ll, -1.5, k1); rl = lerp(rl, -1.2, k1); la = ra = lerp(la, -2.6, k1); lz = -0.4 * k1; rz = 0.4 * k1; side = 0;
       } break;
@@ -11000,6 +11449,13 @@ function animRig(r, q, ip, dt, time) {
     }
     if (st === 'DUNK' && an.startsWith('ht_fire_dunk')) {   // 火球灌籃：腳下噴火球起跳，雙手把球舉過頭再往下砸
       const k1 = e(u(0, 6)), k2 = e(u(6, 10)); la = ra = lerp(lerp(-2.0, -3.15, k1), -1.3, k2); lz = -0.15; rz = 0.15; lean = lerp(lerp(0, -0.35, k1), 0.5, k2); ll = lerp(-0.8, -0.3, k2); rl = lerp(-0.6, 0.1, k2); splay = 0.2;
+    }
+    if (st === 'DUNK' && an.startsWith('nn_claw')) {   // 獸爪拍框：單爪把球高高舉起再往下一拍（另一爪張開），身子往前壓
+      const k1 = e(u(0, 5)), k2 = e(u(5, 9)); ra = lerp(lerp(-1.6, -3.1, k1), -1.2, k2); rz = 0.2; la = lerp(-1.0, -1.8, k1); lz = -0.7; lean = lerp(lerp(0, -0.3, k1), 0.55, k2); hx = lerp(-0.4, 0.2, k2); ll = -0.7; rl = 0.2; splay = 0.25;
+      if (tt >= 6 && r.nnClawFx !== q.as) { r.nnClawFx = q.as; fxRing(ip.x, ip.z, 0x5af0d0, 1.8, 0.4); }
+    }
+    if (st === 'DUNK' && an.startsWith('nn_sig_dunk')) {   // 破門而入最後一爪：雙爪舉過頭、整個人往後弓，再一爪砸進籃框
+      const k1 = e(u(0, 5)), k2 = e(u(5, 9)); la = ra = lerp(lerp(-2.2, -3.2, k1), -1.3, k2); lz = -0.3; rz = 0.3; lean = lerp(lerp(0, -0.45, k1), 0.6, k2); hx = lerp(-0.6, 0.25, k2); ll = lerp(-0.9, -0.4, k2); rl = lerp(-0.5, 0.1, k2); splay = 0.3;
     }
     if (st === 'DUNK' && an.startsWith('kf_stride')) {   // 跨河渭：從三分線一步跨過整個禁區（前後腿劈開到最大），落到籃下單手往下砸
       const k1 = e(u(0, 7)), k2 = e(u(7, 11)); ll = lerp(-1.5, -0.6, k2) * (0.4 + 0.6 * k1); rl = lerp(1.2, 0.3, k2) * (0.4 + 0.6 * k1); lean = lerp(0.5, 0.35, k2); ra = lerp(lerp(-1.6, -3.0, k1), -1.5, k2); rz = 0.12; la = lerp(0.9, -0.6, k2); lz = -0.4; hx = -0.2;
@@ -11138,7 +11594,9 @@ function animRig(r, q, ip, dt, time) {
   r.aura.material.opacity = lerp(r.aura.material.opacity, ultOn ? 0.32 + Math.sin(time * 14) * 0.1 : 0, clamp(dt * 8, 0, 1));
   r.aura.rotation.y += dt * 2;
   // 披風：跑起來往後飄、跳起來掀高；兵器：慶祝、必殺時從手中長出來
-  if (r.cape) { const ct = capeT != null ? capeT : air || st === 'JUMP' || st === 'DUNK' || st === 'LAYUP' ? 0.9 : 0.12 + 0.55 * run + Math.sin(time * 3) * 0.04; r.cape.rotation.x = lerp(r.cape.rotation.x, ct, clamp(dt * 8, 0, 1)); }
+  if (r.cape) { const ct = q.h === 'nian' ? 0.03 + Math.sin(time * 2.4) * 0.03 : capeT != null ? capeT : air || st === 'JUMP' || st === 'DUNK' || st === 'LAYUP' ? 0.9 : 0.12 + 0.55 * run + Math.sin(time * 3) * 0.04; r.cape.rotation.x = lerp(r.cape.rotation.x, ct, clamp(dt * 8, 0, 1)); }
+  // 年獸的尾巴：平常左右慢慢甩（跑起來甩小一點）；掃尾時整條橫掃（nnTail）
+  if (r.cape && q.h === 'nian') r.cape.rotation.y = nnTail != null ? nnTail : lerp(r.cape.rotation.y, Math.sin(time * 2.2) * 0.25 * (1 - run * 0.6), clamp(dt * 6, 0, 1));
   // 業火：必殺「綠刃・一刀出菜」整段菜刀拿在手上；業東浪（人類形態）沒有菜刀（手上、背上都藏起來）
   if (q.h === 'qikai' && q.my && q.my[0] === 1) wkStaff = true;
   const qkHum = r.look === 'qikai_h' || r.look === 'qikai_hd' || r.look === 'qikai_hb' || r.look === 'qikai_s';   // 還沒變成銀甲：不拿菜刀、背上也不掛
@@ -11269,12 +11727,12 @@ function updateScene(dt, time) {
 function showEnd() {
   running = false;
   const s = cur, win = s.win === myTm(s);
-  $('againBtn').textContent = mcfg.rk ? '再排一場' : mcfg.net ? '回到房間' : '再來一場';
+  $('againBtn').textContent = mcfg.rk ? '再排一場' : mcfg.net ? '回到房間' : mcfg.nian ? (win ? (mcfg.nian >= 3 ? '挑戰下一層' : '挑戰下一關') : '再挑戰一次') : '再來一場';
   if (!rewarded) { rewarded = true; lastRw = grantRewards(s); }
   const r = lastRw, rr = mcfg.rk && mcfg.rk.res;
   // 排位：段位、星數變化（rkEnd 在最後一格算好的）
   const rkLine = rr ? `<div class="rkend">${rkBadge(rr.after)}<span class="rkstar" style="color:${rkTier(rr.after).col}">${rkStars(rr.after)}</span><b>${rr.d > 0 ? '+' : ''}${rr.d} 星</b>${rr.why ? `<span class="hint">${esc(rr.why)}</span>` : ''}${rkTier(rr.after).g > rkTier(rr.before).g ? '<b class="up">升段！</b>' : rkTier(rr.after).g < rkTier(rr.before).g ? '<b class="dn">降段</b>' : ''}</div>` : '';
-  $('endRw').innerHTML = rkLine + (r ? `<span class="pill">經驗 +${r.exp}</span><span class="pill"><i class="ic coin"></i>+${r.coin}</span><span class="pill"><i class="ic gem"></i>+${r.gem}</span>${r.tok ? `<span class="pill" title="招募令"><i class="ic tok"></i>+${r.tok}</span>` : ''}${r.tkt ? `<span class="pill" title="奪寶券${r.tktDay ? '（今日首勝）' : ''}"><i class="ic tkt"></i>+${r.tkt}${r.tktDay ? ' 首勝' : ''}</span>` : ''}` +
+  $('endRw').innerHTML = rkLine + nnEndLine(r) + (r ? `<span class="pill">經驗 +${r.exp}</span><span class="pill"><i class="ic coin"></i>+${r.coin}</span><span class="pill"><i class="ic gem"></i>+${r.gem}</span>${r.tok ? `<span class="pill" title="招募令"><i class="ic tok"></i>+${r.tok}</span>` : ''}${r.tkt ? `<span class="pill" title="奪寶券${r.tktDay ? '（今日首勝）' : ''}"><i class="ic tkt"></i>+${r.tkt}${r.tktDay ? ' 首勝' : ''}</span>` : ''}` +
     r.items.map(it => `<span class="pill" style="border-color:${PC[it.c].col}"><i class="pdot" style="background:${PC[it.c].col}"></i>${PC[it.c].nm}潛能 Lv${it.lv}（${STAT[it.a]}）</span>`).join('') +
     (r.pmat ? `<span class="pill"><i class="ic pmat"></i>潛能材料 +${r.pmat}</span><span class="pill"><i class="ic pess"></i>潛能精華 +${r.pess}</span>` : '') +
     `<span class="pill"><i class="ici">${ico('food', ICOL.food)}</i>軍糧 +${r.food}</span>` +
@@ -11283,15 +11741,15 @@ function showEnd() {
     (r.sold ? `<span class="pill">背包滿了：舊潛能自動分解，潛能材料 +${r.sold}、精華 +${r.soldE || 0}</span>` : '') +
     `<div class="hxp">${(r.heroes || []).map(x => `<span class="pill">${HMAP[x.id].name} 經驗 +${x.e}${x.to > x.from ? `<b class="up">升到 Lv${x.to}！</b>` : ''}${x.cap ? '<b class="capw">已到上限，要進階</b>' : ''}</span>`).join('')}</div>` +
     (r.lvUp ? `<div class="lvup">球隊升到 Lv${save.lv}！元寶 +${50 * r.lvUp}、將印 +${r.lvUp}、潛能材料 +${LVUP_PMAT * r.lvUp}、精華 +${LVUP_PESS * r.lvUp}、軍糧 +${LVUP_FOOD * r.lvUp}${r.newSlot ? '・' + r.newSlot : ''}</div>` : '') : '');
-  $('endBig').textContent = win ? '勝利！' : '惜敗'; $('endBig').classList.toggle('lose', !win);
-  $('endScore').textContent = (mcfg.net ? `藍隊 ${s.s0} ： ${s.s1} 紅隊` : `你的隊 ${s.s0} ： ${s.s1} 對手`) + (s.ot ? '（延長）' : '');
+  $('endBig').textContent = win ? (mcfg.nian ? '趕跑年獸！' : '勝利！') : (mcfg.nian ? '年獸太凶了' : '惜敗'); $('endBig').classList.toggle('lose', !win);
+  $('endScore').textContent = (mcfg.net ? `藍隊 ${s.s0} ： ${s.s1} 紅隊` : `你的隊 ${s.s0} ： ${s.s1} ${mcfg.nian ? '年獸隊' : '對手'}`) + (s.ot ? '（延長）' : '');
   $('endMvp').textContent = s.mvp >= 0 ? `全場最佳：${nm(s.mvp)}（${s.p[s.mvp].pts} 分）` : '';
   let t = '<tr><th>武將</th><th>隊伍</th><th>得分</th><th>籃板</th><th>助攻</th><th>抄截</th><th>火鍋</th></tr>';
-  for (const p of s.p) t += `<tr class="${p.id === s.me ? 'me' : ''}"><td>${nm(p.id)}${p.id === s.me ? '（你）' : mcfg.net && p.cid && mcfg.tags[p.cid] ? `（${esc(mcfg.tags[p.cid])}）` : ''}</td><td>${mcfg.net ? (p.tm ? '紅隊' : '藍隊') : p.tm === 0 ? '你的隊' : '對手'}</td><td>${p.pts}</td><td>${p.reb}</td><td>${p.ast}</td><td>${p.stl}</td><td>${p.blk}</td></tr>`;
+  for (const p of s.p) t += `<tr class="${p.id === s.me ? 'me' : ''}"><td>${nm(p.id)}${p.id === s.me ? '（你）' : mcfg.net && p.cid && mcfg.tags[p.cid] ? `（${esc(mcfg.tags[p.cid])}）` : ''}</td><td>${mcfg.net ? (p.tm ? '紅隊' : '藍隊') : p.tm === 0 ? '你的隊' : mcfg.nian ? '年獸隊' : '對手'}</td><td>${p.pts}</td><td>${p.reb}</td><td>${p.ast}</td><td>${p.stl}</td><td>${p.blk}</td></tr>`;
   $('endTbl').innerHTML = t;
   show('endScr');
 }
-$('againBtn').addEventListener('click', () => { if (mcfg.rk) { openRank(); rkQueue(); return; } if (mcfg.net) { netBackToRoom(); return; } startMatch(lastTeams && lastTeams.home[0] === save.main ? lastTeams : pickTeams()); });
+$('againBtn').addEventListener('click', () => { if (mcfg.nian) { nnAgain(); return; } if (mcfg.rk) { openRank(); rkQueue(); return; } if (mcfg.net) { netBackToRoom(); return; } startMatch(lastTeams && lastTeams.home[0] === save.main ? lastTeams : pickTeams()); });
 $('backBtn').addEventListener('click', () => { if (NET) netLeave(); openLobby(); });
 
 let last = performance.now();
@@ -11349,6 +11807,7 @@ const GLYPH = {
   MIND: '<path class="t" d="M24 11.5v4M24 24.5v4M15.5 20h4M28.5 20h4M18.4 14.4l2.8 2.8M26.8 22.8l2.8 2.8M18.4 25.6l2.8-2.8M26.8 17.2l2.8-2.8"/>',
 };
 const ICO = {
+  nian: '<path d="M24 4v5"/><ellipse cx="24" cy="24" rx="14" ry="13"/><path d="M17 11h14M17 37h14M24 11v26M15 16c-3 5-3 11 0 16M33 16c3 5 3 11 0 16"/><path d="M21 37l-1 7M24 37v8M27 37l1 7"/>',
   shoot: '<ellipse cx="34" cy="11" rx="9" ry="3"/><path class="t" d="M26 12l3 9h10l3-9M31.5 12.5l.8 8.5M36.5 12.5l-.8 8.5"/><path class="t" d="M17 26C16 15 21 9 27 9" stroke-dasharray="2.5 4"/>' + ballSvg(14, 35, 8),
   steal: ballSvg(31, 31, 9) + '<path d="M5 13l11 9M9.5 5.5l12 11M4 22.5l10 6"/>',
   pass: ballSvg(11, 24, 7) + '<path d="M22 24h20M35 16.5l7.5 7.5-7.5 7.5"/>',
@@ -11566,6 +12025,7 @@ function loadSave() {
       if (!s.kfGift) { s.kfGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.welcome) s.kfNew = true; }   // 12/17 虎符商店新上架神殿「逐日・夸父」：送奪寶券
       if (!s.zcGift) { s.zcGift = 1; s.tok = (s.tok || 0) + 10; if (!s.welcome) s.zcNew = true; }   // 限定招募新池「擲杯戲曹」（左慈，第一位招募得到的神殿武將）：送 10 張招募令
       qkInit(s);   // 限時聯動・器鎧廚俠：上架禮、活動結束換回招募令
+      nnInit(s);   // 春節活動「年獸來襲」：上架禮、活動結束換回招募令
       if (!s.tg4Gift) { s.tg4Gift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.tgNew) { s.tg4New = true; delete s.tg3New; delete s.tg2New; } }   // 第四期「醉鬧蟠桃會」（神殿哪吒、嫦娥、豬八戒）開放：再送奪寶券   // 第三期「千古風流人物」（殿堂花木蘭、武鄉侯、李白）開放：再送奪寶券
       for (const it of s.inv) if (it.lv >= 5 && it.c !== 'b' && it.d == null) rollThird(it);
       return s;
@@ -11573,7 +12033,7 @@ function loadSave() {
   } catch (_) {}
   const s = { v: 1, name: '主公', lv: 1, exp: 0, coin: 2000, gem: 500, mat: 0, pmat: 1000, pess: 50, potV2: 1, main: 'zhaoyun', diff: 1, minutes: 4, nid: 1, inv: [], traits: {}, heroes: {}, games: 0, wins: 0, welcome: true, own: {}, gch: { pity: {}, flag: 0 }, tok: 10, lgGift: 1, lgNew: true, rwV2: 1, lg2Gift: 1, tg: { luck: 0, day: '' }, tgGift: 1, tg2Gift: 1, tg4Gift: 1, tkt: TG_GIFT, tgNew: true };
   for (const c of PCK) s.inv.push(rollItem(s, c, 1));
-  giveStarter(s); qkInit(s);
+  giveStarter(s); qkInit(s); nnInit(s);
   return s;
 }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {} }
@@ -11689,6 +12149,7 @@ function grantRewards(s) {
   const free = freeItems();
   r.soldE = 0;
   if (free.length > 60) { for (const it of free.slice(60)) { const g = salvage(it); r.sold += g.m; r.soldE += g.e; save.inv.splice(save.inv.indexOf(it), 1); } save.pmat += r.sold; save.pess += r.soldE; }
+  nnReward(r, win);   // 年獸來襲：紅包
   save.games++; if (win) save.wins++;
   persist();
   return r;
@@ -11823,6 +12284,7 @@ function openLobby() {
   clearMatchRigs(); lgReset(); show('lobby'); renderLobby();
   rkLobbyUi(); if (save.rk && !rkLobbyOn) netInit().then(rkWatchQ).catch(() => {});   // 打過排位：大廳排位鈕顯示有幾人在排
   qkInit(save);   // 開著遊戲跨過活動結束時間也要換
+  nnInit(save); if (nnLobbyNote()) return;   // 春節活動：開始、結束的公告
   if (save.qkNew && !save.welcome) {
     delete save.qkNew; persist();
     modal(`<h2>限時聯動・器鎧廚俠</h2><div class="sum">「武將招募」多了<b>限時聯動</b>分頁，兩個池子：<b>業火爆炒</b>（業火器鎧）、<b>紅湯撈料</b>（紅湯器鎧），開到 <b>2027/1/1 23:59</b>（台灣時間），之後要等復刻。<br>`
@@ -11916,12 +12378,13 @@ function renderLobby() {
   $('lbName').textContent = save.name; faceTo($('lbAva'), save.main);
   { const fr = save.rk && save.rk.frame, c = fr ? RK_TIERS[fr.i][2] : ''; $('lbAva').style.borderColor = c; $('lbAva').style.boxShadow = c ? '0 0 1.6vmin ' + c : ''; }   // 排位州牧以上的頭像框
   $('lbLv').textContent = save.lv; $('lbXp').style.width = (save.lv >= MAXLV ? 100 : clamp(save.exp / expNeed(save.lv) * 100, 0, 100)) + '%';
-  $('lbHero').textContent = h.name; $('lbTitle').textContent = `${LEGEND.includes(save.main) ? `${ARMOR.includes(save.main) ? '器鎧' : TIGER.includes(save.main) ? '虎符' : '傳奇'} ${starOf(save.main)} 星・` : ''}Lv${hs(save.main).lv}・${ADV_NM[hs(save.main).adv]}・${POS[h.pos] || ''}`;
+  $('lbHero').textContent = h.name; $('lbTitle').textContent = `${LEGEND.includes(save.main) ? `${ARMOR.includes(save.main) ? '器鎧' : SPRING.includes(save.main) ? '春節' : TIGER.includes(save.main) ? '虎符' : '傳奇'} ${starOf(save.main)} 星・` : ''}Lv${hs(save.main).lv}・${ADV_NM[hs(save.main).adv]}・${POS[h.pos] || ''}`;
   $('rosBadge').hidden = !canGrow(save.main); $('rosBadge').textContent = '!';
   $('lbFac').textContent = h.fac; $('lbFac').style.background = FAC[h.fac] || '#888';
   $('lbPow').textContent = power(save.main);
   const free = freeItems().length; $('potBadge').hidden = free <= 0; $('potBadge').textContent = free > 99 ? '99+' : String(free);
   { const el = $('qkCd'); el.hidden = !qkOn(); if (qkOn()) el.textContent = '聯動' + qkLeft().replace(/ \d+ 小時$| \d+ 分$/, ''); }   // 限時聯動倒數
+  nnLobbyUi();   // 春節活動：入口、倒數、紅燈籠
   const tk = (save.tok || 0) + (save.tkt || 0) + (save.qkt || 0); $('hgBadge').hidden = tk <= 0; /* 招募令＋奪寶券＋聯動招募券 */ $('hgBadge').textContent = tk > 99 ? '99+' : String(tk);
   chips($('diffs'), [[0, '新兵'], [1, '校尉'], [2, '將軍'], [3, '霸王']], 'diff');
   chips($('mins'), [[2, '2 分'], [3, '3 分'], [4, '4 分']], 'minutes');
@@ -11962,7 +12425,7 @@ const advStars = (n) => [1, 2, 3].map(i => i <= n ? `<i style="--sc:${ADV_COL[n]
 function stageInfo(id, foot) {
   const h = HMAP[id], d = hs(id);
   return `<div class="st-top"><div class="st-fac" style="background:${FAC[h.fac] || '#888'}">${h.fac[0]}</div><div class="st-nm"><b>${h.name}</b><span>${h.title}</span></div></div>` +
-    `<div class="st-tags"><span class="st-pos">${POS[h.pos] || ''}</span>${LEGEND.includes(id) ? `<span class="st-pos" style="background:${ARMOR.includes(id) ? '#d8541e' : TIGER.includes(id) ? '#c4412e' : '#b8862a'};color:#fff">${ARMOR.includes(id) ? '器鎧' : TIGER.includes(id) ? '虎符' : '傳奇'} ${'★'.repeat(starOf(id))}</span>` : ''}${ARMOR.includes(id) ? '<span class="st-pos" style="background:rgba(0,0,0,.5);color:#ffc89a">來源：B站器鎧廚俠</span>' : ''}<span class="stars">${advStars(d.adv)}</span><span class="st-lv">${ADV_NM[d.adv]}・Lv${d.lv}</span></div>` +
+    `<div class="st-tags"><span class="st-pos">${POS[h.pos] || ''}</span>${LEGEND.includes(id) ? `<span class="st-pos" style="background:${ARMOR.includes(id) ? '#d8541e' : SPRING.includes(id) ? '#c8202a' : TIGER.includes(id) ? '#c4412e' : '#b8862a'};color:#fff">${ARMOR.includes(id) ? '器鎧' : SPRING.includes(id) ? '春節' : TIGER.includes(id) ? '虎符' : '傳奇'} ${'★'.repeat(starOf(id))}</span>` : ''}${ARMOR.includes(id) ? '<span class="st-pos" style="background:rgba(0,0,0,.5);color:#ffc89a">來源：B站器鎧廚俠</span>' : ''}<span class="stars">${advStars(d.adv)}</span><span class="st-lv">${ADV_NM[d.adv]}・Lv${d.lv}</span></div>` +
     `<div class="st-foot"><div class="st-pow"><span>戰力</span><b>${power(id)}</b></div>${foot || ''}</div>`;
 }
 function renderRoster() {
@@ -12474,6 +12937,217 @@ function renderQK(res) {
     const s2 = save.own[p.id] || 0, f = save.qkf || (save.qkf = {});
     if (!s2 || s2 >= 6 || (f[p.id] || 0) < QK_FOOD_N) return;
     f[p.id] -= QK_FOOD_N; save.own[p.id] = s2 + 1; persist(); renderHGacha([{ hero: p.id, tx: `${p.food}升到 ${s2 + 1} 星` }]);
+  });
+}
+
+// ───────── 春節活動「年獸來襲」（除夕 2027/2/5 00:00～元宵 2/20 23:59 台灣時間，取材民間故事）：挑戰關、每日拜年、紅包兌換、春節限定招募「年年有餘」 ─────────
+// 全部在自己手機上算（save.nn 進度、save.hb 紅包、save.nng 年糕、save.nnt 年年有餘招募券），不用改雲端規則
+const NN_DAY = 864e5, NN_START = Date.UTC(2027, 1, 4, 16, 0), NN_END = Date.UTC(2027, 1, 20, 15, 59, 59);   // 台灣時間 2/5 00:00～2/20 23:59
+const NN_PRE = NN_START - 7 * NN_DAY, NN_SHOP_END = NN_END + 7 * NN_DAY, NN_BAINIAN = Date.UTC(2027, 1, 5, 16, 0);   // 前一週預告；紅包兌換多留 7 天；拜年從大年初一 2/6 00:00 起 7 天
+const NN_FIRST = 50, NN_JOIN = 300, NN_CAKE = 80, NN_TOK = 2, NN_RATE = 0.03, NN_PITY = 50, NN_GIFT = 5, NN_DUP_COIN = 60000, NN_BN_HB = 30, NN_BN_COIN = 2000;
+const NN_LV = [null, { nm: '小年', hb: 10, tip: '年獸 1 星、校尉級：一般隊就打得贏' }, { nm: '除夕', hb: 20, tip: '年獸 2 星、校尉級：隊伍要認真配' }, { nm: '初一', hb: 35, tip: '年獸 3 星、將軍級：滿配神殿或傳奇隊才穩' }];
+const NN_SHOP = [
+  { k: 'tok', nm: '招募令 ×1', cost: 40, day: 3 },
+  { k: 'food', nm: '軍糧大包 ×15', cost: 20, lim: 10 },
+  { k: 'pess', nm: '潛能精華 60', cost: 25, lim: 10 },
+  { k: 'TACTIC', nm: '兵法書 ×2', cost: 30, lim: 5 },
+  { k: 'SCROLL', nm: '名將秘卷 ×1', cost: 60, lim: 3 },
+];
+const NN_TXT = '神殿武將・大前鋒（七個動作技全帶，多一個神格；殿堂和神殿合計每隊最多一名）。吞：抄到、蓋到、搶到籃板就吞那個對手 6 氣勢（2 星 8；同一人每 3 秒一次），吞滿 10 口＝飽年，下一次必殺只要 35 氣勢；每吞 5 口全隊氣勢 +5。神格「守歲年關」：比賽最後 60 秒（5 星 120 秒）身形變大、吞 ×2、速度 +10%、籃板 ×1.3，對手在他 3 格內出手 −8%。三怕：怕紅（吞不到紅臉、紅甲的對手）、怕火（業火、紅湯、后羿在 4 格內開必殺會受驚）、怕響（鞭炮）；6 星不再怕。海底潛行：潛進地下衝一段，冒出來周圍的人站不穩。招牌「吞年／破門而入」：防守張嘴吸走 3 格內的球（35%）、4 格內每人吞 3 氣勢；持球破門衝籃、撞倒路上的人。必殺「除夕夜」50 氣勢、25 秒，必殺鈕切換「凶年・守夜」（全場變暗、對手傳球偏、每 3 秒撲向 4 格內的持球者）和「凶年・闖門」（每 5 秒破門一次），收尾「爆竹一聲除舊歲」變成新春・瑞獸 15 秒（6 星 25 秒）：全隊命中 +6%、體力回復 ×1.5、每次得分全隊 +3 氣勢。';
+const nnNow = () => Date.now() + ((window.LTDBG && window.LTDBG.nnShift) || 0);   // LTDBG.nnShift＝測試用：把時間往後推幾毫秒（玩家不會用到）
+const nnOn = () => { const t = nnNow(); return t >= NN_START && t <= NN_END; };
+const nnPre = () => { const t = nnNow(); return t >= NN_PRE && t < NN_START; };
+const nnShop = () => { const t = nnNow(); return t >= NN_START && t <= NN_SHOP_END; };
+const nnDayIdx = () => Math.floor((nnNow() - NN_BAINIAN) / NN_DAY);   // 0＝大年初一
+function nnLeftTo(ts) {
+  const ms = ts - nnNow(); if (ms <= 0) return '已結束';
+  const d = Math.floor(ms / NN_DAY), h = Math.floor(ms % NN_DAY / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  return d > 0 ? `剩 ${d} 天 ${h} 小時` : h > 0 ? `剩 ${h} 小時 ${m} 分` : `剩 ${Math.max(1, m)} 分`;
+}
+function nnS() { const g = save.nn || (save.nn = {}); for (const k of ['clr', 'bn', 'buy']) if (!g[k]) g[k] = {}; if (!g.best) g.best = 0; if (!g.pity) g.pity = 0; return g; }
+const nnLvName = (lv) => lv <= 3 ? NN_LV[Math.max(1, lv)].nm : `年年有餘・第 ${lv - 3} 層`;
+const nnHb = (lv) => lv <= 3 ? NN_LV[Math.max(1, lv)].hb : 40 + (lv - 3) * 5;
+/** 這一關開了沒：小年一開始就能打；除夕、初一要打贏上一關；年年有餘要打贏初一，最多打到「最高層＋1」 */
+function nnOpen(lv) { const g = nnS(); return lv <= 1 || (lv <= 3 ? !!g.clr[lv - 1] : !!g.clr[3] && lv - 3 <= g.best + 1); }
+/** 讀檔、回大廳時：活動開始送年年有餘招募券；活動結束把沒用完的券換成招募令（只換一次） */
+function nnInit(s) {
+  if (!s.nnGift && nnOn()) { s.nnGift = 1; s.nnt = (s.nnt || 0) + NN_GIFT; s.nnNew = true; }
+  if (nnNow() > NN_END && s.nnGift && !s.nnEnd) { s.nnEnd = 1; delete s.nnNew; const n = s.nnt || 0; if (n > 0) { s.tok = (s.tok || 0) + n * NN_TOK; s.nnt = 0; s.nnEndN = n; } }
+}
+function nnLobbyNote() {
+  if (save.nnNew && !save.welcome) {
+    delete save.nnNew; persist();
+    modal(`<h2>春節活動「年獸來襲」開始了！</h2><div class="sum">除夕到元宵（到 2/20 23:59），大廳左邊多了<b>年獸來襲</b>：<br>・<b>挑戰關</b>：你的 3 人隊打年獸＋兩隻小妖「祟」。撿場邊的<b>鞭炮</b>丟向年獸（擋拆鈕、電腦 F），你隊每進一球自家籃架貼一副<b>春聯</b>。小年、除夕、初一，打完開「年年有餘」無限層。<br>・打贏拿<b>紅包</b>：換年獸入隊（${NN_JOIN}）、年糕（年獸升星）、招募令和材料。<br>・大年初一到初七每天登入領<b>紅包袋</b>。<br>・春節限定招募「<b>年年有餘</b>」：每抽招募令 ${NN_TOK} 張，年獸 3%、第 ${NN_PITY} 抽一定中。上架禮已送<b>年年有餘招募券 ×${NN_GIFT}</b>。</div>`, [['去看看', () => { openNian(); }], ['稍後', null, true]]);
+    return true;
+  }
+  if (save.nnEndN) {
+    const n = save.nnEndN; delete save.nnEndN; persist();
+    modal(`<h2>年獸來襲結束了</h2><div class="sum">沒用完的<b>年年有餘招募券 ${n} 張</b>已經換成<b>招募令 ${n * NN_TOK} 張</b>。紅包兌換開到 2/27 23:59（台灣時間）。</div>`, [['知道了', null]]);
+    return true;
+  }
+  return false;
+}
+/** 大廳：活動前一週顯示預告倒數、活動中顯示剩幾天、結束後 7 天還能兌換；活動中掛兩個紅燈籠；今天的紅包袋還沒領就亮紅點 */
+function nnLobbyUi() {
+  const on = nnOn(), pre = nnPre(), vis = pre || nnShop(), cd = $('nnCd'), g = nnS(), di = nnDayIdx();
+  $('nnSide').hidden = !vis; cd.hidden = !vis;
+  if (vis) cd.textContent = pre ? `${Math.ceil((NN_START - nnNow()) / NN_DAY)} 天後` : on ? '春節' + nnLeftTo(NN_END).replace(/ \d+ 小時$| \d+ 分$/, '') : '兌換中';
+  $('nnL1').hidden = !on; $('nnL2').hidden = !on;
+  const can = on && di >= 0 && di < 7 && !g.bn[di]; $('nnBadge').hidden = !can; $('nnBadge').textContent = '1';
+}
+/** 挑戰關的隊伍：主將＋兩名隨機隊友 對 年獸＋兩隻祟 */
+function nnTeams(lv) { const t = pickTeams(); return { home: t.home, away: ['nian', 'sui', 'sui'], nian: lv }; }
+/** 年獸隊的養成：等級＝你隊三人的平均、技能等級照關卡（小年除夕校尉、初一到第 2 層將軍、之後霸王）、年獸星等照關卡 */
+function nnSlot(id, lv, home) {
+  const avg = Math.max(1, Math.round(home.reduce((a, h) => a + hs(h).lv, 0) / home.length)), d = lv <= 2 ? 1 : lv <= 5 ? 2 : 3;
+  return `${avg}|${HMAP[id].skills.map(s => s[3] + '=' + AI_SK[d]).join(',')}||${id === 'nian' ? Math.max(1, Math.min(6, lv)) : 1}`;
+}
+function nnStart(lv) {
+  if (!nnOn()) { ltoast(nnPre() ? '年獸還沒來：除夕 2/5 才開始' : '年獸來襲已經結束'); return false; }
+  if (save.main === 'nian') { ltoast('年獸不能打年獸：先在大廳換一名主將'); return false; }
+  if (!nnOpen(lv)) { ltoast(lv <= 3 ? '先打贏上一關' : '先打贏初一、再一層一層往上'); return false; }
+  startMatch(nnTeams(lv)); return true;
+}
+/** 結算畫面「再挑戰一次／挑戰下一關（層）」 */
+function nnAgain() {
+  const s = cur, win = !!s && s.win === myTm(s), lv = mcfg.nian;
+  if (!nnStart(win ? lv + 1 : lv)) openNian();
+}
+/** 賽後：打贏拿紅包（小年 10、除夕 20、初一 35、年年有餘第 n 層 40＋5n），小年、除夕、初一第一次打贏多 50 */
+function nnReward(r, win) {
+  if (!mcfg.nian) return;
+  const lv = mcfg.nian, g = nnS(); r.nn = { lv, hb: 0, first: 0 };
+  if (!win) return;
+  r.nn.hb = nnHb(lv); if (lv <= 3 && !g.clr[lv]) r.nn.first = NN_FIRST;
+  g.clr[lv] = 1; if (lv >= 4) g.best = Math.max(g.best, lv - 3);
+  save.hb = (save.hb || 0) + r.nn.hb + r.nn.first;
+}
+function nnEndLine(r) {
+  if (!r || !r.nn) return '';
+  const n = r.nn;
+  return `<div class="rkend"><b style="color:#ffd24a">年獸來襲・${nnLvName(n.lv)}</b>${n.hb ? `<span class="pill"><i class="ic hb"></i>紅包 +${n.hb + n.first}${n.first ? `（含首勝 ${n.first}）` : ''}</span>` : '<span class="hint">沒打贏沒有紅包，再試一次</span>'}</div>`;
+}
+/** 比賽中：上方一排提示（第幾關、下一串鞭炮倒數或「場邊有鞭炮」、拿著鞭炮怎麼丟、春聯幾副、年關） */
+function nnHudTick(s, me) {
+  const el = $('nnHud');
+  const b = mcfg.nian ? s.p.find(q => q.nr) : null;
+  if (!b) { if (!el.hidden) el.hidden = true; return; }
+  const nr = b.nr, hold = me && me.nn && me.nn[1];
+  const h = `<span>${nnLvName(mcfg.nian)}</span>` + (hold ? '<span class="hot">拿著鞭炮：按「丟鞭炮」（F）丟向年獸</span>' : nr[0] ? '<span class="hot">場邊有鞭炮！跑過去撿</span>' : `<span>下一串鞭炮 ${Math.max(0, Math.ceil(nr[7] / 20))} 秒</span>`) + `<span>春聯 ${nr[3]}／3</span>` + (b.my && b.my[8] ? '<span class="hot">守歲年關：年獸變大變凶</span>' : '');
+  if (hudCache.nnHud !== h) { hudCache.nnHud = h; el.innerHTML = h; }
+  el.hidden = false;
+}
+function nnGain() {
+  const st = save.own.nian || 0;
+  if (!st) { save.own.nian = 1; return { hero: 'nian', tx: '新武將！' }; }
+  if (st < 6) { save.own.nian = st + 1; return { hero: 'nian', tx: `升到 ${st + 1} 星` }; }
+  save.coin += NN_DUP_COIN; save.books.SCROLL = (save.books.SCROLL || 0) + 2;
+  return { hero: 'nian', tx: `已滿星：銅錢 ${fmt(NN_DUP_COIN)}＋名將秘卷 ×2` };
+}
+function nnDrawOne() {
+  const g = nnS(); g.pity++;
+  if (g.pity >= NN_PITY || Math.random() < NN_RATE) { g.pity = 0; return nnGain(); }
+  const r = Math.random();
+  // 沒中：銅錢 1000 25%、軍糧大包 ×15 18%、紅包 ×10 15%、潛能精華 60 14%、兵法書 ×2 11%、名將秘卷 7%、年糕 5%、退回招募令 2 張 5%
+  if (r < 0.25) { save.coin += 1000; return { tx: '銅錢 1000', col: '#ffd24a' }; }
+  if (r < 0.43) { save.food = (save.food || 0) + 15; return { tx: '軍糧大包 ×15', col: '#ffc860' }; }
+  if (r < 0.58) { save.hb = (save.hb || 0) + 10; return { tx: '紅包 ×10', col: '#ff5a4a' }; }
+  if (r < 0.72) { save.pess = (save.pess || 0) + 60; return { tx: '潛能精華 60', col: '#ff7ad9' }; }
+  if (r < 0.83) { save.books.TACTIC = (save.books.TACTIC || 0) + 2; return { tx: '兵法書 ×2', col: BOOK.TACTIC[1] }; }
+  if (r < 0.90) { save.books.SCROLL = (save.books.SCROLL || 0) + 1; return { tx: '名將秘卷 ×1', col: '#ffe9a0' }; }
+  if (r < 0.95) { save.nng = (save.nng || 0) + 1; return { tx: '年糕 ×1', col: '#f4ecd8' }; }
+  save.tok = (save.tok || 0) + NN_TOK; return { tx: `退回招募令 ×${NN_TOK}`, col: '#ff7a5a' };
+}
+function nnDraw(n) {
+  if (!nnOn()) { ltoast('春節限定招募已結束'); renderNian(); return; }
+  if ((save.nnt || 0) >= n) save.nnt -= n;
+  else if ((save.tok || 0) >= n * NN_TOK) save.tok -= n * NN_TOK;
+  else { ltoast(`招募令不夠（每抽 ${NN_TOK} 張）`); return; }
+  const res = []; for (let i = 0; i < n; i++) res.push(nnDrawOne());
+  persist(); renderNian(res);
+}
+function nnBuy(k) {
+  if (!nnShop()) { ltoast('紅包兌換已結束'); return; }
+  const g = nnS(), hb = save.hb || 0;
+  if (k === 'join') { if (save.own.nian || hb < NN_JOIN) return; save.hb -= NN_JOIN; save.own.nian = 1; persist(); renderNian([{ hero: 'nian', tx: '新武將！' }]); return; }
+  if (k === 'cake') { if (hb < NN_CAKE) return; save.hb -= NN_CAKE; save.nng = (save.nng || 0) + 1; persist(); renderNian(); ltoast('年糕 +1'); return; }
+  const s = NN_SHOP.find(x => x.k === k); if (!s || hb < s.cost) return;
+  const today = tgDay(); if (g.tday !== today) { g.tday = today; g.tn = 0; }
+  if (s.day ? (g.tn || 0) >= s.day : (g.buy[k] || 0) >= s.lim) return;
+  save.hb -= s.cost; if (s.day) g.tn = (g.tn || 0) + 1; else g.buy[k] = (g.buy[k] || 0) + 1;
+  if (k === 'tok') save.tok = (save.tok || 0) + 1;
+  else if (k === 'food') save.food = (save.food || 0) + 15;
+  else if (k === 'pess') save.pess = (save.pess || 0) + 60;
+  else if (k === 'TACTIC') save.books.TACTIC = (save.books.TACTIC || 0) + 2;
+  else save.books.SCROLL = (save.books.SCROLL || 0) + 1;
+  persist(); renderNian(); ltoast(`兌換：${s.nm}`);
+}
+function openNian() { show('nianScr'); renderNian(); }
+function renderNian(res) {
+  const g = nnS(), on = nnOn(), pre = nnPre(), shop = nnShop(), st = save.own.nian || 0, h = HMAP.nian, hb = save.hb || 0, di = nnDayIdx();
+  curPills();
+  $('nnBan').innerHTML = `<canvas class="bigf" data-face="nian" width="8" height="8"></canvas><div class="info">
+    <div class="qkcd">${on ? `春節活動・${nnLeftTo(NN_END)}（到 2/20 元宵 23:59）` : pre ? `${nnLeftTo(NN_START).replace('剩', '還有')}開始（2027/2/5 除夕 00:00）` : shop ? `活動已結束・紅包兌換${nnLeftTo(NN_SHOP_END)}` : '活動已結束'}<span>台灣時間</span></div>
+    <h2>年獸來襲</h2>
+    <div class="who">神殿・${h.name}「${h.title}」<span class="stars">${st ? hgStars(st) : '未擁有'}</span></div>
+    <div class="hint">${NN_TXT}</div></div>`;
+  // 挑戰關：小年、除夕、初一，打完初一多「年年有餘」下一層（和目前最高層）
+  const lvCard = (lv) => {
+    const open = nnOpen(lv), done = !!g.clr[lv], info = lv <= 3 ? NN_LV[lv] : null, gain = nnHb(lv) + (lv <= 3 && !done ? NN_FIRST : 0);
+    const bt = !on ? (pre ? '還沒開始' : '已結束') : !open ? (lv <= 3 ? '先打贏上一關' : '先打贏初一') : done ? '再打一次' : '挑戰';
+    return `<div class="hgitem${done ? ' done' : ''}" style="--hc:#ff6a3a"><canvas data-face="${lv >= 3 ? 'nian_y' : 'nian'}" width="8" height="8"></canvas><div class="tx"><b>${nnLvName(lv)}　<span style="color:#ffd24a">${'★'.repeat(Math.max(1, Math.min(6, lv)))}</span>${done ? '　<span style="color:#7dff8a">已打贏</span>' : ''}</b><span class="hint">${info ? info.tip : `年獸 ${Math.min(6, lv)} 星，每往上一層全能力 +3`}・打贏紅包 ${gain}${lv <= 3 && !done ? `（含首勝 ${NN_FIRST}）` : ''}</span><div class="btnrow"><button class="sbtn" data-nnlv="${lv}"${!on || !open ? ' disabled' : ''}>${bt}</button></div></div></div>`;
+  };
+  const lvs = [1, 2, 3]; if (g.clr[3]) { lvs.push(4 + g.best); if (g.best >= 1) lvs.push(3 + g.best); }
+  $('nnLv').innerHTML = lvs.map(lvCard).join('') + `<div class="hint" style="grid-column:1/-1">你的 3 人隊（主將＋兩名隨機隊友）打年獸＋兩隻小妖「祟」，4 分鐘。每 20 秒場邊冒出一串鞭炮：撿起來按「丟鞭炮」（擋拆鈕、電腦 F）丟向 9 格內的年獸，炸到他受驚 1.5 秒、球掉出來。你隊每進一球，自家籃架貼一副春聯（最多 3 副），年獸在春聯 3 格內速度 −20%。最後 1 分鐘年獸進入「守歲年關」。祟會偷摸持球者的頭（抄截）。${g.best ? `年年有餘目前最高第 ${g.best} 層。` : ''}</div>`;
+  // 每日拜年：大年初一到初七
+  const CN = '一二三四五六七';
+  $('nnDays').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => {
+    const got = !!g.bn[i], now = on && i === di, miss = (on && i < di) || (!on && !pre);
+    return `<div class="d${got ? ' got' : ''}${now ? ' today' : ''}"><b>初${CN[i]}</b><span class="hint">2/${6 + i}</span><span>紅包 ${NN_BN_HB}＋銅錢 ${NN_BN_COIN}</span>${got ? '<b style="color:#7dff8a">已領</b>' : now ? '<button class="sbtn" data-nnday="1">領紅包袋</button>' : `<span class="hint">${miss ? '錯過了' : '還沒到'}</span>`}</div>`;
+  }).join('') + '<div class="hint" style="flex-basis:100%">大年初一到初七每天登入領一個紅包袋，七天全領再送<b>年糕 ×1</b>（年獸升 1 星）。</div>';
+  // 春節限定招募「年年有餘」
+  const tk = save.nnt || 0, tok = save.tok || 0;
+  const c1 = tk >= 1 ? '<i class="ic nnt"></i>1' : `<i class="ic tok"></i>${NN_TOK}`, c10 = tk >= 10 ? '<i class="ic nnt"></i>10' : `<i class="ic tok"></i>${NN_TOK * 10}`;
+  $('nnGBan').innerHTML = `<canvas class="bigf" data-face="nian_l" width="8" height="8"></canvas><div class="info">
+    <h2>年年有餘</h2>
+    <div class="who">春節限定招募・年獸 3%、第 ${NN_PITY} 抽一定中</div>
+    <div class="hgmeter"><span>保底</span><span class="bar2"><i style="width:${g.pity / NN_PITY * 100}%"></i></span><b>${g.pity}／${NN_PITY}</b></div>
+    ${on ? `<div class="btnrow"><button class="sbtn" id="nnG1"${tk < 1 && tok < NN_TOK ? ' disabled' : ''}>招募一次　${c1}</button><button class="sbtn" id="nnG10"${tk < 10 && tok < NN_TOK * 10 ? ' disabled' : ''}>招募十次　${c10}</button></div>` : `<div class="hint">${pre ? '除夕開始後才能招募' : '春節限定招募已結束'}</div>`}
+  </div>`;
+  const box = $('nnRes'); box.innerHTML = '';
+  (res || []).forEach((x, i) => {
+    const d = document.createElement('div'); d.className = 'tcard' + (x.hero ? ' new' : '');
+    d.style.setProperty('--tc', x.hero ? '#ff5a3a' : (x.col || '#8a94aa')); d.style.animationDelay = (i * 0.07) + 's';
+    d.innerHTML = x.hero ? `<div class="tr" style="color:#ff5a3a">神殿</div><canvas data-face="${x.hero}" width="8" height="8"></canvas><div class="tn">${HMAP[x.hero].name}</div><div class="td">${x.tx}</div>` : `<div class="tn" style="font-size:clamp(12px,2.3vmin,16px)">${x.tx}</div>`;
+    box.appendChild(d);
+  });
+  // 紅包兌換（活動結束後多留 7 天）
+  const today = tgDay(); if (g.tday !== today) { g.tday = today; g.tn = 0; }
+  const cake = save.nng || 0, BIG = 'style="width:clamp(40px,8vmin,60px);height:clamp(40px,8vmin,60px);flex:none"';
+  const icon = (k) => k === 'tok' || k === 'pess' || k === 'nng' ? `<i class="ic ${k}" ${BIG}></i>` : k === 'food' ? `<i class="ici" ${BIG}>${ico('food', ICOL.food)}</i>` : `<i class="ici" ${BIG}>${ico(k, BOOK[k][1])}</i>`;
+  const it = (face, title, desc, btn) => `<div class="hgitem" style="--hc:#ff6a3a">${face}<div class="tx"><b>${title}</b><span class="hint">${desc}</span><div class="btnrow">${btn}</div></div></div>`;
+  let sh = it('<canvas data-face="nian" width="8" height="8"></canvas>', `年獸入隊　<span style="color:#ffd24a">${st ? hgStars(st) : '未擁有'}</span>`, '神殿武將・年獸（七個動作技全帶）。', st ? '<button class="sbtn sec" disabled>已擁有</button>' : `<button class="sbtn" data-nnbuy="join"${!shop || hb < NN_JOIN ? ' disabled' : ''}>入隊　<i class="ic hb"></i>${NN_JOIN}</button>`);
+  sh += it(icon('nng'), `年糕（年獸星魂）　持有 ${cake}`, '吃一塊年獸升 1 星（最多 6 星）。拜年七天全領、年年有餘招募也拿得到。', `<button class="sbtn" data-nnbuy="cake"${!shop || hb < NN_CAKE ? ' disabled' : ''}>兌換　<i class="ic hb"></i>${NN_CAKE}</button><button class="sbtn sec" id="nnEat"${!st || st >= 6 || cake < 1 ? ' disabled' : ''}>${!st ? '擁有年獸後才能吃' : st >= 6 ? '已滿星' : '吃年糕：升 1 星'}</button>`);
+  for (const s of NN_SHOP) {
+    const used = s.day ? (g.tn || 0) : (g.buy[s.k] || 0), lim = s.day || s.lim, left = Math.max(0, lim - used);
+    sh += it(icon(s.k), s.nm, `${s.day ? '每天' : '活動期間'}限 ${lim} 次・還能換 ${left} 次`, `<button class="sbtn sec" data-nnbuy="${s.k}"${!shop || hb < s.cost || left <= 0 ? ' disabled' : ''}>兌換　<i class="ic hb"></i>${s.cost}</button>`);
+  }
+  $('nnShop').innerHTML = sh;
+  $('nnNote').textContent = `年年有餘招募：每抽用年年有餘招募券 1 張，沒有券就用招募令 ${NN_TOK} 張。年獸 3%、第 ${NN_PITY} 抽一定中；重複抽到升星（最多 6 星），滿星再抽到換銅錢 ${fmt(NN_DUP_COIN)}＋名將秘卷 ×2。沒中會拿：銅錢 1000（25%）、軍糧大包 ×15（18%）、紅包 ×10（15%）、潛能精華 60（14%）、兵法書 ×2（11%）、名將秘卷（7%）、年糕（5%）、退回招募令 ${NN_TOK} 張（5%）。紅包：小年 10、除夕 20、初一 35、年年有餘第 n 層 40＋5n，小年、除夕、初一第一次打贏多 ${NN_FIRST}。活動到 2/20 23:59（台灣時間），紅包兌換多留 7 天到 2/27 23:59；沒用完的年年有餘招募券每張換回招募令 ${NN_TOK} 張。年獸取材民間故事，造型、能力是網頁版原創。`;
+  document.querySelectorAll('#nianScr canvas[data-face]').forEach(cv => faceTo(cv, cv.dataset.face));
+  document.querySelectorAll('#nnLv [data-nnlv]').forEach(b => b.addEventListener('click', () => nnStart(+b.dataset.nnlv)));
+  document.querySelectorAll('#nnDays [data-nnday]').forEach(b => b.addEventListener('click', () => {
+    const i = nnDayIdx(), g2 = nnS(); if (!nnOn() || i < 0 || i > 6 || g2.bn[i]) return;
+    g2.bn[i] = 1; save.hb = (save.hb || 0) + NN_BN_HB; save.coin += NN_BN_COIN;
+    const all = [0, 1, 2, 3, 4, 5, 6].every(k => g2.bn[k]); if (all) save.nng = (save.nng || 0) + 1;
+    persist(); renderNian(); renderLobby(); ltoast(all ? `紅包 +${NN_BN_HB}、銅錢 +${NN_BN_COIN}，七天全領：年糕 ×1！` : `紅包 +${NN_BN_HB}、銅錢 +${NN_BN_COIN}`);
+  }));
+  document.querySelectorAll('#nnShop [data-nnbuy]').forEach(b => b.addEventListener('click', () => nnBuy(b.dataset.nnbuy)));
+  const on2 = (k, fn) => { const el = $(k); if (el) el.onclick = fn; };
+  on2('nnG1', () => nnDraw(1)); on2('nnG10', () => nnDraw(10));
+  on2('nnEat', () => {
+    const s2 = save.own.nian || 0; if (!s2 || s2 >= 6 || (save.nng || 0) < 1) return;
+    save.nng--; save.own.nian = s2 + 1; persist(); renderNian([{ hero: 'nian', tx: `吃了年糕：升到 ${s2 + 1} 星` }]);
   });
 }
 
@@ -13728,6 +14402,7 @@ document.querySelectorAll('.side[data-go]').forEach(b => b.addEventListener('cli
   else if (g === 'pot') openPot(save.main);
   else if (g === 'gacha') { show('gacha'); renderGacha(); }
   else if (g === 'hgacha') { show('hgacha'); renderHGacha(); }
+  else if (g === 'nian') openNian();
   else if (g === 'rank') openRank();
   else if (g === 'net') openNet();
   else show('helpScr');
@@ -13746,7 +14421,7 @@ $('g1').addEventListener('click', () => doGacha(1));
 $('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
-window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, get ultCam() { return ultCam; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, scr(x, y, z) { const v = new THREE.Vector3(x, y, z).project(camera); return [Math.round((v.x + 1) / 2 * innerWidth), Math.round((1 - v.y) / 2 * innerHeight)]; }, get save() { return save; }, inp, joy, vibEvent, SFX, HFX, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate, startMatch, get HMAP() { return HMAP; } };
+window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, get ultCam() { return ultCam; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, scr(x, y, z) { const v = new THREE.Vector3(x, y, z).project(camera); return [Math.round((v.x + 1) / 2 * innerWidth), Math.round((1 - v.y) / 2 * innerHeight)]; }, get save() { return save; }, inp, joy, vibEvent, SFX, HFX, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate, startMatch, get HMAP() { return HMAP; }, nn: { openNian, nnStart, renderNian, nnInit, nnLobbyUi, nnOn, nnPre, nnShop, nnTeams, nnSlot, nnS, nnBuy, nnDraw, nnOpen, ensureLobbyRig, get lobbyRig() { return lobbyRig; } } };   // nn＝測試年獸來襲用
 // ───────── 連線同步計算：跨裝置一致性測試（網址加 ?synctest）─────────
 // 這台裝置用同一份比賽核心把固定的幾場比賽跑一遍，跟電腦上 Java 算出的標準答案（sync-expect.json）逐段比對。
 // 全部一致＝這台裝置跟電腦算得一模一樣，連線時兩邊各自算也不會分岔。不會讀寫存檔。
@@ -13799,7 +14474,7 @@ async function syncTestPage() {
 
 // ───────── 新版本提示：GitHub Pages 讓手機把頁面留 10 分鐘，遊戲開著也不會自己換新 ─────────
 // deploy.ps1 每次發布把 PAGE_V 和 ver.txt 寫成同一個發布編號（14 位數）；手機定時抓 ver.txt（只有十幾個字），比較新就在大廳問要不要更新
-const PAGE_V = '20261218004205';
+const PAGE_V = '20261218120520';
 let vcNew = '', vcAt = 0, vcAskAt = 0;
 async function vcCheck() {
   if (PAGE_V === '0' || location.protocol === 'file:') return;
@@ -13828,7 +14503,7 @@ function vcStart() {
 window.onLtReady = function () {
   if (/[?&]synctest/.test(location.search)) { syncTestPage(); return; }   // 一致性測試：不載入存檔、不進大廳
   HEROES = JSON.parse(LT.heroes());
-  HMAP = {}; HEROES.forEach(h => HMAP[h.id] = h);
+  HMAP = {}; HEROES.forEach(h => HMAP[h.id] = h); HEROES = HEROES.filter(h => !h.npc);   // 祟（挑戰關的小妖）只放進 HMAP，不進武將清單
   save = loadSave(); persist();
   fillIcons();
   $('loading').hidden = true;
