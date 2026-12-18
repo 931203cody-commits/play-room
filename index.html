@@ -640,6 +640,14 @@ tr.me td{color:#ffe08a}
 .hgmode{display:flex;gap:1vmin;padding:.6vmin;border-radius:1.6vmin;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
 .hgmode button{flex:1;min-width:0;padding:1.2vmin 1vmin;border-radius:1.1vmin;border:0;background:transparent;color:var(--dim);font-family:inherit;font-weight:900;font-size:clamp(14px,2.8vmin,20px);letter-spacing:.2vmin;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:1vmin}
 .hgmode button.sel{background:linear-gradient(180deg,#ffcf5a,#e08a1e);color:#3a1600;box-shadow:0 .4vmin 1.6vmin rgba(255,170,40,.35)}
+.ic.qkt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' rx='3' fill='%23e8561e' stroke='%236a1a06' stroke-width='1.5'/%3E%3Crect x='6' y='10' width='20' height='12' rx='1.5' fill='none' stroke='%23ffd16a' stroke-width='1' stroke-dasharray='2 1.5'/%3E%3Cpath d='M9 15h13a6.5 4.5 0 0 1-13 0z' fill='%232a2a30' stroke='%23ffd16a' stroke-width='1.2'/%3E%3Cpath d='M22 15l4-2' stroke='%23ffd16a' stroke-width='1.6'/%3E%3Cpath d='M13 13c0-1.6 1.6-1.6 1.6-3.2M17 13c0-1.6 1.6-1.6 1.6-3.2' fill='none' stroke='%23ffe9b0' stroke-width='1.1'/%3E%3C/svg%3E")}
+.qkban{border:2px solid #ff7a2a;box-shadow:0 0 3vmin rgba(255,110,30,.3)}
+.qkcd{display:flex;flex-wrap:wrap;gap:.6vmin 1.6vmin;align-items:center;font-weight:900;font-size:clamp(12px,2.2vmin,15px);color:#ffcf8a}
+.qkcd span{font-weight:700;color:#ffb080;opacity:.85;font-size:clamp(11px,1.9vmin,13px)}
+#qkSub{position:fixed;left:0;right:0;bottom:13vh;z-index:9000;pointer-events:none;text-align:center}
+#qkSub b{display:inline-block;padding:.22em .9em;font-size:min(4.6vmin,30px);font-weight:900;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.42);border-radius:.3em;text-shadow:0 0 .25em #000,0 0 .7em rgba(255,106,30,.9)}
+#qkSub i{position:fixed;right:calc(2vmin + env(safe-area-inset-right,0px));top:calc(9vmin + env(safe-area-inset-top,0px));font-style:normal;font-weight:700;font-size:min(3.2vmin,18px);color:#ffe2a8;background:rgba(0,0,0,.55);border:1px solid rgba(255,190,110,.6);padding:.35em .8em;border-radius:1em}
+.side .qkcd2{position:absolute;bottom:-1.1vmin;left:7.5vmin;font-style:normal;font-weight:900;font-size:clamp(9px,1.6vmin,11px);line-height:1.6;padding:0 .9vmin;border-radius:1vmin;background:linear-gradient(90deg,#ff7a1a,#c4202a);color:#fff;white-space:nowrap;box-shadow:0 0 1vmin rgba(255,110,30,.6)}
 .hgmode .dot{min-width:2.4vmin;padding:0 .7vmin;border-radius:2vmin;background:#e8402e;color:#fff;font-size:clamp(10px,1.7vmin,12px);line-height:2.4vmin}
 .tgban{position:relative;border-radius:1.6vmin;overflow:hidden;border:2px solid #e8b830;padding:2.4vmin 3vmin;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3vmin;align-items:center;box-shadow:0 0 3vmin rgba(255,190,60,.25)}
 .tgban>canvas.sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
@@ -740,7 +748,7 @@ tr.me td{color:#ffe08a}
   <nav class="lb-side">
     <button class="side" data-go="roster"><i class="sic" data-ic="roster"></i><span>武將培養</span><em class="badge" id="rosBadge" hidden></em></button>
     <button class="side" data-go="pot"><i class="sic" data-ic="pot"></i><span>潛能</span><em class="badge" id="potBadge" hidden></em></button>
-    <button class="side" data-go="hgacha"><i class="sic" data-ic="hero"></i><span>武將招募</span><em class="badge" id="hgBadge" hidden></em></button>
+    <button class="side" data-go="hgacha"><i class="sic" data-ic="hero"></i><span>武將招募</span><em class="badge" id="hgBadge" hidden></em><small class="qkcd2" id="qkCd" hidden></small></button>
     <button class="side" data-go="gacha"><i class="sic" data-ic="gacha"></i><span>特質招募</span></button>
     <button class="side" data-go="rank"><i class="sic" data-ic="rank"></i><span>排位</span><em class="badge" id="rkBadge" hidden></em></button>
     <button class="side" data-go="net"><i class="sic" data-ic="net"></i><span>連線對戰</span></button>
@@ -814,8 +822,14 @@ tr.me td{color:#ffe08a}
 <section id="hgacha" class="screen" hidden>
   <div class="wrap">
     <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>武將招募</h1>
-      <div class="lb-cur"><span class="pill" title="招募令"><i class="ic tok"></i><b data-cur="tok">0</b></span><span class="pill" title="元寶"><i class="ic gem"></i><b data-cur="gem">0</b></span><span class="pill" title="銅錢"><i class="ic coin"></i><b data-cur="coin">0</b></span><span class="pill" title="軍糧"><i class="ici" data-ic="food"></i><b data-cur="food">0</b></span><span class="pill" title="奪寶券"><i class="ic tkt"></i><b data-cur="tkt">0</b></span><span class="pill" title="虎符"><i class="ic tiger"></i><b data-cur="tiger">0</b></span></div></div>
-    <div class="hgmode" id="hgMode"><button data-hm="0">限定招募</button><button data-hm="1">虎符奪寶<span class="dot" id="tgDot" hidden></span></button></div>
+      <div class="lb-cur"><span class="pill" title="聯動招募券" id="qkPill" hidden><i class="ic qkt"></i><b data-cur="qkt">0</b></span><span class="pill" title="招募令"><i class="ic tok"></i><b data-cur="tok">0</b></span><span class="pill" title="元寶"><i class="ic gem"></i><b data-cur="gem">0</b></span><span class="pill" title="銅錢"><i class="ic coin"></i><b data-cur="coin">0</b></span><span class="pill" title="軍糧"><i class="ici" data-ic="food"></i><b data-cur="food">0</b></span><span class="pill" title="奪寶券"><i class="ic tkt"></i><b data-cur="tkt">0</b></span><span class="pill" title="虎符"><i class="ic tiger"></i><b data-cur="tiger">0</b></span></div></div>
+    <div class="hgmode" id="hgMode"><button data-hm="2" id="qkTab" hidden>限時聯動<span class="dot" id="qkDot" hidden></span></button><button data-hm="0">限定招募</button><button data-hm="1">虎符奪寶<span class="dot" id="tgDot" hidden></span></button></div>
+    <div id="qkPane" style="display:contents" hidden>
+      <div class="hgtabs" id="qkTabs"></div>
+      <div class="hgban qkban" id="qkBan"></div>
+      <div class="gres" id="qkRes"></div>
+      <div class="hint" id="qkNote"></div>
+    </div>
     <div id="hgPane" style="display:contents">
       <div class="hgtabs" id="hgTabs"></div>
       <div class="hgban" id="hgBan"></div>
@@ -893,7 +907,7 @@ tr.me td{color:#ffe08a}
 <div id="ltoast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="core.js?v=2a4bf4015627"></script>
+<script src="core.js?v=86b6aa43d6ab"></script>
 <script>
 "use strict";
 (function () {
@@ -955,9 +969,20 @@ const LOOK = {
   // kuafu_d＝神格「一步千里」冷卻中，耳朵上的黃蛇盤起來睡；號碼 1＝一步千里
   kuafu:     { skin: 0xb8784a, hair: 0x24160e, head: 0xd8502a, trim: 0xffd23a, extra: 0xe8892a, num: 1, acc: 0xffb02a },
   kuafu_d:   { skin: 0xb8784a, hair: 0x24160e, head: 0xd8502a, trim: 0xffd23a, extra: 0xe8892a, num: 1, acc: 0xffb02a },
+  // 限時聯動・器鎧廚俠（來源：B站器鎧廚俠）：業火器鎧（qikai＝本體、qikai_h＝變身前的業東浪、qikai_g＝蒜苗回鍋肉、qikai_p＝青椒回鍋肉；號碼 15＝「15 秒理想核心載入成功」）、
+  // 紅湯器鎧（號碼 9＝九宮格）
+  qikai:     { skin: 0xf0c29a, hair: 0x18181c, head: 0xc9ced4, trim: 0xe8b84a, extra: 0xe8141e, num: 15, acc: 0xff6a1e },
+  qikai_h:   { skin: 0xf0c29a, hair: 0x1a1410, head: 0x101012, trim: 0x8c6424, extra: 0xf2f2f0, num: 15, acc: 0xff6a1e },
+  // 變身中（12/18 照原作）：qikai_hd＝廚器拿在手上（腰間不掛）、qikai_hb＝腰上多一條腰帶、qikai_s＝黑色緊身衣浮出金線
+  qikai_hd:  { skin: 0xf0c29a, hair: 0x1a1410, head: 0x101012, trim: 0x8c6424, extra: 0xf2f2f0, num: 15, acc: 0xff6a1e },
+  qikai_hb:  { skin: 0xf0c29a, hair: 0x1a1410, head: 0x101012, trim: 0x8c6424, extra: 0xf2f2f0, num: 15, acc: 0xff6a1e },
+  qikai_s:   { skin: 0x141416, hair: 0x141416, head: 0x141416, trim: 0xffc24a, extra: 0x141416, num: 15, acc: 0xff6a1e },
+  qikai_g:   { skin: 0xf0c29a, hair: 0x18181c, head: 0xc9ced4, trim: 0xe8b84a, extra: 0x2fae84, num: 15, acc: 0x3ad89a },
+  qikai_p:   { skin: 0xf0c29a, hair: 0x18181c, head: 0xc9ced4, trim: 0xe8b84a, extra: 0x4ac43a, num: 15, acc: 0x7ae05a },
+  hongtang:  { skin: 0x160606, hair: 0x160606, head: 0xe8b84a, trim: 0xe8b84a, extra: 0xe2121a, num: 9, acc: 0xe8141e },
 };
 /** 傳奇武將（限定招募、銅錢購買、虎符商店），不在免費名單裡 */
-const LEGEND = ['huangzhong', 'zhouyu', 'ganning', 'xuchu', 'machao', 'sunce', 'taishici', 'zhanghe', 'sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'zuoci', 'caoren', 'kuafu'];
+const LEGEND = ['huangzhong', 'zhouyu', 'ganning', 'xuchu', 'machao', 'sunce', 'taishici', 'zhanghe', 'sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'zuoci', 'caoren', 'kuafu', 'qikai', 'hongtang'];
 /** 第二批傳奇（必殺 40 氣勢） */
 const LEGEND2 = ['machao', 'sunce', 'taishici', 'zhanghe'];
 /** 虎符商店的武將（招募池、銅錢都買不到，只能用虎符換；之後的新武將都放這裡） */
@@ -966,15 +991,67 @@ const TIGER = ['sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha
 const HALL = ['mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'zuoci', 'kuafu'];
 /** 神殿武將（虎符第四期，比殿堂再高一階：多一個神格、七個動作技全部帶上場；跟殿堂合計每隊最多一名，所以也放在 HALL） */
 const TEMPLE = ['nezha', 'change', 'bajie', 'zuoci', 'kuafu'];
+/** 限時聯動・器鎧（來源：B站器鎧廚俠）：業火器鎧、紅湯器鎧；七個動作技全部帶上場，跟殿堂、神殿合計每隊最多一名（業火＋紅湯同隊例外＝羈絆「好久不見」） */
+const ARMOR = ['qikai', 'hongtang'];
+const capped = (h) => HALL.includes(h) || ARMOR.includes(h);
+/** 這名武將能不能加進這隊（只看名額：殿堂／神殿／器鎧合計一名，業火、紅湯可以湊一對） */
+const capOk = (list, h) => !capped(h) || list.every(x => !capped(x) || (ARMOR.includes(x) && ARMOR.includes(h) && x !== h));
 /** 神殿換造型：哪吒必殺「三頭六臂」換法相、嫦娥神格好了髮簪月亮亮起、八戒神格冷卻中耳朵垂下、夸父神格冷卻中耳朵上的黃蛇盤起來睡；其他時候 null＝本來的樣子 */
-const mythLook = (q) => !q.my ? null : q.h === 'nezha' ? (q.my[0] === 1 ? 'nezha_3' : null) : q.h === 'change' ? (q.my[4] <= 0 ? 'change_g' : null) : q.h === 'bajie' ? (q.my[4] > 0 ? 'bajie_d' : null) : q.h === 'kuafu' ? (q.my[26] ? null : 'kuafu_d') : null;
+const mythLook = (q) => !q.my ? null : q.h === 'nezha' ? (q.my[0] === 1 ? 'nezha_3' : null) : q.h === 'change' ? (q.my[4] <= 0 ? 'change_g' : null) : q.h === 'bajie' ? (q.my[4] > 0 ? 'bajie_d' : null) : q.h === 'kuafu' ? (q.my[26] ? null : 'kuafu_d')
+  // 業火：還沒變身＝人類形態業東浪；變身中照原作換三次（廚器拿在手上→腰上多一條腰帶→黑色緊身衣浮出金線→銀甲）；下鍋的蒜苗、青椒形態換配色
+  : q.h === 'qikai' ? (!q.my[6] ? 'qikai_h' : qkHenLook(q.my[7] * (q.my[8] ? 1 : 4)) || (q.my[11] === 2 ? 'qikai_g' : q.my[11] === 3 ? 'qikai_p' : null)) : null;
+/** 業火「以器化鎧」變身中的造型（T＝0～120 格；短版 30 格快轉 4 倍）：九段的說明見 qkHenFx */
+const qkHenLook = (T) => T < 22 ? 'qikai_hd' : T < 76 ? 'qikai_hb' : T < 102 ? 'qikai_s' : null;
+/** 業火變身的動作關鍵格：[格, 右手前後, 右手開合, 左手前後, 左手開合, 低頭, 前傾]（網頁 la＝角色右手、負的 lz＝往外張；ra＝左手、正的 rz＝往外張） */
+const QK_HEN_K = [
+  [0, -0.2, 0.1, -0.2, -0.1, 0, 0],
+  [6, -2.3, 0.12, -0.22, -0.1, 0.05, 0.02],      // ① 右手舉起廚器到臉旁
+  [17, -2.35, 0.15, -0.25, -0.1, 0.05, 0.02],
+  [21, -0.75, -0.85, -0.3, 0.1, 0.2, 0.05],       // ② 往外下方一甩（光流繞腰）
+  [29, -0.7, -0.8, -0.3, 0.1, 0.25, 0.05],
+  [33, -0.3, -0.25, -0.55, -0.45, 0.35, 0.08],    // ③ 左手把核心插進腰帶、低頭看
+  [43, -0.3, -0.25, -0.5, -0.42, 0.3, 0.08],
+  [46, -0.25, -0.2, -0.35, 1.4, -0.05, -0.02],    // ④ 左手往旁邊伸直（腰帶噴火）
+  [51, -0.25, -0.2, -0.35, 1.35, -0.05, -0.02],
+  [54, -1.5, 0.15, -0.25, 0.15, 0, 0.04],         // 「起鍋！熱油！」右手指向前
+  [57, -1.5, 0.15, -0.25, 0.15, 0, 0.04],
+  [61, -1.62, 0.05, -0.3, 0.12, -0.08, 0.1],      // ⑤ 手伸向鏡頭「以器化鎧！」
+  [70, -1.6, 0.05, -0.3, 0.12, -0.08, 0.1],
+  [74, -0.35, -0.55, -0.35, 0.55, -0.05, 0],      // ⑥ 雙手微張站直（鍋子繞身、白煙、金線）
+  [86, -0.35, -0.6, -0.35, 0.6, -0.05, 0],
+  [90, -0.55, -0.8, -0.55, 0.8, -0.2, -0.05],     // ⑦ 火流打在身上、仰頭
+  [100, -0.5, -0.75, -0.5, 0.75, -0.15, -0.04],
+  [104, -0.25, -0.35, -0.25, 0.35, 0.05, 0],      // ⑧ 銀甲現身、低頭再抬頭（眼睛亮）
+  [111, -0.2, -0.3, -0.2, 0.3, 0, 0],
+  [115, -0.15, -0.45, -0.15, 0.45, -0.02, 0.04],  // ⑨ 架式：雙拳在身側微張、腳站開
+  [124, -0.15, -0.45, -0.15, 0.45, -0.02, 0.04]];
+/** 業火完整版變身的分鏡（照第一集；角色在原點、面向 +z（鏡頭那邊）、+x＝他的左手邊）：[開始格, 鏡頭 x, y, z, 看的點 x, y, z, 視角, 這一鏡推近多少] */
+const QK_SHOTS = [
+  [0, -0.9, 1.45, 3.3, 0, 1.15, 0, 44, 0.15],       // ① 中景：綠色光焰、舉起廚器
+  [17, 0.45, 1.0, 1.95, 0, 0.8, 0, 42, 0.1],        // ②③ 腰帶特寫：光流繞腰、插核心、白燈亮
+  [44, 1.0, 1.5, 4.9, 1.1, 1.0, 0, 54, 0],          // ④ 大全景：腰帶噴火炸成火球
+  [51, 1.4, 1.35, 2.3, 2.3, 1.15, 0.4, 42, 0.12],   // 平底鍋從火裡現身、火星四濺
+  [57, 0, 1.55, 2.1, 0, 1.45, 0, 42, 0.12],         // ⑤ 臉部特寫：手伸向鏡頭「以器化鎧！」
+  [70, 0.45, 1.3, 4.4, 0, 1.0, 0, 46, 0.12],        // ⑥⑦ 全身：鍋子繞身、白煙、黑色緊身衣金線、火流、火焰包身
+  [102, 0.3, 1.55, 2.0, 0, 1.35, 0, 40, 0.08],      // ⑧ 頭盔特寫：銀甲現身、胸口的鍋、眼睛綠轉紅
+  [111, 0, 1.25, 5.0, 0, 0.95, 0, 46, 0.06]];       // ⑨ 全身架式「料理開始」
+let qkShotI = -1;
+/** 業火完整版變身這一刻的分鏡：[鏡頭 x, y, z, 看的點 x, y, z, 視角, 剛切鏡＝1（直接跳過去、不平滑）]；不是完整版變身中＝null */
+function qkShot(p, a) {
+  if (!p || !p.my || !p.my[6] || !p.my[8]) return null;
+  const T = Math.min(999, p.my[7]) + a; if (T >= 120) { qkShotI = -1; return null; }
+  let j = 0; while (j < QK_SHOTS.length - 1 && T >= QK_SHOTS[j + 1][0]) j++;
+  const S = QK_SHOTS[j], end = j + 1 < QK_SHOTS.length ? QK_SHOTS[j + 1][0] : 120, pu = 1 - S[8] * clamp((T - S[0]) / (end - S[0]), 0, 1), cut = j !== qkShotI;
+  qkShotI = j;
+  return [S[4] + (S[1] - S[4]) * pu, S[5] + (S[2] - S[5]) * pu, S[6] + (S[3] - S[6]) * pu, S[4], S[5], S[6], S[7], cut ? 1 : 0];
+}
 const personOf = (h) => h === 'wuhou' ? 'zhuge' : h;
 /** 殿堂換造型（照 Minecraft 版）：木蘭必殺第二段「還鄉」換紅妝、李白醉意 80 以上大醉（兩頰鼻頭泛紅）；其他時候 null＝本來的樣子 */
 const hallLook = (q) => q.h === 'mulan' && q.ml && q.ml[0] === 2 ? 'mulan_h' : q.h === 'libai' && q.tb && q.tb[0] >= 80 ? 'libai_d' : mythLook(q);
 /** 必殺只要 40 氣勢的武將（按鈕光圈照這個算）；后羿 50、殿堂花木蘭 65（6 星滿十二轉 52）、武鄉侯 75、李白 45 */
 const ULT40 = [...LEGEND2, 'sunwukong', 'erlang', 'nezha', 'caoren'];
 const ULT_COST = { houyi: 50, mulan: 65, wuhou: 75, libai: 45, change: 50, bajie: 45, zuoci: 50, kuafu: 45 };
-const ultCostOf = (h, q) => q && q.ml && h === 'mulan' ? q.ml[5] : ULT40.includes(h) ? 40 : ULT_COST[h] || 100;
+const ultCostOf = (h, q) => ARMOR.includes(h) ? (q && q.my ? q.my[5] : h === 'qikai' ? 30 : 50) : q && q.ml && h === 'mulan' ? q.ml[5] : ULT40.includes(h) ? 40 : ULT_COST[h] || 100;
 const FAC = { '蜀': '#2f7a43', '魏': '#3a5fb0', '吳': '#b8322a', '群': '#7a4bb0', '客串': '#c89a2a' };
 const STAT = ['速度', '中投', '三分', '切入', '傳球', '防守', '籃板'];
 const POS = { PG: '控球後衛', SG: '得分後衛', SF: '小前鋒', PF: '大前鋒', C: '中鋒' };
@@ -1526,6 +1603,12 @@ function faceCanvas(id) {
   else if (id === 'caoren') { px(0, 0, L.head, 8, 2); px(3, 0, 0x76808c, 2, 1); px(0, 2, 0xd6aa4f, 8, 1); px(3, 2, 0x9a1e1e, 2, 1); px(0, 3, 0x2c3036, 1, 4); px(7, 3, 0x2c3036, 1, 4); px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(3, 3, L.skin, 2, 1); px(1, 4, 0xf6f1e6); px(2, 4, 0x1a0e08); px(5, 4, 0x1a0e08); px(6, 4, 0xf6f1e6); px(2, 5, 0x17110d, 1, 1); px(5, 5, 0x17110d, 1, 1); px(1, 6, 0x17110d, 6, 2); px(3, 6, 0x6a2c22, 2, 1); }
   else if (id === 'zuoci') { px(0, 0, L.hair, 8, 2); px(2, 0, L.head, 4, 1); px(5, 0, 0x6a9a50); px(0, 2, L.hair, 1, 4); px(7, 2, L.hair, 1, 4); px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(1, 4, 0x7a5a44, 2, 1); px(5, 4, 0x1e1410); px(6, 4, 0xffffff); px(1, 5, 0xf0b8a0); px(6, 5, 0xf0b8a0); px(2, 5, L.hair, 4, 1); px(1, 6, L.hair, 6, 2); px(3, 6, 0x8a3a2c, 2, 1); }
   // 夸父：蓬亂黑髮（頭頂翹起）、朱紅頭帶正中金色太陽、兩鬢長髮、粗眉、金褐色的眼睛、寬鼻、短鬍渣、兩耳垂下黃蛇（kuafu_d 黃蛇盤起來，只剩一團）
+  // 器鎧廚俠（來源：B站器鎧廚俠）：業火器鎧（銀盔、金色鰭冠在畫面左、紅色大複眼、正中銀脊、黑色口罩；蒜苗＝兩側綠葉、青椒＝頭頂綠蒂）、
+  // 業東浪（黑色頭巾帽、圓臉、濃眉）、紅湯器鎧（金色面罩、兩側紅色火焰角、高聳金冠、額頭綠寶石、淡綠斜眼、黑色口縫、紅色圓環領）
+  else if (id === 'qikai_h' || id === 'qikai_hd' || id === 'qikai_hb') { px(0, 0, 0x101012, 8, 3); px(0, 2, 0x6a4428, 8, 1); px(0, 3, 0x1a1410, 1, 2); px(7, 3, 0x1a1410, 1, 2); px(1, 3, 0x1a1410, 2, 1); px(5, 3, 0x1a1410, 2, 1); px(1, 4, 0xffffff); px(2, 4, 0x2a1a10); px(5, 4, 0x2a1a10); px(6, 4, 0xffffff); px(3, 5, 0xd49c74, 2, 1); px(3, 6, 0x8a3a2a, 2, 1); px(2, 7, 0x8c6424, 1, 1); px(5, 7, 0x8c6424, 1, 1); }
+  else if (id === 'qikai_s') { px(0, 0, 0x141416, 8, 8); px(3, 0, 0xffc24a, 2, 3); px(1, 3, 0xb07a22, 6, 1); px(0, 1, 0xffc24a, 1, 4); px(7, 1, 0xffc24a, 1, 4); px(3, 5, 0x26272c, 2, 2); }
+  else if (id.startsWith('qikai')) { px(0, 0, 0xc9ced4, 8, 8); px(0, 0, 0xe8b84a, 2, 2); px(1, 2, 0xe8b84a, 2, 1); px(6, 0, 0xeef0f2, 2, 1); px(0, 2, 0x3aff6a); px(1, 3, 0xe8141e, 2, 2); px(5, 3, 0xe8141e, 2, 2); px(0, 3, 0xe8141e); px(7, 3, 0xe8141e); px(1, 3, 0xff8a7a); px(3, 2, 0xeef0f2, 2, 4); px(2, 6, 0x2e3034, 4, 1); px(3, 7, 0x18181c, 2, 1); if (id === 'qikai_g') { px(0, 1, 0x2fae84, 1, 5); px(7, 1, 0x2fae84, 1, 5); } if (id === 'qikai_p') { px(2, 0, 0x4ac43a, 4, 1); px(3, 0, 0x2c8e2a, 1, 1); } }
+  else if (id === 'hongtang') { px(0, 0, 0xe2121a, 8, 8); px(1, 1, 0xe8b84a, 6, 6); px(3, 0, 0xf8dc86, 2, 2); px(3, 2, 0x3aff6a, 2, 1); px(1, 3, 0xd2f06a, 2, 1); px(5, 3, 0xd2f06a, 2, 1); px(0, 2, 0xff3c2e, 1, 1); px(7, 2, 0xff3c2e, 1, 1); px(3, 4, 0x160606, 2, 2); px(2, 6, 0x160606, 4, 1); px(1, 7, 0xe8b84a, 6, 1); }
   else if (id.startsWith('kuafu')) { px(0, 0, L.hair, 8, 2); px(1, 0, 0x4a3020); px(5, 0, 0x4a3020); px(0, 2, L.head, 8, 1); px(3, 2, 0xffd23a, 2, 1); px(0, 3, L.hair, 1, 4); px(7, 3, L.hair, 1, 4); px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(1, 4, 0xf6f1e6); px(2, 4, 0x8a5a1a); px(5, 4, 0x8a5a1a); px(6, 4, 0xf6f1e6); px(3, 5, 0x9a6038, 2, 1); px(3, 6, 0x6a2a1a, 2, 1); px(1, 7, 0x4a3020, 6, 1); if (id === 'kuafu_d') { px(0, 6, 0xe8c020, 1, 2); px(7, 6, 0xe8c020, 1, 2); } else { px(0, 5, 0xe8c020, 1, 3); px(7, 5, 0xe8c020, 1, 3); px(0, 4, 0xa88410); px(7, 4, 0xa88410); } }
   // 李白的影子（libai_s）：整張頭像照亮度換成墨色（跟 3D 模型一樣用 inkOf）
   if (id === 'libai_s') { const d = g.getImageData(0, 0, 8, 8), a = d.data; for (let i = 0; i < a.length; i += 4) { const c = inkOf((a[i] << 16) | (a[i + 1] << 8) | a[i + 2]); a[i] = c >> 16; a[i + 1] = (c >> 8) & 255; a[i + 2] = c & 255; } g.putImageData(d, 0, 0); }
@@ -1965,6 +2048,180 @@ function mythBoxes(kind, B, add, sym, L, hw, hd, home) {
     }
     add('weapon', 1.9, 22.4, -0.6, 2.8, 22.8, 0.6, LEAF); add('weapon', -2.5, 21.2, -0.5, -1.7, 21.6, 0.6, LEAF);
     add('weapon', -1.95, 20.2, -0.7, -0.75, 21.4, 0.5, 0xf49a6a); add('weapon', -1.6, 20.5, 0.5, -1.0, 21.1, 0.58, 0xe86a5a);
+  } else if (kind === 'qikai_h' || kind === 'qikai_hd' || kind === 'qikai_hb') {
+    // ── 限時聯動・器鎧廚俠（來源：B站器鎧廚俠）：業火器鎧變身前的人類形態「業東浪」（照第一集 2:36～3:00；變身中 qikai_hd＝廚器拿在手上、qikai_hb＝腰上多一條腰帶）──
+    // 黑色頭巾帽（額頭一圈棕色帶、後腦打結）、圓臉、短鬢角；棕色燈芯絨工作外套敞開（兩個胸袋、翻領、袖口反摺、下擺蓋到大腿）、白 T、卡其工作褲、棕色工作靴；腰間掛黑色廚器（綠色鏡頭）
+    // 12/18 跟原作逐格比對：外套、褲子原本太淡，改成深一點的棕色和卡其；頭巾加上棕色帶
+    const CAP = 0x101012, CAP_L = 0x2a2a30, BAND = 0x6a4428, JK = 0x8c6424, JK_D = 0x664514, JK_L = 0xa47a34, TEE = 0xf2f2f0, TEE_D = 0xd0d2d2, PT = 0x8a6c3e, PT_D = 0x66502c, BOOT = 0x5a3a22, BOOT_D = 0x2a1a10, SCAN = 0x18181c, LENS = 0x3aff6a;
+    add('head', -4, 0, -4, 4, 8, 4, skin);
+    sym('head', 0.85, 3.4, 4, 2.6, 4.5, 4.06, 0xffffff); sym('head', 1.3, 3.4, 4.04, 2.15, 4.4, 4.1, 0x2a1a10); sym('head', 1.45, 4.0, 4.1, 1.7, 4.25, 4.14, 0xffffff);
+    sym('head', 0.7, 4.85, 4, 2.8, 5.3, 4.1, 0x1a1410);
+    add('head', -0.55, 2.3, 4, 0.55, 3.5, 4.42, skinD); add('head', -1.1, 1.2, 4, 1.1, 1.5, 4.08, 0x8a3a2a); add('head', -0.7, 0.95, 4, 0.7, 1.2, 4.06, skinD);
+    sym('head', 2.9, 1.6, 4, 3.8, 2.8, 4.04, shadeC(skin, 0.93));
+    sym('head', 4.0, 2.6, -0.4, 4.45, 4.6, 1.0, skin);
+    sym('head', 3.7, 3.4, -3.2, 4.25, 5.8, 1.4, 0x1a1410);
+    add('head', -4.3, 5.7, -4.3, 4.3, 8.7, 4.3, CAP); add('head', -4.3, 1.6, -4.3, 4.3, 8.7, -3.1, CAP);
+    add('head', -4.36, 5.7, -4.36, 4.36, 6.15, 4.42, BAND); add('head', -3.0, 8.7, -3.0, 3.0, 9.0, 3.0, CAP_L);
+    add('head', -0.7, 1.2, -4.95, 0.7, 3.2, -4.3, CAP); add('head', -0.45, -0.6, -4.85, 0.1, 1.2, -4.5, CAP); add('head', 0.1, -0.2, -4.8, 0.55, 1.2, -4.45, CAP_L);
+    // 身體：白 T（領口）、敞開的外套（前襟兩片、翻領、胸袋＋袋蓋、鈕扣、背後整片）
+    add('body', -hw, 0, -hd, hw, 12, hd, TEE); add('body', -1.6, 1.0, hd, 1.6, 10.6, hd + 0.06, TEE_D);
+    add('body', -1.2, 10.6, hd, 1.2, 12.05, hd + 0.08, skin);
+    sym('body', 1.7, -0.4, hd, hw + 0.3, 12.1, hd + 0.35, JK); sym('body', 1.6, -0.4, hd + 0.3, 1.95, 12.1, hd + 0.42, JK_D);
+    sym('body', 1.3, 10.4, hd + 0.3, 3.6, 12.4, hd + 0.6, JK_L); sym('body', 1.5, 9.6, hd + 0.3, 2.2, 10.6, hd + 0.5, JK_L);
+    sym('body', 2.2, 6.6, hd + 0.35, 3.9, 8.9, hd + 0.5, JK_D); sym('body', 2.1, 8.6, hd + 0.35, 4.0, 9.3, hd + 0.58, JK_L); sym('body', 2.9, 8.3, hd + 0.58, 3.2, 8.8, hd + 0.64, 0x3a2a18);
+    for (let k = 0; k < 4; k++) add('body', 2.0, 2.0 + k * 2.4, hd + 0.42, 2.4, 2.4 + k * 2.4, hd + 0.5, 0x3a2a18);
+    add('body', -hw - 0.3, -0.4, -hd - 0.35, hw + 0.3, 12.1, -hd, JK); sym('body', hw, -0.4, -hd - 0.3, hw + 0.3, 12.1, hd + 0.3, JK);
+    add('body', -hw - 0.32, 10.6, -hd - 0.4, hw + 0.32, 12.2, -hd - 0.3, JK_L);
+    if (kind === 'qikai_h') { add('body', hw + 0.3, -0.2, -0.7, hw + 1.2, 2.8, 1.0, SCAN); add('body', hw + 1.2, 1.5, -0.1, hw + 1.32, 2.2, 0.6, LENS); add('body', hw + 0.4, 2.8, -0.2, hw + 0.9, 3.4, 0.4, CAP_L); }   // 變身中廚器拿在手上（特效那邊畫），腰間不掛
+    sym('skirt', 1.7, 8.6, 2.2, hw + 0.3, 12, 2.55, JK); sym('skirt', 1.6, 8.6, 2.5, 1.95, 12, 2.62, JK_D); add('skirt', -hw - 0.3, 8.6, -2.55, hw + 0.3, 12, -2.2, JK);
+    // 手：外套長袖（手肘皺褶、袖口反摺）、手掌
+    add('arm', -1.9, -10, -1.9, 1.9, 2, 1.9, skin);
+    add('arm', -2.25, -8.0, -2.25, 2.25, 2.35, 2.25, JK); add('arm', -2.3, -4.6, 1.6, 2.3, -4.2, 2.32, JK_D);
+    add('arm', -2.35, -8.5, -2.35, 2.35, -7.3, 2.35, JK_L);
+    add('arm', -1.95, -10.6, -1.95, 1.95, -8.5, 1.95, skinD);
+    // 腳：淺卡其工作褲（膝蓋皺褶、褲腳）、棕色工作靴
+    add('leg', -2.3, -10.2, -2.3, 2.3, 0.5, 2.3, PT); add('leg', -2.32, -6.2, 1.6, 2.32, -5.8, 2.34, PT_D); add('leg', -2.35, -10.2, -2.35, 2.35, -9.5, 2.35, PT_D);
+    add('leg', -2.2, -12, -2.3, 2.2, -10.1, 3.0, BOOT); add('leg', -2.25, -12.05, -2.35, 2.25, -11.6, 3.05, BOOT_D); add('leg', -1.0, -10.6, 2.95, 1.0, -10.3, 3.05, BOOT_D);
+    // 變身中（照第一集 2:58～3:05）：綠光繞腰成形的腰帶——銀色寬腰帶、正中圓形扣具（銀框、黑芯、紅點）、扣具左邊一排彩虹刻度、兩側黑色卡榫
+    if (kind === 'qikai_hb') {
+      add('body', -hw - 0.45, 0.1, -hd - 0.45, hw + 0.45, 1.7, hd + 0.45, 0x8a9098); add('body', -hw - 0.5, 0.75, -hd - 0.5, hw + 0.5, 1.05, hd + 0.5, 0x5c6168);
+      add('body', -1.75, -0.45, hd + 0.4, 1.75, 2.25, hd + 0.95, 0xeef0f2); add('body', -1.2, 0.05, hd + 0.95, 1.2, 1.75, hd + 1.1, 0x2e3034); add('body', -0.5, 0.55, hd + 1.1, 0.5, 1.25, hd + 1.16, 0xff3a1a);
+      [0xe8141e, 0xff8a1a, 0xffd23a, 0x3ad86a].forEach((c, n) => add('body', 1.85 + n * 0.4, 0.2, hd + 0.45, 2.2 + n * 0.4, 1.6, hd + 0.8, c));
+      sym('body', 3.4, 0.2, hd + 0.4, hw + 0.4, 1.6, hd + 0.7, 0x2e3034);
+    }
+  } else if (kind === 'qikai_s') {
+    // ── 業火器鎧變身中途（照第一集 3:15～3:18「熱油澆築！鐵釜成甲！」）：全身黑色緊身衣、身上浮出金色線條，頭部黑色只亮一道金色眼線，腰帶照舊 ──
+    const SUIT = 0x141416, SUIT_L = 0x26272c, GD = 0xffc24a, GD_D = 0xb07a22, SIL_D = 0x878e97, SIL_L = 0xeef0f2, IRON = 0x2e3034;
+    add('head', -4, 0, -4, 4, 8, 4, SUIT);
+    add('head', -3.3, 3.5, 4, 3.3, 4.3, 4.08, GD_D); add('head', -0.3, 4.3, 4, 0.3, 8, 4.08, GD); add('head', -0.3, 8, -4, 0.3, 8.08, 4, GD); sym('head', 4, 1.0, -2.2, 4.08, 6.6, -1.7, GD);
+    add('body', -hw, 0, -hd, hw, 12, hd, SUIT);
+    sym('body', 2.55, 0.4, hd, 2.85, 11.6, hd + 0.08, GD); add('body', -2.55, 5.3, hd, 2.55, 5.6, hd + 0.08, GD); add('body', -2.55, 11.0, hd, 2.55, 11.3, hd + 0.08, GD);
+    sym('body', hw, 0.4, -0.15, hw + 0.08, 11.6, 0.15, GD); sym('body', 2.55, 0.4, -hd - 0.08, 2.85, 11.6, -hd, GD_D);
+    add('body', -hw - 0.2, 0, -hd - 0.2, hw + 0.2, 1.5, hd + 0.2, SIL_D);
+    add('body', -1.6, -0.4, hd + 0.2, 1.6, 2.0, hd + 0.7, SIL_L); add('body', -1.0, 0.1, hd + 0.7, 1.0, 1.5, hd + 0.85, IRON); add('body', -0.55, 0.35, hd + 0.85, 0.55, 1.25, hd + 0.95, 0xff6a2a);
+    add('arm', -1.9, -10, -1.9, 1.9, 2, 1.9, SUIT); add('arm', -0.15, -9.6, 1.85, 0.15, 1.6, 1.95, GD); add('arm', -1.98, -8.7, -1.98, 1.98, -8.4, 1.98, GD); add('arm', -1.95, -10.8, -1.95, 1.95, -8.9, 1.95, SUIT_L);
+    add('leg', -2.1, -12, -2.1, 2.1, 0.5, 2.1, SUIT); add('leg', -1.6, -12, 2.1, 1.6, -10.6, 3.2, SUIT); add('leg', -0.15, -10.4, 2.1, 0.15, -0.5, 2.18, GD); add('leg', -2.18, -8.9, -2.18, 2.18, -8.6, 2.18, GD); add('leg', -1.3, -6.6, 2.1, 1.3, -6.3, 2.18, GD);
+  } else if (kind.startsWith('qikai')) {
+    // ── 限時聯動・器鎧廚俠（來源：B站器鎧廚俠）：業火器鎧（照第一集 3:21～3:34、第二集蒜苗、第四集青椒）──
+    // 銀色頭盔：紅色大複眼（往外上挑）、正中銀脊、金色寬刃鰭冠在右（畫面左）、銀色彎角在左、左上一點綠光、銀色口罩三道散熱縫；
+    // 黑色緊身衣金色滾邊、胸口黑鐵平底鍋（金色鍋緣、鍋柄斜插到左肩）、銀色側甲、銀腰帶（圓形核心、兩側晶片槽）、背甲（背號貼在上面）；
+    // 銀色大圓肩甲金邊、銀色手甲外側金色護板、黑手套；大腿外側銀板、金色六角護膝、銀靴金腳環；背後斜掛閃電紋大菜刀。
+    // qikai_g＝蒜苗回鍋肉形態（肩甲、手甲換藍綠蒜苗葉、頭盔兩側長葉片、胸口白邊肉片、背後竄出葉帶）、qikai_p＝青椒回鍋肉形態（肩、手臂換亮綠青椒皮、頭頂捲曲蒂頭）
+    const gk = kind === 'qikai_g', pk = kind === 'qikai_p';
+    const SIL = 0xc9ced4, SIL_L = 0xeef0f2, SIL_D = 0x878e97, SUIT = 0x18181c, SUIT_L = 0x2e2f35, IRON = 0x2e3034, IRON_L = 0x5a5e66, GD = 0xe8b84a, GD_L = 0xffe68c, GD_D = 0xa06e22,
+      RED = 0xe8141e, RED_D = 0x8a0a10, RED_L = 0xff8a7a, GREEN = 0x3aff6a, BLADE = 0xe2e8ee,
+      SPR = 0x2fae84, SPR_L = 0x8af0cc, SPR_D = 0x1b7c5c, PEP = 0x4ac43a, PEP_L = 0xa8f088, PEP_D = 0x2c8e2a, FAT = 0xf2ece2, MEAT = 0x7a4430;
+    const SHO = gk ? SPR : pk ? PEP : SIL, SHO_L = gk ? SPR_L : pk ? PEP_L : SIL_L, FORE = gk ? SPR : pk ? PEP : SIL, FORE_D = gk ? SPR_D : pk ? PEP_D : SIL_D;
+    // ── 頭盔 ──
+    add('head', -4.1, 0, -4.1, 4.1, 8.2, 4.1, SIL);
+    add('head', -3.7, 0.8, -4.45, 3.7, 7.6, -4.1, SIL_D); add('head', -0.8, 8.2, -3.2, 0.8, 8.8, 3.6, SIL_L);
+    sym('head', 0.55, 3.3, 4.1, 3.35, 5.4, 4.3, RED); sym('head', 2.3, 5.3, 4.1, 3.6, 6.3, 4.3, RED); sym('head', 0.8, 3.0, 4.1, 2.6, 3.35, 4.28, RED_D);
+    sym('head', 0.95, 4.6, 4.3, 1.7, 5.15, 4.36, RED_L); sym('head', 0.45, 3.1, 4.3, 3.45, 3.3, 4.34, 0x2a0a0a);
+    add('head', -0.5, 2.8, 4.1, 0.5, 7.0, 4.48, SIL_L);
+    add('head', -2.3, 0.3, 4.1, 2.3, 2.8, 4.32, SIL); for (let i = 0; i < 3; i++) add('head', -1.6, 0.8 + i * 0.6, 4.32, 1.6, 1.0 + i * 0.6, 4.36, IRON);
+    add('head', -1.3, -0.3, 3.5, 1.3, 0.4, 4.2, SUIT);
+    sym('head', 4.1, 2.6, -1.2, 4.45, 5.4, 1.4, SIL_D); sym('head', 4.2, 3.4, -0.4, 4.52, 4.6, 0.6, GD);
+    add('head', -3.7, 5.7, 4.1, -2.9, 6.4, 4.36, GREEN);
+    // 金色寬刃鰭冠（畫面左＝−x，高高往上）＋銀色彎角（畫面右＝+x）
+    add('head', -2.3, 6.2, 3.3, -0.45, 9.4, 4.5, GD); add('head', -2.7, 9.0, 2.5, -0.9, 12.0, 4.1, GD); add('head', -3.1, 11.6, 1.5, -1.5, 14.0, 3.3, GD_L); add('head', -3.3, 13.6, 0.7, -2.2, 15.6, 2.2, GD);
+    add('head', -1.9, 6.8, 4.5, -1.25, 11.0, 4.56, GD_D); add('head', -2.4, 10.8, 4.1, -1.7, 13.4, 4.16, GD_D);
+    add('head', 0.45, 6.2, 3.3, 2.4, 8.6, 4.4, SIL_L); add('head', 1.8, 8.2, 2.5, 3.6, 10.0, 3.8, SIL); add('head', 3.0, 9.6, 1.7, 4.6, 11.1, 3.0, SIL_L); add('head', 3.4, 10.7, 1.5, 4.9, 11.4, 2.6, GD);
+    if (gk) { sym('head', 3.9, 5.4, -0.7, 4.9, 11.5, 0.7, SPR); sym('head', 4.5, 11.0, -0.6, 5.7, 14.6, 0.6, SPR_L); sym('head', 4.0, 6.0, 0.7, 4.8, 10.6, 0.78, SPR_D); }
+    if (pk) { add('head', -0.55, 8.6, -0.55, 0.55, 10.4, 0.55, PEP_D); add('head', 0.4, 9.9, -0.45, 2.1, 10.6, 0.45, PEP_D); add('head', 1.6, 10.6, -0.4, 2.2, 11.4, 0.4, PEP); add('head', -3.0, 8.0, -3.0, 3.0, 8.7, 3.0, PEP); }
+    // ── 身體 ──
+    add('body', -hw, 0, -hd, hw, 12, hd, SUIT);
+    sym('body', 2.55, 0.4, hd, 2.8, 8.2, hd + 0.08, GD);
+    sym('body', hw - 1.0, 2.0, -hd - 0.12, hw + 0.12, 10.6, hd + 0.12, SIL); sym('body', hw - 1.12, 2.0, hd + 0.1, hw - 0.9, 10.6, hd + 0.18, GD);
+    add('body', -hw - 0.15, 10.6, -hd - 0.2, hw + 0.15, 12.2, hd + 0.2, SIL_D);
+    // 胸口平底鍋：金色鍋緣（圓）、黑鐵鍋面、一點反光；鍋柄斜插到左肩（+x）
+    add('body', -3.3, 6.0, hd + 0.1, 3.3, 10.6, hd + 0.55, GD); add('body', -2.7, 5.3, hd + 0.1, 2.7, 11.3, hd + 0.55, GD); add('body', -1.9, 5.0, hd + 0.1, 1.9, 11.6, hd + 0.55, GD);
+    add('body', -2.7, 6.4, hd + 0.5, 2.7, 10.2, hd + 0.75, IRON); add('body', -2.1, 5.8, hd + 0.5, 2.1, 10.8, hd + 0.75, IRON); add('body', -1.4, 5.5, hd + 0.5, 1.4, 11.1, hd + 0.75, IRON);
+    add('body', -1.9, 9.0, hd + 0.75, -0.9, 9.6, hd + 0.8, IRON_L); add('body', -0.6, 9.8, hd + 0.75, 0.0, 10.2, hd + 0.8, IRON_L);
+    if (gk) { add('body', -3.0, 5.6, hd + 0.75, 3.0, 9.4, hd + 1.0, MEAT); add('body', -3.1, 9.2, hd + 0.75, 3.1, 9.8, hd + 1.05, FAT); add('body', -2.4, 6.6, hd + 1.0, 2.4, 6.9, hd + 1.04, FAT); }
+    for (let k = 0; k < 5; k++) { const x = 2.3 + k * 0.5, y = 10.4 + k * 0.55; add('body', x - 0.42, y - 0.42, hd + 0.3, x + 0.42, y + 0.42, hd + 0.9, k < 2 ? GD : IRON); }
+    add('body', 4.2, 12.4, -0.6, 5.1, 13.3, hd + 0.9, GD);
+    // 銀腰帶：圓形核心（銀框、橘紅芯、綠色指示燈）、兩側黑色晶片槽
+    add('body', -hw - 0.2, 0, -hd - 0.2, hw + 0.2, 1.5, hd + 0.2, SIL_D);
+    add('body', -1.6, -0.4, hd + 0.2, 1.6, 2.0, hd + 0.7, SIL_L); add('body', -1.0, 0.1, hd + 0.7, 1.0, 1.5, hd + 0.85, IRON); add('body', -0.55, 0.35, hd + 0.85, 0.55, 1.25, hd + 0.95, 0xff6a2a);
+    add('body', -1.3, 1.6, hd + 0.7, -0.9, 1.9, hd + 0.8, GREEN); sym('body', 1.9, 0.2, hd + 0.2, 3.1, 1.3, hd + 0.5, IRON); sym('body', 2.1, 0.4, hd + 0.5, 2.9, 1.1, hd + 0.56, gk ? SPR : pk ? PEP : RED);
+    // 背甲（背號貼在上面）、金邊
+    add('body', -hw + 0.3, 3.8, -hd - 0.35, hw - 0.3, 11.6, -hd, SIL); add('body', -hw + 0.3, 3.8, -hd - 0.4, hw - 0.3, 4.2, -hd - 0.3, GD); add('body', -0.2, 3.8, -hd - 0.4, 0.2, 11.6, -hd - 0.3, SIL_D);
+    if (gk) for (let i = -1; i <= 1; i++) { add('body', i * 2.4 - 0.45, 8.0, -hd - 0.95, i * 2.4 + 0.45, 17.0 - Math.abs(i) * 1.5, -hd - 0.5, SPR); add('body', i * 2.4 - 0.3 + i * 0.8, 16.4 - Math.abs(i) * 1.5, -hd - 0.95, i * 2.4 + 0.3 + i * 1.4, 17.6 - Math.abs(i) * 1.5, -hd - 0.55, SPR_L); }
+    // ── 手：黑色緊身衣、大圓肩甲（金邊）、手甲（外側金色護板，各畫在自己那一側）、金色腕環、黑手套 ──
+    add('arm', -1.9, -10, -1.9, 1.9, 2, 1.9, SUIT); add('arm', -0.15, -4.4, 1.85, 0.15, -1.6, 1.95, GD);
+    add('arm', -2.65, -1.6, -2.65, 2.65, 2.7, 2.65, SHO); add('arm', -2.2, 2.7, -2.2, 2.2, 3.1, 2.2, SHO_L); add('arm', -2.7, -1.8, -2.7, 2.7, -1.35, 2.7, GD);
+    if (pk) { add('arm', -2.9, -0.8, -2.9, 2.9, 2.2, 2.9, PEP); add('arm', -2.2, 2.2, 1.6, -0.6, 2.9, 2.6, PEP_L); }
+    add('arm', -2.15, -8.6, -2.15, 2.15, -4.5, 2.15, FORE); add('arm', -1.0, -7.6, 2.15, 1.0, -5.9, 2.24, FORE_D); add('arm', -2.2, -8.95, -2.2, 2.2, -8.5, 2.2, GD);
+    add('armMR', -2.45, -8.4, -1.4, -2.15, -4.7, 1.4, GD); add('armMR', -2.5, -7.4, -0.5, -2.4, -5.6, 0.5, GD_D);
+    add('armML', 2.15, -8.4, -1.4, 2.45, -4.7, 1.4, GD); add('armML', 2.4, -7.4, -0.5, 2.5, -5.6, 0.5, GD_D);
+    if (gk) { add('armMR', -3.2, -7.0, -3.1, -2.6, 2.6, -2.5, SPR); add('armML', 2.6, -7.0, -3.1, 3.2, 2.6, -2.5, SPR); }
+    add('arm', -1.95, -10.8, -1.95, 1.95, -8.95, 1.95, SUIT_L); for (let f = 0; f < 3; f++) add('arm', -1.1 + f * 1.1 - 0.07, -10.85, 1.9, -1.1 + f * 1.1 + 0.07, -9.9, 2.0, SUIT);
+    // ── 腳：黑色緊身衣、正面金線、大腿外側銀板、金色六角護膝、銀靴（尖頭）金腳環 ──
+    add('leg', -2.1, -10, -2.1, 2.1, 0.5, 2.1, SUIT); add('leg', -0.15, -9.0, 2.1, 0.15, -0.5, 2.18, GD);
+    sym('leg', 1.75, -5.8, -1.3, 2.35, -0.8, 1.3, gk ? SPR : SIL); sym('leg', 1.9, -5.4, 1.3, 2.4, -1.2, 1.38, GD);
+    add('leg', -1.3, -7.0, 2.1, 1.3, -5.2, 2.45, GD); add('leg', -0.8, -7.3, 2.1, 0.8, -4.9, 2.4, GD); add('leg', -0.5, -6.5, 2.45, 0.5, -5.7, 2.52, GD_D);
+    add('leg', -2.3, -12, -2.3, 2.3, -8.6, 2.6, SIL); add('leg', -1.6, -12, 2.6, 1.6, -10.6, 3.5, SIL_L); add('leg', -2.35, -12.05, -2.35, 2.35, -11.6, 3.55, IRON);
+    add('leg', -2.4, -9.0, -2.4, 2.4, -8.4, 2.4, GD);
+    // ── 閃電紋大菜刀（背在背後；必殺、切人的時候拿到手上）：黑握把金箍、金色護手、寬刀身（刀背深、刀刃亮）、刀身上一道金色閃電 ──
+    add('weapon', -0.45, -4.5, -0.45, 0.45, 0.6, 0.45, IRON); add('weapon', -0.55, -4.6, -0.55, 0.55, -4.0, 0.55, GD); add('weapon', -0.52, -1.6, -0.52, 0.52, -1.2, 0.52, GD);
+    add('weapon', -1.4, 0.2, -0.5, 2.8, 0.8, 0.5, GD);
+    add('weapon', -1.0, 0.8, -0.25, 2.6, 12.0, 0.25, BLADE); add('weapon', -1.25, 0.8, -0.3, -0.7, 12.4, 0.3, SIL_D); add('weapon', -1.0, 12.0, -0.25, 1.6, 13.0, 0.25, BLADE); add('weapon', 2.3, 0.9, -0.28, 2.75, 12.0, 0.28, 0xffffff);
+    add('weapon', 0.2, 3.0, -0.32, 0.9, 5.0, 0.32, GD); add('weapon', 0.6, 4.6, -0.32, 1.6, 5.2, 0.32, GD); add('weapon', 1.0, 5.0, -0.32, 1.7, 7.4, 0.32, GD); add('weapon', 0.4, 7.0, -0.32, 1.4, 7.6, 0.32, GD); add('weapon', 0.7, 7.4, -0.32, 1.3, 9.8, 0.32, GD);
+  } else if (kind === 'hongtang') {
+    // ── 限時聯動・器鎧廚俠（來源：B站器鎧廚俠）：紅湯器鎧（照第三集 7:09～7:12、第四集 6:13～6:36）。變身者身分不明，不畫人臉 ──
+    // 金色層疊面罩（斜長的淡綠鏡片眼、短而寬的下巴只留小尖角）、刻回紋的高聳金色中冠、額頭綠色食能寶石、兩側紅色火焰角（內側黑槽）；
+    // 脖子後面一圈大紅色圓環領（像火鍋鍋緣：金邊、金色回紋、背後紅底金邊方形旗片）；紅色胸甲金色回紋、紅色長大衣（前襟敞開、金邊、下襬金色火焰捲紋）；
+    // 銀腰帶（圓扣紅寶石、兩側黑盒）；紅金大肩甲（金色火焰尖刺）、紅金手甲（外側金色火焰鰭）、黑手套掌心一點綠光；金黑長靴
+    const RED = 0xe2121a, RED_D = 0xa2080e, RED_L = 0xff3c2e, COAT = 0xcc161c, COAT_D = 0x8a060c, GD = 0xe8b84a, GD_L = 0xf8dc86, GD_D = 0xa6741e,
+      MONO = 0x160606, GEM = 0x3aff6a, GEM_L = 0xc8ffd8, EYE = 0xd2f06a, SILV = 0xb8bec6, SILV_L = 0xe2e6ea;
+    // ── 頭 ──
+    add('head', -4, 0, -4, 4, 8, 4, MONO);
+    add('head', -4.2, 6.4, -4.2, 4.2, 8.4, 2.8, RED_D); add('head', -4.2, 0.4, -4.35, 4.2, 8.0, -3.6, RED_D);
+    add('head', -3.6, 1.2, 4.0, 3.6, 7.2, 4.35, GD); add('head', -3.9, 5.5, 4.15, 3.9, 7.6, 4.62, GD_L); add('head', -3.9, 5.5, 4.62, 3.9, 5.75, 4.66, GD_D);
+    sym('head', 0.5, 4.2, 4.35, 2.9, 5.0, 4.55, EYE); sym('head', 2.4, 4.75, 4.35, 3.5, 5.45, 4.55, EYE); sym('head', 0.5, 3.95, 4.36, 2.9, 4.2, 4.5, GD_D); sym('head', 0.8, 4.65, 4.55, 1.5, 4.9, 4.6, 0xffffff);
+    add('head', -0.45, 2.1, 4.35, 0.45, 4.3, 4.5, MONO);
+    sym('head', 0.6, 2.4, 4.35, 3.4, 3.7, 4.5, GD_L); sym('head', 2.6, 1.2, 4.2, 3.7, 3.0, 4.46, GD_D);
+    add('head', -2.5, 0.2, 4.0, 2.5, 1.4, 4.45, GD); add('head', -0.6, -0.45, 4.0, 0.6, 0.3, 4.4, GD_D); add('head', -1.5, 1.45, 4.36, 1.5, 1.75, 4.42, MONO);
+    add('head', -0.55, 6.2, 4.62, 0.55, 7.15, 4.82, GEM); add('head', -0.28, 6.85, 4.82, 0.05, 7.05, 4.86, GEM_L);
+    add('head', -1.0, 7.4, 2.7, 1.0, 10.4, 4.45, GD); add('head', -0.72, 10.2, 2.1, 0.72, 13.0, 3.8, GD_L); add('head', -0.4, 12.8, 1.7, 0.4, 14.5, 3.0, GD);
+    add('head', -0.76, 8.0, 4.45, 0.76, 8.28, 4.5, GD_D); add('head', -0.76, 9.0, 4.45, -0.48, 10.2, 4.5, GD_D); add('head', -0.76, 9.9, 4.45, 0.4, 10.2, 4.5, GD_D);
+    sym('head', 3.55, 5.4, -0.9, 4.8, 9.0, 1.6, RED); sym('head', 4.4, 8.6, -0.7, 5.6, 11.6, 1.0, RED_L); sym('head', 5.0, 11.2, -0.45, 6.0, 13.2, 0.6, RED); sym('head', 4.1, 6.1, 1.6, 4.45, 9.0, 1.66, MONO);
+    sym('head', 3.9, 1.0, -0.8, 4.4, 5.4, 1.6, GD_D);
+    // ── 身體：紅色胸甲（金色回紋）、敞開的紅大衣（金邊）、背後大衣 ──
+    add('body', -hw, 0, -hd, hw, 12, hd, RED);
+    add('body', -2.4, 5.6, hd, 2.4, 10.8, hd + 0.3, RED_L);
+    add('body', -2.1, 10.1, hd + 0.3, 2.1, 10.4, hd + 0.36, GD); add('body', -2.1, 6.0, hd + 0.3, -1.8, 10.4, hd + 0.36, GD); add('body', 1.8, 6.0, hd + 0.3, 2.1, 10.4, hd + 0.36, GD);
+    add('body', -1.2, 6.0, hd + 0.3, 1.2, 6.3, hd + 0.36, GD); add('body', -0.15, 6.3, hd + 0.3, 0.15, 9.0, hd + 0.36, GD); add('body', -1.2, 8.7, hd + 0.3, 1.2, 9.0, hd + 0.36, GD);
+    sym('body', 2.3, -0.3, hd, hw + 0.3, 12.1, hd + 0.35, COAT); sym('body', 2.1, -0.3, hd + 0.3, 2.5, 12.1, hd + 0.45, GD);
+    add('body', -hw - 0.3, -0.3, -hd - 0.35, hw + 0.3, 12.1, -hd, COAT); sym('body', hw, -0.3, -hd - 0.3, hw + 0.3, 12.1, hd + 0.3, COAT);
+    // 大紅色圓環領：脖子前面一圈、兩側往後繞、後面高高立起蓋到後腦（金邊、金色回紋），背後一排紅底金邊方形旗片
+    add('body', -3.0, 11.4, hd, 3.0, 12.8, hd + 0.8, RED); add('body', -3.0, 12.6, hd + 0.5, 3.0, 12.95, hd + 0.85, GD);
+    sym('body', 3.0, 11.2, -4.6, 5.8, 16.0, hd + 0.8, RED); sym('body', 5.6, 11.2, -4.6, 6.1, 16.0, hd + 0.8, GD); sym('body', 3.0, 15.8, -4.6, 5.8, 16.2, hd + 0.8, GD);
+    add('body', -6.1, 11.2, -5.6, 6.1, 19.0, -4.5, RED); add('body', -4.8, 19.0, -5.6, 4.8, 20.2, -4.5, RED); add('body', -3.2, 20.2, -5.6, 3.2, 20.9, -4.5, RED);
+    add('body', -6.2, 18.8, -5.65, 6.2, 19.2, -4.45, GD); add('body', -3.3, 20.7, -5.65, 3.3, 21.1, -4.45, GD);
+    for (let i = -2; i <= 2; i++) add('body', i * 2.2 - 0.12, 12.0, -4.5, i * 2.2 + 0.12, 18.4, -4.42, GD_D);
+    for (const i of [-1, 0, 1]) { const cx = i * 3.7, top = i ? 17.4 : 18.6; add('body', cx - 1.5, top - 3.6, -6.0, cx + 1.5, top, -5.6, GD); add('body', cx - 1.1, top - 3.2, -6.12, cx + 1.1, top - 0.4, -5.95, RED_D); add('body', cx - 0.5, top - 2.4, -6.18, cx + 0.5, top - 1.2, -6.1, GD); }
+    // 銀腰帶：圓扣紅寶石、兩側黑盒
+    add('body', -hw - 0.35, 0.2, -hd - 0.4, hw + 0.35, 1.6, hd + 0.4, SILV); add('body', -1.2, -0.1, hd + 0.4, 1.2, 1.9, hd + 0.7, SILV_L); add('body', -0.5, 0.5, hd + 0.7, 0.5, 1.3, hd + 0.85, RED_L);
+    sym('body', 2.4, 0.3, hd + 0.4, 3.4, 1.5, hd + 0.65, MONO);
+    // 長大衣下襬（掛在腿上）：前襟兩片、背後整片、兩側；金邊、金色火焰捲紋
+    sym('skirt', 1.9, 1.4, 2.4, hw + 0.3, 12, 2.75, COAT); add('skirt', -hw - 0.3, 0.8, -2.75, hw + 0.3, 12, -2.4, COAT); sym('skirt', hw, 1.2, -2.4, hw + 0.3, 12, 2.4, COAT_D);
+    sym('skirt', 1.9, 1.4, 2.7, hw + 0.3, 2.0, 2.82, GD); sym('skirt', 1.75, 1.4, 2.4, 2.1, 12, 2.82, GD); add('skirt', -hw - 0.3, 0.8, -2.82, hw + 0.3, 1.4, -2.7, GD);
+    sym('skirt', 2.6, 2.4, 2.75, 3.4, 4.6, 2.82, GD); sym('skirt', 3.2, 4.2, 2.75, 3.8, 5.4, 2.82, GD); for (const x of [-2.8, 0, 2.8]) add('skirt', x - 0.4, 1.6, -2.84, x + 0.4, 4.2, -2.75, GD);
+    // ── 手：大衣袖、紅金大肩甲（外側金色火焰尖刺）、紅色手甲（金環、外側金色火焰鰭）、黑手套掌心一點綠光 ──
+    add('arm', -2.3, -6.0, -2.3, 2.3, 2.4, 2.3, COAT); add('arm', -2.35, -4.0, -2.35, 2.35, -3.6, 2.35, GD);
+    add('arm', -2.85, -1.4, -2.85, 2.85, 2.9, 2.85, RED); add('arm', -2.9, -1.6, -2.9, 2.9, -1.1, 2.9, GD); add('arm', -2.3, 2.9, -2.3, 2.3, 3.3, 2.3, GD);
+    add('armMR', -3.9, 0.4, -0.5, -2.85, 3.9, 0.5, GD); add('armMR', -4.5, 2.6, -0.35, -3.6, 5.0, 0.35, GD_L);
+    add('armML', 2.85, 0.4, -0.5, 3.9, 3.9, 0.5, GD); add('armML', 3.6, 2.6, -0.35, 4.5, 5.0, 0.35, GD_L);
+    add('arm', -2.2, -8.8, -2.2, 2.2, -5.6, 2.2, RED); add('arm', -2.3, -6.1, -2.3, 2.3, -5.6, 2.3, GD); add('arm', -2.3, -9.0, -2.3, 2.3, -8.5, 2.3, GD);
+    add('arm', -0.9, -8.0, 2.2, 0.9, -7.2, 2.3, GD); add('arm', -0.5, -7.2, 2.2, 0.5, -6.6, 2.3, GD);
+    add('armMR', -3.4, -8.4, -0.8, -2.2, -5.0, 0.8, GD); add('armMR', -4.0, -7.0, -0.55, -3.4, -3.6, 0.55, GD_L);
+    add('armML', 2.2, -8.4, -0.8, 3.4, -5.0, 0.8, GD); add('armML', 3.4, -7.0, -0.55, 4.0, -3.6, 0.55, GD_L);
+    add('arm', -2.0, -11.0, -2.0, 2.0, -8.9, 2.0, MONO); add('arm', -0.8, -10.5, -2.08, 0.8, -9.4, -2.0, GEM);
+    // ── 腳：黑色緊身褲、金黑長靴（正面黑、金色鞋尖、黑鞋底、靴口深金） ──
+    add('leg', -2.2, -8, -2.2, 2.2, 0.5, 2.2, MONO);
+    add('leg', -2.35, -12, -2.35, 2.35, -6.4, 2.6, GD); add('leg', -1.4, -11.0, 2.6, 1.4, -7.2, 2.7, MONO); add('leg', -2.45, -6.9, -2.45, 2.45, -6.3, 2.45, GD_D);
+    add('leg', -2.0, -12, 2.6, 2.0, -10.8, 3.5, GD); add('leg', -2.4, -12.05, -2.4, 2.4, -11.6, 3.55, MONO);
   } else {
     const BLK = 0x24232a, BLK_L = 0x3a3844, EARTH = 0xc89a48, EARTH_D = 0x9a7230, BROWN = 0x6a4a2a, BROWN_D = 0x4a3018, STEEL = 0xb8c0cc, STEEL_D = 0x7a8494,
       SNOUT = 0xf6c4b6, NOSE = 0x7a3a3a, PINK_D = 0xe08a8a, CLOTH = 0xe8e0cc, down = kind === 'bajie_d';
@@ -2059,7 +2316,7 @@ function heroBoxes(kind, home) {
   const GOLD = HM_GOLD, GOLD_L = HM_GOLD_L, DARK = HM_DARK;
   const cap = kind === 'guanyu' || kind === 'zhangfei' || kind === 'lubu' ? head : hair;
   const jersey = home ? 0x1d2740 : 0xeeeee8, pants = home ? 0x182033 : 0xdcdcd4, shoe = home ? 0x101010 : 0xf2f2f2, sole = home ? 0xe8e8e8 : 0x30343f;
-  const big = kind === 'zhangfei' || kind === 'dianwei';
+  const big = kind === 'zhangfei' || kind === 'dianwei' || kind === 'hongtang';
   // 許褚「腰大十圍」：全遊戲最寬；xuchu_n＝裸衣（沒袖子、沒護肩胸甲、皮膚泛紅）
   const xc = kind === 'xuchu' || kind === 'xuchu_n', xcN = kind === 'xuchu_n' || kind === 'machao_n';   // 馬超借許褚裸衣也一樣扯掉袖子
   const pigK = kind.startsWith('bajie');   // 豬八戒：大肚子，全遊戲最寬最厚
@@ -2974,7 +3231,8 @@ function heroBoxes(kind, home) {
         }
       break;
     }
-    case 'nezha': case 'nezha_3': case 'change': case 'change_g': case 'bajie': case 'bajie_d': case 'zuoci': case 'kuafu': case 'kuafu_d': mythBoxes(kind, B, add, sym, L, hw, hd, home); break;
+    case 'nezha': case 'nezha_3': case 'change': case 'change_g': case 'bajie': case 'bajie_d': case 'zuoci': case 'kuafu': case 'kuafu_d':
+    case 'qikai': case 'qikai_h': case 'qikai_hd': case 'qikai_hb': case 'qikai_s': case 'qikai_g': case 'qikai_p': case 'hongtang': mythBoxes(kind, B, add, sym, L, hw, hd, home); break;
     case 'caoren': {
       // ── 虎符・曹仁「天人」：魏國鐵兜鍪（金眉庇、藍纓往後飄、頓項護頸）、黑鐵魚鱗甲＋護心鏡、獸面金帶扣、層疊披膊、
       //    招牌的「鐵護臂」（前臂整段黑鐵、三道凸棱、金邊、鉚釘）、甲裙、護脛；方臉濃眉、短鬚八字鬍，守城老將的沉穩相 ──
@@ -4410,7 +4668,7 @@ function jerseyDecals(id, team, G) {
     return out;
   }
   // 神殿三人（虎符第四期）：名字號碼繡在背後——哪吒在紅球衣上（金字）、嫦娥在長髮下面的月白衣上（深藍字、小一點）、八戒在袈裟上（深褐字、大一點）；前胸沒有號碼
-  const MYD = { kuafu: ['#4a1a04', 5.8, -G.hd - 0.16, 0.95], zuoci: ['#eafff8', 6.6, -G.hd - 0.16, 0.95], nezha: ['#ffe27a', 6.0, -G.hd - 0.1, 1], change: ['#2a4a7a', 7.2, -G.hd - 0.16, 0.8], bajie: ['#4a2a08', 6.0, -G.hd - 0.5, 1.25] }[String(id).replace(/_.*/, '')];
+  const MYD = { qikai: ['#26262c', 7.6, -G.hd - 0.42, 1], hongtang: ['#f5d070', 7.4, -G.hd - 0.37, 1], kuafu: ['#4a1a04', 5.8, -G.hd - 0.16, 0.95], zuoci: ['#eafff8', 6.6, -G.hd - 0.16, 0.95], nezha: ['#ffe27a', 6.0, -G.hd - 0.1, 1], change: ['#2a4a7a', 7.2, -G.hd - 0.16, 0.8], bajie: ['#4a2a08', 6.0, -G.hd - 0.5, 1.25] }[String(id).replace(/_.*/, '')];
   if (MYD) {
     const cc = document.createElement('canvas'); cc.width = 120; cc.height = 148; const cg = cc.getContext('2d');
     const myH = HMAP[String(id).replace(/_.*/, '')] || h; cg.fillStyle = MYD[0]; cg.textAlign = 'center'; cg.textBaseline = 'middle';
@@ -4533,6 +4791,8 @@ function buildRig(id, team, tag, bench) {
   if (G.weapon && kind === 'zuoci') { backW = part(G.weapon, torso, -1.8, 7.0, -G.hd - 0.5); backW.rotation.z = 0.45; backW.scale.setScalar(0.62); }
   // 夸父的桃木杖斜背在背上（杖頭桃枝從左肩後面冒出來）；必殺收尾「化為鄧林」拿到手上插地時背上那根藏起來
   if (G.weapon && kind.startsWith('kuafu')) { backW = part(G.weapon, torso, -1.6, 2.6, -G.hd - 0.75); backW.rotation.z = 0.36; backW.scale.setScalar(0.66); }
+  // 業火器鎧（器鎧廚俠）：閃電紋大菜刀斜掛在背後，握把從右肩後面露出來（業東浪人類形態時藏起來，見 mythFx）
+  if (G.weapon && kind.startsWith('qikai')) { backW = part(G.weapon, torso, 1.2, 9.4, -G.hd - 0.75); backW.rotation.z = Math.PI + 0.55; backW.scale.setScalar(0.8); }
   if (!bench) { const dec = jerseyDecals(kind, team, G); for (const d of dec) torso.add(d); if (dec.head) for (const d of dec.head) head.add(d); if (dec.cape && cape) for (const d of dec.cape) cape.add(d); }
   // 名牌
   const ncv = document.createElement('canvas'); ncv.width = 256; ncv.height = 64; const ng = ncv.getContext('2d');
@@ -4671,8 +4931,10 @@ function pickTeams() {
   // 武鄉侯諸葛亮和臥龍諸葛亮是同一個人：主將是武鄉侯時，隊友不會配到臥龍
   const others = FREE.filter(h => h !== setup.hero && personOf(h) !== personOf(setup.hero)).sort(() => Math.random() - 0.5);
   const home = [setup.hero, others[0], others[1]], away = [others[2], others[3], others[4]];
-  // 對手有一半機率混一名傳奇（你上場的那名除外）；換掉的那格不能跟對手隊上其他人是同一個人
-  const leg = LEGEND.filter(h => h !== setup.hero);
+  // 器鎧當主將、另一名器鎧也有：自動配成隊友（羈絆「好久不見」）
+  if (ARMOR.includes(setup.hero)) { const mate = ARMOR.find(h => h !== setup.hero); if (mate && owned(mate)) home[2] = mate; }
+  // 對手有一半機率混一名傳奇（你隊上的人除外）；換掉的那格不能跟對手隊上其他人是同一個人
+  const leg = LEGEND.filter(h => !home.includes(h));
   if (leg.length && Math.random() < 0.5) {
     const at = Math.random() * 3 | 0, h = leg[Math.random() * leg.length | 0];
     if (!away.some((x, i) => i !== at && personOf(x) === personOf(h))) away[at] = h;
@@ -4690,7 +4952,7 @@ function startMatch(teams) {
   const pots = teams.home.map(id => potStr(id)).concat(teams.away.map(() => '')).join(';');
   // 養成：你隊上的武將照存檔的等級、技能等級、帶上場的動作技；對手照難度
   const slots = teams.home.map(id => slotStr(id)).concat(teams.away.map(id => aiSlotStr(id))).join(';');
-  const err = LT.start(teams.home.join(','), teams.away.join(','), 0, setup.diff, setup.minutes, (Math.random() * 2147483647) | 0, 1, pots, slots);
+  const err = LT.start(teams.home.join(','), teams.away.join(','), 0, setup.diff, setup.minutes, (Math.random() * 2147483647) | 0, 1 | (save.cine === 0 ? 2 : 0), pots, slots);
   if (err) { $('goSub').textContent = '開賽失敗，請重新整理'; console.error(err); return; }
   mcfg = { diff: setup.diff, min: setup.minutes, net: false };
   hideLobbyRig(); rewarded = false; lastRw = null;
@@ -4996,7 +5258,7 @@ function vibEvent(type, a, b, n, text, s) {
     else if (type === 'STEAL') vib(VIB.steal, 3);
     else if (type === 'REBOUND') vib(VIB.reb, 2);
     else if (type === 'SCORE' && text === '灌籃') vib(VIB.dunk, 3);
-    else if (((type === 'ERLANG' || type === 'HOUYI') && (n === 20 || n === 21) && b === 1) || (type === 'MYTH' && (n % 100 === 21 || n % 100 === 22) && b === 1) || (type === 'CAOREN' && n === 1)) vib(VIB.ult, 5);   // 傳奇、神殿、曹仁的必殺開場
+    else if (((type === 'ERLANG' || type === 'HOUYI') && (n === 20 || n === 21) && b === 1) || (type === 'MYTH' && (n % 100 === 21 || n % 100 === 22 || n % 100 === 23 || n === 601) && b === 1) || (type === 'CAOREN' && n === 1)) vib(VIB.ult, 5);   // 傳奇、神殿、曹仁的必殺開場
   } else if (b === s.me && a >= 0 && (type === 'BLOCK' || type === 'STEAL')) vib(VIB.hurt, 1);   // 被蓋、被抄：輕輕一下
 }
 // ───────── 音效：照 Minecraft 版 Sfx.java 搬過來（音檔是 tools/sfx.py 自己合成的，轉成 m4a 放在 sfx/） ─────────
@@ -5095,6 +5357,7 @@ const SFX = (() => {
       if (s.p.some(q => q.h === 'erlang')) { later(0.15, () => play('horn_low', 0.45, 1)); later(1.25, () => { play('eye', 0.5, 1); play('land_big', 0.5, 0.8); }); }
       if (s.p.some(q => q.h === 'houyi')) { later(0.2, () => play('bow_draw', 0.6, 0.9)); later(1.25, () => { play('bow', 0.7, 0.9); play('land_big', 0.4, 0.8); }); }
       if (s.p.some(q => TEMPLE.includes(q.h))) { later(0.3, () => play('horn_low', 0.4, 1.1)); later(1.1, () => play('bells', 0.45, 1)); }
+      if (s.p.some(q => ARMOR.includes(q.h))) { later(0.5, () => play('fire', 0.45, 0.85)); later(0.7, () => play('clash', 0.35, 1.3)); }   // 器鎧登場：開火、鍋鏟一敲
       if (s.p.some(q => q.h === 'caoren')) { later(0.25, () => play('wall', 0.45, 0.85)); later(1.15, () => { play('clash', 0.45, 0.9); play('land_big', 0.35, 0.8); }); }   // 曹仁登場：城門落下＋鐵護臂一撞
     }
     if (!p || p === s || s.t <= p.t || s.t - p.t > 4) { pls.clear(); dribK = null; return; }
@@ -5365,10 +5628,15 @@ const SFX = (() => {
    * 哪吒＝火焰＋衝刺＋號角、嫦娥＝鈴聲＋翅膀、八戒＝低沉號角＋重落地＋石頭、左慈＝閃現＋倒酒＋高音鈴。
    */
   function myth(s, n, b, mine, x, z) {
-    const c = n % 100, w = n < 200 ? 0 : n < 300 ? 1 : n < 400 ? 2 : n < 500 ? 3 : 4;
+    const c = n % 100, w = n < 200 ? 0 : n < 300 ? 1 : n < 400 ? 2 : n < 500 ? 3 : n < 600 ? 4 : n < 700 ? 5 : 6;
     const tg = b >= 0 && s.p[b] ? s.p[b] : null, tx = tg ? tg.x : x, tz = tg ? tg.z : z;
-    if (c === 21 || c === 22) {   // 必殺開場（b＝1）／必殺中換段
-      const up = c === 22 ? 1.08 : 1;
+    if (c === 21 || c === 22 || (c === 23 && w === 5)) {   // 必殺開場（b＝1）／必殺中換段（業火有三段）
+      const up = c === 22 ? 1.08 : c === 23 ? 1.14 : 1;
+      if (w >= 5) {   // 器鎧：業火大火收汁（刀聲＋開火）、紅湯九宮格／紅油沸騰（下鍋＋滾）
+        if (b === 1) { play('fire', 0.8, 0.85 * up); later(0.08, () => play(w === 5 ? 'swing' : 'land_big', 0.7, w === 5 ? 1.1 : 0.8)); later(0.3, () => play(w === 5 ? 'horn' : 'pour', 0.55, 1.0 * up)); }
+        else play(w === 5 ? (c === 22 ? 'rope' : 'swing') : 'pour', 0.55, 1.1 * up);
+        return;
+      }
       if (b === 1) {
         if (w === 0) { play('fire', 0.8, 0.9 * up); later(0.05, () => play('rush', 0.7, 0.85)); later(0.18, () => play('horn', 0.6, 1.1 * up)); }
         else if (w === 1) { play('bells', 0.7, up); later(0.1, () => play('wing', 0.6, 1.2)); later(0.32, () => play('perfect', 0.5, 1.2 * up)); }
@@ -5448,6 +5716,35 @@ const SFX = (() => {
       case 509: at('land', 0.5, 1.4, tx, 2, tz); break;                                                // 球掛在桃樹上
       case 510: at('swing', 0.35, 1.3, x, 1, z); break;                                                // 與日逐走
       case 530: play('stone', 0.7, 0.8); later(0.12, () => play('land_big', 0.6, 0.9)); later(0.35, () => play('bells', 0.5, 1.3)); break;   // 收尾「化為鄧林」
+      // 業火器鎧（來源：B站器鎧廚俠）
+      case 601: { const sp = b === 1 ? 1 : 0.25, L2 = (sec, fn) => { const id = setTimeout(fn, sec * sp * 1000); timers.push(id); if (b === 1) qkSfxT.push(id); };   // 以器化鎧（照第一集九段；完整版 6 秒、短版快轉 4 倍；點畫面跳過會把還沒響的收掉）
+        play('blink', 0.6, 0.8); L2(0.85, () => play('perfect', 0.45, 0.9)); L2(1.9, () => play('perfect', 0.55, 1.25)); L2(2.25, () => play('fire', 0.8, 1.0)); L2(2.4, () => play('rush', 0.6, 0.8)); L2(2.85, () => play('horn', 0.6, 1.0));
+        L2(3.5, () => play('rush', 0.6, 1.1)); L2(4.2, () => play('fire', 0.7, 1.2)); L2(4.5, () => play('fire', 0.9, 0.75)); L2(4.95, () => play('blink', 0.5, 0.7)); L2(5.2, () => play('perfect', 0.5, 1.4)); L2(5.6, () => play('horn', 0.5, 0.8)); break; }
+      case 602: at('fire', 0.8, 0.9, x, 1, z); later(0.05, () => at('land_big', 0.6, 0.9, x, 0, z)); later(0.2, () => crowd('crowd_ooh', 2, 0.4)); break;   // 業火器鎧現身
+      case 603: at('fire', 0.55, 1.2, x, 1.5, z); break;                                                // 火候滿・顛鍋爆炒
+      case 604: at('perfect', 0.4, 1.3, tx, 1.5, tz); break;                                             // 出菜
+      case 605: play('bells', 0.6, 1.1); break;                                                          // 滿桌好菜
+      case 606: case 607: case 616: case 617: at('swing', 0.5, n === 616 ? 0.9 : 1.2, x, 1.2, z); break;   // 刀工
+      case 608: at('rope', 0.4, 1.3, x, 1.2, z); break;                                                  // 蒜苗葉帶傳
+      case 609: at('swing', 0.35, 1.5, x, 1.2, z); break;                                                // 顛勺傳
+      case 610: case 611: at('clash', 0.5, 1.4, x, 1.5, z); break;                                       // 平底鍋
+      case 612: at('blink', 0.45, 1.4, x, 1.5, z); break;                                                // 掃描食材
+      case 613: at('rush', 0.6, 1.1, x, 1.5, z); later(0.05, () => at('fire', 0.5, 1.1, x, 2, z)); break;   // 飛身顛鍋補籃
+      case 614: at('blink', 0.5, 1.1, x, 1, z); later(0.1, () => at(b === 2 ? 'rope' : 'swing', 0.5, 0.9, x, 1, z)); break;   // 下鍋
+      case 618: at('land_big', 0.7, 0.9, x, 0, z); break;                                                // 蒜苗飛踢落地
+      case 619: at('swing', 0.6, 0.8, x, 1.2, z); later(0.06, () => at('clash', 0.45, 0.9, tx, 1, tz)); break;   // 青椒重斬
+      case 630: play('fire', 0.8, 0.8); later(0.15, () => play('perfect', 0.5, 1)); break;               // 收尾「大火收汁」
+      // 紅湯器鎧
+      case 701: play('fire', 0.9, 0.7); later(0.35, () => at('land_big', 0.9, 0.7, x, 0, z)); break;     // 火球降臨
+      case 703: at('eye', 0.4, 1.4, tx, 1.5, tz); break;                                                 // 麻痺
+      case 704: case 711: play('perfect', 0.45, 1.2); break;                                             // 飽食
+      case 705: play('fire', 0.7, b === 2 ? 1.25 : 1); later(0.05, () => play('pour', 0.45, 1.3)); break;   // 沸騰
+      case 706: at('fire', 0.45, 1.2, x, 1, z); break;                                                   // 當場沸騰
+      case 707: at('land', 0.6, 0.9, x, 0.5, z); break;                                                  // 麻辣肩撞
+      case 708: at('pour', 0.45, 1.4, x, 1, z); break;                                                   // 下料
+      case 709: play('bells', 0.5, 0.8); break;                                                          // 好久不見
+      case 710: if (b === 1) { at('fire', 0.8, 0.85, x, 2, z); later(0.1, () => at('land_big', 0.7, 0.8, x, 0, z)); } else at('pour', 0.6, 0.7, x, 0.3, z); break;   // 火球灌籃／紅油鍋
+      case 730: play('pour', 0.7, 0.8); break;                                                           // 收尾「收鍋」
       default: if (n >= 450 && n <= 458) at('blink', 0.45, 1 + 0.04 * (n - 450), x, 1.4, z);        // 仙術投籃出手
     }
   }
@@ -5485,8 +5782,12 @@ function handleEvents(s) {
       if (a === s.me && save.cine !== 0) { lgCutIn(type, a, n === 20 ? (type === 'ERLANG' ? '顯聖・法天象地' : '射日・上射十日') : (type === 'ERLANG' ? '顯聖・真假真君' : '射日・下殺猰貐')); ultCam = { a, until: performance.now() + 950 }; ultSfx(true); }
       else { miniBanner(a); ultSfx(a === s.me); }
     }
-    if (type === 'MYTH' && (n % 100 === 21 || n % 100 === 22) && b === 1 && s.p[a]) {   // 神殿三人必殺開場（之後再按必殺換段不再放立繪）
-      const T = n < 200 ? 'NEZHA' : n < 300 ? 'CHANGE' : n < 400 ? 'BAJIE' : n < 500 ? 'ZUOCI' : 'KUAFU';
+    if (type === 'MYTH' && n === 601 && s.p[a]) {   // 業火「以器化鎧」：自己操作的完整版比賽停 6 秒、照原作分鏡切鏡頭（點畫面可跳過），喊「以器化鎧」時放立繪；其他人放短版橫幅
+      if (a === s.me && b === 1) { ultCam = { a, until: performance.now() + 6300, qk: true }; ultSfx(true); }   // 立繪等變身演到「以器化鎧」那一格才放（qkHenFx，跟比賽時間走）
+      else { miniBanner(a, '以器化鎧'); ultSfx(a === s.me); }
+    }
+    if (type === 'MYTH' && (n % 100 === 21 || n % 100 === 22 || n % 100 === 23) && b === 1 && s.p[a]) {   // 神殿、器鎧必殺開場（之後再按必殺換段不再放立繪）
+      const T = n < 200 ? 'NEZHA' : n < 300 ? 'CHANGE' : n < 400 ? 'BAJIE' : n < 500 ? 'ZUOCI' : n < 600 ? 'KUAFU' : n < 700 ? 'QIKAI' : 'HONGTANG';
       if (a === s.me && save.cine !== 0) { lgCutIn(T, a, text); ultCam = { a, until: performance.now() + 950 }; ultSfx(true); }
       else { miniBanner(a, text); ultSfx(a === s.me); }
     }
@@ -5599,6 +5900,23 @@ function interpP(i, a) {
 const FXS = [], FX_RING_G = new THREE.RingGeometry(0.34, 0.46, 36);
 const FX_GLOW = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'); const gr = g.createRadialGradient(32, 32, 2, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return tex(cv); })();
 let camShake = 0;
+let qkSfxT = [], qkCutT = 0, qkSkipOn = 0;   // 業火完整版變身：還沒響的音效、立繪計時器、最近一次在播變身的時間（點畫面跳過用）
+/** 業火完整版變身：畫面下方照原作台詞的字幕＋右上「點畫面跳過」；變身中每格呼叫，0.16 秒沒呼叫就收起來 */
+function qkSub(s, ok) {   // ok＝可以跳過了（變身前 0.5 秒不算，免得連按必殺鈕一下就跳掉）
+  let el = document.getElementById('qkSub');
+  if (!el) { el = document.createElement('div'); el.id = 'qkSub'; el.innerHTML = '<b></b><i>點畫面跳過 ▶▶</i>'; document.body.appendChild(el); }
+  const b = el.firstChild; if (b.textContent !== s) b.textContent = s; b.style.display = s ? '' : 'none'; el.style.display = '';
+  qkSkipOn = ok ? performance.now() : 0; el.lastChild.style.display = ok ? "" : "none"; clearTimeout(qkSub.t); qkSub.t = setTimeout(() => { el.style.display = 'none'; }, 160);
+}
+/** 點畫面跳過業火的完整版變身：核心直接結束停格、下一格就變身完成；鏡頭、立繪、還沒響的音效一起收掉 */
+function qkSkip() {
+  if (!qkSkipOn || performance.now() - qkSkipOn > 250 || !window.LT || !LT.qkSkip || !LT.qkSkip(0, 0, 0)) return false;
+  qkSkipOn = 0; ultCam = null; clearTimeout(qkCutT); qkSfxT.forEach(clearTimeout); qkSfxT = [];
+  const el = document.getElementById('qkSub'); if (el) el.style.display = 'none';
+  return true;
+}
+addEventListener('pointerdown', (e) => { if (qkSkip()) { e.preventDefault(); e.stopPropagation(); } }, true);
+addEventListener('keydown', (e) => { if ((e.key === 'Escape' || e.key === 'Enter') && qkSkip()) { e.preventDefault(); e.stopPropagation(); } }, true);
 function fxRing(x, z, col, size, life) {
   const m = new THREE.Mesh(FX_RING_G, new THREE.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
   m.rotation.x = -Math.PI / 2; m.position.set(x, 0.03, z); m.layers.set(1); scene.add(m);
@@ -5696,7 +6014,9 @@ const LG_CUT = { BURN: ['rgba(255,140,40,.82)', 'rgba(70,20,4,.9)'], TALK: ['rgb
   // 虎符第四期神殿：哪吒三頭六臂（火紅）、嫦娥廣寒宮（月白）、八戒天蓬元帥（土金＋天河藍）；事件 MYTH 的 21／22、第二個數字是 1 才放（在 handleEvents 另外判斷）
   NEZHA: ['rgba(255,120,60,.84)', 'rgba(80,10,14,.92)'], CHANGE: ['rgba(220,236,255,.82)', 'rgba(18,26,60,.92)'], BAJIE: ['rgba(255,200,110,.82)', 'rgba(20,40,80,.92)'],
   // 限定招募神殿：左慈擲杯戲曹（青煙）
-  ZUOCI: ['rgba(120,236,206,.82)', 'rgba(8,40,38,.92)'], KUAFU: ['rgba(255,196,60,.86)', 'rgba(80,24,8,.92)'] };
+  ZUOCI: ['rgba(120,236,206,.82)', 'rgba(8,40,38,.92)'], KUAFU: ['rgba(255,196,60,.86)', 'rgba(80,24,8,.92)'],
+  // 限時聯動・器鎧（來源：B站器鎧廚俠）：業火（火橘＋黑）、紅湯（紅油＋金）
+  QIKAI: ['rgba(255,120,40,.86)', 'rgba(20,20,26,.94)'], HONGTANG: ['rgba(232,40,28,.86)', 'rgba(70,40,6,.94)'] };
 /** 必殺開始的事件代號（孫策的 RUSH 1 是招牌孫郎至、2 才是轉鬥千里；殿堂：木蘭 1 百戰、武鄉侯 10 八陣圖、李白 16 舉杯邀明月） */
 const LG_START = { RUSH: 2, ERLANG: -99, HOUYI: -99, MULAN: 1, WUHOU: 10, LIBAI: 16 };
 const LG_CRACK = (() => {
@@ -6724,6 +7044,7 @@ void main() {
     if (!hidFromMe) myFx(q, r, ip, fx, t, k, hs, cine);
     zcFx(s, q, r, ip, t, H, k, hs, cine || hidFromMe, i);
     kfFx(s, q, r, ip, t, H, k, hs, cine || hidFromMe, i);
+    qzFx(s, q, r, ip, t, H, k, hs, cine || hidFromMe, i);
     if (q.h === 'houyi' || has(fx, 'A')) yiPlayer(s, q, r, ip, fx, t, k, hs, cine || hidFromMe);   // 后羿：留一日、射日火星、射程圈；踩到餘燼的人腳下冒火星
     if (q.h === 'caoren' || has(fx, 'c') || has(fx, 'k') || has(fx, 'h')) crPlayer(s, q, r, ip, fx, t, k, hs, cine || hidFromMe, H);   // 曹仁：護臂金光、轉身蓋城牆紋；被樊城蓋過、被卡位、曹氏宗親
   }
@@ -7427,9 +7748,12 @@ void main() {
   const NZ_FIRE = 0xff6a1e, NZ_GOLD = 0xffd24a, NZ_RED = 0xff3a2a, NZ_LOTUS = 0xf7a8c0, CE_MOON = 0xfff2c4, CE_BLUE = 0xbfe0ff, CE_FROST = 0x9cd4ff,
     BJ_WATER = 0x4aa8ff, BJ_FOAM = 0xcdeeff, BJ_EARTH = 0xc89a48, ZC_QI = 0x5adcc0, ZC_QI_L = 0xb8ffe8, ZC_WINE = 0xf0b040, ZC_ORANGE = 0xff9a2a;
   const ZC_KIND = ['騰雲跳投', '縮地成寸', '金雞獨立', '回眸盲投', '擲杯化鳩', '釣竿勾射', '分身虛投', '鯉躍灌籃', '騎鶴灌籃'];
-  const MY_PH = [['哪吒', '三頭六臂', '風火燎原'], ['嫦娥', '滿月當空', '廣寒宮闕'], ['八戒', '天河水軍', '耙開大路'], ['左慈', '仙術滿堂', '滿城左慈'], ['夸父', '逐日', '飲河']];
-  const MY_C = [['#ff8a6a', '#ffd24a', '#ff7a3a'], ['#cfe6ff', '#fff2c4', '#9cd4ff'], ['#f0c870', '#7ac8ff', '#e2bc6a'], ['#7affd8', '#b8ffe8', '#5adcc0'], ['#ffc83a', '#ffd23a', '#6ab8e8']];
-  const MY_GOD = ['蓮花化身', '奔月', '天蓬肚皮', '緩步難追', '一步千里'], MOON_ZH = ['新月', '上弦', '滿月', '下弦'];
+  const MY_PH = [['哪吒', '三頭六臂', '風火燎原'], ['嫦娥', '滿月當空', '廣寒宮闕'], ['八戒', '天河水軍', '耙開大路'], ['左慈', '仙術滿堂', '滿城左慈'], ['夸父', '逐日', '飲河'],
+    ['業火器鎧', '綠刃・一刀出菜', '蒜苗飛踢', '爆炒連斬'], ['紅湯器鎧', '九宮格', '紅油沸騰']];
+  const MY_C = [['#ff8a6a', '#ffd24a', '#ff7a3a'], ['#cfe6ff', '#fff2c4', '#9cd4ff'], ['#f0c870', '#7ac8ff', '#e2bc6a'], ['#7affd8', '#b8ffe8', '#5adcc0'], ['#ffc83a', '#ffd23a', '#6ab8e8'],
+    ['#ffb04a', '#5ae0a0', '#7ad87a', '#ff7a2a'], ['#ff7a5a', '#ff9a3a', '#ff4a2a']];
+  // 器鎧（第 6、7 個）這一格是 F 鍵的戰術技，不是神格
+  const MY_GOD = ['蓮花化身', '奔月', '天蓬肚皮', '緩步難追', '一步千里', '掃描食材', '下料'], MOON_ZH = ['新月', '上弦', '滿月', '下弦'];
   const MY_HELP = {
     121: ['三頭六臂：一人防兩個', '4 格內兩名對手都算被你盯（干擾各八成）', '抄截 +15%、搶籃板範圍 +1 格；持球時六隻手護球，抄不到'],
     122: ['風火燎原：速度 +25%、加速不耗體力', '晃倒 +15%', '走過的地方留下火線，對手踩到不能加速'],
@@ -7441,9 +7765,14 @@ void main() {
     422: ['滿城左慈：每個對手身邊黏一個青煙分身', '分身每 1.5 秒伸手撥一次持球者的球', '對手傳球被截 ×1.3'],
     521: ['逐日：對手在三分線外拿球，頭上冒出太陽', '你移動 +25%，一步千里每 2 秒就能用一次', '三分假投對你完全無效'],
     522: ['飲河：一口喝乾黃河、渭水', '對手全隊氣勢每秒 −2、我方 +1，你體力回滿', '你的中距離、上籃、灌籃 +10%'],
+    621: ['綠刃・一刀出菜：菜刀亮綠光', '變向時擋路的人 50% 被切倒', '每道菜算 2 道'],
+    622: ['蒜苗飛踢：葉帶把你拉上天', '罰球線附近起飛灌籃：一定進、蓋不到', '落地 2.5 格內的對手倒地 0.6 秒（最多 3 次）'],
+    623: ['爆炒連斬', '全場被你切過的人，切塊直接疊滿', '你每次出手命中再 +（守你那人的切塊 ×2%）'],
+    721: ['九宮格：禁區冒出 3×3 紅油格', '對手在格子裡每秒疊 1 辣、每 2 秒疊 1 麻', '你在籃框 6 格內時，投丟的球都往你那邊彈'],
+    722: ['紅油沸騰：全身冒紅油', '你在禁區出手被蓋 ×0.5', '每次出手，周圍 3 格的對手當場沸騰一次'],
   };
   const MYS = { palAt: null };
-  const myWho = (q) => q.h === 'nezha' ? 0 : q.h === 'change' ? 1 : q.h === 'zuoci' ? 3 : q.h === 'kuafu' ? 4 : 2;
+  const myWho = (q) => q.h === 'nezha' ? 0 : q.h === 'change' ? 1 : q.h === 'zuoci' ? 3 : q.h === 'kuafu' ? 4 : q.h === 'qikai' ? 5 : q.h === 'hongtang' ? 6 : 2;
   // 月相小圖：新月＝暗、上弦＝右半亮、滿月＝全亮、下弦＝左半亮
   const moonSvg = (ph, sz) => `<svg viewBox="0 0 20 20" style="width:${sz};height:${sz};flex:none;display:inline-block;vertical-align:middle;filter:drop-shadow(0 0 .3em rgba(255,242,196,.7))"><circle cx="10" cy="10" r="8.5" fill="#2a3050" stroke="#cfe6ff" stroke-width="1"/>`
     + (ph === 2 ? '<circle cx="10" cy="10" r="8" fill="#fff2c4"/>' : ph === 1 ? '<path d="M10 2a8 8 0 010 16z" fill="#fff2c4"/>' : ph === 3 ? '<path d="M10 2a8 8 0 000 16z" fill="#fff2c4"/>' : '') + '</svg>';
@@ -7778,6 +8107,73 @@ void main() {
         dG(x, 0.025, z, 1.7 * k, 0x50, KF_WATER); rF(x, 0.034, z, (1.2 + 0.2 * Math.sin(t * 3)) * k, 0x90, 0xbfe6ff);
         for (let j = 0; j < 12; j++) { const ph = (t * 0.9 + j / 12) % 1, a = j * 2.4 + t * 4, rr = (1.6 - ph * 1.45) * k; gB(x + Math.sin(a) * rr + fx0 * 0.3 * ph, y + ph * 1.85 * hs, z + Math.cos(a) * rr + fz0 * 0.3 * ph, (0.13 - ph * 0.06) * k, 220 * (0.4 + 0.6 * ph), j & 1 ? KF_WATER : 0xd8f0ff); }
       }
+    } else if (q.h === 'qikai') {
+      // ───── 業火器鎧（來源：B站器鎧廚俠）─────
+      const ar = !!m[6], full = !!m[8], T = (Math.min(999, m[7]) + clamp(acc / DT, 0, 1)) * (full ? 1 : 4), HEN = ar && T < 120, top = y + H.ly + 0.25 + (q.say ? 0.4 : 0), fm = m[11];
+      // 頭上的小鍋：火候從鍋底往上填，滿了冒火；人類形態是灰色的鍋；顛鍋爆炒中旁邊寫剩幾秒
+      if (!cine && !HEN) mark(x, top + 0.32, z, qkHeatHtml, { p: cl(m[9] / 100, 0, 1), wok: m[10] > 0 ? Math.ceil(m[10] / 20) : 0, f: 0.5 + 0.5 * Math.sin(t * 14 + i), hum: !ar });
+      // 以器化鎧（12/18 照第一集 2:45～3:35 每 0.5 秒逐格重做的九段，特效在 qkHenFx）
+      if (HEN) {
+        qkHenFx(s, q, r, x, y, z, f, fx0, fz0, rx, rz, T, full, t, k, hs, i);
+        if (T >= 44 && T < 99) r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.2 + Math.sin(t * 10 + i) * 0.06);   // 前三段是綠色光焰，不開黃色光柱
+      }
+      // 顛鍋爆炒中：腳下一圈火、身上冒火星
+      if (m[10] > 0 && !cine) { rF(x, 0.034, z, (0.75 + 0.06 * Math.sin(t * 12)) * k, 0xb0, QK_FIRE); for (let j = 0; j < 3; j++) { const ph = (t * 1.8 + j / 3) % 1; gB(x + Math.sin(j * 2.1 + t * 3) * 0.3 * k, y + (0.3 + ph * 1.5) * hs, z + Math.cos(j * 2.1 + t * 3) * 0.3 * k, 0.09 * k, 220 * (1 - ph), j & 1 ? QK_GOLD : QK_FIRE); } }
+      // 飛身顛鍋：從起飛的地方到他身上一路火尾
+      if (m[17] < 16 && !cine) { const sx = m[18], sz = m[19], u2 = m[17] / 16; for (let j = 0; j <= 14; j++) { const v = j / 14; gB(sx + (x - sx) * v, 0.25 + (y + 0.9 * hs - 0.25) * v + Math.sin(v * Math.PI) * 0.6, sz + (z - sz) * v, (0.12 + 0.2 * v) * k, 220 * (1 - u2) * (0.3 + 0.7 * v), j & 1 ? QK_GOLD : QK_FIRE); } }
+      // 形態：蒜苗＝綠葉帶繞身往上爬；青椒＝刀亮青綠光、腳下青綠光；剛換型時腳下一圈光
+      if (fm === 2 && !cine) for (let j = 0; j < 10; j++) { const a = t * 3.2 + j * 0.45; gB(x + Math.sin(a) * 0.5 * k, y + (0.2 + j * 0.16) * hs, z + Math.cos(a) * 0.5 * k, 0.08 * k, 200, j & 1 ? QK_LEAF : 0x9af07a); }
+      if (fm === 3 && !cine) { gF(x, 0.03, z, 0.9 * k, 0x60, QK_PEPPER); qkBlade(r, 0.2 * k, 0xc0, QK_PEPPER); }
+      if (m[13] < 12 && !cine) { const u = m[13] / 12; rF(x, 0.034, z, (0.4 + u * 1.4) * k, 220 * (1 - u), fm === 2 ? QK_LEAF : fm === 3 ? QK_PEPPER : QK_FIRE); }
+      // 出菜：被做成菜的人頭上浮起一盤菜（冒熱氣）
+      if (m[15] < 30 && m[16] >= 0 && typeof rigs !== 'undefined' && rigs[m[16]] && rigs[m[16]].ip) {
+        const rt = rigs[m[16]], u = m[15] / 30, px = rt.ip.x, pz = rt.ip.z, py = rt.root.position.y + 1.9 * rt.k + u * 0.6;
+        const pl = prop('qkPlate'); pl.position.set(px, py, pz); pl.rotation.y = t * 1.5; pl.scale.setScalar(Math.max(0.001, 1.3 * (u < 0.8 ? 1 : (1 - u) / 0.2)));
+        for (let j = 0; j < 3; j++) { const ph = (t * 1.2 + j / 3) % 1; gB(px + Math.sin(j * 2 + t) * 0.12, py + 0.15 + ph * 0.5, pz, 0.07, 160 * (1 - ph), 0xffffff); }
+      }
+      // 掃描食材：一道綠色掃描光從他身上射到對手
+      if (m[20] < 12 && m[21] >= 0 && typeof rigs !== 'undefined' && rigs[m[21]] && rigs[m[21]].ip && !cine) {
+        const rt = rigs[m[21]], u = m[20] / 12, sx = x + fx0 * 0.35 * k, sy = y + 1.1 * hs, sz = z + fz0 * 0.35 * k, tx = rt.ip.x, ty = rt.root.position.y + 0.9 * rt.k, tz = rt.ip.z;
+        for (let j = 0; j <= 16; j++) { const v = j / 16; gB(sx + (tx - sx) * v, sy + (ty - sy) * v, sz + (tz - sz) * v, 0.05 + 0.25 * v * (1 - u), 200 * (1 - u), QK_GREEN); }
+      }
+      // 菜刀一揮：身前一道綠色刀光弧
+      if (m[22] < 7 && !cine) { const u = m[22] / 7, R = 0.75 * k; for (let j = 0; j < 9; j++) { const a = f + (j - 4) * 0.2 + (u - 0.5) * 0.6; gB(x + Math.sin(a) * R, y + (1.0 - (j - 4) * 0.06) * hs, z + Math.cos(a) * R, 0.09 * k, 230 * (1 - u), j & 1 ? QK_GREEN : QK_GREEN_L); } }
+      // 滿桌好菜：腳下一圈金光往外擴
+      if (m[25] < 40 && !cine) { const u = m[25] / 40; rF(x, 0.034, z, (0.6 + u * 2.5) * k, 220 * (1 - u), QK_GOLD); }
+      // 下鍋：晶片插進腰帶那一下
+      if (m[26] < 10) { const u = m[26] / 10; gB(x + fx0 * 0.15 * k, y + 0.68 * k, z + fz0 * 0.15 * k, (0.2 + u * 0.4) * k, 230 * (1 - u), fm === 2 ? QK_LEAF : QK_PEPPER); }
+      // 綠刃切倒：綠色十字刀光
+      if (m[27] < 10 && !cine) { const u = m[27] / 10; for (let j = -4; j <= 4; j++) for (const sd of [-1, 1]) gB(x + fx0 * 0.8 * k + rx * j * 0.08 * k, y + (1.0 + sd * j * 0.08) * k, z + fz0 * 0.8 * k + rz * j * 0.08 * k, 0.07 * k, 230 * (1 - u), QK_GREEN_L); }
+      // 初次變身 12 秒：腳下火光
+      if (m[29] > 0 && !cine) gF(x, 0.03, z, 0.8 * k, 0x50 * Math.min(1, m[29] / 20), QK_FIRE);
+      // 好久不見：紅湯先說「熟悉的食能氣息。」，業火回一句「好久不見。」
+      if (m[28] >= 30 && m[28] < 90) text(x, top + 0.1, z, 17, '好久不見。', '#ffd8a8', 'rgba(50,14,4,.8)');
+      // 必殺：綠刃＝刀亮綠光、腳下綠光；蒜苗飛踢＝葉帶往天上竄；爆炒連斬＝身上冒火＋青綠火星
+      if (m[0] === 1) { r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.22 + Math.sin(t * 12 + i) * 0.06); gF(x, 0.03, z, 1.2 * k, 0x50, QK_GREEN); rF(x, 0.034, z, 1.0 * k, 0x90, QK_GREEN); qkBlade(r, 0.28 * k, 0xe0, QK_GREEN); }
+      else if (m[0] === 2) { r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.2 + Math.sin(t * 9 + i) * 0.05); for (let j = 0; j < 12; j++) { const ph = (t * 0.8 + j / 12) % 1, a = j * 2.4 + t * 3; gB(x + Math.sin(a) * (0.5 + ph * 0.3) * k, y + ph * 2.4 * hs, z + Math.cos(a) * (0.5 + ph * 0.3) * k, 0.09 * k, 220 * (1 - ph), j & 1 ? QK_LEAF : 0x9af07a); } }
+      else if (m[0] === 3) { r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.26 + Math.sin(t * 15 + i) * 0.07); for (let j = 0; j < 5; j++) { const ph = (t * 1.6 + j / 5) % 1; gB(x + Math.sin(j * 2.3 + t) * 0.32 * k, y + 0.3 + ph * 1.8 * k, z + Math.cos(j * 2.3 + t) * 0.28 * k, (0.22 - ph * 0.15) * k, 220 * (1 - ph), j % 3 === 0 ? QK_PEPPER : QK_FIRE); } qkBlade(r, 0.24 * k, 0xc0, QK_PEPPER); }
+    } else if (q.h === 'hongtang') {
+      // ───── 紅湯器鎧（來源：B站器鎧廚俠）─────
+      const top = y + H.ly + 0.25 + (q.say ? 0.4 : 0);
+      // 頭上的小火鍋：滾度（紅湯）從鍋底往上滾，快滾了冒泡；下面一條綠色食能；飽食＝金邊
+      if (!cine) mark(x, top + 0.32, z, htBoilHtml, { p: cl(m[6] / 100, 0, 1), fd: cl(m[7] / 20, 0, 1), full: m[8], f: (t * 2 + i) % 1 });
+      // 開賽火球降臨：一顆大火球從天上砸下來，砸出火坑、火柱；每次開必殺再砸一顆小的
+      if (m[9] < 44) htFireball(x, y, z, m[9], 14, 1.0 * k, t);
+      if (m[11] < 26) htFireball(x, y, z, m[11], 8, 0.55 * k, t);
+      // 沸騰：身上紅油蒸氣往外噴
+      if (m[10] < 16 && !cine) { const u = m[10] / 16; for (let j = 0; j < 12; j++) { const a = j * TAU / 12, d = (0.4 + u * 1.6) * k; gB(x + Math.sin(a) * d, y + (0.5 + u * 0.8) * hs, z + Math.cos(a) * d, (0.2 + u * 0.15) * k, 220 * (1 - u), j & 1 ? HT_RED : HT_ORANGE); } rF(x, 0.034, z, (0.5 + u * 3.0) * k, 220 * (1 - u), HT_RED); }
+      // 下料：掌心的綠色食能料往前撒開
+      if (m[15] < 14 && !cine) { const u = m[15] / 14; for (let j = 0; j < 16; j++) { const a = f + (j - 7.5) * 0.25, d = (0.4 + u * 3.6) * k; gB(x + Math.sin(a) * d, y + (1.1 - u * 0.9 + Math.sin(u * Math.PI) * 0.4) * hs, z + Math.cos(a) * d, 0.07 * k, 230 * (1 - u * 0.7), j % 3 ? HT_FOOD : 0xe8ffc0); } }
+      // 好久不見：「熟悉的食能氣息。」
+      if (m[16] < 60) text(x, top + 0.1, z, 17, '熟悉的食能氣息。', '#ffd0c0', 'rgba(60,6,4,.8)');
+      // 飽食存著：腳下一圈綠光
+      if (m[8] === 1 && !cine) rF(x, 0.036, z, (0.6 + 0.05 * Math.sin(t * 6)) * k, 0xa0, HT_FOOD);
+      // 必殺：九宮格＝紅光；紅油沸騰＝全身冒紅油蒸氣、腳下紅油
+      if (m[0] === 1) r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.2 + Math.sin(t * 8 + i) * 0.05);
+      else if (m[0] === 2) {
+        r.aura.material.opacity = Math.max(r.aura.material.opacity, 0.26 + Math.sin(t * 14 + i) * 0.07); gF(x, 0.03, z, 1.3 * k, 0x60, HT_RED);
+        if (!cine) for (let j = 0; j < 6; j++) { const ph = (t * 1.1 + j / 6) % 1; gB(x + Math.sin(j * 2.1 + t) * 0.35 * k, y + (0.4 + ph * 1.8) * hs, z + Math.cos(j * 2.1 + t) * 0.3 * k, (0.16 + ph * 0.2) * k, 160 * (1 - ph), j & 1 ? HT_RED : HT_STEAM); }
+      }
     } else {
       // 打盹、睡覺：頭上冒 Z
       if ((m[5] || m[8] > 0) && !cine) { const n = m[8] > 0 ? 3 : 2; for (let j = 0; j < n; j++) { const ph = (t * 0.6 + j / n) % 1; text(x + 0.25 + ph * 0.35, y + H.ly + 0.1 + ph * 0.7, z, 14 + ph * 14 + (m[8] > 0 ? 6 : 0), 'Z', `rgba(200,220,255,${(1 - ph).toFixed(2)})`, null); } }
@@ -7899,6 +8295,229 @@ void main() {
     // 被一步千里貼身（追日影）：夸父巨大的影子罩在他腳下
     if (kz[7] > 0) dG(x, 0.026, z, 1.1 * k, 0x70 * Math.min(1, kz[7] / 8), KF_SHADE);
   }
+  // ═════════ 限時聯動・器鎧（來源：B站器鎧廚俠）：業火器鎧、紅湯器鎧 ═════════
+  const QK_FIRE = 0xff6a1e, QK_GOLD = 0xffc24a, QK_GREEN = 0x3ae08a, QK_GREEN_L = 0xb8ffd8, QK_LEAF = 0x5ad04a, QK_PEPPER = 0x8ae04a,
+    HT_RED = 0xe8261a, HT_OIL = 0xb8140c, HT_ORANGE = 0xff8a2a, HT_NUMB = 0xd8f060, HT_FOOD = 0x6ae0a0, HT_STEAM = 0xffd8c8;
+  const QK_READ = ['', '投', '傳', '切'], QKV = new THREE.Vector3(), QKV2 = new THREE.Vector3();
+  // 業火的平底鍋（12/18 照第一集重畫：黑色圓鍋、厚金邊、黑鍋柄、金色柄箍和柄尾；原點在鍋底中心、鍋面朝 +y、鍋柄往 +x）
+  function qkDisc(L, R, n, y0, y1, c, c2) { const s = 2 * R / n; for (let j = 0; j < n; j++) { const zc = -R + (j + 0.5) * s, w = Math.sqrt(Math.max(0, R * R - zc * zc)); L.push([-w, y0, zc - s / 2, w, y1, zc + s / 2, c2 != null && j === Math.floor(n / 3) ? c2 : c]); } }
+  KIT.qkPan = () => { const L = []; qkDisc(L, 0.34, 13, 0, 0.06, 0xe8b84a); qkDisc(L, 0.285, 11, 0.004, 0.075, 0x1c1c20, 0x34343a); qkDisc(L, 0.3, 11, -0.014, 0.002, 0x26262a);
+    L.push([0.33, 0.015, -0.04, 0.43, 0.065, 0.04, 0xe8b84a], [0.43, 0.022, -0.028, 0.88, 0.058, 0.028, 0x18181c], [0.62, 0.016, -0.036, 0.66, 0.064, 0.036, 0xe8b84a], [0.88, 0.012, -0.042, 0.97, 0.068, 0.042, 0xe8b84a]); return boxGeo(L); };
+  // 廚器（變身時右手拿的黑色裝置：正面一顆綠色鏡頭、金色腰線；原點在手掌，往 −y＝往手外伸出去）
+  KIT.qkScan = () => boxGeo([[-0.055, -0.22, -0.05, 0.055, 0.02, 0.07, 0x18181c], [-0.06, -0.075, -0.055, 0.06, -0.055, 0.075, 0xb08a3a], [-0.035, -0.15, 0.07, 0.035, -0.09, 0.085, 0x3aff6a], [-0.04, -0.235, -0.03, 0.04, -0.22, 0.05, 0x34343a]]);
+  // 15 號廚器核心（圓形：金框、黑芯、中間一點白字；正面朝 +y）
+  KIT.qkCore = () => { const L = []; qkDisc(L, 0.1, 7, 0, 0.03, 0xe8b84a); qkDisc(L, 0.075, 5, 0.002, 0.04, 0x1c1c20); L.push([-0.035, 0.04, -0.012, 0.035, 0.046, 0.012, 0xeeeeee]); return boxGeo(L); };
+  // 出菜：一盤菜（白瓷盤、紅油肉片、綠蒜苗）
+  KIT.qkPlate = () => boxGeo([[-0.22, 0, -0.22, 0.22, 0.03, 0.22, 0xf4f2ec], [-0.25, 0.02, -0.25, 0.25, 0.04, -0.2, 0xe4e0d6], [-0.25, 0.02, 0.2, 0.25, 0.04, 0.25, 0xe4e0d6], [-0.15, 0.03, -0.15, 0.15, 0.09, 0.15, 0xc83a1a],
+    [-0.08, 0.09, -0.1, 0.06, 0.12, 0.08, 0xe86a2a], [-0.12, 0.09, 0.02, -0.02, 0.11, 0.12, 0x5ad04a], [0.04, 0.09, -0.12, 0.13, 0.11, -0.02, 0x5ad04a]]);
+  // 紅湯的紅油鍋：一圈黑鍋壁、金色鍋緣、兩個鍋耳（半徑 1、原點在地面中心，用 scale 放大）
+  KIT.htPot = () => {
+    const L = [];
+    for (let j = 0; j < 20; j++) { const a = j * TAU / 20, M = () => new THREE.Matrix4().makeRotationY(a).setPosition(Math.sin(a), 0, Math.cos(a)); L.push([-0.17, 0, -0.06, 0.17, 0.22, 0.06, j & 1 ? 0x2a1a14 : 0x3a2418, M()]); L.push([-0.17, 0.22, -0.08, 0.17, 0.27, 0.08, 0xe8b84a, M()]); }
+    for (const sx of [-1, 1]) L.push([sx > 0 ? 1.0 : -1.2, 0.14, -0.06, sx > 0 ? 1.2 : -1.0, 0.2, 0.06, 0xe8b84a]);
+    return boxGeo(L);
+  };
+  /** 菜刀亮光：刀拿在手上時，從手往刀尖放一串光點 */
+  function qkBlade(r, sz, a, c) {
+    const w = r.weapons && r.weapons[0]; if (!w || !w.visible || !w.parent) return;
+    w.getWorldPosition(QKV); const hx = QKV.x, hy = QKV.y, hz = QKV.z;
+    w.parent.getWorldPosition(QKV); let dx = hx - QKV.x, dy = hy - QKV.y, dz = hz - QKV.z; const L = Math.hypot(dx, dy, dz) || 1; dx /= L; dy /= L; dz /= L;
+    for (let j = 0; j < 5; j++) { const d = (0.06 + j * 0.1) * r.k; gB(hx + dx * d, hy + dy * d, hz + dz * d, sz * (1 - j * 0.1), a, c); }
+  }
+  /** 業火「以器化鎧」的特效（T＝0～120 格；完整版 1 格＝0.05 秒，短版同一套快轉 4 倍）。12/18 照第一集 2:45～3:35 每 0.5 秒逐格比對：
+   *  ① 0～17 全身冒出綠色食能光焰、右手舉起黑色廚器（綠燈）「不裝了，我攤牌啦！」 ② 17～30 廚器往外一甩，綠色光流繞腰一圈、腰帶成形（22 換造型）
+   *  ③ 30～44 左手把圓形 15 號廚器核心插進腰帶，扣具一圈白燈亮起、中間紅光「15 號廚器核心・載入成功」
+   *  ④ 44～57 左手往旁邊伸，腰帶噴出火焰炸成大火球，平底鍋從火裡現身、火星四濺「起鍋！熱油！」 ⑤ 57～70 手伸向鏡頭「以器化鎧！」（放立繪）
+   *  ⑥ 70～86 平底鍋飛來繞身、白色煙圈繞身、金色線條從腳往上爬（76 換成黑色緊身衣金線）「熱油澆築！鐵釜成甲！」
+   *  ⑦ 84～99 平底鍋停在左前方噴出五道火流，全身被火包住「今日主廚：業火器鎧」 ⑧ 98～111 平底鍋飛上胸口（102 換成銀甲）、煙霧散開，眼睛先亮綠光再轉紅
+   *  ⑨ 111～120 擺好架式「獵食者・業火」「料理開始」 */
+  function qkHenFx(s, q, r, x, y, z, f, fx0, fz0, rx, rz, T, full, t, k, hs, i) {
+    const mine = full && i === s.me, wy = y + 0.72 * hs, cy = y + 1.14 * hs, ey = y + 1.6 * hs, ss = (u) => u * u * (3 - 2 * u);
+    const bx = x + fx0 * 0.2 * k, bz = z + fz0 * 0.2 * k, hid = (s.t | 0) - (q.my[7] | 0);   // 腰帶扣（胸口的鍋也在這個前後位置）；hid＝這次變身的編號（一次性的特效只放一次）
+    const hand = (arm) => { arm.updateWorldMatrix(true, false); return arm.localToWorld(QKV2.set(0, -10.5 * P, 0)); };
+    let sub = '';
+    // ① 綠色食能光焰（② 結束前慢慢退掉）；右手的廚器（綠燈一閃一閃），② 腰帶成形那一下收掉
+    if (T < 32) {
+      const a0 = T < 18 ? Math.min(1, T / 4) : 1 - (T - 18) / 14;
+      for (let j = 0; j < 26; j++) {
+        const ph = (t * 1.25 + j * 0.137) % 1, an = j * 2.39 + t * 0.7, rr = (0.3 + 0.14 * Math.sin(j * 1.7 + t * 3)) * k * (1 - ph * 0.35);
+        gB(x + Math.sin(an) * rr, y + (0.05 + ph * 1.9) * hs, z + Math.cos(an) * rr, (0.2 - ph * 0.1) * k, 125 * a0 * (1 - ph * 0.6), j % 3 ? QK_GREEN : QK_GREEN_L);
+      }
+      gF(x, 0.03, z, 1.1 * k, 0x80 * a0, QK_GREEN); rF(x, 0.034, z, (0.7 + 0.08 * Math.sin(t * 9)) * k, 0xa0 * a0, QK_GREEN_L);
+      if (T < 23) {
+        const h = hand(r.armL), sc = prop('qkScan');
+        sc.position.copy(h); r.armL.getWorldQuaternion(sc.quaternion); sc.scale.setScalar(k);
+        gB(h.x, h.y, h.z, (0.15 + 0.05 * Math.sin(t * 18)) * k, 255, QK_GREEN); gB(h.x, h.y, h.z, 0.42 * k, 0x70, QK_GREEN);
+      }
+      if (T < 16) sub = '不裝了，我攤牌啦！';
+    }
+    // ② 廚器往外一甩：綠色光流從手上拉到右腰、繞腰一圈到正前方，腰帶成形（T 22 換成有腰帶的造型，那一下閃一圈白光）
+    if (T >= 17 && T < 32) {
+      const v = cl((T - 17) / 7, 0, 1), fade = T < 26 ? 1 : 1 - (T - 26) / 6, h = hand(r.armL), hx0 = h.x, hy0 = h.y, hz0 = h.z;
+      for (let j = 0; j < 24; j++) {
+        const u = j / 23; if (u > v) break;
+        const w = Math.min(1, u * 3), an = f - Math.PI / 2 + Math.max(0, u - 1 / 3) * 1.5 * TAU * 1.25, rr = 0.34 * k, px = x + Math.sin(an) * rr, pz = z + Math.cos(an) * rr;
+        gB(lerp(hx0, px, w), lerp(hy0, wy, w) + Math.sin(u * 14 + t * 16) * 0.025, lerp(hz0, pz, w), (0.06 + 0.04 * Math.sin(u * 9 - t * 14) + 0.06 * (1 - u)) * k, 170 * fade, j & 1 ? QK_GREEN : QK_GREEN_L);
+      }
+      if (T >= 22) { const u2 = cl((T - 22) / 6, 0, 1); rF(x, wy, z, (0.3 + u2 * 0.5) * k, 255 * (1 - u2), QK_GREEN_L); gB(bx, wy, bz, (0.28 - u2 * 0.15) * k, 160 * (1 - u2), 0xffffff); }
+    }
+    // ③ 左手把圓形 15 號廚器核心插進腰帶 → 扣具一圈白燈亮起、中間紅光、側邊橘光（T 38 插好）
+    const ox = fx0 * 0.035 * k, oz = fz0 * 0.035 * k;
+    if (T >= 30 && T < 46) {
+      if (T < 38) {
+        const h = hand(r.armR), v = ss(cl((T - 32) / 6, 0, 1)), c = prop('qkCore');
+        c.position.set(lerp(h.x, bx, v), lerp(h.y, wy, v), lerp(h.z, bz, v)); c.rotation.order = 'YXZ'; c.rotation.set(Math.PI / 2, f, 0); c.scale.setScalar(1.4 * k);
+        gB(c.position.x, c.position.y, c.position.z, 0.12 * k, 150, QK_GOLD);
+      } else {
+        const v = cl((T - 38) / 3, 0, 1), R = 0.09 * k;
+        for (let j = 0; j < 12; j++) { if (j / 12 >= v) break; const an = j * TAU / 12; gB(bx + ox + rx * Math.cos(an) * R, wy + Math.sin(an) * R, bz + oz + rz * Math.cos(an) * R, 0.045 * k, 255, 0xffffff); }
+        gB(bx + ox, wy, bz + oz, (0.06 + 0.02 * Math.sin(t * 20)) * k, 255, 0xff2a1a); gB(bx, wy, bz, 0.32 * k, 0x80, 0xfff0e0);
+        if (T >= 41) gB(bx + ox + rx * 0.13 * k, wy, bz + oz + rz * 0.13 * k, (0.11 + 0.05 * Math.sin(t * 25)) * k, 255, QK_FIRE);
+      }
+      if (T >= 34) sub = '15 號廚器核心・載入成功';
+    }
+    if (T >= 41 && T < 102) gB(bx + ox, wy, bz + oz, (0.055 + 0.015 * Math.sin(t * 12)) * k, 220, 0xff3a1a);   // 插好核心之後扣具一直亮紅光（換成銀甲為止）
+    // ④ 左手往旁邊一伸：腰帶噴出一道火焰往左手那側，炸成大火球（只炸一次：火光、地上一圈、鏡頭震一下）
+    const fbx = x + (rx * 2.3 + fx0 * 0.4) * k, fby = y + 1.15 * hs, fbz = z + (rz * 2.3 + fz0 * 0.4) * k;
+    if (T >= 44 && T < 58) {
+      if (T < 50) { const v = cl((T - 44) / 3.5, 0, 1); for (let j = 0; j < 16; j++) { const u = j / 15; if (u > v) break; gB(lerp(bx, fbx, u), lerp(wy, fby, u) + Math.sin(u * 8 + t * 20) * 0.05, lerp(bz, fbz, u), (0.12 + u * 0.22) * k, 240, j % 3 ? QK_FIRE : QK_GOLD); } }
+      if (T >= 47) {
+        const v = cl((T - 47) / 10, 0, 1), R = (0.4 + v * 0.9) * k, a = 255 * (1 - Math.max(0, v - 0.4) / 0.6);
+        gB(fbx, fby, fbz, R * 1.7, a, 0xffd27a); gB(fbx, fby, fbz, R * 1.15, a, QK_FIRE);
+        for (let j = 0; j < 24; j++) { const an = j * 2.39 + t * 0.8, el = ((j * 5) % 7) / 7 * Math.PI - Math.PI / 2, d = R * (0.65 + 0.45 * ((j * 7) % 5) / 5); gB(fbx + Math.cos(el) * Math.sin(an) * d, fby + Math.sin(el) * d, fbz + Math.cos(el) * Math.cos(an) * d, 0.24 * k, a * 0.9, j % 3 ? QK_FIRE : QK_GOLD); }
+        if (r.qkBoom !== hid) { r.qkBoom = hid; fxBurst(fbx, fby, fbz, QK_FIRE, 3.2 * k, 0.6); fxRing(fbx, fbz, QK_GOLD, 3.0 * k, 0.5); if (mine) camShake = Math.max(camShake, 0.07); }
+      }
+      if (T >= 52) sub = '起鍋！熱油！';
+    }
+    // 平底鍋：④ 從火球裡現身（T 51）→ ⑤ 停在那裡轉著冒火星 → ⑥ 飛過來繞身將近一圈 → ⑦ 停在左前方、鍋面對著他噴火 → ⑧ 飛上胸口（T 102 換成銀甲，胸口那口鍋接手）
+    if (T >= 51 && T < 102) {
+      const pn = prop('qkPan'), a0 = f + Math.PI / 2, a1 = f - 0.62 + TAU, hx = x + Math.sin(a1) * 1.25 * k, hz = z + Math.cos(a1) * 1.25 * k, hy = y + 1.45 * hs, toMe = Math.atan2(x - hx, z - hz);
+      let px = fbx, py = fby, pz = fbz, yaw = f, pitch = Math.PI / 2, sc = 1.15 * k;
+      if (T < 70) {
+        const v = cl((T - 51) / 4, 0, 1); py = fby + Math.sin(t * 3) * 0.04; yaw = f + Math.sin(t * 1.5) * 0.3; sc *= 0.3 + 0.7 * v;
+        for (let j = 0; j < 12; j++) { const ph = (t * 1.6 + j / 12) % 1, an = j * 2.4 + t; gB(px + Math.sin(an) * (0.3 + ph * 0.5) * k, py + (ph - 0.3) * 0.7, pz + Math.cos(an) * (0.3 + ph * 0.5) * k, 0.05 * k, 230 * (1 - ph), j & 1 ? QK_GOLD : 0xffe8b0); }
+      } else if (T < 84) {
+        const v = ss(cl((T - 70) / 14, 0, 1)), an = lerp(a0, a1, v), R = lerp(2.3, 1.25, v) * k;
+        px = x + Math.sin(an) * R; pz = z + Math.cos(an) * R; py = lerp(fby, hy, v) + Math.sin(v * Math.PI) * 0.3; yaw = an;
+        for (let j = 1; j < 12; j++) { const w = Math.max(0, v - j * 0.012), b2 = lerp(a0, a1, w), R2 = lerp(2.3, 1.25, w) * k; gB(x + Math.sin(b2) * R2, py - j * 0.01, z + Math.cos(b2) * R2, (0.2 - j * 0.014) * k, 230 - j * 16, j & 1 ? QK_GOLD : QK_FIRE); }
+      } else if (T < 98) { px = hx; py = hy + Math.sin(t * 4) * 0.03; pz = hz; yaw = toMe; pitch = Math.PI / 2 + 0.2; }
+      else { const v = ss(cl((T - 98) / 4, 0, 1)); px = lerp(hx, bx, v); py = lerp(hy, cy, v); pz = lerp(hz, bz, v); yaw = toMe + (((f - toMe) % TAU + TAU * 1.5) % TAU - Math.PI) * v; pitch = Math.PI / 2 + 0.2 * (1 - v); sc *= 1 - 0.45 * v; }
+      pn.rotation.order = 'YXZ'; pn.position.set(px, py, pz); pn.rotation.set(pitch, yaw, 0); pn.scale.setScalar(sc);
+      // ⑦ 鍋子噴出五道火流打在身上（胸口、兩側腰、兩肩）
+      if (T >= 84 && T < 97) {
+        for (let n = 0; n < 5; n++) {
+          const o = [0, 0.17, -0.17, 0.32, -0.32][n], hh = [1.15, 0.9, 0.9, 1.3, 1.3][n], tx = x + rx * o * k, ty = y + hh * hs, tz = z + rz * o * k;
+          for (let j = 0; j < 7; j++) { const u = (t * 2.6 + j / 7 + n * 0.13) % 1; gB(lerp(px, tx, u) + Math.sin(u * 10 + n) * 0.05, lerp(py, ty, u) + Math.sin(u * Math.PI) * 0.12, lerp(pz, tz, u), (0.09 + u * 0.12) * k, 235, (j + n) % 3 ? QK_FIRE : QK_GOLD); }
+        }
+      }
+    }
+    // ⑤ 手伸向鏡頭「以器化鎧！」：腰帶冒火光；看別人變身（短版）在頭上打大字
+    if (T >= 57 && T < 70) {
+      gB(bx, wy, bz, (0.2 + 0.06 * Math.sin(t * 16)) * k, 230, QK_FIRE);
+      if (mine) { sub = '以器化鎧！'; if (r.qkCut !== hid) { r.qkCut = hid; lgCutIn('QIKAI', i, '以器化鎧'); } } else text(x, y + 2.3 * hs, z, 24 + 8 * cl((T - 57) / 5, 0, 1), '以器化鎧！', '#ffd27a', 'rgba(60,14,2,.8)', true);
+    }
+    // ⑥ 白色煙圈繞身往上捲；金色線條從腳往上爬滿全身（T 76 換成黑色緊身衣金線，閃一下金光）
+    if (T >= 70 && T < 88) {
+      const v = cl((T - 70) / 4, 0, 1) * (T < 82 ? 1 : 1 - (T - 82) / 6);
+      for (let j = 0; j < 28; j++) { const u = j / 27, an = t * 6 + u * TAU * 1.6, rr = (0.55 + 0.1 * Math.sin(u * 7 + t * 4)) * k; gB(x + Math.sin(an) * rr, y + (0.15 + u * 1.55) * hs, z + Math.cos(an) * rr, 0.2 * k, 120 * v, 0xe6eaee); }
+      if (T >= 72 && T < 80) {
+        const u0 = cl((T - 72) / 4, 0, 1);
+        for (const o of [-0.15, -0.05, 0.05, 0.15]) for (let j = 0; j < 10; j++) { const u = j / 9; if (u > u0) break; gB(x + (rx * o + fx0 * 0.13) * k, y + (0.05 + u * 1.5) * hs, z + (rz * o + fz0 * 0.13) * k, 0.05 * k, 255, QK_GOLD); }
+        if (T >= 76) { const u2 = cl((T - 76) / 4, 0, 1); gB(x, y + 1.0 * hs, z, (0.6 + u2) * k, 230 * (1 - u2), QK_GOLD); }
+      }
+      if (T >= 74) sub = '熱油澆築！鐵釜成甲！';
+    }
+    // ⑦ 全身被火包住（火流打上來之後越燒越旺，換銀甲前退掉）
+    if (T >= 88 && T < 104) {
+      const v = cl((T - 88) / 4, 0, 1) * (T < 99 ? 1 : 1 - (T - 99) / 5);
+      gB(x, y + 1.0 * hs, z, 1.25 * k, 170 * v, QK_FIRE); gB(x, y + 1.0 * hs, z, 0.8 * k, 200 * v, 0xffd27a);
+      for (let j = 0; j < 30; j++) { const ph = (t * 1.8 + j / 30) % 1, an = j * 2.39 + t * 2, rr = (0.28 + 0.12 * Math.sin(j + t * 5)) * k; gB(x + Math.sin(an) * rr, y + (0.05 + ph * 1.85) * hs, z + Math.cos(an) * rr, (0.28 - ph * 0.14) * k, 230 * v * (1 - ph * 0.5), j % 3 ? QK_FIRE : QK_GOLD); }
+      rF(x, 0.034, z, (0.9 + 0.1 * Math.sin(t * 10)) * k, 0xc0 * v, QK_FIRE); gF(x, 0.03, z, 1.4 * k, 0x80 * v, QK_FIRE);
+      if (T >= 90) sub = '今日主廚：業火器鎧';
+    }
+    // ⑧ 煙霧往外散開、銀甲現身；鍋子裝上胸口那一下金光一閃；眼睛先亮綠光再轉紅；⑨ 架式
+    if (T >= 99) {
+      const v = cl((T - 99) / 13, 0, 1);
+      for (let j = 0; j < 16; j++) { const an = j * 0.63 + t * 0.6, d = (0.55 + v * 1.4) * k; gB(x + Math.sin(an) * d, y + (0.25 + (j % 4) * 0.4) * hs, z + Math.cos(an) * d, (0.35 + v * 0.35) * k, 55 * (1 - v), 0x8a8682); }
+      if (T >= 102 && T < 108) { const u = (T - 102) / 6; gB(bx, cy, bz, (0.22 + u * 0.3) * k, 190 * (1 - u), QK_GOLD); }
+      if (T >= 104) { const g = T < 107, a = g ? 255 : 255 * (1 - Math.max(0, T - 113) / 7); r.head.updateWorldMatrix(true, false); for (const sd of [-1, 1]) { const ep = r.head.localToWorld(QKV2.set(sd * 2 * P, 4 * P, 4.3 * P)); gB(ep.x, ep.y, ep.z, (g ? 0.16 : 0.12) * k, a, g ? QK_GREEN : 0xff2a1a); if (g) gB(ep.x, ep.y, ep.z, 0.34 * k, 0x90, QK_GREEN); } }
+      if (T >= 109) sub = T < 114 ? '獵食者・業火' : '料理開始';
+    }
+    if (mine) qkSub(sub, T >= 10);
+  }
+  // 業火頭上的小鍋：火候從鍋底往上填，滿了冒火；人類形態灰鍋；顛鍋爆炒中右邊寫剩幾秒
+  function qkHeatHtml(sx, sy, u, ppm, m) {
+    const d = m.d, w = Math.max(30 * u, innerHeight * 0.04), hot = d.p >= 1 || d.wok > 0, rim = d.hum ? '#8a8a92' : '#e8b84a';
+    const fl = hot ? [9, 15.5, 22].map((cx, j) => `<ellipse cx="${cx}" cy="${(7 - d.f * 1.5 - (j === 1 ? 1 : 0)).toFixed(1)}" rx="2.6" ry="${(3.2 + d.f * 1.8 + (j === 1 ? 1 : 0)).toFixed(1)}" fill="${j === 1 ? '#ffd24a' : '#ff6a1e'}"/>`).join('') : '';
+    return `<div style="position:fixed;pointer-events:none;left:${(sx - w / 2).toFixed(1)}px;top:${(sy - w * 0.7).toFixed(1)}px;width:${w.toFixed(1)}px;filter:drop-shadow(0 0 .15em rgba(0,0,0,.9))">`
+      + `<svg viewBox="0 0 36 24" style="width:100%;display:block"><defs><clipPath id="qkPanClip"><path d="M3.4 11 H27.6 L25.5 19.2 Q15.5 22.6 5.5 19.2 Z"/></clipPath></defs>${fl}`
+      + `<rect x="27" y="11" width="9" height="3" rx="1" fill="#18181c"/><path d="M2 10 H29 L26.5 20 Q15.5 24 4.5 20 Z" fill="${d.hum ? '#3a3a40' : '#26262c'}"/>`
+      + `<rect clip-path="url(#qkPanClip)" x="3" y="${(20 - d.p * 9).toFixed(1)}" width="25" height="10" fill="${hot ? '#ff6a1e' : '#e8a030'}"/>`
+      + `<path d="M2 10 H29 L26.5 20 Q15.5 24 4.5 20 Z" fill="none" stroke="${rim}" stroke-width="1.3"/></svg>`
+      + (d.wok ? `<b style="position:absolute;left:100%;top:25%;font-size:${(w * 0.36).toFixed(1)}px;color:#ffd27a;white-space:nowrap;text-shadow:0 0 .2em #000">${d.wok}</b>` : '') + '</div>';
+  }
+  // 紅湯頭上的小火鍋：滾度＝紅湯從鍋底往上滾（七成以上冒泡）；下面一條綠色食能；飽食＝金邊
+  function htBoilHtml(sx, sy, u, ppm, m) {
+    const d = m.d, w = Math.max(30 * u, innerHeight * 0.04), gold = d.full ? '#ffd24a' : '#e8b84a';
+    const bub = d.p >= 0.7 ? [10, 17, 24].map((cx, j) => `<circle cx="${cx}" cy="${(9.5 - ((d.f * 3 + j) % 3) * 1.6).toFixed(1)}" r="1.6" fill="#ff8a5a"/>`).join('') : '';
+    return `<div style="position:fixed;pointer-events:none;left:${(sx - w / 2).toFixed(1)}px;top:${(sy - w * 0.8).toFixed(1)}px;width:${w.toFixed(1)}px;filter:drop-shadow(0 0 .15em rgba(0,0,0,.9))">`
+      + `<svg viewBox="0 0 34 28" style="width:100%;display:block"><defs><clipPath id="htPotClip"><path d="M4.5 11 H29.5 L27.5 21 Q17 25 6.5 21 Z"/></clipPath></defs>${bub}`
+      + `<rect x="0.5" y="12" width="3.5" height="3" fill="${gold}"/><rect x="30" y="12" width="3.5" height="3" fill="${gold}"/>`
+      + `<path d="M3.5 10 H30.5 L28.5 21.5 Q17 26 5.5 21.5 Z" fill="#2a1a14"/><rect clip-path="url(#htPotClip)" x="3" y="${(21 - d.p * 10).toFixed(1)}" width="28" height="12" fill="#e2201a"/>`
+      + `<path d="M3.5 10 H30.5 L28.5 21.5 Q17 26 5.5 21.5 Z" fill="none" stroke="${gold}" stroke-width="${d.full ? 2 : 1.3}"/>`
+      + `<rect x="5" y="25.5" width="24" height="2.2" fill="#123a24"/><rect x="5" y="25.5" width="${(24 * d.fd).toFixed(1)}" height="2.2" fill="#6ae0a0"/></svg></div>`;
+  }
+  /** 紅湯的火球：T＝過了幾格；fallT 格內從天上砸下來，之後地上火坑、火柱慢慢散掉 */
+  function htFireball(x, y, z, T, fallT, sz, t) {
+    if (T < fallT) {
+      const v = T / fallT, fy = 9 * (1 - v * v) + 0.6;
+      gB(x, fy, z, 1.4 * sz, 0x60, HT_RED); gB(x, fy, z, 0.9 * sz, 0xd0, HT_ORANGE); gB(x, fy, z, 0.55 * sz, 0xff, 0xffe0a0);
+      for (let j = 1; j < 8; j++) gB(x + Math.sin(j * 1.7) * 0.15, fy + j * 0.35, z + Math.cos(j * 2.3) * 0.15, (0.7 - j * 0.07) * sz, 200 - j * 22, j & 1 ? HT_RED : HT_ORANGE);
+      dG(x, 0.025, z, (0.5 + v) * sz, 0x50 * v, 0x1a0400);
+      return;
+    }
+    const u = (T - fallT) / 30, a = 255 * Math.max(0, 1 - u);
+    rF(x, 0.034, z, (0.6 + u * 2.8) * sz, a, HT_ORANGE); gF(x, 0.03, z, 1.5 * sz, a * 0.6, HT_RED); dG(x, 0.024, z, 1.4 * sz, 0x80 * Math.max(0, 1 - u), 0x200604);
+    for (let j = 0; j < 10; j++) gB(x + Math.sin(t * 8 + j) * 0.12, y + j * 0.3 * (1 - u * 0.5), z + Math.cos(t * 6 + j) * 0.12, (0.6 - j * 0.04) * sz, a * 0.9, j % 3 === 0 ? 0xffe0a0 : j & 1 ? HT_RED : HT_ORANGE);
+  }
+  /** 紅湯的地上：九宮格（禁區 3×3 紅油格、金色格線；飽食時整個禁區）、紅油鍋（禁區一口大鍋，5 秒） */
+  function htGround(m, t) {
+    if (m[0] === 1) {
+      const all = m[8] === 2, x0 = all ? -2.45 : -2.0, x1 = all ? 2.45 : 2.0, z0 = all ? 0 : RIM_Z - 0.1, z1 = all ? 5.8 : RIM_Z + 3.9, cw = (x1 - x0) / 3, ch = (z1 - z0) / 3;
+      for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) {
+        const cx = x0 + cw * (a + 0.5), cz = z0 + ch * (b + 0.5), fl = 0.85 + 0.15 * Math.sin(t * 3 + a * 2 + b * 3), ph = (t * 0.9 + a * 0.37 + b * 0.61) % 1;
+        dG(cx, 0.023, cz, Math.min(cw, ch) * 0.62, 0x70 * fl, HT_OIL); gF(cx, 0.028, cz, Math.min(cw, ch) * 0.5, 0x40 * fl, HT_ORANGE);
+        gB(cx + Math.sin(a * 5 + b) * cw * 0.25, 0.05 + ph * 0.25, cz + Math.cos(a + b * 4) * ch * 0.25, 0.06, 200 * (1 - ph), HT_ORANGE);
+      }
+      for (let j = 0; j <= 3; j++) for (let s2 = 0; s2 <= 12; s2++) { const v = s2 / 12; gB(x0 + cw * j, 0.04, z0 + (z1 - z0) * v, 0.06, 0xb0, 0xe8b84a); gB(x0 + (x1 - x0) * v, 0.04, z0 + ch * j, 0.06, 0xb0, 0xe8b84a); }
+    }
+    if (m[12] > 0) {
+      const u = Math.min(1, (m[13] + 1) / 8), out = m[12] < 10 ? m[12] / 10 : 1, R = 2.2 * u * out;
+      const pt = prop('htPot'); pt.position.set(0, 0, 2.55); pt.scale.set(Math.max(0.001, R), 1, Math.max(0.001, R * 1.15));
+      dG(0, 0.024, 2.55, R, 0x90, HT_OIL); gF(0, 0.03, 2.55, R * 0.9, 0x50, HT_ORANGE);
+      for (let j = 0; j < 10; j++) { const ph = (t * 0.8 + j / 10) % 1, a = j * 2.4, d = R * 0.75 * ((j % 3) + 1) / 3; gB(Math.sin(a) * d, 0.08 + ph * 0.5, 2.55 + Math.cos(a) * d * 1.15, 0.09 + ph * 0.06, 200 * (1 - ph), j & 1 ? HT_ORANGE : HT_STEAM); }
+    }
+  }
+  // 器鎧對任何人做的事：q.qz＝[0 辣, 1 麻, 2 切塊, 3 被哪個業火掃描（-1 沒有）, 4 掃描剩幾格, 5 掃描看到的下一個動作, 6 滿桌好菜護著]
+  function qzFx(s, q, r, ip, t, H, k, hs, cine, i) {
+    const qz = q.qz; if (!qz || cine) return;
+    const x = ip.x, y = r.root.position.y, z = ip.z, f = r.root.rotation.y, top = y + H.ly + 0.25 + (q.say ? 0.4 : 0);
+    // 辣：紅油泡從身上往上冒（層數越多越多）；麻：身上一閃一閃的黃綠電光；頭上寫幾層
+    if (qz[0] > 0) { const n = Math.min(6, 1 + (qz[0] >> 1)); for (let j = 0; j < n; j++) { const ph = (t * 0.9 + j / n) % 1, a = j * 2.4 + i; gB(x + Math.sin(a) * 0.3 * k, y + (0.3 + ph * 1.5) * hs, z + Math.cos(a) * 0.3 * k, (0.06 + 0.04 * Math.sin(ph * Math.PI)) * k, 220 * (1 - ph), j & 1 ? HT_RED : HT_ORANGE); } }
+    if (qz[1] > 0) { const n = Math.min(5, qz[1]); for (let j = 0; j < n; j++) if (Math.sin(t * 23 + j * 7 + i) > 0.2) { const a = t * 11 + j * 2.5; gB(x + Math.sin(a) * 0.32 * k, y + (0.4 + (j * 0.29) % 1.2) * hs, z + Math.cos(a) * 0.32 * k, 0.06 * k, 240, HT_NUMB); } }
+    if (qz[0] > 0 || qz[1] > 0) text(x, top + 0.32, z, 13, (qz[0] > 0 ? `<span style="color:#ff7a5a">辣 ${qz[0]}</span>` : '') + (qz[0] > 0 && qz[1] > 0 ? '　' : '') + (qz[1] > 0 ? `<span style="color:#e0f070">麻 ${qz[1]}</span>` : ''), '#fff', 'rgba(30,6,4,.6)');
+    // 切塊：胸前幾道綠色刀痕
+    if (qz[2] > 0) { const fx = Math.sin(f), fz = Math.cos(f), rx = Math.cos(f), rz = -Math.sin(f); for (let j = 0; j < Math.min(5, qz[2]); j++) { const oy = y + (0.75 + j * 0.13) * k; for (let s2 = -2; s2 <= 2; s2++) gB(x + fx * 0.16 * k + rx * s2 * 0.05 * k, oy + s2 * 0.035 * k, z + fz * 0.16 * k + rz * s2 * 0.05 * k, 0.035 * k, 220, QK_GREEN); } }
+    // 被業火掃描：身邊四角綠框；業火那一隊看得到他的下一個動作
+    if (qz[3] >= 0 && qz[4] > 0) {
+      const a = Math.min(1, qz[4] / 10), w = 0.42 * k, h0 = y + 0.05, h1 = y + 2.0 * hs;
+      for (const sx of [-1, 1]) for (const sy of [0, 1]) { const cy = sy ? h1 : h0; for (let j = 0; j < 4; j++) { gB(x + sx * w * (1 - j * 0.12), cy, z, 0.04, 200 * a, QK_GREEN); gB(x + sx * w, cy + (sy ? -1 : 1) * j * 0.08, z, 0.04, 200 * a, QK_GREEN); } }
+      const sc = s.p[qz[3]], meT = s.me >= 0 && s.p[s.me] ? s.p[s.me].tm : -1;
+      if (sc && sc.tm === meT && qz[5] > 0) text(x, top + 0.62, z, 18, '下一步：' + QK_READ[qz[5]], '#b8ffd8', 'rgba(4,40,22,.8)');
+    }
+    // 滿桌好菜護著：腳下一圈金光
+    if (qz[6]) rF(x, 0.036, z, 0.55 * k, 0x90 + 0x30 * Math.sin(t * 5 + i), QK_GOLD);
+  }
   // 地上與天上：火路、火線、火輪印、西瓜、西瓜皮、乾坤圈鎖籃框、東海翻騰、滿月當空、廣寒宮闕（月宮從籃框後面升起）、天河水軍
   function myGround(s, t) {
     let lock = 0, flood = 0, water = 0, pal = 0, moon = 0;
@@ -7915,6 +8534,7 @@ void main() {
       if (q.h === 'nezha') { if (m[7] > 0) lock = 1; if (m[6] > 0) flood = Math.max(flood, m[6]); }
       else if (q.h === 'change') { if (m[0] === 1) moon = 1; else if (m[0] === 2) pal = 1; }
       else if (q.h === 'bajie' && m[0] === 1 && m[11] > 0) water = Math.max(water, m[11]);
+      else if (q.h === 'hongtang') htGround(m, t);
     }
     // 左慈：點化的傳球拖一縷青煙；仙術投籃的球在空中各有專屬特效（騰雲白雲、金雞金羽、回眸青光、白鴿翅膀、釣線、分身假球）
     if (MYS.zc && typeof ball !== 'undefined') {
@@ -7968,9 +8588,9 @@ void main() {
   function myEv(s, a, b, n, text) {
     const meQ = s.me >= 0 ? s.p[s.me] : null, myT = meQ ? meQ.tm : -1, pa = a >= 0 ? s.p[a] : null;
     if (!pa) return;
-    const mine = a === s.me, ours = pa.tm === myT, bMe = !!meQ && b === s.me, an = hname(a), c = n % 100, w = n < 200 ? 0 : n < 300 ? 1 : n < 400 ? 2 : n < 500 ? 3 : 4;
-    const COL = [NZ_FIRE, CE_BLUE, BJ_EARTH, ZC_QI, c === 22 ? KF_WATER : KF_SUN][w], tc = MY_C[w][0];
-    if (c === 21 || c === 22) {
+    const mine = a === s.me, ours = pa.tm === myT, bMe = !!meQ && b === s.me, an = hname(a), c = n % 100, w = n < 200 ? 0 : n < 300 ? 1 : n < 400 ? 2 : n < 500 ? 3 : n < 600 ? 4 : n < 700 ? 5 : 6;
+    const COL = [NZ_FIRE, CE_BLUE, BJ_EARTH, ZC_QI, c === 22 ? KF_WATER : KF_SUN, c === 21 ? QK_GREEN : c === 22 ? QK_LEAF : QK_FIRE, c === 21 ? HT_ORANGE : HT_RED][w], tc = MY_C[w][0];
+    if (c === 21 || c === 22 || (c === 23 && w === 5)) {
       fxAt(a, PILLAR, 0, COL, 1.3, 1.1); fxAt(a, RING, 0, COL, 4.2, 0.9); fxAt(a, BURST, 1.6, COL, 1.8, 0.7); shake(0.06);
       if (b !== 1) say(`${mine ? '' : an + '　'}換：${text}`, tc);
       if (mine) { HELP.k = 'my' + n; HELP.at = performance.now(); }
@@ -8044,6 +8664,43 @@ void main() {
       case 508: fxAt(a, RING, 0, KF_SUN, 6.0, 0.9); say(`${an}「日影千里」：4 秒內${ours ? '對手' : '我方'}三分線外出手全被干擾`, '#ffd23a', ours ? '' : 'bad'); break;
       case 509: if (b >= 0) fxAt(b, BURST, 1.4, KF_PINK, 1.2, 0.5); if (bMe) big('傳球掛在桃樹上！', '化為鄧林', '#f6a8c0'); else say('傳球被桃樹枝掛下來', '#f6a8c0', ours ? '' : 'bad'); break;
       case 510: fxAt(a, BURST, 1.0, KF_GOLD, 1.0, 0.35); if (bMe) big('甩不開！', '與日逐走', '#ffb02a'); break;
+      // ───── 業火器鎧（600 起；來源：B站器鎧廚俠）─────
+      case 601: if (!mine) say(`${an}「以器化鎧」！`, '#ffb04a', ours ? 'big' : 'bad'); break;
+      case 602: shake(0.1); fxAt(a, PILLAR, 0, QK_FIRE, 1.4, 1.0); fxAt(a, RING, 0, QK_FIRE, 5.0, 0.7); fxAt(a, BURST, 1.2, QK_GOLD, 2.0, 0.6);
+        if (meQ && meQ.tm !== pa.tm && Math.hypot(meQ.x - pa.x, meQ.z - pa.z) <= 3.2) big('被火浪推倒！', '業火器鎧變身完成', '#ff8a3a'); break;
+      case 603: fxAt(a, PILLAR, 0, QK_FIRE, 0.9, 0.7); if (mine) big('顛鍋爆炒！', '20 秒內隊友或自己投丟：自動飛身補進', '#ffb04a'); else if (ours) say(`${an}「顛鍋爆炒」：20 秒內投丟，他會飛身補進`, '#ffb04a'); break;
+      case 604: if (b >= 0) fxAt(b, BURST, 1.8, QK_GOLD, 1.2, 0.5); if (bMe) big('被做成菜了！', text, '#ffb04a'); break;
+      case 605: fxAt(a, RING, 0, QK_GOLD, 5.0, 0.8); say(`${an}「滿桌好菜」：${ours ? '我方' : '對手'}下一次被抄、被蓋無效`, '#ffd24a', ours ? 'big' : 'bad'); break;
+      case 606: fxAt(a, BURST, 1.2, QK_GREEN, 1.4, 0.4); if (b >= 0) fxAt(b, BURST, 1.2, QK_GREEN, 1.0, 0.4); break;
+      case 607: if (b >= 0) fxAt(b, BURST, 1.1, QK_GREEN, 1.0, 0.35); if (bMe) big('被菜刀切開！', '疊 1 層切塊：防他變弱', '#7ae0a0'); break;
+      case 608: fxAt(a, BURST, 1.3, QK_LEAF, 0.9, 0.35); break;
+      case 609: fxAt(a, BURST, 1.6, QK_FIRE, 0.8, 0.3); break;
+      case 610: fxAt(a, BURST, 1.8, 0xd8dde4, 1.3, 0.4); if (bMe) big('被平底鍋顛回去了！', '', '#ffb04a'); break;
+      case 611: if (b >= 0) fxAt(b, BURST, 1.0, 0xd8dde4, 1.2, 0.4); if (bMe) big('撞到平底鍋！', '被彈開', '#d8dde4'); break;
+      case 612: if (b >= 0) fxAt(b, RING, 0, QK_GREEN, 1.4, 0.5); if (bMe) big('被掃描了！', '5 秒內你的下一個動作被看穿', '#7ae0a0'); break;
+      case 613: fxAt(a, PILLAR, 0, QK_FIRE, 0.8, 0.6); shake(0.05); break;
+      case 614: fxAt(a, PILLAR, 0, b === 2 ? QK_LEAF : QK_PEPPER, 1.0, 0.8); fxAt(a, RING, 0, b === 2 ? QK_LEAF : QK_PEPPER, 3.0, 0.6); if (ours && !mine) say(`${an}下鍋：${text}`, b === 2 ? '#7ad87a' : '#9af07a'); break;
+      case 615: if (mine) say('火候散了：20 秒內沒人投丟', '#8a8478'); break;
+      case 616: if (b >= 0) fxAt(b, BURST, 0.8, QK_GREEN, 1.6, 0.5); if (bMe) big('被綠刃切倒！', '', '#7ae0a0'); break;
+      case 617: if (b >= 0) fxAt(b, BURST, 1.1, QK_GREEN, 1.0, 0.3); break;
+      case 618: fxAt(a, RING, 0, QK_LEAF, 5.0, 0.7); shake(0.08); break;
+      case 619: if (b >= 0) fxAt(b, BURST, 1.2, QK_PEPPER, 1.6, 0.5); if (bMe) big('青椒重斬！', '一次疊 3 層切塊、站不穩', '#9af07a'); break;
+      case 630: fxAt(a, PILLAR, 0, QK_FIRE, 1.2, 1.1); fxAt(a, RING, 0, QK_GOLD, 4.0, 0.9); say(`${an}收尾「大火收汁」`, '#ffb04a', ours ? 'big' : 'bad'); break;
+      // ───── 紅湯器鎧（700 起）─────
+      case 701: shake(0.12); say(`${an}「火球降臨」！`, '#ff6a3a', ours ? 'big' : 'bad'); break;
+      case 703: if (b >= 0) fxAt(b, STARSFX, 1.8, HT_NUMB, 0.6, 0.8); if (bMe) big('全身發麻！', '麻痺：站住不能動', '#e0f070'); break;
+      case 704: fxAt(a, PILLAR, 0, HT_FOOD, 0.9, 0.8); if (mine) say('飽食：下一次必殺效果加倍', '#7ae0a0'); break;
+      case 705: fxAt(a, RING, 0, HT_RED, b === 2 ? 2.5 : 4.5, 0.6);
+        if (b !== 2) { shake(0.06); s.p.forEach((o, j) => { if (o.tm !== pa.tm && o.qz && o.qz[0] > 0) fxAt(j, BURST, 1.2, HT_RED, 1.2, 0.5); }); if (meQ && meQ.tm !== pa.tm) say('紅湯沸騰：身上的辣燒起來了！', '#ff6a3a', 'bad'); else if (ours) say(`${an}「沸騰」！`, '#ff6a3a'); }
+        break;
+      case 706: fxAt(a, RING, 0, HT_RED, 3.0, 0.5); break;
+      case 707: if (b >= 0) fxAt(b, BURST, 1.0, HT_RED, 1.2, 0.4); break;
+      case 708: fxAt(a, RING, 0, HT_FOOD, 4.0, 0.5); break;
+      case 709: fxAt(a, BURST, 1.6, QK_FIRE, 1.2, 0.6); if (b >= 0) fxAt(b, BURST, 1.6, HT_RED, 1.2, 0.6); if (ours) say('羈絆「好久不見」：業火出菜、紅湯沸騰會互相加成', '#ffb04a'); break;
+      case 710: if (b === 1) { fxAt(a, PILLAR, 0, HT_RED, 1.0, 0.8); fxAt(a, RING, 0, HT_ORANGE, 3.0, 0.5); shake(0.1); }
+        else { fxAdd(RING, 0, 0.05, 2.55, HT_RED, 4.0, 0.8); say(`${an}「紅油鍋」：${ours ? '對手' : '我方'}在禁區上籃、扣籃變難進`, '#ff6a3a', ours ? '' : 'bad'); } break;
+      case 711: fxAt(a, PILLAR, 0, HT_FOOD, 1.2, 1.0); if (ours) say('飽食加倍：九宮格擴大到整個禁區、開場沸騰兩次', '#7ae0a0'); break;
+      case 730: fxAt(a, RING, 0, HT_RED, 4.0, 0.8); say(`${an}收尾「收鍋」`, '#ff7a5a', ours ? 'big' : 'bad'); break;
       case 530: shake(0.08); fxAt(a, PILLAR, 0, KF_PINK, 1.2, 1.1); fxAt(a, RING, 0, KF_PINK, 4.5, 0.9); say(`${an}收尾「化為鄧林」：三分線外長出桃林`, '#f6a8c0', ours ? 'big' : 'bad'); break;
       default:
         if (n >= 450 && n <= 458) {   // 仙術投籃出手：記下第幾種，球飛出去時畫專屬特效
@@ -8057,9 +8714,9 @@ void main() {
   function myPanel(q, now) {
     const m = q.my, w = myWho(q), ph = m[0], c = MY_C[w][ph], sec = Math.ceil(m[1] / 20), cd = Math.ceil(m[4] / 20);
     const bg = ph ? 'rgba(28,20,34,.82)' : 'rgba(16,18,24,.75)';
-    let r1 = `<b class="ti" style="color:${c}">${ph ? `${MY_PH[w][ph]}　${sec} 秒` : MY_PH[w][0]}</b>`;
+    let r1 = `<b class="ti" style="color:${c}">${ph ? `${MY_PH[w][ph]}　${sec} 秒` : w === 5 && !m[6] ? '業東浪（人類形態）' : MY_PH[w][0]}</b>`;
     if (ph) r1 += `<i class="tb"><i style="width:${(cl(m[1] / Math.max(1, m[2]), 0, 1) * 100).toFixed(1)}%;background:${c}"></i></i>`;
-    r1 += `<span class="tip" style="color:${cd > 0 ? '#8a8478' : MY_C[w][0]}">神格「${MY_GOD[w]}」${cd > 0 ? ` ${cd} 秒` : '好了'}</span>`;
+    r1 += `<span class="tip" style="color:${cd > 0 ? '#8a8478' : MY_C[w][0]}">${w >= 5 ? '' : '神格'}「${MY_GOD[w]}」${cd > 0 ? ` ${cd} 秒` : '好了'}</span>`;
     let r2 = '';
     if (w === 0) {
       let d = ''; for (let i = 0; i < 3; i++) d += `<i class="c" style="background:${i < m[5] ? '#5ab8ff' : '#2a2d36'}"></i>`;
@@ -8075,8 +8732,23 @@ void main() {
       if (m[19] > 0) tags.push(`<span class="tip" style="color:#7ad87a">鄧林 ${Math.ceil(m[19] / 20)} 秒</span>`);
       r2 = `<b class="num" style="color:${m[27] ? '#ff8a3a' : '#ffc83a'}">${m[27] ? '禺谷・9 格' : '7 格'}</b>` + (tags.length ? tags.join('') : `<span class="tip">${m[27] ? '太陽快下山：冷卻減半' : '對手三分線外接球、出手：自動衝到他面前'}</span>`);
     }
+    else if (w === 5) {   // 業火：火候、顛鍋爆炒、出菜、形態、連切（人類形態只寫怎麼變身）
+      if (!m[6]) r2 = `<b class="num" style="color:#e8a030">火候 ${m[9]}</b><span class="tip">必殺＝「以器化鎧」變身（${m[5]} 氣勢），之後整場都是器鎧</span>`;
+      else {
+        const tags = [];
+        if (m[10] > 0) tags.push(`<span class="tip" style="color:#ffb04a">顛鍋爆炒 ${Math.ceil(m[10] / 20)} 秒：投丟自動飛身補進</span>`);
+        if (m[11] > 1) tags.push(`<span class="tip" style="color:${m[11] === 2 ? '#7ad87a' : '#9af07a'}">${m[11] === 2 ? '蒜苗' : '青椒'}回鍋肉 ${Math.ceil(m[12] / 20)} 秒</span>`);
+        if (m[23] > 0) tags.push(`<span class="tip" style="color:#7ae0a0">連切 ${m[23]}／3</span>`);
+        r2 = `<b class="num" style="color:${m[10] > 0 ? '#ff6a1e' : '#ffb04a'}">${m[10] > 0 ? '顛鍋中' : '火候 ' + m[9]}</b><span class="tip" style="color:#ffd27a">出菜 ${m[14]}${m[14] < 5 ? '／5' : '・滿桌'}</span>` + tags.join('');
+      }
+    } else if (w === 6) {   // 紅湯：滾度、食能、飽食、紅油鍋
+      const tags = [];
+      if (m[8]) tags.push(`<span class="tip" style="color:#ffd24a">${m[8] === 2 ? '飽食加倍中' : '飽食：下次必殺加倍'}</span>`);
+      if (m[12] > 0) tags.push(`<span class="tip" style="color:#ff6a3a">紅油鍋 ${Math.ceil(m[12] / 20)} 秒</span>`);
+      r2 = `<b class="num" style="color:${m[6] >= 80 ? '#ff3a2a' : '#ff8a5a'}">滾度 ${m[6]}</b><span class="tip" style="color:#7ae0a0">食能 ${m[7]}／20</span>` + tags.join('');
+    }
     else r2 = `<b class="num" style="color:#e2bc6a">拱 ${m[6]}／3</b><span class="tip" style="margin-left:1vmin;color:#efe3c8">籃板 ${m[10]}${m[10] >= 10 ? '・淨壇使者' : ''}</span>` + (m[8] > 0 ? '<span class="tip" style="color:#c8dcff">吃飽睡覺中…</span>' : m[5] ? '<span class="tip" style="color:#c8dcff">偷懶打盹 Zzz</span>' : '');
-    if (ph && m[3]) r2 += `<span class="tip" style="color:${c}">必殺鈕＝換「${MY_PH[w][3 - ph]}」</span>`;
+    if (ph && m[3]) r2 += `<span class="tip" style="color:${c}">必殺鈕＝換「${MY_PH[w][w === 5 ? ph % 3 + 1 : 3 - ph]}」</span>`;
     const k = (w + 1) * 100 + 20 + ph, help = ph && helpOn('my' + k, now) && MY_HELP[k] ? helpBox(MY_HELP[k], c) : '';
     return box(bg, c, r1, r2) + help;
   }
@@ -9957,7 +10629,7 @@ function animRig(r, q, ip, dt, time) {
   }
   // 虎符第四期・神殿三人的專屬動作：每一招都有自己的動作（哪吒 nz_、嫦娥 ce_、八戒 bj_、踩到西瓜皮 slip）
   // tt＝這個動作開始幾格（1 格＝0.05 秒）；網頁的 armR（ra／rz）＝角色左手，哪吒的火尖槍、乾坤圈和八戒的釘耙都在這隻手
-  if (q.my || an === 'slip' || an.indexOf('zc_') >= 0) {
+  if (q.my || an === 'slip' || an.indexOf('zc_') >= 0 || an === 'ht_numb') {
     const u = (a0, a1) => clamp((tt - a0) / (a1 - a0), 0, 1), e = (v) => v * v * (3 - 2 * v), io = (a0, a1, b0, b1) => e(u(a0, a1)) * (1 - e(u(b0, b1)));
     switch (an) {
       // ───── 哪吒 ─────
@@ -10228,6 +10900,85 @@ function animRig(r, q, ip, dt, time) {
         const k0 = io(0, 2, 16, 20), k1 = e(u(0, 6)), k2 = e(u(6, 10)); ra = lerp(ra, lerp(lerp(-0.4, -3.0, k1), -0.55, k2), k0); rz = lerp(rz, 0.15, k0); la = lerp(la, lerp(-2.6 * k1, -0.7, k2), k0); lz = lerp(lz, -0.2, k0); lean = lerp(lean, lerp(-0.15, 0.45, k2), k0); drop = lerp(drop, -0.14 * k2, k0); ll = lerp(ll, -0.6 * k2, k0); rl = lerp(rl, 0.45 * k2, k0); wkStaff = true;
         if (tt >= 9 && r.kfPlant !== q.as) { r.kfPlant = q.as; fxRing(ip.x, ip.z, 0xf6a8c0, 2.6, 0.55); fxBurst(ip.x, 0.2, ip.z, 0x5aa860, 2.2, 0.5); fxBurst(ip.x, 0.6, ip.z, 0xffe0ea, 1.6, 0.6); }
       } break;
+      // ───── 限時聯動・器鎧廚俠（來源：B站器鎧廚俠）：業火器鎧（qk_）、紅湯器鎧（ht_）；網頁 la＝角色右手、ra＝角色左手（菜刀拿在 ra 這隻手）─────
+      case 'qk_henshin': {   // 以器化鎧（12/18 照第一集 2:45～3:35 逐格重做的九段，關鍵格 QK_HEN_K）：完整版 120 格（6 秒，轉身面向鏡頭）、短版 30 格（同一套快轉 4 倍）
+        const full = !!(q.my && q.my[8]), T = full ? tt : tt * 4;
+        if (T < 124) {
+          const K = QK_HEN_K;
+          let j = 0; while (j < K.length - 2 && T >= K[j + 1][0]) j++;
+          const A = K[j], B = K[j + 1], v = e(clamp((T - A[0]) / Math.max(1, B[0] - A[0]), 0, 1));
+          la = lerp(A[1], B[1], v); lz = lerp(A[2], B[2], v); ra = lerp(A[3], B[3], v); rz = lerp(A[4], B[4], v); hx = lerp(A[5], B[5], v); lean = lerp(A[6], B[6], v);
+          ll = rl = 0; side = 0; splay = T >= 112 ? 0.26 : T >= 86 && T < 100 ? 0.2 : 0.12; drop = T >= 112 ? -0.035 : T >= 58 && T < 70 ? -0.02 : 0;
+          if (full) face = 0;
+        }
+      } break;
+      case 'qk_end': if (tt < 16) {   // 大火收汁收尾：菜刀收回背後，右手按在胸口的鍋上
+        const k0 = io(0, 3, 12, 16); la = lerp(la, -1.25, k0); lz = lerp(lz, 0.95, k0); ra = lerp(ra, -0.3, k0); rz = lerp(rz, 0.12, k0); hx = lerp(hx, 0.05, k0); lean = lerp(lean, 0.02, k0);
+      } break;
+      case 'qk_ult1': if (tt < 16) {   // 綠刃・一刀出菜：菜刀舉到身側，刀身從刀柄往上一路變綠
+        const k0 = io(0, 3, 12, 16); ra = lerp(ra, -2.2, k0); rz = lerp(rz, 0.9, k0); la = lerp(la, -0.5, k0); lz = lerp(lz, -0.7, k0); lean = lerp(lean, -0.02, k0); hx = lerp(hx, -0.15, k0); wkStaff = true;
+      } break;
+      case 'qk_ult2': if (tt < 16) {   // 蒜苗：雙手高舉，肩背的蒜苗葉帶往天上竄
+        const k0 = io(0, 3, 12, 16); la = lerp(la, -2.5, k0); lz = lerp(lz, -0.4, k0); ra = lerp(ra, -2.5, k0); rz = lerp(rz, 0.4, k0); hx = lerp(hx, -0.35, k0); lean = lerp(lean, -0.06, k0);
+      } break;
+      case 'qk_ult3': if (tt < 16) {   // 青椒：菜刀從頭頂重重劈下，壓低馬步
+        const k1 = e(u(0, 5)), k2 = e(u(5, 9)), k0 = 1 - e(u(12, 16)); ra = lerp(lerp(ra, -3.0, k1), -0.9, k2) * k0 + ra * (1 - k0); rz = 0.2 * k0; la = lerp(-0.6, -0.3, k2) * k0 + la * (1 - k0); lean = lerp(-0.1, 0.4, k2) * k0; drop = -0.1 * k2 * k0; ll = -0.5 * k2 * k0; rl = 0.35 * k2 * k0; wkStaff = true;
+      } break;
+      case 'qk_garlic': if (tt < 14) {   // 下鍋・蒜苗回鍋肉：晶片插進腰帶，雙臂往兩邊一甩，葉帶甩向四周
+        const k1 = e(u(0, 3)), k0 = io(3, 6, 11, 14); la = lerp(lerp(la, -0.4, k1), -1.9, k0); lz = lerp(0.3, -0.4, k0); ra = lerp(lerp(ra, -0.4, k1), 1.4, k0); rz = lerp(-0.3, 1.2, k0); lean = lerp(lean, 0.08, k0); splay = 0.25 * k0;
+      } break;
+      case 'qk_pepper': if (tt < 14) {   // 下鍋・青椒回鍋肉：一刀重斬（揮刀到底）
+        const k1 = e(u(0, 4)), k2 = e(u(4, 8)), k0 = 1 - e(u(10, 14)); ra = lerp(lerp(ra, -2.4, k1), 1.5, k2) * k0 + ra * (1 - k0); rz = lerp(-0.4, 0.3, k2) * k0; la = lerp(-0.4, 0.8, k2) * k0 + la * (1 - k0); lean = lerp(0, 0.2, k2) * k0; ll = -0.55 * k2 * k0; rl = 0.5 * k2 * k0; face += lerp(-0.6, 0.4, k2) * k0; wkStaff = true;
+      } break;
+      case 'qk_scan': if (tt < 12) {   // 掃描食材：黑色掃描器舉到胸前對準對手
+        const k0 = io(0, 2, 9, 12); la = lerp(la, -1.5, k0); lz = lerp(lz, 0.25, k0); ra = lerp(ra, -0.4, k0); hx = lerp(hx, 0.05, k0);
+      } break;
+      case 'qk_cut_l': case 'qk_cut_r': case 'qk_recut': if (tt < 10) {   // 菜刀橫切：大跨步，菜刀從一邊橫切到另一邊；再切一刀＝反手回切
+        const sd = an === 'qk_cut_l' ? -1 : 1, back = an === 'qk_recut', k1 = e(u(0, back ? 3 : 5));
+        ra = -1.5; rz = back ? lerp(-0.7, 1.3, k1) : lerp(1.4 * sd, -0.7 * sd, k1); la = lerp(la, -0.5, 0.6); lz = -0.5; lean = 0.42; drop = -0.07; face += (back ? lerp(-0.5, 0.4, k1) : lerp(0.6 * sd, -0.5 * sd, k1)); splay = 0.32; ll = -0.65; rl = 0.5; wkStaff = true;
+      } break;
+      case 'qk_three': if (tt < 12) {   // 青椒三連切第三刀：轉身一圈，菜刀從頭頂往下斜劈
+        const k1 = e(u(0, 6)), k2 = e(u(6, 9)); face += Math.PI * 2 * k1; hardFace = true; ra = lerp(lerp(-1.5, -2.9, k1), -0.8, k2); rz = lerp(0.8, 0.15, k1); la = -0.4; lz = -0.8; lean = lerp(0.2, 0.45, k2); drop = -0.08; ll = -0.5; rl = 0.45; wkStaff = true;
+      } break;
+      case 'qk_blade': if (st === 'SHOOT' || st === 'GATHER') {   // 綠刃一閃：跳投出手的同時，另一手的菜刀往籃框方向一揮（刀光沿著球的弧線劃一道綠弧）
+        const k1 = e(u(2, 6)); la = -2.95; lz = -0.05; ra = lerp(-2.2, -1.2, k1); rz = lerp(0.9, -0.2, k1); lean = -0.05; hx = -0.15; wkStaff = true;
+      } break;
+      case 'qk_tip_fly': if (st === 'DASH') {   // 顛鍋爆炒・飛身：整個人平飛向籃框（雙手往前伸、腳往後拖），身後一條火尾
+        lean = 0.95; la = ra = -2.95; lz = -0.15; rz = 0.15; ll = 0.55; rl = 0.35; splay = 0.05; hx = -0.6; drop = 0.05;
+      } break;
+      case 'qk_tip_catch': if (tt < 10) {   // 補不進：把球顛到自己手上，落地抱在胸前
+        const k1 = e(u(0, 3)), k0 = 1 - e(u(7, 10)); la = lerp(-2.6, -1.1, k1) * k0 + la * (1 - k0); ra = lerp(-2.6, -1.1, k1) * k0 + ra * (1 - k0); lz = 0.3 * k0; rz = -0.3 * k0; drop = -0.08 * k1 * k0; lean = 0.15 * k0;
+      } break;
+      case 'qk_pan_catch': if (tt < 10) {   // 平底鍋顛回來：蓋下來的球被鍋面一顛，落回自己手上
+        const k1 = e(u(0, 4)), k0 = 1 - e(u(7, 10)); ra = lerp(-2.6, -1.2, k1) * k0 + ra * (1 - k0); rz = lerp(0.1, -0.3, k1) * k0; la = lerp(-1.6, -1.15, k1) * k0 + la * (1 - k0); lz = 0.3 * k0; lean = 0.12 * k0;
+      } break;
+      case 'qk_leaf_pass': if (st === 'PASS') {   // 蒜苗葉帶傳：往前一撲，手臂像甩鞭子一樣把葉帶連球甩出去
+        const k1 = e(u(0, 5)); la = lerp(-1.9, 0.3, k1); lz = lerp(-0.4, 0.2, k1); ra = lerp(1.0, -1.45, k1); rz = lerp(0.6, 0.2, k1); lean = lerp(0.05, 0.25, k1); face += lerp(-0.5, 0.25, k1); ll = -0.5 * k1; rl = 0.3 * k1;
+      } break;
+      case 'qk_wok_pass': if (st === 'PASS') {   // 顛勺傳（人類形態）：攤主顛鍋的手勢，雙手從腰間往上一抖，把球高高拋出去
+        const k1 = e(u(0, 3)), k2 = e(u(3, 6)); la = ra = lerp(lerp(-0.5, -0.25, k1), -2.2, k2); lz = 0.3; rz = -0.3; lean = lerp(0.12, -0.12, k2); drop = -0.05 * k1 * (1 - k2); hx = -0.25 * k2;
+      } break;
+      case 'ht_post': if (tt < 10) {   // 麻辣肩撞：沉肩往後一頂（紅金肩甲撞在防守者身上）
+        const k0 = io(0, 2, 7, 10); lean = lerp(lean, 0.42, k0); side = lerp(side, -0.18, k0); drop = lerp(drop, -0.1, k0); la = lerp(la, 0.75, k0); lz = lerp(lz, -0.6, k0); splay = lerp(splay, 0.3, k0);
+      } break;
+      case 'ht_numb': if (st === 'STUN') {   // 被麻痺：全身發麻僵住，手腳一抖一抖
+        const sh = Math.sin(time * 38) * 0.06; la = 0.12 + sh; ra = 0.12 - sh; lz = -0.12; rz = 0.12; hx = 0.18; lean = 0.04; side = sh * 0.6; ll = 0.06; rl = -0.06;
+      } break;
+      case 'ht_hook': if (st === 'SHOOT' || st === 'GATHER') {   // 食能勾射：側身、外側手掌心冒綠光，從身側高高勾過頭頂
+        const k1 = e(u(0, 6)); ra = lerp(-0.3, -3.05, k1); rz = lerp(1.35, 0.2, k1); la = -1.0; lz = -0.9; side = 0.14; lean = 0.04; hx = -0.15; face += lerp(0.5, 0.2, k1);
+      } break;
+      case 'ht_pot': if (tt < 14) {   // 招牌・紅油鍋：雙手高舉再往下一按，籃下張開一口紅油大鍋
+        const k1 = e(u(0, 5)), k0 = io(5, 8, 11, 14); la = ra = lerp(lerp(la, -2.8, k1), -0.9, k0 * 0 + e(u(5, 8))) * (1 - e(u(11, 14))) + la * e(u(11, 14)); lz = -0.4; rz = 0.4; drop = -0.12 * k0; lean = 0.2 * k0; splay = 0.3 * k0;
+      } break;
+      case 'ht_spice': if (tt < 12) {   // 下料：一把撒出去（掌心的綠色食能料撒向四周）
+        const k1 = e(u(0, 4)), k0 = 1 - e(u(9, 12)); ra = lerp(-0.6, 1.6, k1) * k0 + ra * (1 - k0); rz = lerp(-0.4, 1.1, k1) * k0; la = lerp(-1.2, -0.6, k1) * k0 + la * (1 - k0); lz = -0.5 * k0; lean = 0.12 * k0; face += lerp(-0.6, 0.5, k1) * k0;
+      } break;
+      case 'ht_ult1': if (tt < 18) {   // 九宮格：雙手高舉、往地上一拍，禁區裂成九宮格紅油大鍋
+        const k1 = e(u(0, 6)), k2 = e(u(6, 9)), k0 = 1 - e(u(14, 18)); la = ra = lerp(lerp(la, -2.85, k1), -0.35, k2) * k0 + la * (1 - k0); lz = -0.35 * k0; rz = 0.35 * k0; drop = -0.22 * k2 * k0; lean = 0.5 * k2 * k0; ll = -0.8 * k2 * k0; rl = 0.6 * k2 * k0; splay = 0.3 * k2 * k0;
+      } break;
+      case 'ht_ult2': if (tt < 18) {   // 紅油沸騰：右掌往前推（紅油掌），全身冒紅油蒸氣
+        const k0 = io(0, 3, 14, 18); la = lerp(la, -1.55, k0); lz = lerp(lz, 0.1, k0); ra = lerp(ra, -0.55, k0); rz = lerp(rz, 0.5, k0); lean = lerp(lean, 0.15, k0); ll = lerp(ll, -0.5, k0); rl = lerp(rl, 0.3, k0); drop = -0.05 * k0;
+      } break;
       case 'slip': if (st === 'STUN') {   // 踩到西瓜皮：往後滑倒、腳朝天
         const k1 = e(u(0, 3)); roll = -1.25 * k1; ll = lerp(ll, -1.5, k1); rl = lerp(rl, -1.2, k1); la = ra = lerp(la, -2.6, k1); lz = -0.4 * k1; rz = 0.4 * k1; side = 0;
       } break;
@@ -10240,6 +10991,15 @@ function animRig(r, q, ip, dt, time) {
     }
     if (st === 'DUNK' && an.startsWith('zc_crane_dunk')) {   // 騎鶴灌籃：蹲坐在鶴背上飛到籃框，單手高舉扣下
       ll = rl = -1.35; splay = 0.25; drop = -0.12; ra = lerp(-3.0, -1.7, e(u(8, 13))); rz = 0.1; la = -0.9; lz = -1.2; lean = 0.15;
+    }
+    if (st === 'DUNK' && an.startsWith('qk_tip_dunk')) {   // 顛鍋爆炒補籃：在籃框上方像顛鍋一樣單手把球往上一抖再扣進去
+      const k1 = e(u(0, 4)), k2 = e(u(4, 8)); ra = lerp(lerp(-1.4, -3.1, k1), -1.7, k2); rz = 0.15; la = lerp(-2.4, -1.0, k2); lz = -0.5; lean = lerp(-0.25, 0.45, k2); ll = -0.7; rl = 0.25; hx = -0.3;
+    }
+    if (st === 'DUNK' && an.startsWith('qk_kick')) {   // 蒜苗飛踢：葉帶把自己拉上天，一腳往前踢出去、持球的手高舉，從罰球線飛進籃框
+      const k1 = e(u(0, 5)), k2 = e(u(8, 12)); ll = lerp(-0.3, -1.65, k1); rl = lerp(0.2, 0.5, k1); la = lerp(-1.2, -1.6, k1); lz = -0.9; ra = lerp(-2.4, lerp(-3.1, -1.6, k2), k1); rz = 0.2; lean = lerp(0, -0.25, k1); hx = -0.2;
+    }
+    if (st === 'DUNK' && an.startsWith('ht_fire_dunk')) {   // 火球灌籃：腳下噴火球起跳，雙手把球舉過頭再往下砸
+      const k1 = e(u(0, 6)), k2 = e(u(6, 10)); la = ra = lerp(lerp(-2.0, -3.15, k1), -1.3, k2); lz = -0.15; rz = 0.15; lean = lerp(lerp(0, -0.35, k1), 0.5, k2); ll = lerp(-0.8, -0.3, k2); rl = lerp(-0.6, 0.1, k2); splay = 0.2;
     }
     if (st === 'DUNK' && an.startsWith('kf_stride')) {   // 跨河渭：從三分線一步跨過整個禁區（前後腿劈開到最大），落到籃下單手往下砸
       const k1 = e(u(0, 7)), k2 = e(u(7, 11)); ll = lerp(-1.5, -0.6, k2) * (0.4 + 0.6 * k1); rl = lerp(1.2, 0.3, k2) * (0.4 + 0.6 * k1); lean = lerp(0.5, 0.35, k2); ra = lerp(lerp(-1.6, -3.0, k1), -1.5, k2); rz = 0.12; la = lerp(0.9, -0.6, k2); lz = -0.4; hx = -0.2;
@@ -10379,7 +11139,10 @@ function animRig(r, q, ip, dt, time) {
   r.aura.rotation.y += dt * 2;
   // 披風：跑起來往後飄、跳起來掀高；兵器：慶祝、必殺時從手中長出來
   if (r.cape) { const ct = capeT != null ? capeT : air || st === 'JUMP' || st === 'DUNK' || st === 'LAYUP' ? 0.9 : 0.12 + 0.55 * run + Math.sin(time * 3) * 0.04; r.cape.rotation.x = lerp(r.cape.rotation.x, ct, clamp(dt * 8, 0, 1)); }
-  if (r.weapons.length) { const on = st === 'CELEBRATE' || st === 'CINE' || wkStaff; r.wk = clamp(r.wk + (on ? dt : -dt) * (wkStaff ? 12 : 6), 0, 1); const s = smo(r.wk); for (const w of r.weapons) { w.visible = s > 0.01; w.scale.setScalar(Math.max(0.001, s)); } if (r.backW) r.backW.visible = s < 0.5; }
+  // 業火：必殺「綠刃・一刀出菜」整段菜刀拿在手上；業東浪（人類形態）沒有菜刀（手上、背上都藏起來）
+  if (q.h === 'qikai' && q.my && q.my[0] === 1) wkStaff = true;
+  const qkHum = r.look === 'qikai_h' || r.look === 'qikai_hd' || r.look === 'qikai_hb' || r.look === 'qikai_s';   // 還沒變成銀甲：不拿菜刀、背上也不掛
+  if (r.weapons.length) { const on = (st === 'CELEBRATE' || st === 'CINE' || wkStaff) && !qkHum; r.wk = clamp(r.wk + (on ? dt : -dt) * (wkStaff ? 12 : 6), 0, 1); const s = smo(r.wk); for (const w of r.weapons) { w.visible = s > 0.01; w.scale.setScalar(Math.max(0.001, s)); } if (r.backW) r.backW.visible = s < 0.5 && !qkHum; }
   // 后羿拉弓、二郎神劈山／法天象地：兵器照 Minecraft 版的角度拿（eyP.wr），沿著兵器長軸滑動 wSlide；平常照原本的角度
   if (r.weapons.length && (eyP && eyP.wr || r.eyW)) {
     const w = r.weapons[0], m = w.userData.m;
@@ -10410,9 +11173,15 @@ function updateCamera(dt, a) {
   const bx = lerp(prev.bx, cur.bx, a), by = lerp(prev.by, cur.by, a), bz = lerp(prev.bz, cur.bz, a);
   let wx, wy, wz, tx, ty, tz, fov;
   // 即時必殺：只有自己出招才拉特寫（別人出招鏡頭不動，畫面畫警示）；傳奇的狀態型必殺自己開也拉近約 1 秒
-  const c0 = cur.cine, selfCam = ultCam && performance.now() < ultCam.until && cur.p[ultCam.a] ? ultCam : null;
+  // 業火完整版變身：手機卡頓時比賽跑得比 6 秒慢，變身還沒演完就一直跟著分鏡（點畫面跳過＝ultCam 清掉）
+  const qkP = ultCam && ultCam.qk && cur.p[ultCam.a], qkOn = qkP && qkP.my && qkP.my[6] && qkP.my[8] && qkP.my[7] < 120;
+  const c0 = cur.cine, selfCam = ultCam && (performance.now() < ultCam.until || qkOn) && cur.p[ultCam.a] ? ultCam : null;
   const c = c0 && c0.a >= 0 && (!c0.lv || (c0.a === cur.me && save.cine !== 0)) ? c0 : selfCam;
-  if (c && c.a >= 0) {
+  const qs = c && c === selfCam && c.qk ? qkShot(cur.p[c.a], a) : null;   // 業火完整版變身：照原作分鏡切鏡頭
+  if (qs) {
+    const ip = interpP(c.a, a), kk = (rigs[c.a] && rigs[c.a].k) || 1;
+    wx = ip.x + qs[0] * kk; wy = qs[1] * kk; wz = ip.z + qs[2] * kk; tx = ip.x + qs[3] * kk; ty = qs[4] * kk; tz = ip.z + qs[5] * kk; fov = qs[6];
+  } else if (c && c.a >= 0) {
     const ip = interpP(c.a, a);
     const sx = ip.x > 0 ? -1 : 1;
     wx = ip.x + sx * 3.4; wy = 2.6; wz = ip.z + 5.2; tx = ip.x; ty = 1.4; tz = ip.z - 0.6; fov = 50;
@@ -10432,12 +11201,23 @@ function updateCamera(dt, a) {
   else if (asp > 1.8 && !c) { const w = clamp((asp - 1.8) / 0.4, 0, 1); fov *= 1 - 0.05 * w; ty += 0.35 * w; }
   const ov = window.LTDBG && window.LTDBG.camOv;   // 測試截圖用：LTDBG.camOv＝{ x, y, z, tx, ty, tz, fov } 直接指定鏡頭（玩家不會用到）
   if (ov) { wx = ov.x; wy = ov.y; wz = ov.z; tx = ov.tx; ty = ov.ty; tz = ov.tz; fov = ov.fov; Object.assign(camS, ov); }
-  const k = 1 - Math.exp(-dt * (c ? 6 : 3.2));
+  const k = qs && qs[7] ? 1 : 1 - Math.exp(-dt * (c ? 6 : 3.2));   // 業火變身切鏡＝直接跳過去
   camS.x = lerp(camS.x, wx, k); camS.y = lerp(camS.y, wy, k); camS.z = lerp(camS.z, wz, k);
   camS.tx = lerp(camS.tx, tx, k); camS.ty = lerp(camS.ty, ty, k); camS.tz = lerp(camS.tz, tz, k); camS.fov = lerp(camS.fov, fov, k);
   camera.position.set(camS.x, camS.y, camS.z); camera.lookAt(camS.tx, camS.ty, camS.tz);
   if (camShake > 0.002) { camera.position.x += (Math.random() - 0.5) * 2 * camShake; camera.position.y += (Math.random() - 0.5) * 2 * camShake; camShake *= Math.exp(-dt * 14); } else camShake = 0;
   if (Math.abs(camera.fov - camS.fov) > 0.01) { camera.fov = camS.fov; camera.updateProjectionMatrix(); }
+  // 業火完整版變身：擋在鏡頭和業火（或火球、鍋子）中間的球員先藏起來（原作變身時畫面只有他一個人），演完放回來
+  for (let j = 0; j < rigs.length; j++) {
+    const r = rigs[j]; if (!r || !r.root) continue;
+    let hide = false;
+    if (qs && j !== c.a) {
+      const p = r.root.position, ax = camS.x, az = camS.z, dx = camS.tx - ax, dz = camS.tz - az, u = ((p.x - ax) * dx + (p.z - az) * dz) / (dx * dx + dz * dz || 1);
+      if (u > -0.1 && u < 1.2) { const ex = ax + dx * u - p.x, ez = az + dz * u - p.z; hide = ex * ex + ez * ez < 0.8; }
+    }
+    if (hide && r.root.visible) { r.root.visible = false; r.qkHid = true; }
+    else if (!hide && r.qkHid) { r.root.visible = true; r.qkHid = false; }
+  }
 }
 function updateScene(dt, time) {
   const a = clamp(acc / DT, 0, 1);
@@ -10690,7 +11470,7 @@ function talText(id, sd, k) {
   if (nd.k === 'card') return sd[6] || '成功率 +3%';
   return sd[0] === 'SIGNATURE' ? '成功率 +3%、冷卻 −0.5 秒' : '成功率 +3%';
 }
-function slotsN(id) { if (TEMPLE.includes(id)) return 7; if (HALL.includes(id)) return 6; if (TIGER.includes(id)) return 5; const lv = hs(id).lv; return lv >= 20 ? 5 : lv >= 10 ? 4 : 3; }   // 虎符武將的動作技一開始就全部帶上場（殿堂三名照 Minecraft 版六個）
+function slotsN(id) { if (TEMPLE.includes(id) || ARMOR.includes(id)) return 7; if (HALL.includes(id)) return 6; if (TIGER.includes(id)) return 5; const lv = hs(id).lv; return lv >= 20 ? 5 : lv >= 10 ? 4 : 3; }   // 虎符武將的動作技一開始就全部帶上場（殿堂三名照 Minecraft 版六個）
 function actions(id) { return HMAP[id].skills.filter(s => s[0] === 'ACTION'); }
 function equipped(id) {
   const n = slotsN(id), acts = actions(id).map(s => s[3]), eq = hs(id).eq.filter(x => acts.includes(x)).slice(0, n);
@@ -10785,6 +11565,7 @@ function loadSave() {
       if (!s.crGift) { s.crGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.welcome) s.crNew = true; }   // 虎符商店新上架傳奇「天人・曹仁」：送奪寶券
       if (!s.kfGift) { s.kfGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.welcome) s.kfNew = true; }   // 12/17 虎符商店新上架神殿「逐日・夸父」：送奪寶券
       if (!s.zcGift) { s.zcGift = 1; s.tok = (s.tok || 0) + 10; if (!s.welcome) s.zcNew = true; }   // 限定招募新池「擲杯戲曹」（左慈，第一位招募得到的神殿武將）：送 10 張招募令
+      qkInit(s);   // 限時聯動・器鎧廚俠：上架禮、活動結束換回招募令
       if (!s.tg4Gift) { s.tg4Gift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.tgNew) { s.tg4New = true; delete s.tg3New; delete s.tg2New; } }   // 第四期「醉鬧蟠桃會」（神殿哪吒、嫦娥、豬八戒）開放：再送奪寶券   // 第三期「千古風流人物」（殿堂花木蘭、武鄉侯、李白）開放：再送奪寶券
       for (const it of s.inv) if (it.lv >= 5 && it.c !== 'b' && it.d == null) rollThird(it);
       return s;
@@ -10792,7 +11573,7 @@ function loadSave() {
   } catch (_) {}
   const s = { v: 1, name: '主公', lv: 1, exp: 0, coin: 2000, gem: 500, mat: 0, pmat: 1000, pess: 50, potV2: 1, main: 'zhaoyun', diff: 1, minutes: 4, nid: 1, inv: [], traits: {}, heroes: {}, games: 0, wins: 0, welcome: true, own: {}, gch: { pity: {}, flag: 0 }, tok: 10, lgGift: 1, lgNew: true, rwV2: 1, lg2Gift: 1, tg: { luck: 0, day: '' }, tgGift: 1, tg2Gift: 1, tg4Gift: 1, tkt: TG_GIFT, tgNew: true };
   for (const c of PCK) s.inv.push(rollItem(s, c, 1));
-  giveStarter(s);
+  giveStarter(s); qkInit(s);
   return s;
 }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {} }
@@ -11041,6 +11822,22 @@ function openLobby() {
   running = false; paused = false; ended = false;
   clearMatchRigs(); lgReset(); show('lobby'); renderLobby();
   rkLobbyUi(); if (save.rk && !rkLobbyOn) netInit().then(rkWatchQ).catch(() => {});   // 打過排位：大廳排位鈕顯示有幾人在排
+  qkInit(save);   // 開著遊戲跨過活動結束時間也要換
+  if (save.qkNew && !save.welcome) {
+    delete save.qkNew; persist();
+    modal(`<h2>限時聯動・器鎧廚俠</h2><div class="sum">「武將招募」多了<b>限時聯動</b>分頁，兩個池子：<b>業火爆炒</b>（業火器鎧）、<b>紅湯撈料</b>（紅湯器鎧），開到 <b>2027/1/1 23:59</b>（台灣時間），之後要等復刻。<br>`
+      + `新類別<b>器鎧</b>：七個動作技全帶，多一個專屬能力；殿堂、神殿、器鎧合計每隊最多一名，只有<b>業火＋紅湯可以同隊</b>（羈絆「好久不見」：業火出菜、紅湯吃食能，紅湯沸騰、業火火候 +50）。<br>`
+      + `<b>業火器鎧</b>（得分後衛）：開賽是人類「業東浪」，第一次開必殺（30 氣勢）變身「<b>以器化鎧</b>」，自己操作時全場停 6 秒播照原作的完整變身（點畫面可跳過），之後整場都是器鎧。火候滿了「<b>顛鍋爆炒</b>」20 秒：誰投籃沒進，他從全場任何位置飛身把球顛回籃框；被他晃倒、抄截、封蓋的對手變成一道菜；三分也很準。<br>`
+      + `<b>紅湯器鎧</b>（大前鋒）：開賽一顆火球砸在中圈、從火坑走出來；碰到誰誰就「辣」（體力一直掉）、「麻」（越來越慢），滾度滿了整鍋<b>沸騰</b>；必殺把自家禁區變成<b>九宮格</b>紅油大鍋。<br>`
+      + `每抽用<b>聯動招募券 1 張</b>或<b>招募令 ${QK_TOK} 張</b>（元寶直接抽一次 ${QK_GEM1}）；器鎧 2%、每個池子第 ${QK_PITY} 抽一定中。上架禮已送<b>聯動招募券 ${QK_GIFT} 張</b>，活動結束沒用完的每張換回招募令 ${QK_TOK} 張。<br>`
+      + `<span style="color:#ffb080">來源：B站器鎧廚俠（作者同意非商業同人使用）</span></div>`, [['去招募', () => { hgMode = 2; qkSel = 0; show('hgacha'); renderHGacha(); }], ['好', null, true]]);
+    return;
+  }
+  if (save.qkEndN) {
+    const n = save.qkEndN; delete save.qkEndN; persist();
+    modal(`<h2>限時聯動已結束</h2><div class="sum">「器鎧廚俠」聯動招募結束了，沒用完的<b>聯動招募券 ${n} 張</b>已經換成<b>招募令 ${n * QK_TOK} 張</b>。<br>手上的星魂食材（祕傳菜譜、紅油鍋底）還能在「武將招募 → 限時聯動」幫器鎧升星。</div>`, [['好', null, true]]);
+    return;
+  }
   if (save.lgNew && !save.welcome) {
     delete save.lgNew; persist();
     modal('<h2>傳奇武將登場！</h2><div class="sum">黃忠、周瑜、甘寧、許褚加入網頁版，而且各有<b>網頁版專屬的新機制</b>：黃忠的定軍山烽火台、周瑜的鐵索連舟、甘寧的夜襲、許褚的鬥將。<br>周瑜的「談笑間」網頁版改成<b>氣勢 40 就能開、25 秒、延長沒有上限</b>。<br>到大廳的「武將招募」抽三個限定池（各池第 80 抽必中），許褚用銅錢購買。開放紀念已送 <b>招募令 10 張</b>；之後每贏一場也送 1 張。</div>', [['去招募', () => { show('hgacha'); renderHGacha(); }], ['好', null, true]]);
@@ -11119,12 +11916,13 @@ function renderLobby() {
   $('lbName').textContent = save.name; faceTo($('lbAva'), save.main);
   { const fr = save.rk && save.rk.frame, c = fr ? RK_TIERS[fr.i][2] : ''; $('lbAva').style.borderColor = c; $('lbAva').style.boxShadow = c ? '0 0 1.6vmin ' + c : ''; }   // 排位州牧以上的頭像框
   $('lbLv').textContent = save.lv; $('lbXp').style.width = (save.lv >= MAXLV ? 100 : clamp(save.exp / expNeed(save.lv) * 100, 0, 100)) + '%';
-  $('lbHero').textContent = h.name; $('lbTitle').textContent = `${LEGEND.includes(save.main) ? `${TIGER.includes(save.main) ? '虎符' : '傳奇'} ${starOf(save.main)} 星・` : ''}Lv${hs(save.main).lv}・${ADV_NM[hs(save.main).adv]}・${POS[h.pos] || ''}`;
+  $('lbHero').textContent = h.name; $('lbTitle').textContent = `${LEGEND.includes(save.main) ? `${ARMOR.includes(save.main) ? '器鎧' : TIGER.includes(save.main) ? '虎符' : '傳奇'} ${starOf(save.main)} 星・` : ''}Lv${hs(save.main).lv}・${ADV_NM[hs(save.main).adv]}・${POS[h.pos] || ''}`;
   $('rosBadge').hidden = !canGrow(save.main); $('rosBadge').textContent = '!';
   $('lbFac').textContent = h.fac; $('lbFac').style.background = FAC[h.fac] || '#888';
   $('lbPow').textContent = power(save.main);
   const free = freeItems().length; $('potBadge').hidden = free <= 0; $('potBadge').textContent = free > 99 ? '99+' : String(free);
-  const tk = (save.tok || 0) + (save.tkt || 0); $('hgBadge').hidden = tk <= 0; /* 招募令＋奪寶券 */ $('hgBadge').textContent = tk > 99 ? '99+' : String(tk);
+  { const el = $('qkCd'); el.hidden = !qkOn(); if (qkOn()) el.textContent = '聯動' + qkLeft().replace(/ \d+ 小時$| \d+ 分$/, ''); }   // 限時聯動倒數
+  const tk = (save.tok || 0) + (save.tkt || 0) + (save.qkt || 0); $('hgBadge').hidden = tk <= 0; /* 招募令＋奪寶券＋聯動招募券 */ $('hgBadge').textContent = tk > 99 ? '99+' : String(tk);
   chips($('diffs'), [[0, '新兵'], [1, '校尉'], [2, '將軍'], [3, '霸王']], 'diff');
   chips($('mins'), [[2, '2 分'], [3, '3 分'], [4, '4 分']], 'minutes');
   if (save.gfx == null) save.gfx = 0;
@@ -11164,7 +11962,7 @@ const advStars = (n) => [1, 2, 3].map(i => i <= n ? `<i style="--sc:${ADV_COL[n]
 function stageInfo(id, foot) {
   const h = HMAP[id], d = hs(id);
   return `<div class="st-top"><div class="st-fac" style="background:${FAC[h.fac] || '#888'}">${h.fac[0]}</div><div class="st-nm"><b>${h.name}</b><span>${h.title}</span></div></div>` +
-    `<div class="st-tags"><span class="st-pos">${POS[h.pos] || ''}</span>${LEGEND.includes(id) ? `<span class="st-pos" style="background:${TIGER.includes(id) ? '#c4412e' : '#b8862a'};color:#fff">${TIGER.includes(id) ? '虎符' : '傳奇'} ${'★'.repeat(starOf(id))}</span>` : ''}<span class="stars">${advStars(d.adv)}</span><span class="st-lv">${ADV_NM[d.adv]}・Lv${d.lv}</span></div>` +
+    `<div class="st-tags"><span class="st-pos">${POS[h.pos] || ''}</span>${LEGEND.includes(id) ? `<span class="st-pos" style="background:${ARMOR.includes(id) ? '#d8541e' : TIGER.includes(id) ? '#c4412e' : '#b8862a'};color:#fff">${ARMOR.includes(id) ? '器鎧' : TIGER.includes(id) ? '虎符' : '傳奇'} ${'★'.repeat(starOf(id))}</span>` : ''}${ARMOR.includes(id) ? '<span class="st-pos" style="background:rgba(0,0,0,.5);color:#ffc89a">來源：B站器鎧廚俠</span>' : ''}<span class="stars">${advStars(d.adv)}</span><span class="st-lv">${ADV_NM[d.adv]}・Lv${d.lv}</span></div>` +
     `<div class="st-foot"><div class="st-pow"><span>戰力</span><b>${power(id)}</b></div>${foot || ''}</div>`;
 }
 function renderRoster() {
@@ -11545,6 +12343,7 @@ function renderHGacha(res) {
   curPills(); $('hgBadge').hidden = true;
   tgModeTabs();
   if (hgMode === 1) { renderTG(res); return; }
+  if (hgMode === 2) { renderQK(res); return; }
   const bn = HG[hgSel], h = HMAP[bn.id], L = LOOK[bn.id], g = save.gch, pity = g.pity[bn.id] || 0, flag = g.flag || 0, st = save.own[bn.id] || 0;
   const ult = h.skills.find(s => s[0] === 'ULTIMATE');
   $('hgTabs').innerHTML = HG.map((b, i) => `<button class="hgtab${i === hgSel ? ' sel' : ''}" data-hg="${i}" style="--hc:${hex(LOOK[b.id].acc)}"><canvas data-face="${b.id}" width="8" height="8"></canvas><span style="min-width:0"><b>${b.nm}</b><small>${HMAP[b.id].name}${save.own[b.id] ? `・${save.own[b.id]} 星` : '・未擁有'}</small></span></button>`).join('');
@@ -11584,6 +12383,100 @@ function renderHGacha(res) {
   }));
 }
 
+// ───────── 限時聯動招募「器鎧廚俠」（來源：B站器鎧廚俠）：業火爆炒、紅湯撈料；器鎧 2%、各池第 60 抽必中；每抽聯動招募券 1 張或招募令 3 張，元寶直接抽 300／十次 2700 ─────────
+const QK_END = Date.UTC(2027, 0, 1, 15, 59);   // 2027/1/1 23:59 台灣時間
+const QK_GIFT = 10, QK_TOK = 3, QK_GEM1 = 300, QK_GEM10 = 2700, QK_RATE = 0.02, QK_PITY = 60, QK_DUP_COIN = 60000, QK_FOOD_N = 4;
+const QKP = [
+  { id: 'qikai', nm: '業火爆炒', food: '祕傳菜譜', c1: 'rgba(255,120,30,.55)', c2: '#2c0e04' },
+  { id: 'hongtang', nm: '紅湯撈料', food: '紅油鍋底', c1: 'rgba(235,50,40,.55)', c2: '#2c0608' },
+];
+const QK_TXT = {
+  qikai: '器鎧武將・得分後衛（七個動作技全帶，多一個專屬能力「器鎧・火候」；殿堂、神殿、器鎧合計每隊最多一名，業火＋紅湯可以同隊）。開賽是人類形態「業東浪」，第一次開必殺（30 氣勢）＝變身「以器化鎧」：自己操作時全場停 6 秒播照原作的完整變身（點畫面可跳過），變身完成周圍對手被火浪推倒、全隊氣勢 +10，之後整場都是器鎧、能力大幅提升。火候：自己或隊友得分、助攻、籃板、抄截、封蓋就加熱，滿 100＝「顛鍋爆炒」20 秒：誰投籃沒進（他自己也算），他從全場任何位置飛身把球顛回籃框補進（70%）。被他晃倒、抄截、封蓋的對手變成一道菜，全隊體力、氣勢、命中加成，第 5 道＝滿桌好菜。招牌「下鍋」依身邊人數換成蒜苗回鍋肉（葉帶纏人）或青椒回鍋肉（重斬切塊）；必殺「大火收汁」45 氣勢、25 秒，三種型態三種招：綠刃・一刀出菜、蒜苗飛踢、爆炒連斬。綠刃一閃讓他三分也很準。',
+  hongtang: '器鎧武將・大前鋒（七個動作技全帶，多一個專屬能力「器鎧・火球降臨」）。開賽一顆火球從天而降砸在中圈，紅湯從火坑走出來：附近對手倒地，全部對手疊一層「辣」。麻辣滾度：被他卡位、封蓋、抄截、頂到的人疊「辣」（體力一直掉）、「麻」（越來越慢，疊滿麻痺站住），滾度滿 100＝「沸騰」：全場對手身上的辣一次燒掉。招牌「火鍋開滾」：持球腳下噴火球起跳灌籃，防守在自家籃下張開紅油鍋。必殺「九宮格・紅油沸騰」50 氣勢、25 秒，切換九宮格（自家禁區變紅油大鍋，籃板都往他那邊彈）和紅油沸騰（每次出手周圍對手當場沸騰）；食能吃滿 20＝飽食，下一次必殺加倍。和業火同隊觸發羈絆「好久不見」。',
+};
+let qkSel = 0;
+const qkOn = () => Date.now() < QK_END;
+/** 限時聯動分頁要不要出現：活動中，或活動結束後手上還有星魂食材 */
+const qkVisible = () => qkOn() || QKP.some(p => ((save.qkf && save.qkf[p.id]) || 0) > 0);
+function qkLeft() {
+  const ms = QK_END - Date.now(); if (ms <= 0) return '已結束';
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  return d > 0 ? `剩 ${d} 天 ${h} 小時` : h > 0 ? `剩 ${h} 小時 ${m} 分` : `剩 ${Math.max(1, m)} 分`;
+}
+/** 讀檔時：活動中送上架禮；活動結束把沒用完的聯動招募券換成招募令（只換一次） */
+function qkInit(s) {
+  if (!s.qkGift && qkOn()) { s.qkGift = 1; s.qkt = (s.qkt || 0) + QK_GIFT; s.qkNew = true; }
+  if (!qkOn() && !s.qkEnd) { s.qkEnd = 1; delete s.qkNew; const n = s.qkt || 0; if (n > 0) { s.tok = (s.tok || 0) + n * QK_TOK; s.qkt = 0; s.qkEndN = n; } }
+}
+/** 抽到器鎧：沒有就入隊、有了升星（最多 6 星），滿星換銅錢 60,000＋名將秘卷 ×2 */
+function qkGain(id) {
+  const st = save.own[id] || 0;
+  if (!st) { save.own[id] = 1; return { hero: id, tx: '新武將！', isNew: true }; }
+  if (st < 6) { save.own[id] = st + 1; return { hero: id, tx: `升到 ${st + 1} 星` }; }
+  save.coin += QK_DUP_COIN; save.books.SCROLL = (save.books.SCROLL || 0) + 2;
+  return { hero: id, tx: `已滿星：銅錢 ${fmt(QK_DUP_COIN)}＋名將秘卷 ×2` };
+}
+function qkDrawOne(p) {
+  const g = save.qkg || (save.qkg = { pity: {} });
+  g.pity[p.id] = (g.pity[p.id] || 0) + 1;
+  if (g.pity[p.id] >= QK_PITY || Math.random() < QK_RATE) { g.pity[p.id] = 0; return qkGain(p.id); }
+  const r = Math.random();
+  // 沒中：銅錢 1000 30%、軍糧大包 ×15 20%、潛能精華 60 15%、兵法書 ×2 12%、星魂食材 10%、名將秘卷 8%、退回招募令 3 張 5%
+  if (r < 0.30) { save.coin += 1000; return { tx: '銅錢 1000', col: '#ffd24a' }; }
+  if (r < 0.50) { save.food = (save.food || 0) + 15; return { tx: '軍糧大包 ×15', col: '#ffc860' }; }
+  if (r < 0.65) { save.pess = (save.pess || 0) + 60; return { tx: '潛能精華 60', col: '#ff7ad9' }; }
+  if (r < 0.77) { save.books.TACTIC = (save.books.TACTIC || 0) + 2; return { tx: '兵法書 ×2', col: BOOK.TACTIC[1] }; }
+  if (r < 0.87) { const f = save.qkf || (save.qkf = {}); f[p.id] = (f[p.id] || 0) + 1; return { tx: `星魂食材・${p.food}`, col: '#7dff8a' }; }
+  if (r < 0.95) { save.books.SCROLL = (save.books.SCROLL || 0) + 1; return { tx: '名將秘卷 ×1', col: '#ffe9a0' }; }
+  save.tok = (save.tok || 0) + QK_TOK; return { tx: `退回招募令 ×${QK_TOK}`, col: '#ff7a5a' };
+}
+/** how＝'gem' 元寶直接抽；不然先用聯動招募券，不夠就用招募令（每抽 3 張） */
+function qkDraw(n, how) {
+  if (!qkOn()) { ltoast('聯動已結束，等復刻'); renderHGacha(); return; }
+  if (how === 'gem') { const c = n === 10 ? QK_GEM10 : QK_GEM1 * n; if (save.gem < c) { ltoast('元寶不夠，打比賽可以拿元寶'); return; } save.gem -= c; }
+  else if ((save.qkt || 0) >= n) save.qkt -= n;
+  else if ((save.tok || 0) >= n * QK_TOK) save.tok -= n * QK_TOK;
+  else { ltoast(`招募令不夠（每抽 ${QK_TOK} 張），也可以用元寶直接抽`); return; }
+  const p = QKP[qkSel], res = [];
+  for (let i = 0; i < n; i++) res.push(qkDrawOne(p));
+  persist(); renderHGacha(res);
+}
+function renderQK(res) {
+  const p = QKP[qkSel], h = HMAP[p.id], L = LOOK[p.id], g = save.qkg || { pity: {} }, pity = g.pity[p.id] || 0, st = save.own[p.id] || 0;
+  const on = qkOn(), food = (save.qkf && save.qkf[p.id]) || 0, tk = save.qkt || 0, tok = save.tok || 0;
+  $('qkTabs').innerHTML = QKP.map((b, i) => `<button class="hgtab${i === qkSel ? ' sel' : ''}" data-qk="${i}" style="--hc:${hex(LOOK[b.id].acc)}"><canvas data-face="${b.id}" width="8" height="8"></canvas><span style="min-width:0"><b>${b.nm}</b><small>${HMAP[b.id].name}${save.own[b.id] ? `・${save.own[b.id]} 星` : '・未擁有'}</small></span></button>`).join('');
+  const ban = $('qkBan'); ban.style.setProperty('--hc', hex(L.acc)); ban.style.setProperty('--hg1', p.c1); ban.style.setProperty('--hg2', p.c2);
+  const c1 = tk >= 1 ? '<i class="ic qkt"></i>1' : `<i class="ic tok"></i>${QK_TOK}`, c10 = tk >= 10 ? '<i class="ic qkt"></i>10' : `<i class="ic tok"></i>${QK_TOK * 10}`;
+  const fb = !st ? `擁有${h.name}後才能用` : st >= 6 ? '已滿星' : `${QK_FOOD_N} 份升 1 星`;
+  ban.innerHTML = `<canvas class="bigf" data-face="${p.id}" width="8" height="8"></canvas><div class="info">
+    <div class="qkcd">${on ? `限時聯動・${qkLeft()}（到 2027/1/1 23:59）` : '聯動已結束，等復刻'}<span>來源：B站器鎧廚俠</span></div>
+    <h2>${p.nm}</h2>
+    <div class="who">器鎧・${h.name}「${h.title}」<span class="stars">${st ? hgStars(st) : '未擁有'}</span></div>
+    <div class="hint">${QK_TXT[p.id]}</div>
+    <div class="hgmeter"><span>保底</span><span class="bar2"><i style="width:${pity / QK_PITY * 100}%"></i></span><b>${pity}／${QK_PITY}</b></div>
+    ${on ? `<div class="btnrow"><button class="sbtn" id="qk1"${tk < 1 && tok < QK_TOK ? ' disabled' : ''}>招募一次　${c1}</button><button class="sbtn" id="qk10"${tk < 10 && tok < QK_TOK * 10 ? ' disabled' : ''}>招募十次　${c10}</button></div>
+    <div class="btnrow"><span class="hint">元寶直接抽</span><button class="sbtn sec" id="qkG1"${save.gem < QK_GEM1 ? ' disabled' : ''}>一次　<i class="ic gem"></i>${QK_GEM1}</button><button class="sbtn sec" id="qkG10"${save.gem < QK_GEM10 ? ' disabled' : ''}>十次　<i class="ic gem"></i>${fmt(QK_GEM10)}</button></div>` : ''}
+    <div class="btnrow"><span class="hint">星魂食材「${p.food}」${food} 份</span><button class="sbtn sec" id="qkFood"${!st || st >= 6 || food < QK_FOOD_N ? ' disabled' : ''}>${fb}</button></div>
+  </div>`;
+  const box = $('qkRes'); box.innerHTML = '';
+  (res || []).forEach((x, i) => {
+    const d = document.createElement('div'); d.className = 'tcard' + (x.hero ? ' new' : '');
+    d.style.setProperty('--tc', x.hero ? '#ff8a3a' : (x.col || '#8a94aa')); d.style.animationDelay = (i * 0.07) + 's';
+    d.innerHTML = x.hero ? `<div class="tr" style="color:#ff8a3a">器鎧</div><canvas data-face="${x.hero}" width="8" height="8"></canvas><div class="tn">${HMAP[x.hero].name}</div><div class="td">${x.tx}</div>` : `<div class="tn" style="font-size:clamp(12px,2.3vmin,16px)">${x.tx}</div>`;
+    box.appendChild(d);
+  });
+  $('qkNote').textContent = `機率：器鎧 2%，每個池子第 ${QK_PITY} 抽一定中（兩池分開算）。每抽用聯動招募券 1 張，沒有券就用招募令 ${QK_TOK} 張；也可以用元寶直接抽（一次 ${QK_GEM1}、十次 ${fmt(QK_GEM10)}）。沒中會拿：銅錢 1000（30%）、軍糧大包 ×15（20%）、潛能精華 60（15%）、兵法書 ×2（12%）、星魂食材（10%：業火池「祕傳菜譜」、紅湯池「紅油鍋底」，擁有那名器鎧後 ${QK_FOOD_N} 份升 1 星，活動結束後還能用）、名將秘卷（8%）、退回招募令 ${QK_TOK} 張（5%）。重複抽到升星（最多 6 星），滿星再抽到換銅錢 ${fmt(QK_DUP_COIN)}＋名將秘卷 ×2。器鎧不進虎符商店、不能用令旗換。活動到 2027/1/1 23:59（台灣時間），沒用完的聯動招募券每張換回招募令 ${QK_TOK} 張。來源：B站器鎧廚俠（作者同意非商業同人使用）。`;
+  document.querySelectorAll('#qkPane canvas[data-face]').forEach(cv => { if (HMAP[cv.dataset.face]) faceTo(cv, cv.dataset.face); });
+  document.querySelectorAll('#qkTabs [data-qk]').forEach(b => b.addEventListener('click', () => { qkSel = +b.dataset.qk; renderHGacha(); }));
+  const on2 = (k, fn) => { const el = $(k); if (el) el.onclick = fn; };
+  on2('qk1', () => qkDraw(1)); on2('qk10', () => qkDraw(10)); on2('qkG1', () => qkDraw(1, 'gem')); on2('qkG10', () => qkDraw(10, 'gem'));
+  on2('qkFood', () => {
+    const s2 = save.own[p.id] || 0, f = save.qkf || (save.qkf = {});
+    if (!s2 || s2 >= 6 || (f[p.id] || 0) < QK_FOOD_N) return;
+    f[p.id] -= QK_FOOD_N; save.own[p.id] = s2 + 1; persist(); renderHGacha([{ hero: p.id, tx: `${p.food}升到 ${s2 + 1} 星` }]);
+  });
+}
+
 // ───────── 虎符奪寶（轉盤奪寶，內容原創）：轉一次用奪寶券 1 張或元寶 80，12 格獎勵、幸運值滿 60 必出虎符 ×5；虎符拿去虎符商店換武將 ─────────
 const TG_GIFT = 10, TG_GEM1 = 80, TG_GEM10 = 720, TG_LUCK = 60;
 const TG_BOOKS = ['SHOOT', 'DRIVE', 'PASS', 'DEFENSE', 'REBOUND'];
@@ -11620,7 +12513,7 @@ const TG_TXT = {
   houyi: '必殺「射日」氣勢 50 就能開（只扣 50）、30 秒，必殺鈕切換「上射十日」（投籃射下太陽）和「下殺猰貐」（防守放箭）。十種起跳：搖桿方向、加速、變向後、背身、接球後、空中接球、空中變向各是一種，投籃鈕上會寫是哪一種；用哪一種起跳投進三分，就射下那一個太陽（最多九個，最後一個留著），射日結束時「留一日」讓下一顆三分更準。網頁版新增「金烏落地」：每射下一個太陽，腳邊留一圈火 20 秒（最多 3 圈）——站在火圈裡投三分＝烏落弓，蓋不到、干擾減半；對手踩進去會燙腳變慢。',
   sunwukong: '必殺「身外身法」氣勢 40 就能開（只扣 40）、15 秒：分身作勢，人機防守者一定上當；防守時搖桿推到底＝筋斗雲，雲上按大按鈕＝翻雲蓋頂。五個動作技一開始就全部帶上場。網頁版新增「大鬧天宮」：分身中每騙到一人記一「鬧」，滿 3 個下一次扣籃或上籃變「定海神針」——籃框 3 格內的對手倒地 0.8 秒，這球蓋不到，全隊氣勢 +10。',
 };
-let hgMode = 0;
+let hgMode = qkOn() ? 2 : 0;   // 限時聯動期間一進招募先看聯動
 const TGS = { busy: false, rot: 0 };
 /** 今天的日期（本機時間），每日首勝用 */
 function tgDay() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
@@ -11853,6 +12746,9 @@ function tgSkyV1() {   // 第一期「大鬧天宮」的凌霄寶殿背景（留
 }
 /** 上方兩個分頁：限定招募／虎符奪寶（有奪寶券時虎符奪寶亮紅點） */
 function tgModeTabs() {
+  const qv = qkVisible(); if (!qv && hgMode === 2) hgMode = 0;
+  $('qkTab').hidden = !qv; $('qkPill').hidden = !qv; $('qkPane').hidden = hgMode !== 2;
+  { const n = save.qkt || 0, dot = $('qkDot'); dot.hidden = !n || hgMode === 2; dot.textContent = n > 99 ? '99+' : String(n); }
   document.querySelectorAll('#hgMode [data-hm]').forEach(b => { b.classList.toggle('sel', +b.dataset.hm === hgMode); b.onclick = () => { if (TGS.busy) return; hgMode = +b.dataset.hm; renderHGacha(); }; });
   $('hgPane').hidden = hgMode !== 0; $('tgPane').hidden = hgMode !== 1;
   const t = save.tkt || 0, dot = $('tgDot'); dot.hidden = !t || hgMode === 1; dot.textContent = t > 99 ? '99+' : String(t);
@@ -12102,12 +12998,12 @@ function netStart() {
   const m = NET.meta, list = Object.entries(NET.pl).sort((a, b) => (a[1].ts || 0) - (b[1].ts || 0));
   const used = new Set(), pick = [];
   // 同一隊：同一個人不能有兩個版本（武鄉侯／臥龍諸葛亮）、殿堂武將最多一名（照 Minecraft 版）
-  const team = [new Set(), new Set()], halls = [0, 0];
-  const okFor = (h, t) => !used.has(h) && !team[t].has(personOf(h)) && !(HALL.includes(h) && halls[t] > 0);
+  const team = [new Set(), new Set()], halls = [[], []];   // halls：每隊已經有的殿堂／神殿／器鎧
+  const okFor = (h, t) => !used.has(h) && !team[t].has(personOf(h)) && capOk(halls[t], h);
   for (const [u, p] of list) {
     const t = p.tm ? 1 : 0;
     const h = HMAP[p.h] && (FREE.includes(p.h) || LEGEND.includes(p.h)) && okFor(p.h, t) ? p.h : FREE.find(x => okFor(x, t));
-    used.add(h); team[t].add(personOf(h)); if (HALL.includes(h)) halls[t]++; pick.push([u, p, h]);
+    used.add(h); team[t].add(personOf(h)); if (capped(h)) halls[t].push(h); pick.push([u, p, h]);
   }
   const pool = FREE.filter(h => !used.has(h)).sort(() => Math.random() - 0.5);
   const side = t => {
@@ -12418,7 +13314,7 @@ function rkRoll() {
   return got;
 }
 /** 排位陣容：3 名自己的武將（同一個人不能兩個版本、殿堂最多一名），第 1 名你操作 */
-function rkLegal(list, h) { return !list.some(x => personOf(x) === personOf(h)) && !(HALL.includes(h) && list.some(x => HALL.includes(x))); }
+function rkLegal(list, h) { return !list.some(x => personOf(x) === personOf(h)) && capOk(list, h); }
 function rkLineup() {
   const R = rkData(), mine = myHeroes(), ok = [];
   for (const h of R.lu || []) if (ok.length < 3 && mine.includes(h) && rkLegal(ok, h)) ok.push(h);
@@ -12850,7 +13746,7 @@ $('g1').addEventListener('click', () => doGacha(1));
 $('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
-window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, scr(x, y, z) { const v = new THREE.Vector3(x, y, z).project(camera); return [Math.round((v.x + 1) / 2 * innerWidth), Math.round((1 - v.y) / 2 * innerHeight)]; }, get save() { return save; }, inp, joy, vibEvent, SFX, HFX, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate, startMatch, get HMAP() { return HMAP; } };
+window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, get ultCam() { return ultCam; }, hold: false, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, scr(x, y, z) { const v = new THREE.Vector3(x, y, z).project(camera); return [Math.round((v.x + 1) / 2 * innerWidth), Math.round((1 - v.y) / 2 * innerHeight)]; }, get save() { return save; }, inp, joy, vibEvent, SFX, HFX, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate, startMatch, get HMAP() { return HMAP; } };
 // ───────── 連線同步計算：跨裝置一致性測試（網址加 ?synctest）─────────
 // 這台裝置用同一份比賽核心把固定的幾場比賽跑一遍，跟電腦上 Java 算出的標準答案（sync-expect.json）逐段比對。
 // 全部一致＝這台裝置跟電腦算得一模一樣，連線時兩邊各自算也不會分岔。不會讀寫存檔。
@@ -12903,7 +13799,7 @@ async function syncTestPage() {
 
 // ───────── 新版本提示：GitHub Pages 讓手機把頁面留 10 分鐘，遊戲開著也不會自己換新 ─────────
 // deploy.ps1 每次發布把 PAGE_V 和 ver.txt 寫成同一個發布編號（14 位數）；手機定時抓 ver.txt（只有十幾個字），比較新就在大廳問要不要更新
-const PAGE_V = '20261217133401';
+const PAGE_V = '20261218004205';
 let vcNew = '', vcAt = 0, vcAskAt = 0;
 async function vcCheck() {
   if (PAGE_V === '0' || location.protocol === 'file:') return;
