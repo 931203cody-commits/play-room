@@ -182,6 +182,16 @@ tr.me td{color:#ffe08a}
 .btn.flash{animation:bflash .18s ease-in-out infinite alternate}
 .rdin{display:block;width:100%;box-sizing:border-box;margin:1.6vmin 0 .8vmin;padding:1.4vmin 1.6vmin;font-size:3vmin;font-weight:700;letter-spacing:.3vmin;text-transform:uppercase;border-radius:1.2vmin;border:2px solid #c9a24a;background:#1b1712;color:#ffe7a8;outline:none}
 .rdmsg{min-height:3vmin;color:#ff9a8a;font-size:2.4vmin;font-weight:700}
+.acpill{cursor:pointer;gap:.9vmin;padding:.5vmin 2vmin .5vmin 1.4vmin}
+.acpill b{max-width:22vmin;overflow:hidden;text-overflow:ellipsis}
+.acdot{display:inline-block;width:1.5vmin;height:1.5vmin;min-width:8px;min-height:8px;border-radius:50%;background:#8a93a8;flex:none}
+.acdot.ok{background:#6fe08a;box-shadow:0 0 1vmin #6fe08a}.acdot.wait{background:#ffd16a}.acdot.bad{background:#ff6a5a;box-shadow:0 0 1vmin #ff6a5a}
+.acbox{display:flex;justify-content:space-between;align-items:center;gap:2vmin;padding:1vmin 1.4vmin;border-radius:1vmin;background:rgba(255,255,255,.05);font-size:clamp(12px,2.2vmin,15px)}
+.acbox b{color:#ffd16a;white-space:nowrap}
+.acbox span{text-align:right}
+.acf{display:flex;flex-direction:column;gap:1vmin}
+.acf label{display:flex;flex-direction:column;gap:.4vmin;font-size:clamp(12px,2.1vmin,15px);color:#d9ceb2}
+.acf .sbtn{align-self:flex-start}
 @keyframes bflash{from{filter:brightness(1);box-shadow:0 0 .6vmin #cfe8ff}to{filter:brightness(1.6);box-shadow:0 0 3vmin #e8f4ff,0 0 1vmin #fff inset}}
 /* 籃板提示：大按鈕、跳躍鈕外圈發光（綠＝現在按搶得到、黃＝已經按了在等） */
 .btn.rbgo{box-shadow:0 0 0 .7vmin rgba(108,240,138,.9),0 0 3.5vmin rgba(108,240,138,.85)!important;animation:rbg .3s ease-in-out infinite alternate}
@@ -763,6 +773,7 @@ tr.me td{color:#ffe08a}
       </div>
     </div>
     <div class="lb-cur">
+      <button class="pill acpill" id="acBtn"><i class="acdot" id="acDot"></i><b id="acTx">綁定帳號</b></button>
       <span class="pill"><i class="ic coin"></i><b data-cur="coin">0</b></span>
       <span class="pill"><i class="ic gem"></i><b data-cur="gem">0</b></span>
       <button class="ico-btn" id="fsBtn" aria-label="全螢幕"><i class="sic2" data-ic="full"></i></button>
@@ -11845,7 +11856,8 @@ function fillIcons(root) { (root || document).querySelectorAll('[data-ic]').forE
 const ICOL = { food: '#f0b45a', seal: '#ff6a4a', lvup: '#7fd0ff', skill: '#ffd24a', pot: '#b98aff', SCROLL: '#ffe9a0' };
 
 // ───────── 存檔與養成（潛能、特質、獎勵；存在這台裝置的瀏覽器） ─────────
-const SAVE_KEY = 'lt_save_v1', MAXLV = 30;
+const LS_NS = (/[?&]lsns=([a-z0-9]{1,8})/.exec(location.search) || [])[1] || '';   // 測試用：網址加 ?lsns=a 時存檔分開放（同一個瀏覽器模擬兩支手機）
+const SAVE_KEY = 'lt_save_v1' + (LS_NS ? '_' + LS_NS : ''), MAXLV = 30;
 const PC = {
   b: { nm: '進攻', col: '#4a95ff', bg: 'rgba(74,149,255,.18)', lt: '#b4d6ff', dk: '#143670', main: [1, 2, 3] },
   y: { nm: '技巧', col: '#f2c230', bg: 'rgba(242,194,48,.18)', lt: '#fff0b0', dk: '#7a5408', main: [0, 4] },
@@ -12036,7 +12048,7 @@ function loadSave() {
   giveStarter(s); qkInit(s); nnInit(s);
   return s;
 }
-function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {} }
+function persist() { if (acReloading) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (_) {} acDirty(); }
 function hs(id) {
   const h = save.heroes[id] || (save.heroes[id] = { s: { b: [null, null, null, null], y: [null, null, null, null], g: [null, null, null, null] }, t: [null, null, null] });
   if (!h.lv) { h.lv = 1; h.exp = 0; h.adv = 1; h.sk = {}; h.eq = []; }
@@ -12215,6 +12227,301 @@ async function redeem(raw) {
   persist(); curPills();
   modal(`<h2>兌換成功</h2><div class="sum">${rw.note}</div>`, [['好', null]]);
 }
+// ───────── 帳號同步 ─────────
+// 帳號＝雲端資料庫的「電子郵件／密碼」登入：信箱用帳號名稱組出來（@lt.example.com，只是登入用的名字，不會寄信）。
+// 第一次綁定時把這支手機原本的匿名登入「升級」成帳號，登入代號不變（排位紀錄跟著走）；別的手機登入同一個帳號就是同一個代號。
+// 雲端 lt/sv/<代號>：h＝{ rev 版本號, ts 時間, dev 哪一台, hh 存檔指紋, lv 球隊等級 }、d＝整份存檔文字。
+// 雲端規則只准 rev 剛好 +1：兩支手機都從同一版往下存時，後到的會被擋下 → 問玩家要留哪一份。
+// 這支手機記在 AC_KEY：{ id 帳號, uid 代號, rev 上次同步的版本, h 上次同步那份存檔的指紋, at 上次同步時間, pend 送出中還沒確認的那一版, lost 登入失效 }
+const AC_KEY = 'lt_acct_v1' + (LS_NS ? '_' + LS_NS : ''), AC_DEV = 'lt_dev_v1' + (LS_NS ? '_' + LS_NS : ''), AC_DOM = '@lt.example.com';
+let AC = null, acSt = '', acBusy = false, acWork = false, acT = 0, acFirst = 0, acLast = 0, acMsg = '', acReloading = false;
+function acLoad() { try { const a = JSON.parse(localStorage.getItem(AC_KEY) || 'null'); AC = a && a.id && a.uid ? a : null; } catch (_) { AC = null; } }
+function acStore() { try { if (AC) localStorage.setItem(AC_KEY, JSON.stringify(AC)); else localStorage.removeItem(AC_KEY); } catch (_) {} }
+function acRaw() { try { return localStorage.getItem(SAVE_KEY) || ''; } catch (_) { return ''; } }
+/** 存檔文字的指紋（FNV-1a＋長度）：只用來比「兩份是不是同一份」 */
+function acHash(t) { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36) + '.' + t.length; }
+function acDev() { try { let d = localStorage.getItem(AC_DEV); if (!d) { d = Math.random().toString(36).slice(2, 10); localStorage.setItem(AC_DEV, d); } return d; } catch (_) { return 'x'; } }
+const acNorm = (v) => String(v || '').trim().toLowerCase();
+const acIdOk = (id) => /^[a-z0-9_]{4,16}$/.test(id);
+const acDirtyNow = () => !!AC && acHash(acRaw()) !== AC.h;
+const acCode = (e) => String((e && (e.code || e.message)) || e || '');
+function acTime(ts) { if (!ts) return '—'; const d = new Date(ts), p = (n) => String(n).padStart(2, '0'); return `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function acSum(s) {
+  if (!s) return '（讀不到）';
+  const n = FREE.length + Object.keys(s.own || {}).filter(k => !FREE.includes(k)).length;
+  return `球隊 Lv.${s.lv || 1}・元寶 ${fmt(s.gem || 0)}・武將 ${n} 名・比賽 ${s.games || 0} 場`;
+}
+function acErr(e) {
+  const c = acCode(e);
+  if (/timeout/.test(c)) return '連線逾時，請確認網路後再試';
+  if (/^load$/.test(c)) return '這裡連不到雲端。帳號功能請用網站版：' + SITE_URL;
+  if (/email-already-in-use|credential-already-in-use/.test(c)) return '這個帳號名稱已經有人用了，換一個';
+  if (/invalid-credential|invalid-login|wrong-password|user-not-found|invalid-email/.test(c)) return '帳號或密碼不對';
+  if (/too-many-requests/.test(c)) return '嘗試太多次了，請過幾分鐘再試';
+  if (/network-request-failed/.test(c)) return '連不上網路，請確認網路後再試';
+  if (/weak-password/.test(c)) return '密碼太簡單，至少要 6 個字';
+  if (/operation-not-allowed/.test(c)) return '帳號功能還沒開放，請稍後再試';
+  if (/PERMISSION_DENIED/i.test(c)) return '雲端拒絕寫入，請稍後再試';
+  return '發生錯誤：' + c.slice(0, 80);
+}
+/** 大廳上方的帳號鈕：綠點已同步、黃點等上傳／重試、紅點要處理 */
+function acPill() {
+  const tx = $('acTx'), dot = $('acDot'); if (!tx) return;
+  let t = '綁定帳號', c = '';
+  if (AC) {
+    t = AC.lost ? '請重新登入' : acSt === 'conflict' ? '進度要確認' : AC.id;
+    c = AC.lost || acSt === 'conflict' ? 'bad' : acSt || acDirtyNow() ? 'wait' : 'ok';
+  }
+  tx.textContent = t; dot.className = 'acdot' + (c ? ' ' + c : '');
+}
+/** 存檔有變：等 5 秒沒有再變才上傳（一直在變也最多等 30 秒） */
+function acDirty() {
+  if (!AC || AC.lost || !acDirtyNow()) return;
+  if (!acFirst) acFirst = Date.now();
+  clearTimeout(acT);
+  acT = setTimeout(() => { acPush(); }, Math.max(0, Math.min(5000, acFirst + 30000 - Date.now())));
+  acPill();
+}
+async function acReady() {
+  await withTimeout(netInit(), 15000);
+  if (!AC) return false;
+  if (netUid !== AC.uid) { acLost(); return false; }
+  return true;
+}
+function acLost() { if (!AC) return; AC.lost = 1; acStore(); acSt = ''; acPill(); }
+/** 上傳這支手機的存檔；force＝內容沒變也傳（剛綁定、衝突時選「用這支手機的」） */
+async function acPush(force) {
+  clearTimeout(acT);
+  if (!AC || AC.lost || acSt === 'conflict' || acReloading) return;
+  if (acBusy) { acT = setTimeout(() => { acPush(force); }, 2000); return; }
+  const raw = acRaw(), h = acHash(raw);
+  if (!raw || (h === AC.h && !force)) { acFirst = 0; acPill(); return; }
+  acBusy = true; acSt = 'up'; acPill();
+  let again = false, denied = false;
+  try {
+    if (await acReady()) {
+      const rev = (AC.rev | 0) + 1;
+      AC.pend = { rev, h }; acStore();
+      await withTimeout(netDb.ref('lt/sv/' + AC.uid).update({ h: { rev, ts: Date.now(), dev: acDev(), hh: h, lv: (save && save.lv) | 0 }, d: raw }), 20000);
+      AC.rev = rev; AC.h = h; AC.at = Date.now(); delete AC.pend; acStore(); acSt = ''; acFirst = 0;
+      again = acDirtyNow();
+    }
+  } catch (e) {
+    acSt = 'err';
+    if (/PERMISSION_DENIED/i.test(acCode(e))) denied = true;   // 版本號對不上：另一支手機先存了
+    else acT = setTimeout(() => { acPush(); }, 30000);   // 網路問題：30 秒後再試
+  } finally { acBusy = false; acPill(); }
+  if (denied) { acLast = 0; await acCheck(); }
+  else if (again) acDirty();
+}
+/** 跟雲端比對：雲端比較新就載入（這支手機沒有新進度時）、兩邊都有新進度就問玩家、這支手機比較新就上傳 */
+async function acCheck() {
+  if (!AC || AC.lost || acBusy || acReloading) return;
+  acBusy = true; acLast = Date.now();
+  let next = '', hd = null;
+  try {
+    if (!(await acReady())) return;
+    hd = (await withTimeout(netDb.ref(`lt/sv/${AC.uid}/h`).get(), 10000)).val();
+    const lh = acHash(acRaw());
+    if (hd && AC.pend && hd.rev === AC.pend.rev && hd.hh === AC.pend.h) { AC.rev = hd.rev; AC.h = hd.hh; AC.at = hd.ts; }   // 上次送出時逾時，其實有送到
+    delete AC.pend;
+    if (acSt !== 'up') acSt = '';
+    if (!hd) { AC.rev = 0; next = 'push'; }
+    else if (hd.hh === lh) { AC.rev = hd.rev; AC.h = lh; AC.at = AC.at || hd.ts; }
+    else if (hd.rev === (AC.rev | 0)) next = 'push';
+    else if (hd.rev > (AC.rev | 0)) { if (lh === AC.h) next = 'pull'; else { acSt = 'conflict'; next = 'conflict'; } }
+    else { AC.rev = hd.rev; next = 'push'; }   // 雲端版本比這支手機記得的還舊（雲端被清過）：照雲端的版本號往下傳
+    acStore();
+  } catch (e) { acSt = 'err'; }
+  finally { acBusy = false; acPill(); }
+  if (next === 'push') acPush(true);
+  else if (next === 'pull') acPull(hd);
+  else if (next === 'conflict') acConflict(hd);
+}
+/** 雲端比較新、這支手機沒有新進度：載入雲端的（比賽中、有視窗開著時先不動，回大廳再問） */
+async function acPull(hd) {
+  if (running || !$('modal').hidden) { acSt = 'later'; acPill(); return; }
+  try {
+    const d = (await withTimeout(netDb.ref(`lt/sv/${AC.uid}/d`).get(), 15000)).val();
+    if (typeof d !== 'string' || !d) return;
+    if (running || !$('modal').hidden) { acSt = 'later'; acPill(); return; }
+    if (acDirtyNow()) { acLast = 0; acCheck(); return; }   // 這期間又有新進度：重新比對（會變成問玩家）
+    modal('<h2>載入最新進度</h2><div class="sum">另一支手機（或另一個瀏覽器）用這個帳號玩過，雲端有比較新的進度。按「好」載入。</div>',
+      [['好', () => { acApply(d, hd.rev, '已載入帳號的最新進度'); return false; }]]);
+  } catch (_) { acSt = 'err'; acPill(); }
+}
+/** 兩邊都有新進度：讓玩家選一份 */
+async function acConflict(hd) {
+  if (running || !$('modal').hidden) return;   // 帳號鈕會顯示「進度要確認」，回大廳或按帳號鈕再問
+  let d = null; try { d = (await withTimeout(netDb.ref(`lt/sv/${AC.uid}/d`).get(), 15000)).val(); } catch (_) {}
+  if (typeof d !== 'string' || !d) { acSt = 'err'; acPill(); return; }
+  if (running || !$('modal').hidden) return;
+  let cs = null; try { cs = JSON.parse(d); } catch (_) {}
+  modal(`<h2>兩邊的進度不一樣</h2><div class="sum">這支手機和雲端（另一支手機或另一個瀏覽器）各自玩過，都有新的進度，只能留一份。請選要留哪一份，沒選的那份會被蓋掉。</div>`
+    + `<div class="acbox"><b>這支手機</b><span>${acSum(save)}</span></div><div class="acbox"><b>雲端（${acTime(hd.ts)} 存的）</b><span>${acSum(cs)}</span></div>`,
+    [['用這支手機的', () => { AC.rev = hd.rev; acStore(); acSt = ''; acPush(true); ltoast('已用這支手機的進度蓋掉雲端'); }, true],
+     ['用雲端的', () => { acApply(d, hd.rev, '已換成雲端的進度'); return false; }]]);
+}
+/** 換成雲端的存檔：寫進這支手機、重新載入頁面（所有畫面重新讀存檔） */
+function acApply(d, rev, msg) {
+  try { localStorage.setItem(SAVE_KEY, d); } catch (_) { ltoast('存檔寫不進去'); return; }
+  AC.rev = rev; AC.h = acHash(d); AC.at = Date.now(); delete AC.pend; acStore(); acSt = '';
+  try { sessionStorage.setItem(AC_KEY + '_msg', msg || ''); } catch (_) {}
+  acReloading = true; clearTimeout(acT);
+  location.reload();
+}
+/** 開遊戲時（還沒讀存檔）：有綁帳號就先問雲端；雲端比較新、這支手機又沒有新進度 → 直接換成雲端的存檔再進大廳 */
+async function acBoot() {
+  acLoad();
+  try { acMsg = sessionStorage.getItem(AC_KEY + '_msg') || ''; sessionStorage.removeItem(AC_KEY + '_msg'); } catch (_) {}
+  if (!AC || AC.lost) return;
+  $('loading').textContent = '同步帳號進度…';
+  try {
+    await withTimeout(netInit(), 8000);
+    if (netUid !== AC.uid) { acLost(); return; }
+    const hd = (await withTimeout(netDb.ref(`lt/sv/${AC.uid}/h`).get(), 6000)).val();
+    if (!hd) return;
+    const lh = acHash(acRaw());
+    if (AC.pend && hd.rev === AC.pend.rev && hd.hh === AC.pend.h) { AC.rev = hd.rev; AC.h = hd.hh; delete AC.pend; acStore(); }
+    if (hd.rev > (AC.rev | 0) && hd.hh !== lh && lh === AC.h) {
+      const d = (await withTimeout(netDb.ref(`lt/sv/${AC.uid}/d`).get(), 10000)).val();
+      if (typeof d === 'string' && d) { localStorage.setItem(SAVE_KEY, d); AC.rev = hd.rev; AC.h = acHash(d); AC.at = Date.now(); acStore(); acMsg = acMsg || '已載入帳號的最新進度'; }
+    }
+  } catch (_) { acSt = 'err'; }   // 沒網路：先用這支手機的存檔，進大廳後再試
+}
+/** 進大廳後：顯示剛才的同步結果、開始監看（切到背景時先上傳、切回來時問雲端） */
+function acStart() {
+  if (acMsg) { ltoast(acMsg); acMsg = ''; }
+  acPill();
+  if (AC && !AC.lost) { acLast = 0; acCheck(); }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (acDirtyNow()) acPush(); } else acLobby(); });
+  addEventListener('pagehide', () => { if (acDirtyNow()) acPush(); });
+  if (window.LTDBG) window.LTDBG.ac = { get AC() { return AC; }, get st() { return acSt; }, check: acCheck, push: acPush, hash: acHash, raw: acRaw };
+}
+/** 回到大廳、從背景切回來：最多 15 秒問一次雲端；「進度要確認」時每次都問 */
+function acLobby() {
+  if (!AC || AC.lost || running) return;
+  if (acSt === 'conflict' || acSt === 'later' || Date.now() - acLast > 15000) { if (acSt === 'conflict' || acSt === 'later') acSt = ''; acLast = 0; acCheck(); }
+}
+/** 帳號鈕 */
+function acOpen() {
+  if (AC && !AC.lost) acPanel();
+  else acForm(AC && AC.lost ? 'in' : 'new');
+}
+function acForm(tab) {
+  const re = !!(AC && AC.lost);
+  const top = re ? `<div class="sum">這支手機的帳號登入失效了（可能在別的手機改了密碼）。請重新登入「<b>${esc(AC.id)}</b>」，登入後會比對兩邊的進度。</div>`
+    : `<div class="sum">綁定帳號後，進度會自動存到雲端。換手機、換瀏覽器或清掉瀏覽器資料，只要登入就能接著玩；兩支手機輪流玩也會同步。</div>`;
+  const tabs = `<div class="btnrow"><button class="chip${tab === 'new' ? ' sel' : ''}" id="acTNew">建立帳號</button><button class="chip${tab === 'in' ? ' sel' : ''}" id="acTIn">登入已有的帳號</button></div>`;
+  const idIn = `<label>帳號<input id="acId" maxlength="16" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="英文字母或數字 4～16 個字" value="${re ? esc(AC.id) : ''}"></label>`;
+  const f = tab === 'new'
+    ? `<div class="acf">${idIn}<label>密碼<input id="acPw" type="password" maxlength="64" autocomplete="new-password" placeholder="至少 6 個字"></label><label>再輸入一次密碼<input id="acPw2" type="password" maxlength="64" autocomplete="new-password"></label>`
+      + `<div class="hint">會用這支手機目前的進度建立（${acSum(save)}）。帳號不分大小寫；忘記密碼沒辦法找回，請記好。</div><button class="sbtn" id="acGo">建立帳號</button></div>`
+    : `<div class="acf">${idIn}<label>密碼<input id="acPw" type="password" maxlength="64" autocomplete="current-password"></label>`
+      + (re ? '' : `<div class="hint">登入後，這支手機目前的進度（${acSum(save)}）會換成帳號裡的進度。</div>`) + `<button class="sbtn" id="acGo">登入</button></div>`;
+  modal(`<h2>帳號</h2>${top}${tabs}${f}<div id="acMsg" class="rdmsg"></div>`, [['關閉', null, true]]);
+  $('acTNew').onclick = () => acForm('new'); $('acTIn').onclick = () => acForm('in');
+  $('acGo').onclick = () => {
+    const say = (t) => { const el = $('acMsg'); if (el) el.textContent = t; };
+    if (acWork) return;
+    if (tab === 'new') acCreate($('acId').value, $('acPw').value, $('acPw2').value, say);
+    else acLogin($('acId').value, $('acPw').value, say);
+  };
+}
+/** 建立帳號：把這支手機的匿名登入升級成帳號（代號不變），再上傳目前的進度 */
+async function acCreate(rawId, pw, pw2, say) {
+  const id = acNorm(rawId);
+  if (!acIdOk(id)) { say('帳號要用英文字母、數字或底線，4～16 個字'); return; }
+  if (pw.length < 6) { say('密碼至少要 6 個字'); return; }
+  if (pw !== pw2) { say('兩次輸入的密碼不一樣'); return; }
+  acWork = true; say('建立中…');
+  try {
+    await withTimeout(netInit(), 15000);
+    const auth = firebase.auth();
+    let u = auth.currentUser;
+    if (!u || !u.isAnonymous) { if (u) await auth.signOut(); u = (await withTimeout(auth.signInAnonymously(), 15000)).user; }
+    const r = await withTimeout(u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(id + AC_DOM, pw)), 15000);
+    netUid = r.user.uid;
+    AC = { id, uid: netUid, rev: 0, h: '', at: 0 }; acSt = ''; acStore();
+    await acPush(true);
+    acPill();
+    modal(`<h2>帳號建立好了</h2><div class="sum">帳號：<b>${esc(id)}</b><br>${AC && AC.rev ? '這支手機的進度已經存到雲端，之後會自動同步。' : '進度還沒上傳成功，連上網路後會自動上傳。'}<br>換手機時，在新手機按大廳上方的「綁定帳號」→「登入已有的帳號」。</div>`, [['好', null]]);
+  } catch (e) { say(acErr(e)); }
+  finally { acWork = false; }
+}
+/** 登入已有的帳號：載入帳號的進度（雲端還沒有就用這支手機的存上去）；同一個帳號重新登入就照平常比對 */
+async function acLogin(rawId, pw, say) {
+  const id = acNorm(rawId);
+  if (!acIdOk(id) || !pw) { say('請輸入帳號和密碼'); return; }
+  acWork = true; say('登入中…');
+  try {
+    await withTimeout(netInit(), 15000);
+    const r = await withTimeout(firebase.auth().signInWithEmailAndPassword(id + AC_DOM, pw), 15000);
+    netUid = r.user.uid;
+    if (AC && AC.id === id && AC.uid === netUid) {
+      delete AC.lost; acSt = ''; acStore(); $('modal').hidden = true; acPill(); ltoast('已重新登入'); acLast = 0; acCheck(); return;
+    }
+    const hd = (await withTimeout(netDb.ref(`lt/sv/${netUid}/h`).get(), 10000)).val();
+    AC = { id, uid: netUid, rev: 0, h: '', at: 0 }; acSt = ''; acStore();
+    if (!hd) {
+      await acPush(true); acPill();
+      modal(`<h2>登入成功</h2><div class="sum">帳號 <b>${esc(id)}</b> 在雲端還沒有進度，已經用這支手機的進度存上去了，之後會自動同步。</div>`, [['好', null]]);
+      return;
+    }
+    const d = (await withTimeout(netDb.ref(`lt/sv/${netUid}/d`).get(), 15000)).val();
+    if (typeof d !== 'string' || !d) throw new Error('讀不到雲端存檔');
+    acApply(d, hd.rev, `已登入 ${id}，載入帳號的進度`);
+  } catch (e) { say(acErr(e)); }
+  finally { acWork = false; }
+}
+async function acLogout() {
+  if (acDirtyNow()) { try { await acPush(); } catch (_) {} }
+  clearTimeout(acT); AC = null; acSt = ''; acStore(); acPill();
+  try { const auth = firebase.auth(); await auth.signOut(); netUid = (await withTimeout(auth.signInAnonymously(), 15000)).user.uid; }
+  catch (_) { netDb = null; netUid = null; netIniting = null; }
+  ltoast('已登出帳號');
+}
+/** 已綁定：帳號資訊、立即同步、改密碼、登出 */
+function acPanel() {
+  const st = acSt === 'conflict' ? '兩邊的進度不一樣，按「立即同步」選要留哪一份'
+    : acSt === 'up' ? '上傳中…' : acSt === 'err' ? '上次同步失敗（可能沒網路），會自動再試'
+    : acSt === 'later' ? '雲端有比較新的進度，按「立即同步」載入'
+    : acDirtyNow() ? '有新進度，幾秒後自動上傳' : `已同步（${acTime(AC.at)}）`;
+  modal(`<h2>帳號</h2><div class="acbox"><b>帳號</b><span>${esc(AC.id)}</span></div><div class="acbox"><b>雲端存檔</b><span>${st}</span></div>`
+    + `<div class="hint">進度會自動上傳。換手機時，在新手機按大廳上方的「綁定帳號」→「登入已有的帳號」。</div>`
+    + `<div class="btnrow"><button class="chip" id="acSync">立即同步</button><button class="chip" id="acPwB">改密碼</button><button class="chip" id="acOut">登出</button></div>`
+    + `<div id="acPwF" class="acf" hidden><label>目前的密碼<input id="acPo" type="password" maxlength="64" autocomplete="current-password"></label><label>新密碼<input id="acPn" type="password" maxlength="64" autocomplete="new-password" placeholder="至少 6 個字"></label><label>再輸入一次新密碼<input id="acPn2" type="password" maxlength="64" autocomplete="new-password"></label><button class="sbtn" id="acPwGo">改密碼</button></div>`
+    + `<div id="acMsg" class="rdmsg"></div>`, [['關閉', null, true]]);
+  const say = (t, ok) => { const el = $('acMsg'); if (el) { el.textContent = t; el.style.color = ok ? '#7fe08a' : ''; } };
+  $('acSync').onclick = async () => {
+    if (acBusy) { say('同步中，請稍等', true); return; }
+    $('modal').hidden = true;
+    if (acSt === 'conflict' || acSt === 'later' || acSt === 'err') acSt = '';
+    if (acDirtyNow()) await acPush(); else await acCheck();
+    if ($('modal').hidden) ltoast(acSt === 'err' ? '同步失敗，請確認網路' : acSt === 'conflict' ? '兩邊的進度不一樣' : '已同步');
+  };
+  $('acPwB').onclick = () => { $('acPwF').hidden = !$('acPwF').hidden; };
+  $('acOut').onclick = () => {
+    modal('<h2>登出帳號</h2><div class="sum">登出後，這支手機會留著目前進度的副本，但之後不會再同步；在這支手機繼續玩的進度也不會存到帳號裡。</div>',
+      [['取消', () => { acPanel(); return false; }, true], ['登出', () => { acLogout(); }]]);
+  };
+  $('acPwGo').onclick = async () => {
+    const o = $('acPo').value, n = $('acPn').value, n2 = $('acPn2').value;
+    if (n.length < 6) { say('新密碼至少要 6 個字'); return; }
+    if (n !== n2) { say('兩次輸入的新密碼不一樣'); return; }
+    if (acWork) return;
+    acWork = true; say('修改中…', true);
+    try {
+      await withTimeout(netInit(), 15000);
+      const u = firebase.auth().currentUser;
+      if (!u || !AC || u.uid !== AC.uid) { acLost(); throw new Error('auth/invalid-credential'); }
+      await withTimeout(u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(AC.id + AC_DOM, o)), 15000);
+      await withTimeout(u.updatePassword(n), 15000);
+      $('acPwF').hidden = true; say('密碼改好了。其他手機要用新密碼重新登入。', true);
+    } catch (e) { say(/invalid-credential|invalid-login|wrong-password/.test(acCode(e)) ? '目前的密碼不對' : acErr(e)); }
+    finally { acWork = false; }
+  };
+}
 const lvDots = (lv, max = 5) => `<span class="dots">${'●'.repeat(lv)}<span>${'●'.repeat(Math.max(0, max - lv))}</span></span>`;
 
 // ───────── 大廳：主將站在球場上運球 ─────────
@@ -12283,6 +12590,7 @@ function openLobby() {
   running = false; paused = false; ended = false;
   clearMatchRigs(); lgReset(); show('lobby'); renderLobby();
   rkLobbyUi(); if (save.rk && !rkLobbyOn) netInit().then(rkWatchQ).catch(() => {});   // 打過排位：大廳排位鈕顯示有幾人在排
+  acLobby();   // 帳號同步：回大廳時問一次雲端
   qkInit(save);   // 開著遊戲跨過活動結束時間也要換
   nnInit(save); if (nnLobbyNote()) return;   // 春節活動：開始、結束的公告
   if (save.qkNew && !save.welcome) {
@@ -12375,7 +12683,7 @@ function openLobby() {
 }
 function renderLobby() {
   const h = HMAP[save.main];
-  $('lbName').textContent = save.name; faceTo($('lbAva'), save.main);
+  $('lbName').textContent = save.name; faceTo($('lbAva'), save.main); acPill();
   { const fr = save.rk && save.rk.frame, c = fr ? RK_TIERS[fr.i][2] : ''; $('lbAva').style.borderColor = c; $('lbAva').style.boxShadow = c ? '0 0 1.6vmin ' + c : ''; }   // 排位州牧以上的頭像框
   $('lbLv').textContent = save.lv; $('lbXp').style.width = (save.lv >= MAXLV ? 100 : clamp(save.exp / expNeed(save.lv) * 100, 0, 100)) + '%';
   $('lbHero').textContent = h.name; $('lbTitle').textContent = `${LEGEND.includes(save.main) ? `${ARMOR.includes(save.main) ? '器鎧' : SPRING.includes(save.main) ? '春節' : TIGER.includes(save.main) ? '虎符' : '傳奇'} ${starOf(save.main)} 星・` : ''}Lv${hs(save.main).lv}・${ADV_NM[hs(save.main).adv]}・${POS[h.pos] || ''}`;
@@ -14386,6 +14694,7 @@ $('rkBack').addEventListener('click', () => openLobby());
 $('netBack').addEventListener('click', () => { if (NET) netLeave(); openLobby(); });
 $('goBtn').addEventListener('click', () => { startMatch(pickTeams()); });
 $('rdBtn').addEventListener('click', openRedeem);
+$('acBtn').addEventListener('click', acOpen);
 $('fsBtn').addEventListener('click', () => {
   const el = document.documentElement;
   const p = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null;
@@ -14474,7 +14783,7 @@ async function syncTestPage() {
 
 // ───────── 新版本提示：GitHub Pages 讓手機把頁面留 10 分鐘，遊戲開著也不會自己換新 ─────────
 // deploy.ps1 每次發布把 PAGE_V 和 ver.txt 寫成同一個發布編號（14 位數）；手機定時抓 ver.txt（只有十幾個字），比較新就在大廳問要不要更新
-const PAGE_V = '20261218120520';
+const PAGE_V = '20261218145558';
 let vcNew = '', vcAt = 0, vcAskAt = 0;
 async function vcCheck() {
   if (PAGE_V === '0' || location.protocol === 'file:') return;
@@ -14504,11 +14813,13 @@ window.onLtReady = function () {
   if (/[?&]synctest/.test(location.search)) { syncTestPage(); return; }   // 一致性測試：不載入存檔、不進大廳
   HEROES = JSON.parse(LT.heroes());
   HMAP = {}; HEROES.forEach(h => HMAP[h.id] = h); HEROES = HEROES.filter(h => !h.npc);   // 祟（挑戰關的小妖）只放進 HMAP，不進武將清單
-  save = loadSave(); persist();
-  fillIcons();
-  $('loading').hidden = true;
-  openLobby();
-  vcStart();
+  acBoot().then(() => {   // 有綁帳號：先跟雲端比對，雲端比較新就先換成雲端的存檔再讀
+    save = loadSave(); persist();
+    fillIcons();
+    $('loading').hidden = true;
+    openLobby();
+    vcStart(); acStart();
+  });
 };
 try { main([]); } catch (e) { $('loading').textContent = '載入失敗：' + e.message; }
 requestAnimationFrame(frame);
