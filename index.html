@@ -760,7 +760,7 @@ tr.me td{color:#ffe08a}
   <div id="lgBar" hidden><div class="lgk" id="lgKind"></div><div class="lgt"><i id="lgFill"></i></div><div class="lgv" id="lgVal"></div></div>
   <div id="yiSuns" hidden></div>
   <button id="bPause" aria-label="暫停"><b class="bi" id="pauseIc"></b></button>
-  <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／封蓋／籃板 左鍵或 J（按一下出手，出手前再按一次＝假投）　傳球 右鍵或 K（按久＝高吊）<br>跳／抄截 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　指定傳球 1／2　換人操作 V　暫停 P</div>
+  <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／封蓋／籃板 左鍵或 J（按一下出手，出手前再按一次＝假投）　傳球 右鍵或 K（按久＝高吊）<br>跳／抄截 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　指定傳球 1／2　換人操作 V　暫停 P　<b>別按 Ctrl＋W（會關掉分頁）</b></div>
 </div>
 
 <section id="lobby" class="lobby" hidden>
@@ -1624,7 +1624,15 @@ function updateArena(dt, t) {
   if (running && cur) benchFrame(dt, t);
 }
 /** 板凳：沒上場的武將坐在場邊看球，自己隊進球會跳起來 */
-function clearBench() { ARENA.bench.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); }); ARENA.bench = []; }
+function clearBench() { ARENA.bench.forEach(freeRig); ARENA.bench = []; }
+/** 人物模型收掉：從場上拿走，貼圖和形狀佔的顯示卡記憶體也還回去（只拿走不還的話，每打一場就多佔一些）。共用的形狀下次畫到會自己再傳一次。 */
+function freeRig(r) {
+  for (const o of r ? [r.root, r.shadow] : []) {
+    if (!o) continue;
+    scene.remove(o);
+    o.traverse(m => { if (m.geometry) m.geometry.dispose(); for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x && x.map) x.map.dispose(); });
+  }
+}
 function buildBench(used) {
   clearBench();
   HEROES.map(h => h.id).filter(id => !used.includes(id) && LOOK[id]).slice(0, 3).forEach((id, i) => {
@@ -5505,7 +5513,7 @@ let mcfg = { diff: 1, min: 4, net: false };
 function startMatch(teams) {
   lsStop();   // 上一場是同步計算（連線、排位）：收掉
   lastTeams = teams;
-  rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); });
+  rigs.forEach(freeRig);
   // 潛能：你隊上的武將都帶自己的潛能（隊友也算），對手沒有
   const pots = teams.home.map(id => potStr(id)).concat(teams.away.map(() => '')).join(';');
   // 養成：你隊上的武將照存檔的等級、技能等級、帶上場的動作技；對手照難度
@@ -5519,7 +5527,7 @@ function startMatch(teams) {
 }
 /** 比賽畫面開始（單機、連線房主、連線其他玩家共用）：cur 已經是第一格。 */
 function enterHud(tags) {
-  rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); });
+  rigs.forEach(freeRig);
   rigs = cur.p.map(p => buildRig(p.h, p.tm, tags && p.cid ? tags[p.cid] : ''));
   buildBench(cur.p.map(p => p.h)); Q.skip = 3; Q.n = Q.t = 0; ARENA.cheer = 0.5; ARENA.flash = null; ARENA.jumbo.key = "";
   $('toasts').innerHTML = ''; $('bubbles').innerHTML = ''; $('pops').innerHTML = ''; POPS.length = 0;
@@ -5636,10 +5644,22 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyP' || e.code === 'Escape') { togglePause(); e.preventDefault(); return; }
   if (e.repeat) { if (KEYMAP[e.code] || e.code.startsWith('Arrow')) e.preventDefault(); return; }
   inp.keys[e.code] = true;
+  if (e.key === 'Control' || e.ctrlKey) ctrlTip();
   const a = KEYMAP[e.code]; if (a) { actDown(a); e.preventDefault(); }
-  if (e.code.startsWith('Arrow')) e.preventDefault();
+  if (e.code.startsWith('Arrow') || (e.ctrlKey && /^Key[WASD]$/.test(e.code))) e.preventDefault();   // Ctrl＋S、Ctrl＋D、Ctrl＋A 不跳出瀏覽器的視窗
   if (touchMode) setTouch(false);
 });
+// 電腦：Ctrl＋W 會把整個分頁關掉（Minecraft 的加速是 Ctrl，很容易順手按到，看起來就像遊戲閃退）。
+// 比賽中按到 Ctrl 就提醒；真的要關分頁、重新整理時瀏覽器會先問一次，比賽先暫停
+let ctrlTipAt = -1e9, keysLocked = false;
+function ctrlTip() { const n = performance.now(); if (n - ctrlTipAt < 20000 || (keysLocked && document.fullscreenElement)) return; ctrlTipAt = n; toast('加速是 Shift！Ctrl＋W 會把遊戲分頁關掉', 'big'); }
+addEventListener('beforeunload', e => {
+  if (!running || ended) return;
+  resetInput(); if (!mcfg.net) togglePause(true);
+  e.preventDefault(); e.returnValue = '比賽還沒打完';
+});
+/** 電腦按「全螢幕」時連 Ctrl＋W、Ctrl＋T、Ctrl＋N 也交給遊戲（Chrome、Edge 才有），按到不會關分頁 */
+function lockKeys() { try { if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['KeyW', 'KeyT', 'KeyN']).then(() => { keysLocked = true; }, () => {}); } catch (_) {} }
 addEventListener('keyup', e => { inp.keys[e.code] = false; const a = KEYMAP[e.code]; if (a) actUp(a); });
 canvas.addEventListener('mousedown', e => { if (!running || touchMode) return; if (e.button === 0) actDown('shoot'); if (e.button === 2) actDown('pass'); });
 addEventListener('mouseup', e => { if (e.button === 0) actUp('shoot'); if (e.button === 2) actUp('pass'); });
@@ -12858,6 +12878,7 @@ let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  bbTick(now);
   resize();
   let vo = false;   // 這一格有沒有用 setViewOffset（培養畫面把武將移到畫面某一塊）
   if (running && cur) {
@@ -13631,13 +13652,13 @@ const lobbyPlate = (() => {
 const lobbyLight = new THREE.PointLight(0xffd29a, 0, 10); /* 卡通材質受光比較強，大廳燈調弱 */ lobbyLight.position.set(1.4, 2.8, 11.8); scene.add(lobbyLight);
 function ensureLobbyRig(id = save.main) {
   if (!lobbyRig || lobbyId !== id) {
-    if (lobbyRig) { scene.remove(lobbyRig.root); scene.remove(lobbyRig.shadow); }
+    freeRig(lobbyRig);
     lobbyRig = buildRig(id, 0); lobbyId = id; lobbyRig.label.visible = false;
   }
   lobbyRig.root.visible = lobbyRig.shadow.visible = true; lobbyPlate.visible = true; lobbyLight.intensity = 0.55;
 }
 function hideLobbyRig() { if (lobbyRig) lobbyRig.root.visible = lobbyRig.shadow.visible = false; lobbyPlate.visible = false; lobbyLight.intensity = 0; }
-function clearMatchRigs() { meMarkReset(); clearBench(); wkReset(); HFX.reset(); for (const f of FXS) { scene.remove(f.m); f.m.material.dispose(); } FXS.length = 0; rebOut = null; rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); }); rigs = []; ringMe.visible = ringMark.visible = ringHold.visible = false; $('bubbles').innerHTML = ''; }
+function clearMatchRigs() { meMarkReset(); clearBench(); wkReset(); HFX.reset(); for (const f of FXS) { scene.remove(f.m); f.m.material.dispose(); } FXS.length = 0; rebOut = null; rigs.forEach(freeRig); rigs = []; ringMe.visible = ringMark.visible = ringHold.visible = false; $('bubbles').innerHTML = ''; }
 /** 武將培養、潛能畫面：武將畫在 el 這塊區域正中間（setViewOffset 只平移畫面、不改相機方向），可以拖曳轉身。 */
 let showRy = -0.3;
 function showcaseFrame(t, dt, el, id) {
@@ -15128,7 +15149,7 @@ function netStart() {
 }
 function netBeginHost(g) {
   lsStop();
-  rigs.forEach(r => { scene.remove(r.root); scene.remove(r.shadow); });
+  rigs.forEach(freeRig);
   const err = LT.startNet(g.home.join(','), g.away.join(','), g.ctrl.join(','), netUid, g.diff, g.min, g.seed, 1, g.pots, g.slots);
   if (err) { ltoast('開賽失敗，請再試一次'); console.error(err); return; }
   const k = g.ctrl.indexOf(netUid);
@@ -15816,7 +15837,7 @@ $('fsBtn').addEventListener('click', () => {
   const el = document.documentElement;
   const p = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen ? el.webkitRequestFullscreen() : null;
   const no = () => ltoast('這裡不能全螢幕');
-  if (p && p.then) p.then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (_) {} }).catch(no); else no();
+  if (p && p.then) p.then(() => { lockKeys(); try { screen.orientation.lock('landscape').catch(() => {}); } catch (_) {} }).catch(no); else no();
 });
 $('lbName').addEventListener('click', () => {
   modal('<h2>球隊名稱</h2><input id="nmIn" maxlength="8">', [['取消', null, true], ['確定', () => { const v = $('nmIn').value.trim().slice(0, 8); if (v) { save.name = v; persist(); renderLobby(); } }]]);
@@ -15898,9 +15919,42 @@ async function syncTestPage() {
   draw(verdict, `<p>結果代碼：<b style="font-size:22px;letter-spacing:2px">${code}</b></p><p style="opacity:.8">請把「全部一致」或「不一致」和結果代碼回報給我。</p>`);
 }
 
+// ───────── 比賽中斷紀錄 ─────────
+// 比賽中每 3 秒記一筆，正常打完、離開、自己關分頁都會清掉或註記；下次開遊戲還留著＝比賽中真的當掉，把當時的狀況顯示出來
+const BB_KEY = SAVE_KEY + '_run';
+let bbT = 0, bbN = 0;
+function bbPut(q) {
+  try {
+    const i = renderer.info.memory, pm = performance.memory;
+    localStorage.setItem(BB_KEY, JSON.stringify({ q, at: Date.now(), v: PAGE_V, t: cur ? cur.t : 0, h: cur ? cur.p.map(p => p.h).join(',') : '', me: cur ? cur.me : -1, k: mcfg.rk ? '排位' : mcfg.net ? '連線' : mcfg.nian ? '年獸' : '單機', n: bbN, up: Math.round(performance.now() / 60000), hi: Q.hi ? 1 : 0, mb: pm ? Math.round(pm.usedJSHeapSize / 1e6) : 0, tx: i.textures, ge: i.geometries }));
+  } catch (_) {}
+}
+function bbTick(now) {
+  if (running && !ended && cur) { if (!bbT) bbN++; if (!bbT || now - bbT > 3000) { bbT = now; bbPut(0); } }
+  else if (bbT) { bbT = 0; try { localStorage.removeItem(BB_KEY); } catch (_) {} }
+}
+addEventListener('pagehide', () => { if (bbT) bbPut(1); });   // 自己關掉或重新整理
+document.addEventListener('visibilitychange', () => { if (bbT) { if (document.hidden) bbPut(2); else bbT = 1; } });   // 切到別的程式（手機可能順便把網頁收掉，不算當機）
+function bbTell() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(BB_KEY) || 'null'); } catch (_) {}
+  if (!o) return;
+  const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  if (o.q === 0 && Date.now() - o.at < 7000 && !(nav && nav.type === 'reload')) return;   // 另一個分頁正在打比賽
+  try { localStorage.removeItem(BB_KEY); } catch (_) {}
+  if (o.q !== 0) return;
+  const s = Math.floor((o.t || 0) / 20), hs = String(o.h || '').split(',').map(id => (HMAP[id] || {}).name || id);
+  const msg = `<h2>上一場比賽中途當掉了</h2><div class="sum">遊戲在比賽打到一半時突然中斷，存檔沒有受影響，但那一場沒有獎勵。如果常常這樣，把這個畫面截圖回報就能查原因。<br><br>`
+    + `時間：${esc(new Date(o.at).toLocaleString('zh-TW'))}<br>比賽：${esc(o.k)}，開打 ${Math.floor(s / 60)} 分 ${s % 60} 秒，這次開遊戲後的第 ${o.n | 0} 場（已經玩了 ${o.up | 0} 分鐘）<br>`
+    + `武將：${esc(hs.slice(0, 3).join('、'))} 對 ${esc(hs.slice(3).join('、'))}<br>畫質：${o.hi ? '高' : '低'}，記憶體 ${o.mb | 0} MB，貼圖 ${o.tx | 0}，形狀 ${o.ge | 0}，版本 ${esc(o.v)}</div>`;
+  let n = 0;
+  const go = () => { if ($('modal').hidden && !running && !$('lobby').hidden) modal(msg, [['知道了', null]]); else if (++n < 120) setTimeout(go, 1000); };
+  setTimeout(go, 600);
+}
+
 // ───────── 新版本提示：GitHub Pages 讓手機把頁面留 10 分鐘，遊戲開著也不會自己換新 ─────────
 // deploy.ps1 每次發布把 PAGE_V 和 ver.txt 寫成同一個發布編號（14 位數）；手機定時抓 ver.txt（只有十幾個字），比較新就在大廳問要不要更新
-const PAGE_V = '20261220055749';
+const PAGE_V = '20261220085605';
 let vcNew = '', vcAt = 0, vcAskAt = 0;
 async function vcCheck() {
   if (PAGE_V === '0' || location.protocol === 'file:') return;
@@ -15935,7 +15989,7 @@ window.onLtReady = function () {
     fillIcons();
     $('loading').hidden = true;
     openLobby();
-    vcStart(); acStart();
+    vcStart(); acStart(); bbTell();
   });
 };
 try { main([]); } catch (e) { $('loading').textContent = '載入失敗：' + e.message; }
