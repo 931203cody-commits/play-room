@@ -918,7 +918,7 @@ tr.me td{color:#ffe08a}
     <div class="detail"><b>武將培養</b>：每名武將有自己的等級（最高 Lv30），每升一級全能力 +0.4。上場比賽會拿經驗，也可以用「軍糧」直接升級。等級到上限（一階 Lv10、二階 Lv20）要用「將印」進階才能繼續升，每進一階全能力 +2。Lv10、Lv20 各多一個動作技欄位。</div>
     <div class="detail"><b>技能天賦</b>：必殺、招牌、被動和每個動作技都有一條 6 格的天賦線，自己挑先點哪個技能。三格「成功率 +3%」（招牌還會縮短冷卻）、兩格「能力 +1」（照技能種類加，例如投籃技加中投、三分），最後一格「技能卡」解鎖這招的特殊效果。點亮用對應的技能書（投籃、切入、傳球、防守、籃板書；必殺和招牌用兵法書、被動用心得）加銅錢，後面幾格要武將等級，技能卡要武將 Lv25 和一本名將秘卷。動作技可以自己挑要帶哪幾個上場。</div>
     <div class="detail"><b>獎勵</b>：每場比賽拿球隊經驗、武將經驗、銅錢、元寶、潛能、技能書和軍糧；贏球、難度高、時間長拿得多。將軍、霸王贏球有機會拿將印和名將秘卷。球隊升級送元寶 50、將印 1、潛能材料 1000、潛能精華 100、軍糧 10。</div>
-    <div class="detail"><b>虎符奪寶</b>：「武將招募」上方切到虎符奪寶。轉盤轉一次用奪寶券 1 張（或元寶 80、十次 720），會轉到軍糧、銅錢、潛能材料、潛能精華、技能書、將印、招募令或虎符；每轉一次幸運值 +1，滿 60 下一轉一定是虎符 ×5。奪寶券：每天第一場勝利 +1、球隊升一級 +1。虎符到「虎符商店」換招募池抽不到、銅錢也買不到的武將（目前有齊天大聖・孫悟空、二郎神、后羿、殿堂武將花木蘭、武鄉侯、李白、神殿武將哪吒、嫦娥、豬八戒，各 15 虎符入隊、每升一星 6 虎符；現在是第四期「醉鬧蟠桃會」），也能用 3 虎符換名將秘卷。</div>
+    <div class="detail"><b>虎符奪寶</b>：「武將招募」上方切到虎符奪寶。轉盤轉一次用奪寶券 1 張（或元寶 80、十次 720），會轉到軍糧、銅錢、潛能材料、潛能精華、技能書、將印、招募令或虎符；每轉一次幸運值 +1，滿 60 下一轉一定是虎符 ×5。奪寶券：每天第一場勝利 +1、球隊升一級 +1。虎符到「虎符商店」換招募池抽不到、銅錢也買不到的武將（目前有齊天大聖・孫悟空、二郎神、后羿、貂蟬、曹仁、殿堂武將呂布・三英戰呂布、花木蘭、武鄉侯、李白、神殿武將哪吒、嫦娥、豬八戒、夸父，各 15 虎符入隊、每升一星 6 虎符；現在是第四期「醉鬧蟠桃會」），也能用 3 虎符換名將秘卷。</div>
     <div class="detail"><b>春節活動「年獸來襲」</b>：除夕 2027/2/5 00:00 到元宵 2/20 23:59（台灣時間），大廳左邊「年獸來襲」。你的 3 人隊打年獸＋兩隻小妖「祟」：每 20 秒場邊冒出一串鞭炮，撿起來按擋拆鈕（電腦 F）丟向年獸，炸到他受驚 1.5 秒、球掉出來；你隊每進一球自家籃架貼一副春聯（最多 3 副），年獸靠近會變慢。小年、除夕、初一三關，打完初一開「年年有餘」無限層。打贏拿紅包，拿去換年獸入隊（300）、年糕（年獸升星）和其他材料；大年初一到初七每天登入領紅包袋。</div>
     <div class="detail">規則：3 對 3 半場，時間到分數高的贏，平手延長 1 分鐘，再平手驟死。隊友與對手隨機。</div>
   </div>
@@ -962,7 +962,7 @@ tr.me td{color:#ffe08a}
 <div id="ltoast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="core.js?v=a19f872d5c39"></script>
+<script src="core.js?v=33042b89df5e"></script>
 <script>
 "use strict";
 (function () {
@@ -1023,6 +1023,9 @@ const LOOK = {
   // 虎符・貂蟬「閉月」（網頁版自己畫，取材《三國演義》連環計、鳳儀亭和民間拜月）：雙環高髻插金步搖、月牙花鈿、淡粉長衫＋緋紅半臂、紅綢腰帶、兩條會飄的紅水袖、
   // 背後白月牙上印號碼、白底紅繡花鞋；號碼 15＝十五月圓
   diaochan:  { skin: 0xfae0d2, hair: 0x120d12, head: 0xf2c6ce, trim: 0xa60c1c, extra: 0xf0c050, num: 15, acc: 0xff6a8a },
+  // 殿堂・呂布「三英戰呂布」（網頁版自己畫，照《三國演義》第五回的描寫：三叉束髮紫金冠、體掛百花袍、獸面吞頭連環鎧、腰繫勒甲玲瓏獅蠻帶、手持畫戟）：
+  // 兩根會甩的長雉尾、大紅球衣金線百花、獅頭腰帶、火焰馬鬃球鞋、背上方天畫戟；號碼 33＝三英、三盞燈
+  fengxian:  { skin: 0xe9c39a, hair: 0x15100e, head: 0x5a2a80, trim: 0xf0c040, extra: 0xc8141e, num: 33, acc: 0xff3a2a },
   // 虎符・神殿夸父「逐日」（網頁版自己畫，照《山海經》「珥兩黃蛇，把兩黃蛇」）：古銅色巨人、蓬亂長髮綁朱紅頭帶、兩耳黃蛇、腕纏黃蛇、橘金球衣太陽紋、赤腳、背上桃木杖；
   // kuafu_d＝神格「一步千里」冷卻中，耳朵上的黃蛇盤起來睡；號碼 1＝一步千里
   kuafu:     { skin: 0xb8784a, hair: 0x24160e, head: 0xd8502a, trim: 0xffd23a, extra: 0xe8892a, num: 1, acc: 0xffb02a },
@@ -1047,13 +1050,13 @@ const LOOK = {
   sui:       { skin: 0x1a1420, hair: 0x0e0a12, head: 0x2a2030, trim: 0x6a3a7a, extra: 0x1a1420, num: 4, acc: 0xff3a4a },
 };
 /** 傳奇武將（限定招募、銅錢購買、虎符商店），不在免費名單裡 */
-const LEGEND = ['huangzhong', 'zhouyu', 'ganning', 'xuchu', 'machao', 'sunce', 'taishici', 'zhanghe', 'sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'zuoci', 'caoren', 'kuafu', 'diaochan', 'qikai', 'hongtang', 'nian'];
+const LEGEND = ['huangzhong', 'zhouyu', 'ganning', 'xuchu', 'machao', 'sunce', 'taishici', 'zhanghe', 'sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'zuoci', 'caoren', 'kuafu', 'diaochan', 'fengxian', 'qikai', 'hongtang', 'nian'];
 /** 第二批傳奇（必殺 40 氣勢） */
 const LEGEND2 = ['machao', 'sunce', 'taishici', 'zhanghe'];
 /** 虎符商店的武將（招募池、銅錢都買不到，只能用虎符換；之後的新武將都放這裡） */
-const TIGER = ['sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'caoren', 'kuafu', 'diaochan'];
+const TIGER = ['sunwukong', 'erlang', 'houyi', 'mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'caoren', 'kuafu', 'diaochan', 'fengxian'];
 /** 殿堂武將（照 Minecraft 版：六個動作技全部帶上場、每隊最多一名；武鄉侯和臥龍是同一個人，不能同隊） */
-const HALL = ['mulan', 'wuhou', 'libai', 'nezha', 'change', 'bajie', 'zuoci', 'kuafu', 'nian'];
+const HALL = ['mulan', 'wuhou', 'libai', 'fengxian', 'nezha', 'change', 'bajie', 'zuoci', 'kuafu', 'nian'];
 /** 神殿武將（虎符第四期，比殿堂再高一階：多一個神格、七個動作技全部帶上場；跟殿堂合計每隊最多一名，所以也放在 HALL） */
 const TEMPLE = ['nezha', 'change', 'bajie', 'zuoci', 'kuafu', 'nian'];
 /** 限時聯動・器鎧（來源：B站器鎧廚俠）：業火器鎧、紅湯器鎧；七個動作技全部帶上場，跟殿堂、神殿合計每隊最多一名（業火＋紅湯同隊例外＝羈絆「好久不見」） */
@@ -1115,6 +1118,22 @@ function dcShot(p, a) {
   const dx = DC_MOON[0] - p.x, dz = DC_MOON[2] - p.z, l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l, u = (T - 8) / 19, D = 3.5 - u * 0.4, sd = 1.25 - u * 0.2;   // 她在畫面左邊，明月在右邊
   return [-ux * D - uz * sd, 0.62, -uz * D + ux * sd, ux * 2.2 - uz * 0.85, 2.05, uz * 2.2 + ux * 0.85, 46 - u * 3, cut];
 }
+let lbShotI = -1, lbTh = 0;   // 呂布特寫演到第幾鏡（-1＝沒有在演）
+/** 呂布必殺特寫（比賽不暫停）：開場 1.3 秒 ①虎牢關城門前的大走馬燈，鏡頭往燈紙衝進去 ②燈裡面：他掄著畫戟站正中央，三騎影子繞著他轉；換到第二段 0.7 秒 ③戟光把燈紙劃開，赤兔衝出來 */
+function lbShot(p, a) {
+  if (!p || !p.fq || !p.fq[2]) return null;
+  const C = p.fq, kk = (rigs[p.id] && rigs[p.id].k) || 1, rel = (x, y, z) => [(x - p.x) / kk, y / kk, (z - p.z) / kk];
+  if (C[2] === 1) {
+    const T = C[17] + a; if (T >= 26) return null;
+    const j = T < 9 ? 0 : 1, cut = j !== lbShotI ? 1 : 0; lbShotI = j;
+    if (j === 0) { const u = T / 9, g = u * u * (3 - 2 * u), h = u * u * u, c = rel(1.1 + 1.45 * g, 1.1 + 0.4 * g, 5.4 - 2.2 * g - 3.0 * h), q = rel(3.5 - 0.9 * g, 2.0 - 0.5 * g, -1.0); return [c[0], c[1], c[2], q[0], q[1], q[2], 52 - 8 * g, cut]; }
+    if (cut) lbTh = p.f;
+    const u = (T - 9) / 17, th = lbTh + 0.95 - u * 1.25, D = 2.75 - u * 0.35; return [Math.sin(th) * D, 0.5 + u * 0.5, Math.cos(th) * D, 0, 1.22 + u * 0.1, 0, 52 - u * 4, cut];
+  }
+  const T = C[23] + a; if (T >= 14) return null;
+  const cut = lbShotI !== 2 ? 1 : 0; lbShotI = 2; if (cut) lbTh = p.f;
+  const u = T / 14, th = lbTh + 0.42, D = 3.5 - u * 0.5; return [Math.sin(th) * D, 0.55 + u * 0.35, Math.cos(th) * D, Math.cos(lbTh) * 0.3, 1.2, -Math.sin(lbTh) * 0.3, 50, cut];
+}
 /** 業火完整版變身這一刻的分鏡：[鏡頭 x, y, z, 看的點 x, y, z, 視角, 剛切鏡＝1（直接跳過去、不平滑）]；不是完整版變身中＝null */
 function qkShot(p, a) {
   if (!p || !p.my || !p.my[6] || !p.my[8]) return null;
@@ -1124,13 +1143,13 @@ function qkShot(p, a) {
   qkShotI = j;
   return [S[4] + (S[1] - S[4]) * pu, S[5] + (S[2] - S[5]) * pu, S[6] + (S[3] - S[6]) * pu, S[4], S[5], S[6], S[7], cut ? 1 : 0];
 }
-const personOf = (h) => h === 'wuhou' ? 'zhuge' : h;
+const personOf = (h) => h === 'wuhou' ? 'zhuge' : h === 'fengxian' ? 'lubu' : h;
 /** 殿堂換造型（照 Minecraft 版）：木蘭必殺第二段「還鄉」換紅妝、李白醉意 80 以上大醉（兩頰鼻頭泛紅）；其他時候 null＝本來的樣子 */
 const hallLook = (q) => q.h === 'mulan' && q.ml && q.ml[0] === 2 ? 'mulan_h' : q.h === 'libai' && q.tb && q.tb[0] >= 80 ? 'libai_d' : mythLook(q);
 /** 必殺只要 40 氣勢的武將（按鈕光圈照這個算）；后羿 50、殿堂花木蘭 65（6 星滿十二轉 52）、武鄉侯 75、李白 45 */
 const ULT40 = [...LEGEND2, 'sunwukong', 'erlang', 'nezha', 'caoren', 'diaochan'];
-const ULT_COST = { houyi: 50, mulan: 65, wuhou: 75, libai: 45, change: 50, bajie: 45, zuoci: 50, kuafu: 45, nian: 50 };
-const ultCostOf = (h, q) => ARMOR.includes(h) || h === 'nian' ? (q && q.my ? q.my[5] : h === 'qikai' ? 30 : 50) : q && q.ml && h === 'mulan' ? q.ml[5] : ULT40.includes(h) ? 40 : ULT_COST[h] || 100;
+const ULT_COST = { fengxian: 50, houyi: 50, mulan: 65, wuhou: 75, libai: 45, change: 50, bajie: 45, zuoci: 50, kuafu: 45, nian: 50 };
+const ultCostOf = (h, q) => h === 'fengxian' ? (q && q.fq ? q.fq[27] : 50) : ARMOR.includes(h) || h === 'nian' ? (q && q.my ? q.my[5] : h === 'qikai' ? 30 : 50) : q && q.ml && h === 'mulan' ? q.ml[5] : ULT40.includes(h) ? 40 : ULT_COST[h] || 100;
 const FAC = { '蜀': '#2f7a43', '魏': '#3a5fb0', '吳': '#b8322a', '群': '#7a4bb0', '客串': '#c89a2a' };
 const STAT = ['速度', '中投', '三分', '切入', '傳球', '防守', '籃板'];
 const POS = { PG: '控球後衛', SG: '得分後衛', SF: '小前鋒', PF: '大前鋒', C: '中鋒' };
@@ -1682,6 +1701,8 @@ function faceCanvas(id) {
   else if (id === 'caoren') { px(0, 0, L.head, 8, 2); px(3, 0, 0x76808c, 2, 1); px(0, 2, 0xd6aa4f, 8, 1); px(3, 2, 0x9a1e1e, 2, 1); px(0, 3, 0x2c3036, 1, 4); px(7, 3, 0x2c3036, 1, 4); px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(3, 3, L.skin, 2, 1); px(1, 4, 0xf6f1e6); px(2, 4, 0x1a0e08); px(5, 4, 0x1a0e08); px(6, 4, 0xf6f1e6); px(2, 5, 0x17110d, 1, 1); px(5, 5, 0x17110d, 1, 1); px(1, 6, 0x17110d, 6, 2); px(3, 6, 0x6a2c22, 2, 1); }
   // 貂蟬：烏黑高髻插金簪、右邊垂下金珠步搖、左邊一朵紅牡丹、額前月牙花鈿、柳葉眉、眼尾一抹紅、粉頰、朱唇、緋紅衣領
   else if (id === 'diaochan') { px(0, 0, L.hair, 8, 2); px(0, 2, L.hair, 1, 5); px(7, 2, L.hair, 1, 5); px(1, 2, L.hair); px(6, 2, L.hair); px(4, 0, L.extra, 3, 1); px(7, 1, L.extra); px(7, 2, 0xfff6ec); px(7, 3, L.extra); px(7, 4, 0xfff6ec); px(0, 0, 0xe8384e, 2, 1); px(0, 1, 0xff8a98); px(3, 2, 0xffd870, 2, 1); px(1, 3, 0x2a181e, 2, 1); px(5, 3, 0x2a181e, 2, 1); px(1, 4, 0xe8566a); px(2, 4, 0x2a1014); px(5, 4, 0x2a1014); px(6, 4, 0xe8566a); px(1, 5, 0xf7aab0); px(6, 5, 0xf7aab0); px(3, 6, 0xd01f38, 2, 1); px(1, 7, 0xf8dfe3, 6, 1); px(3, 7, L.trim, 2, 1); }
+  // 呂布「三英戰呂布」：紫金冠三叉、兩角翹出雉尾、金抹額嵌紅寶石、飛揚的劍眉、丹鳳眼眼尾帶紅、嘴角微揚、大紅衣領金邊
+  else if (id === 'fengxian') { px(0, 0, L.hair, 8, 2); px(0, 0, 0xd8742a); px(7, 0, 0xd8742a); px(1, 0, 0x2a120c); px(6, 0, 0x2a120c); px(2, 0, 0x5a2a80, 4, 1); px(3, 0, 0xffe27a, 2, 1); px(0, 1, 0xf0c040, 8, 1); px(3, 1, 0xff2a3a, 2, 1); px(0, 2, L.hair, 1, 4); px(7, 2, L.hair, 1, 4); px(1, 2, L.hair); px(6, 2, L.hair); px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(1, 4, 0xfff6ee); px(2, 4, 0x6a1410); px(5, 4, 0x6a1410); px(6, 4, 0xfff6ee); px(3, 5, 0xd0a47c, 2, 1); px(3, 6, 0x8a3428, 3, 1); px(0, 7, 0xc8141e, 8, 1); px(2, 7, 0xf0c040, 4, 1); px(3, 7, L.skin, 2, 1); }
   else if (id === 'zuoci') { px(0, 0, L.hair, 8, 2); px(2, 0, L.head, 4, 1); px(5, 0, 0x6a9a50); px(0, 2, L.hair, 1, 4); px(7, 2, L.hair, 1, 4); px(1, 3, L.hair, 2, 1); px(5, 3, L.hair, 2, 1); px(1, 4, 0x7a5a44, 2, 1); px(5, 4, 0x1e1410); px(6, 4, 0xffffff); px(1, 5, 0xf0b8a0); px(6, 5, 0xf0b8a0); px(2, 5, L.hair, 4, 1); px(1, 6, L.hair, 6, 2); px(3, 6, 0x8a3a2c, 2, 1); }
   // 夸父：蓬亂黑髮（頭頂翹起）、朱紅頭帶正中金色太陽、兩鬢長髮、粗眉、金褐色的眼睛、寬鼻、短鬍渣、兩耳垂下黃蛇（kuafu_d 黃蛇盤起來，只剩一團）
   // 器鎧廚俠（來源：B站器鎧廚俠）：業火器鎧（銀盔、金色鰭冠在畫面左、紅色大複眼、正中銀脊、黑色口罩；蒜苗＝兩側綠葉、青椒＝頭頂綠蒂）、
@@ -2040,6 +2061,81 @@ function mythBoxes(kind, B, add, sym, L, hw, hd, home) {
     // ── 背上兩條紅綢帶（掛在肩後，跑起來往後飄）──
     sym('cape', 3.2, -0.6, -0.2, 4.2, 0.4, 0.2, ROSE);
     for (const sx of [-1, 1]) for (let k = 0; k < 8; k++) { const y1 = 0.1 - k * 1.45, x = sx * (3.85 + Math.sin(k * 0.8) * 0.3 + k * 0.07), z = -k * 0.14; add('cape', x - 0.5, y1 - 1.5, z - 0.1, x + 0.5, y1, z + 0.1, k === 7 ? GOLD : k % 2 ? SLV : RED_L); }
+  } else if (kind === 'fengxian') {
+    // 呂布「三英戰呂布」：三叉束髮紫金冠、大紅百花球衣、兩個獸面吞頭護肩、連環鎧邊、勒甲玲瓏獅蠻帶、戰裙、紫金護脛、火焰馬鬃球鞋；雉尾和頭上三盞燈另外做（fxRig，會動）
+    const RED = L.extra, RED_D = 0x8a0a14, RED_L = 0xee3038, PUR = L.head, PUR_D = 0x3a1856, PUR_L = 0x8a52b8, STEEL = 0xd8e0e8, STEEL_D = 0x98a4b2, INK = 0x140e0c, RUBY = 0xff2a3a, FL = 0xff7a1e, FL_L = 0xffc83a, MANE = 0xa8601c, FANG = 0xfff6e0, MAW = 0x2a0808;
+    // 一朵金線小花：橫豎兩片花瓣＋亮金花心
+    const flower = (p, x, y, z0, z1, s) => { add(p, x - 0.55 * s, y - 0.17 * s, z0, x + 0.55 * s, y + 0.17 * s, z1, GOLD); add(p, x - 0.17 * s, y - 0.55 * s, z0, x + 0.17 * s, y + 0.55 * s, z1, GOLD); add(p, x - 0.2 * s, y - 0.2 * s, Math.min(z0, z1) - 0.04, x + 0.2 * s, y + 0.2 * s, Math.max(z0, z1) + 0.04, GOLD_L); };
+    // ── 臉：丹鳳眼（眼白、赤褐瞳、亮點、上挑的眼線、眼尾一抹紅）、飛揚的劍眉、高鼻樑、嘴角往上一挑、金耳環 ──
+    add('head', -4, 0, -4, 4, 8, 4, skin);
+    sym('head', 0.9, 3.45, 4, 2.9, 4.35, 4.06, 0xffffff);
+    sym('head', 1.3, 3.45, 4.04, 2.25, 4.35, 4.1, 0x7a2414);
+    sym('head', 1.52, 3.6, 4.08, 2.02, 4.2, 4.14, 0x120606);
+    sym('head', 1.3, 3.96, 4.1, 1.6, 4.24, 4.17, 0xffffff);
+    sym('head', 0.72, 4.3, 4, 3.0, 4.6, 4.14, INK); sym('head', 2.9, 4.45, 4, 3.5, 4.82, 4.12, INK);
+    sym('head', 3.0, 4.05, 4, 3.5, 4.45, 4.06, 0xc04830); sym('head', 1.0, 3.28, 4, 2.6, 3.44, 4.05, skinD);
+    sym('head', 0.6, 4.98, 4, 1.65, 5.45, 4.22, hair); sym('head', 1.55, 5.14, 4, 2.65, 5.72, 4.22, hair); sym('head', 2.55, 5.4, 4, 3.6, 5.98, 4.2, hair);
+    add('head', -0.24, 3.3, 4, 0.24, 5.0, 4.2, skinL); add('head', -0.45, 2.5, 4, 0.45, 3.4, 4.46, skinD);
+    add('head', -1.2, 1.5, 4, 1.05, 1.78, 4.1, 0x8a3428); add('head', 1.0, 1.66, 4, 1.45, 1.96, 4.1, 0x8a3428); add('head', -0.7, 1.22, 4, 0.7, 1.36, 4.05, skinD);
+    sym('head', 2.6, 2.1, 4, 3.5, 2.28, 4.04, skinD);
+    sym('head', 4.0, 2.6, -0.6, 4.45, 4.6, 0.9, skin); sym('head', 4.12, 1.9, -0.15, 4.52, 2.6, 0.4, GOLD);
+    // ── 頭髮：全部往上束進冠裡、兩鬢各一縷、後頸收齊，後面垂兩條紅綢帶 ──
+    add('head', -4.25, 6.5, -4.25, 4.25, 8.4, 4.25, hair); add('head', -4.25, 0.6, -4.3, 4.25, 8.4, -2.6, hair); sym('head', 3.7, 1.6, -4.25, 4.32, 8.4, 1.4, hair);
+    sym('head', 2.7, 5.85, 4, 4.25, 6.4, 4.28, hair); sym('head', 3.5, -0.4, 2.5, 4.32, 6.4, 3.5, hair); sym('head', 3.62, -1.6, 2.65, 4.2, -0.4, 3.35, hair);
+    sym('head', 1.1, -2.6, -4.75, 2.0, 6.4, -4.35, RED_L); sym('head', 1.05, -3.1, -4.8, 2.05, -2.6, -4.3, GOLD);
+    // ── 抹額：紫底金邊，正中金如意托一顆紅寶石 ──
+    add('head', -4.4, 6.1, -4.4, 4.4, 7.05, 4.4, PUR); add('head', -4.48, 6.0, -4.48, 4.48, 6.25, 4.48, GOLD); add('head', -4.48, 6.9, -4.48, 4.48, 7.15, 4.48, GOLD);
+    add('head', -1.35, 5.7, 4.3, 1.35, 7.6, 4.75, GOLD); add('head', -0.9, 5.25, 4.3, 0.9, 5.75, 4.7, GOLD_L); sym('head', 1.3, 6.2, 4.3, 2.1, 7.2, 4.65, GOLD_D); add('head', -0.6, 6.05, 4.7, 0.6, 7.15, 4.98, RUBY); add('head', -0.42, 6.75, 4.95, -0.05, 7.02, 5.04, 0xffc0c8);
+    // ── 三叉束髮紫金冠：金座、紫金冠身、中間一叉最高、兩邊往外翹、冠心紅寶石、橫簪、兩個插雉尾的金座 ──
+    add('head', -2.7, 8.2, -2.8, 2.7, 9.0, 1.9, GOLD); add('head', -2.35, 9.0, -2.5, 2.35, 11.2, 1.5, PUR); add('head', -2.45, 10.95, -2.6, 2.45, 11.35, 1.6, GOLD); add('head', -1.6, 11.3, -1.8, 1.6, 12.4, 0.8, hair); add('head', -1.7, 11.5, -1.9, 1.7, 11.8, 0.9, RED_L);
+    sym('head', 2.3, 9.3, -1.9, 2.5, 10.7, 1.0, PUR_L); sym('head', 1.0, 9.3, -2.6, 1.9, 10.7, -2.45, PUR_L);
+    add('head', -0.6, 8.9, 1.5, 0.6, 14.0, 2.05, GOLD); add('head', -1.0, 11.5, 1.45, 1.0, 12.7, 2.0, GOLD); add('head', -0.32, 14.0, 1.55, 0.32, 15.6, 1.95, GOLD_L);
+    sym('head', 1.15, 8.9, 1.4, 2.2, 11.6, 1.95, GOLD); sym('head', 1.95, 11.1, 1.4, 2.85, 13.0, 1.9, GOLD); sym('head', 2.6, 12.6, 1.45, 3.2, 14.5, 1.85, GOLD_L);
+    add('head', -0.55, 9.6, 2.0, 0.55, 10.9, 2.3, RUBY); add('head', -0.35, 10.4, 2.28, 0.0, 10.7, 2.36, 0xffc0c8);
+    add('head', -4.1, 9.7, -0.75, 4.1, 10.1, -0.35, GOLD_L); sym('head', 3.9, 9.35, -0.95, 4.5, 10.45, -0.15, GOLD);
+    sym('head', 1.45, 11.2, -1.8, 2.55, 12.5, -0.8, GOLD_D);
+    // ── 大紅球衣：領口、兩側隊服顏色、金滾邊、金線百花和枝蔓（前後都有） ──
+    add('body', -hw - 0.1, 0, -hd - 0.1, hw + 0.1, 12.05, hd + 0.1, RED);
+    add('body', -1.3, 10.3, hd + 0.1, 1.3, 12.1, hd + 0.16, skin); add('body', -0.7, 9.6, hd + 0.1, 0.7, 10.4, hd + 0.16, skin);
+    sym('body', 1.2, 10.2, hd + 0.1, 1.65, 12.1, hd + 0.32, GOLD); sym('body', 0.65, 9.5, hd + 0.1, 1.3, 10.3, hd + 0.32, GOLD); add('body', -0.75, 9.15, hd + 0.1, 0.75, 9.6, hd + 0.32, GOLD); add('body', -2.2, 11.6, -hd - 0.3, 2.2, 12.15, -hd, GOLD);
+    sym('body', hw - 0.55, 0, -hd - 0.18, hw + 0.2, 12, hd + 0.18, team); sym('body', hw - 0.75, 0, hd + 0.05, hw - 0.55, 12, hd + 0.22, GOLD); sym('body', hw - 0.75, 0, -hd - 0.22, hw - 0.55, 12, -hd - 0.05, GOLD);
+    for (const [x, y, s] of [[2.55, 10.5, 1.0], [2.65, 8.2, 0.85], [2.5, 5.9, 1.0]]) for (const sx of [-1, 1]) { flower('body', sx * x, y, hd + 0.1, hd + 0.2, s); flower('body', sx * x, y, -hd - 0.2, -hd - 0.1, s); }
+    for (const [x, y0, y1] of [[2.2, 8.7, 9.9], [2.95, 6.5, 7.7], [2.1, 5.0, 5.4]]) { sym('body', x - 0.07, y0, hd + 0.1, x + 0.07, y1, hd + 0.16, GOLD_D); sym('body', x - 0.07, y0, -hd - 0.16, x + 0.07, y1, -hd - 0.1, GOLD_D); }
+    // ── 連環鎧的下緣（兩排交錯的金環紫環）、勒甲玲瓏獅蠻帶（紫底金邊、正面一顆金獅頭咬著紅寶石眼） ──
+    for (let i = -4; i <= 4; i++) { const x = i * 0.82; for (const s of [1, -1]) { const z0 = s * (hd + 0.1), z1 = s * (hd + 0.3); add('body', x - 0.3, 3.75, z0, x + 0.3, 4.3, z1, i % 2 ? GOLD : PUR_L); if (i < 4) add('body', x + 0.11, 3.1, z0, x + 0.71, 3.65, z1, i % 2 ? PUR_L : GOLD); } }
+    add('body', -hw - 0.4, 0.5, -hd - 0.4, hw + 0.4, 3.0, hd + 0.4, PUR_D); add('body', -hw - 0.47, 0.4, -hd - 0.47, hw + 0.47, 0.8, hd + 0.47, GOLD); add('body', -hw - 0.47, 2.75, -hd - 0.47, hw + 0.47, 3.15, hd + 0.47, GOLD);
+    for (const x of [2.9, 3.7]) { sym('body', x - 0.25, 1.4, hd + 0.4, x + 0.25, 2.1, hd + 0.55, GOLD_L); sym('body', x - 0.25, 1.4, -hd - 0.55, x + 0.25, 2.1, -hd - 0.4, GOLD_L); } add('body', -0.9, 1.1, -hd - 0.6, 0.9, 2.4, -hd - 0.4, GOLD);
+    add('body', -2.0, -0.1, hd + 0.4, 2.0, 3.9, hd + 0.8, MANE); add('body', -2.45, 0.6, hd + 0.4, 2.45, 3.2, hd + 0.7, shadeC(MANE, 0.8)); sym('body', 1.2, 3.3, hd + 0.6, 1.95, 4.2, hd + 1.05, GOLD);
+    add('body', -1.4, 0.4, hd + 0.8, 1.4, 3.4, hd + 1.25, GOLD); sym('body', 0.22, 2.6, hd + 1.2, 1.3, 3.05, hd + 1.48, GOLD_D); sym('body', 0.4, 2.1, hd + 1.2, 1.0, 2.58, hd + 1.38, RUBY); add('body', -0.45, 1.35, hd + 1.2, 0.45, 2.05, hd + 1.62, GOLD_L); add('body', -1.0, 0.55, hd + 1.2, 1.0, 1.2, hd + 1.34, MAW); sym('body', 0.5, 0.7, hd + 1.3, 0.78, 1.3, hd + 1.5, FANG);
+    // ── 戰裙：兩側紫金甲片（一排排甲葉）、前後各一片大紅蔽膝繡金花 ──
+    sym('skirt', 2.1, 7.0, -2.75, hw + 0.6, 12.2, 2.75, PUR_D); sym('skirt', 2.02, 6.6, -2.85, hw + 0.7, 7.05, 2.85, GOLD);
+    for (let k = 0; k < 4; k++) { const y = 7.35 + k * 1.15; for (let i = -1; i <= 1; i++) sym('skirt', hw + 0.6, y, i * 1.7 - 0.7, hw + 0.74, y + 0.85, i * 1.7 + 0.7, k % 2 ? PUR_L : PUR); sym('skirt', 2.35, y, 2.75, 3.25, y + 0.85, 2.88, k % 2 ? PUR_L : PUR); sym('skirt', 3.4, y, 2.75, 4.3, y + 0.85, 2.88, k % 2 ? PUR : PUR_L); }
+    add('skirt', -1.75, 6.0, 2.35, 1.75, 12.0, 2.72, RED); add('skirt', -1.85, 5.6, 2.33, 1.85, 6.05, 2.8, GOLD); sym('skirt', 1.6, 6.0, 2.35, 1.82, 12.0, 2.8, GOLD); flower('skirt', -0.85, 8.0, 2.72, 2.82, 1.1); flower('skirt', 0.85, 9.6, 2.72, 2.82, 1.0); flower('skirt', 0.7, 7.0, 2.72, 2.82, 0.8);
+    add('skirt', -2.0, 5.4, -2.72, 2.0, 12.0, -2.35, RED); add('skirt', -2.1, 5.0, -2.8, 2.1, 5.45, -2.33, GOLD); flower('skirt', -1.0, 7.4, -2.82, -2.72, 1.1); flower('skirt', 1.0, 9.0, -2.82, -2.72, 1.1);
+    // ── 腳：隊服短褲紅邊金線、紫金護脛、火焰球鞋（鞋跟兩撮馬鬃一樣的火焰往後飄）──
+    add('leg', -2.3, -7, -2.3, 2.3, 0.5, 2.3, pants); add('leg', -2.36, -7.1, -2.36, 2.36, -6.4, 2.36, RED); add('leg', -2.38, -6.45, -2.38, 2.38, -6.2, 2.38, GOLD);
+    add('leg', -1.95, -10.6, -1.95, 1.95, -7, 1.95, skin); add('leg', -2.15, -10.6, -2.15, 2.15, -8.3, 2.15, PUR); add('leg', -2.22, -8.6, -2.22, 2.22, -8.2, 2.22, GOLD); add('leg', -0.75, -10.2, 2.1, 0.75, -8.0, 2.42, GOLD); add('leg', -0.35, -9.5, 2.4, 0.35, -8.8, 2.56, RUBY);
+    add('leg', -2.2, -12, -2.35, 2.2, -10.35, 3.1, RED_L); add('leg', -2.26, -12, -2.42, 2.26, -11.55, 3.2, 0xfff0d8); add('leg', -1.2, -10.4, 0.6, 1.2, -10.2, 2.9, GOLD);
+    sym('leg', 2.18, -11.55, -2.2, 2.34, -10.5, 0.0, FL); sym('leg', 2.18, -11.55, 0.0, 2.34, -10.95, 1.4, FL); sym('leg', 2.2, -11.55, 1.4, 2.32, -11.25, 2.3, FL); sym('leg', 2.2, -11.55, -1.8, 2.4, -11.0, -0.3, FL_L);
+    add('leg', -0.7, -11.2, -3.3, 0.7, -9.8, -2.2, FL); add('leg', -0.5, -10.2, -3.9, 0.5, -8.8, -3.0, FL_L); add('leg', -0.35, -9.1, -3.6, 0.35, -7.7, -2.8, FL);
+    // ── 手：大紅短袖金邊、獸面吞頭護肩（正面、外側各一張金獸臉）、紫金護腕、紅腕帶、粗壯的手 ──
+    add('arm', -1.95, -10, -1.95, 1.95, 2, 1.95, skin); add('arm', -2.25, -2.4, -2.25, 2.25, 2.3, 2.25, RED); add('arm', -2.32, -2.75, -2.32, 2.32, -2.3, 2.32, GOLD);
+    add('arm', -2.9, -0.5, -2.9, 2.9, 3.2, 2.9, PUR); add('arm', -3.0, -0.95, -3.0, 3.0, -0.4, 3.0, GOLD); add('arm', -2.5, 3.2, -2.5, 2.5, 3.8, 2.5, GOLD_D);
+    add('arm', -2.35, -0.3, 2.85, 2.35, 3.5, 3.2, MANE); add('arm', -1.65, 0.1, 3.15, 1.65, 3.0, 3.65, GOLD); sym('arm', 0.3, 2.25, 3.6, 1.65, 2.8, 3.9, GOLD_D); sym('arm', 0.5, 1.65, 3.6, 1.2, 2.2, 3.82, RUBY); add('arm', -0.5, 0.9, 3.6, 0.5, 1.6, 4.05, GOLD_L); add('arm', -1.35, -0.15, 3.6, 1.35, 0.75, 3.75, MAW); sym('arm', 0.75, -0.5, 3.65, 1.12, 0.75, 3.92, FANG);
+    for (const sd of [-1, 1]) {
+      const p = sd < 0 ? 'armMR' : 'armML', X = (a) => sd * a;
+      add(p, X(2.85), -0.3, -2.35, X(3.2), 3.5, 2.35, MANE); add(p, X(3.15), 0.1, -1.65, X(3.65), 3.0, 1.65, GOLD); add(p, X(3.6), 0.9, -0.5, X(4.05), 1.6, 0.5, GOLD_L); add(p, X(3.6), -0.15, -1.35, X(3.75), 0.75, 1.35, MAW);
+      for (const sz of [-1, 1]) { add(p, X(3.6), 2.25, sz * 0.3, X(3.9), 2.8, sz * 1.65, GOLD_D); add(p, X(3.6), 1.65, sz * 0.5, X(3.82), 2.2, sz * 1.2, RUBY); add(p, X(3.65), -0.5, sz * 0.75, X(3.92), 0.75, sz * 1.12, FANG); add(p, X(2.6), 3.2, sz * 1.5, X(3.4), 4.7, sz * 2.3, GOLD_L); }
+    }
+    add('arm', -2.15, -7.7, -2.15, 2.15, -4.7, 2.15, PUR); add('arm', -2.25, -5.0, -2.25, 2.25, -4.55, 2.25, GOLD); add('arm', -2.25, -7.9, -2.25, 2.25, -7.45, 2.25, GOLD); flower('arm', 0, -6.2, 2.15, 2.27, 1.2);
+    add('arm', -2.05, -8.6, -2.05, 2.05, -7.9, 2.05, RED_L); add('arm', -1.98, -10.7, -1.98, 1.98, -8.6, 1.98, skinD); for (let f = 0; f < 3; f++) add('arm', -1.0 + f - 0.06, -10.75, 1.95, -1.0 + f + 0.06, -9.8, 2.03, shadeC(skin, 0.7));
+    // ── 方天畫戟：紅漆長桿、金箍、紅纓、中間槍尖、兩邊各一彎月牙刃 ──
+    add('weapon', -0.36, -18, -0.36, 0.36, 24.5, 0.36, 0x7a1a16); add('weapon', -0.6, -18.8, -0.6, 0.6, -17.2, 0.6, GOLD); add('weapon', -0.3, -19.8, -0.3, 0.3, -18.8, 0.3, STEEL_D);
+    for (const y of [-9, -1.6, 4.4, 12]) add('weapon', -0.5, y, -0.5, 0.5, y + 0.6, 0.5, GOLD); add('weapon', -0.48, -1.0, -0.48, 0.48, 4.4, 0.48, 0x3a0e0c);
+    add('weapon', -0.95, 19.4, -0.95, 0.95, 20.9, 0.95, GOLD); add('weapon', -1.15, 17.0, -1.15, 1.15, 19.5, 1.15, RED_L); for (const [x, z] of [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9], [0, 1.1], [0, -1.1]]) add('weapon', x - 0.25, 15.2, z - 0.25, x + 0.25, 17.1, z + 0.25, RED);
+    for (const [y, w] of [[24.0, 0.75], [25.4, 1.05], [26.8, 1.0], [28.2, 0.8], [29.6, 0.55], [31.0, 0.3]]) { add('weapon', -w, y, -0.3, w, y + 1.45, 0.3, STEEL); sym('weapon', w - 0.2, y, -0.2, w + 0.1, y + 1.45, 0.2, 0xffffff); } add('weapon', -0.18, 24.2, -0.38, 0.18, 30.2, 0.38, GOLD);
+    sym('weapon', 0.3, 21.5, -0.24, 2.3, 22.2, 0.24, GOLD); sym('weapon', 0.3, 24.1, -0.24, 2.3, 24.8, 0.24, GOLD);
+    sym('weapon', 2.0, 20.6, -0.26, 2.8, 25.8, 0.26, STEEL); sym('weapon', 2.7, 21.2, -0.22, 3.5, 25.2, 0.22, STEEL); sym('weapon', 3.4, 21.9, -0.16, 4.0, 24.5, 0.16, 0xffffff); sym('weapon', 1.6, 19.6, -0.2, 2.4, 20.8, 0.2, STEEL); sym('weapon', 1.6, 25.6, -0.2, 2.4, 26.8, 0.2, STEEL); sym('weapon', 1.1, 18.9, -0.14, 1.8, 19.8, 0.14, 0xffffff); sym('weapon', 1.1, 26.6, -0.14, 1.8, 27.5, 0.14, 0xffffff);
   } else if (kind === 'zuoci') {
     // 左慈（《搜神記》「眇一目，著白藤冠，青懶衣」）：白藤冠束髮、白髮白長眉白長鬚、右眼閉著、青色粗布道袍（交領、補丁）、麻繩腰帶、
     // 腰間木酒升、寬袖、袖口三顆柑子、白綁腿白襪、兩齒木屐、拂塵（木柄金箍紅穗、一大把白馬尾）
@@ -3511,7 +3607,7 @@ function heroBoxes(kind, home) {
         }
       break;
     }
-    case 'diaochan': case 'nezha': case 'nezha_3': case 'change': case 'change_g': case 'bajie': case 'bajie_d': case 'zuoci': case 'kuafu': case 'kuafu_d':
+    case 'diaochan': case 'fengxian': case 'nezha': case 'nezha_3': case 'change': case 'change_g': case 'bajie': case 'bajie_d': case 'zuoci': case 'kuafu': case 'kuafu_d':
     case 'qikai': case 'qikai_h': case 'qikai_hd': case 'qikai_hb': case 'qikai_s': case 'qikai_g': case 'qikai_p': case 'hongtang': case 'nian': case 'nian_y': case 'nian_l': case 'sui': mythBoxes(kind, B, add, sym, L, hw, hd, home); break;
     case 'caoren': {
       // ── 虎符・曹仁「天人」：魏國鐵兜鍪（金眉庇、藍纓往後飄、頓項護頸）、黑鐵魚鱗甲＋護心鏡、獸面金帶扣、層疊披膊、
@@ -4966,6 +5062,18 @@ function jerseyDecals(id, team, G) {
     }
     return out;
   }
+  // 呂布「三英戰呂布」：大紅球衣，背後金字名字號碼（深紅描邊），前胸一個小一點的金色 33
+  if (id === 'fengxian') {
+    const cc = document.createElement('canvas'); cc.width = 120; cc.height = 148; const cg = cc.getContext('2d');
+    cg.textAlign = 'center'; cg.textBaseline = 'middle'; cg.lineJoin = 'round';
+    cg.font = `900 30px ${SANS}`; cg.fillStyle = '#ffe27a'; cg.fillText(h.name || '', 60, 17, 116);
+    cg.font = '900 112px "Arial Black",Impact,sans-serif'; cg.lineWidth = 12; cg.strokeStyle = '#5a0610'; cg.strokeText(num, 60, 92, 106); cg.fillStyle = '#ffd24a'; cg.fillText(num, 60, 92, 106);
+    out.push(plane(cc, 4.3, 5.3, 0, 8.1, -G.hd - 0.24, true));
+    const fc = document.createElement('canvas'); fc.width = 100; fc.height = 80; const fg = fc.getContext('2d');
+    fg.textAlign = 'center'; fg.textBaseline = 'middle'; fg.lineJoin = 'round'; fg.font = '900 84px "Arial Black",Impact,sans-serif'; fg.lineWidth = 10; fg.strokeStyle = '#5a0610'; fg.strokeText(num, 50, 44, 88); fg.fillStyle = '#ffd24a'; fg.fillText(num, 50, 44, 88);
+    out.push(plane(fc, 3.4, 2.7, 0, 7.4, G.hd + 0.24, false));
+    return out;
+  }
   // 貂蟬：緋紅半臂蓋住球衣，背後繡一彎白月牙（銀邊、旁邊幾顆小星），名字和號碼 15 印在月牙中間；前胸沒有號碼
   if (id === 'diaochan') {
     const cc = document.createElement('canvas'); cc.width = cc.height = 256; const cg = cc.getContext('2d');
@@ -5093,6 +5201,8 @@ function buildRig(id, team, tag, bench) {
   if (G.weapon && kind === 'zuoci') { backW = part(G.weapon, torso, -1.8, 7.0, -G.hd - 0.5); backW.rotation.z = 0.45; backW.scale.setScalar(0.62); }
   // 夸父的桃木杖斜背在背上（杖頭桃枝從左肩後面冒出來）；必殺收尾「化為鄧林」拿到手上插地時背上那根藏起來
   if (G.weapon && kind.startsWith('kuafu')) { backW = part(G.weapon, torso, -1.6, 2.6, -G.hd - 0.75); backW.rotation.z = 0.36; backW.scale.setScalar(0.66); }
+  // 呂布的方天畫戟斜背在背上（月牙刃從左肩後面冒出來）；立戟、橫掃、開必殺拿到手上時背上那把藏起來
+  if (G.weapon && kind === 'fengxian') { backW = part(G.weapon, torso, 1.4, 3.6, -G.hd - 0.95); backW.rotation.z = -0.56; backW.scale.setScalar(0.64); }
   // 業火器鎧（器鎧廚俠）：閃電紋大菜刀斜掛在背後，握把從右肩後面露出來（業東浪人類形態時藏起來，見 mythFx）
   if (G.weapon && kind.startsWith('qikai')) { backW = part(G.weapon, torso, 1.2, 9.4, -G.hd - 0.75); backW.rotation.z = Math.PI + 0.55; backW.scale.setScalar(0.8); }
   if (!bench) { const dec = jerseyDecals(kind, team, G); for (const d of dec) torso.add(d); if (dec.head) for (const d of dec.head) head.add(d); if (dec.cape && cape) for (const d of dec.cape) cape.add(d); }
@@ -5114,7 +5224,60 @@ function buildRig(id, team, tag, bench) {
   shadow.rotation.x = -Math.PI / 2; shadow.layers.set(1); scene.add(shadow);
   const rg = { id, team, root, body, torso, head, legL, legR, armL, armR, cape, weapons, backW, wk: 0, label, aura, shadow, k, phase: Math.random() * 6, a: { la: 0, ra: 0, ll: 0, rl: 0, lz: 0, rz: 0, lean: 0, roll: 0, side: 0 }, face: 0, look: kind };
   if (kind === 'diaochan' && !bench) dcRig(rg);   // 步搖、水袖
+  if (kind === 'fengxian') fxRig(rg, bench);   // 雉尾、頭上三盞燈
   return rg;
+}
+// ───────── 呂布身上會動的東西：兩根長雉尾（一節一節，跑動往後甩、停下來彈回來）、頭上三盞小燈籠（走馬燈一樣慢慢轉，亮幾盞＝現在幾個人圍著他）─────────
+const FXR = { N: 10, on: null, offM: null, v: null };
+function fxLanGeo(lit) {
+  const R = lit ? 0xff4a34 : 0x4a2422, R2 = lit ? 0xff8a4a : 0x5a302c, G1 = lit ? 0xffd86a : 0x6a5a3a, GL = lit ? 0xfff0b0 : 0x3a2a22, L = [];
+  for (const [y0, y1, w] of [[-2.2, -1.5, 1.2], [-1.5, 1.5, 1.75], [1.5, 2.2, 1.2]]) L.push([-w, y0, -w, w, y1, w, R]);
+  for (const a of [-1.78, 1.78]) for (const x of [-0.6, 0.6]) { L.push([x - 0.4, -1.3, Math.min(a, a * 1.02), x + 0.4, 1.3, Math.max(a, a * 1.02), lit ? GL : R2]); L.push([Math.min(a, a * 1.02), -1.3, x - 0.4, Math.max(a, a * 1.02), 1.3, x + 0.4, lit ? GL : R2]); }
+  L.push([-1.0, 2.2, -1.0, 1.0, 2.7, 1.0, G1], [-1.0, -2.7, -1.0, 1.0, -2.2, 1.0, G1], [-0.12, 2.7, -0.12, 0.12, 3.7, 0.12, G1], [-0.35, -3.1, -0.35, 0.35, -2.7, 0.35, G1], [-0.45, -5.0, -0.12, -0.2, -3.1, 0.12, R], [-0.12, -5.4, -0.12, 0.12, -3.1, 0.12, R2], [0.2, -5.0, -0.12, 0.45, -3.1, 0.12, R]);
+  return hmGeo(L);
+}
+function fxRig(r, bench) {
+  if (!FXR.v) FXR.v = new THREE.Vector3();
+  // 雉尾：深色羽軸、一節橘紅一節黑的橫紋、邊上一條淡金；根部粗、尾端細
+  const N = FXR.N, pl = [-1, 1].map((sd) => {
+    const js = [], root = new THREE.Group(); root.position.set(sd * 2.0 * P, 12.3 * P, -1.3 * P); root.rotation.z = -sd * 0.34; r.head.add(root);
+    let par = root;
+    for (let j = 0; j < N; j++) {
+      const len = 2.9 - j * 0.07, w = (j < 1 ? 0.62 : 1.0) * (1 - j * 0.062), L = [[-w, 0, -0.2, w, len * 0.66, 0.2, j % 2 ? 0xe07a2a : 0xd0602a], [-w * 1.04, len * 0.66, -0.22, w * 1.04, len + 0.05, 0.22, 0x2a120c], [-0.14, 0, -0.27, 0.14, len, 0.27, 0x5a3418]];
+      if (j) L.push([w - 0.12, len * 0.1, -0.22, w + 0.08, len * 0.56, 0.22, 0xffc878], [-w - 0.08, len * 0.1, -0.22, -w + 0.12, len * 0.56, 0.22, 0xffc878]);
+      if (j === N - 1) L.push([-w * 0.6, len, -0.15, w * 0.6, len + 1.2, 0.15, 0xd0602a], [-w * 0.3, len + 1.2, -0.12, w * 0.3, len + 2.1, 0.12, 0x2a120c]);
+      const g = new THREE.Group(); g.add(hmMesh(hmGeo(L), bench)); if (j) g.position.y = (2.9 - (j - 1) * 0.07) * P; par.add(g); js.push(g); par = g;
+      g.rotation.x = j ? -0.2 - j * 0.018 : -0.12;
+    }
+    return js;
+  });
+  r.fxW = { pl, lan: null, ax: 0, az: 0, wx: 0, wz: 0, hp: null, n: -1, sp: 0, ph: 0 };
+  if (bench) return;
+  if (!FXR.on) { FXR.on = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }); FXR.gOn = fxLanGeo(true); FXR.gOff = fxLanGeo(false); }
+  const g = new THREE.Group(); g.visible = false; r.root.add(g);
+  const ls = [0, 1, 2].map(() => { const o = new THREE.Group(), on = new THREE.Mesh(FXR.gOn.main, FXR.on), off = hmMesh(FXR.gOff, false); o.add(on); o.add(off); g.add(o); return { o, on, off }; });
+  r.fxW.lan = { g, ls };
+}
+/** n＝亮幾盞（-1＝不顯示燈）；fast＝轉得多快（必殺第一段越轉越快） */
+function fxRigTick(r, dt, time, n, fast) {
+  const S = r.fxW; if (!S || !r.root.visible) return;
+  dt = clamp(dt, 0.001, 1 / 30);
+  const hp = FXR.v, fy = r.root.rotation.y, sf = Math.sin(fy), cf = Math.cos(fy), kk = r.k || 1;
+  r.root.updateMatrixWorld(true); r.head.getWorldPosition(hp);
+  if (!S.hp || S.hp.distanceTo(hp) > 1.5) S.hp = hp.clone();
+  const vx = (hp.x - S.hp.x) / dt, vz = (hp.z - S.hp.z) / dt, vy = (hp.y - S.hp.y) / dt; S.hp.copy(hp);
+  const fwd = vx * sf + vz * cf, sd = vx * cf - vz * sf;
+  S.wx += ((clamp(-fwd * 0.16, -1.1, 0.9) + clamp(-vy * 0.1, -0.5, 0.5) - S.ax) * 46 - S.wx * 4.2) * dt; S.ax = clamp(S.ax + S.wx * dt, -1.5, 1.3);
+  S.wz += ((clamp(sd * 0.16, -1.0, 1.0) - S.az) * 46 - S.wz * 4.2) * dt; S.az = clamp(S.az + S.wz * dt, -1.3, 1.3);
+  S.pl.forEach((js, i) => js.forEach((g, j) => {
+    const f = (j + 1) / js.length; g.rotation.x = (j ? -0.2 - j * 0.018 : -0.12) + S.ax * 0.17 * f + Math.sin(time * 2.3 - j * 0.55 + i * 0.9) * 0.035 * f; g.rotation.z = S.az * 0.15 * f + Math.sin(time * 1.7 - j * 0.4 + i * 2) * 0.03 * f;
+  }));
+  const A = S.lan; if (!A) return;
+  A.g.visible = n >= 0; if (n < 0) return;
+  S.sp = lerp(S.sp, (0.9 + n * 0.35) * (1 + (fast || 0)), clamp(dt * 4, 0, 1)); S.ph += dt * S.sp;
+  const y = 37.2 * P * kk, R = 0.55 * kk;   // 繞著紫金冠轉（名牌在更上面）
+  A.g.position.y = y; A.g.rotation.y = -fy;
+  A.ls.forEach((l, i) => { const th = S.ph + i * Math.PI * 2 / 3, lit = i < n; l.o.position.set(Math.sin(th) * R, Math.sin(time * 2.2 + i * 2) * 0.025, Math.cos(th) * R); l.o.rotation.set(0, th, Math.sin(time * 2.6 + i) * 0.1); l.o.scale.setScalar(kk * (lit ? 1.0 : 0.84)); l.on.visible = lit; l.off.visible = !lit; });
 }
 // ───────── 貂蟬身上會動的東西：步搖（金珠串跟著頭晃）、兩條長水袖（一節一節的綢布，跑動會飄、甩袖時往前飛出去）─────────
 const DCW = { N: 13, mat: null, v: null };
@@ -5653,7 +5816,7 @@ function vibEvent(type, a, b, n, text, s) {
     else if (type === 'STEAL') vib(VIB.steal, 3);
     else if (type === 'REBOUND') vib(VIB.reb, 2);
     else if (type === 'SCORE' && text === '灌籃') vib(VIB.dunk, 3);
-    else if (((type === 'ERLANG' || type === 'HOUYI') && (n === 20 || n === 21) && b === 1) || (type === 'MYTH' && (n % 100 === 21 || n % 100 === 22 || n % 100 === 23 || n === 601) && b === 1) || (type === 'CAOREN' && n === 1) || (type === 'DIAOCHAN' && n === 1)) vib(VIB.ult, 5);   // 傳奇、神殿、曹仁的必殺開場
+    else if (((type === 'ERLANG' || type === 'HOUYI') && (n === 20 || n === 21) && b === 1) || (type === 'MYTH' && (n % 100 === 21 || n % 100 === 22 || n % 100 === 23 || n === 601) && b === 1) || (type === 'CAOREN' && n === 1) || (type === 'DIAOCHAN' && n === 1) || (type === 'FENGXIAN' && (n === 1 || n === 11))) vib(VIB.ult, 5);   // 傳奇、神殿、曹仁的必殺開場
   } else if (b === s.me && a >= 0 && (type === 'BLOCK' || type === 'STEAL')) vib(VIB.hurt, 1);   // 被蓋、被抄：輕輕一下
 }
 // ───────── 音效：照 Minecraft 版 Sfx.java 搬過來（音檔是 tools/sfx.py 自己合成的，轉成 m4a 放在 sfx/） ─────────
@@ -5671,7 +5834,7 @@ const SFX = (() => {
     ult_xuchu: 0, ult_zhangfei: 0, ult_zhanghe: 0, ult_zhangliao: 0, ult_zhaoyun: 0, ult_zhouyu: 0, ult_zhuge: 0 };
   // 球場尺寸（Court.java）
   const RY = 3.05, RZ = 1.575, BZ = 1.2, HW = 7.5, DEP = 14, BR = 0.12;
-  const BIG = ['zhangfei', 'dianwei', 'xuchu', 'lubu'];   // 大個子：落地、吱聲比較低沉（RebRender.one）
+  const BIG = ['zhangfei', 'dianwei', 'xuchu', 'lubu', 'fengxian'];   // 大個子：落地、吱聲比較低沉（RebRender.one）
   const PENTA = [0.75, 0.84, 0.94, 1.12, 1.26, 1.5, 1.68, 1.0, 1.89, 2.0];   // 后羿十種起跳各一個音
   const BUF = {}, lastAt = {}, pls = new Map(), timers = [], cnt = {};   // cnt：每個聲音播了幾次（測試用）
   let ac = null, master = null, state = 0, nOk = 0, nAll = 0;   // state：0 還沒載、1 載入中、2 好了
@@ -5755,6 +5918,7 @@ const SFX = (() => {
       if (s.p.some(q => ARMOR.includes(q.h))) { later(0.5, () => play('fire', 0.45, 0.85)); later(0.7, () => play('clash', 0.35, 1.3)); }   // 器鎧登場：開火、鍋鏟一敲
       if (s.p.some(q => q.h === 'caoren')) { later(0.25, () => play('wall', 0.45, 0.85)); later(1.15, () => { play('clash', 0.45, 0.9); play('land_big', 0.35, 0.8); }); }   // 曹仁登場：城門落下＋鐵護臂一撞
       if (s.p.some(q => q.h === 'diaochan')) [0.3, 0.46, 0.62, 0.86].forEach((d, i) => later(d, () => play('pluck', 0.4, [1.0, 1.26, 1.5, 2.0][i])));   // 貂蟬登場：幾聲琴
+      if (s.p.some(q => q.h === 'fengxian')) { later(0.3, () => play('horn_low', 0.5, 1.1)); [0.62, 0.74, 0.86, 1.02].forEach((d, i) => later(d, () => play('step', 0.5, [1.1, 1.2, 1.1, 0.9][i]))); later(1.05, () => play('clash', 0.3, 0.9)); }   // 呂布登場：號角、馬蹄、一聲戟響
     }
     if (!p || p === s || s.t <= p.t || s.t - p.t > 4) { pls.clear(); dribK = null; return; }
     if (p.ph === 'INTRO' && s.ph === 'LIVE') play('whistle', 0.4, 1);
@@ -5890,6 +6054,7 @@ const SFX = (() => {
       case 'HOUYI': houyi(n, b, ours, x, z); break;
       case 'CAOREN': caoren(n, b, x, z, t); break;
       case 'DIAOCHAN': diaochan(s, a, n, b, x, z); break;
+      case 'FENGXIAN': fengxian(s, a, n, b, x, z); break;
       case 'MYTH': myth(s, n, b, mine, x, z); break;
     }
   }
@@ -6005,6 +6170,29 @@ const SFX = (() => {
     }
   }
   /** 虎符・貂蟬（只有網頁版）：用現有的聲音拼——紅線是撥弦聲，爭球、互撞是一陣亂拍，拜月是一串琴音＋鈴聲 */
+  /** 殿堂・呂布「三英戰呂布」：畫戟是金屬破風聲，走馬燈是燈火聲，赤兔是一串馬蹄，叫陣是號角 */
+  function fengxian(s, a, n, b, x, z) {
+    const gallop = (t0, m, v) => { for (let i = 0; i < m; i++) later(t0 + i * 0.085 + (i % 4 === 3 ? 0.03 : 0), () => at('step', v, j([1.25, 1.1, 1.3, 0.95][i % 4], 0.05), x, 0, z)); };
+    switch (n) {
+      case 1: play('ult_lubu', 0.8, 1); play('horn_low', 0.45, 0.9); later(0.15, () => play('lamp', 0.5, 0.9)); later(0.4, () => play('fire', 0.45, 0.9)); [0.5, 0.7, 0.9].forEach((d, i) => later(d, () => play('swing', 0.5, 0.75 + i * 0.12))); later(1.0, () => play('clash', 0.5, 0.8)); break;
+      case 0: play('ult_off', 0.4, 0.95); break;
+      case 2: at('clash', 0.35, 1.6, x, 1, z); later(0.04, () => at('slap', 0.35, 1.4, x, 1, z)); break;
+      case 3: at('rush', 0.4, 1.3, x, 1, z); gallop(0.1, 8, 0.4); break;
+      case 4: at('swing', 0.6, 0.8, x, 1, z); later(0.05, () => at('swing', 0.5, 1.05, x, 1, z)); later(0.09, () => at('slap', 0.5, 0.8, x, 1, z)); break;
+      case 5: at('swing', 0.4, 1.4, x, 1, z); break;
+      case 6: at('swing', 0.45, 1.2, x, 1.2, z); later(0.05, () => at('lamp', 0.4, 1.3, x, 1.4, z)); break;
+      case 7: at('land_big', 0.6, 0.8, x, 0, z); later(0.05, () => at('stone', 0.3, 0.9, x, 0.2, z)); break;
+      case 8: at('stone', 0.45, 1.3, x, 0, z); at('clash', 0.3, 0.8, x, 1, z); later(0.12, () => play('horn_low', 0.5, 1.25)); break;
+      case 9: at('react', 0.35, 0.8, x, 1.5, z); break;
+      case 10: at('swing', 0.5, 0.7, x, 2, z); later(0.32, () => { at('stone', 0.75, 0.75, x, 0, z); at('clash', 0.55, 0.7, x, 1, z); }); break;
+      case 11: play('cleave', 0.6, 0.9); later(0.08, () => play('rush', 0.6, 1)); later(0.14, () => play('fire', 0.5, 1.1)); gallop(0.2, 12, 0.55); break;
+      case 12: at('cleave', 0.55, 0.8, x, 1, z); later(0.12, () => at('land_big', 0.5, 0.9, x, 0, z)); break;
+      case 13: play('ult_off', 0.25, 1.2); break;
+      case 14: at('rush', 0.6, 1.15, x, 1, z); at('fire', 0.45, 1.2, x, 1, z); gallop(0, 5, 0.5); break;
+      case 15: at('cleave', 0.4, 1.25, x, 1, z); later(0.08, () => play('gong_end', 0.2, 1.6)); break;
+      case 16: play('gong_end', 0.5, 1.15); later(0.12, () => play('horn_low', 0.5, 1)); crowd('crowd_big', 2, 0.5); break;
+    }
+  }
   function diaochan(s, a, n, b, x, z) {
     switch (n) {
       case 1: [0, 0.11, 0.22, 0.33, 0.46, 0.62].forEach((d, i) => later(d, () => play('pluck', 0.6, [0.75, 0.94, 1.12, 1.26, 1.5, 1.89][i]))); later(0.15, () => play('wing', 0.4, 0.8)); later(0.6, () => play('bells', 0.55, 0.9)); break;
@@ -6456,6 +6644,7 @@ const LG_CUT = { BURN: ['rgba(255,140,40,.82)', 'rgba(70,20,4,.9)'], TALK: ['rgb
   // 虎符：曹仁樊城死守（金色鐵光＋魏藍）；事件 1 是開場
   CAOREN: ['rgba(255,204,96,.84)', 'rgba(18,32,74,.92)'],
   // 虎符：貂蟬拜月・閉月（月白粉＋夜藍）；事件 1 是開場
+  FENGXIAN: ['rgba(255,150,50,.86)', 'rgba(84,10,10,.92)'],   // 殿堂・呂布「虎牢關・三英戰呂布」（燈火橘＋赤紅）；事件 1 是開場
   DIAOCHAN: ['rgba(255,206,220,.84)', 'rgba(26,18,58,.92)'],
   // 虎符第三期殿堂：花木蘭百戰（銀白寒光）、武鄉侯八陣圖（紫金）、李白月下獨酌（月白青）
   MULAN: ['rgba(214,228,245,.82)', 'rgba(110,20,32,.92)'], WUHOU: ['rgba(200,160,255,.8)', 'rgba(36,18,60,.92)'], LIBAI: ['rgba(220,240,255,.8)', 'rgba(14,30,60,.92)'],
@@ -6504,7 +6693,7 @@ function lgCutIn(type, a, name) {
   faceTo($('lgCutF'), p.h);
   $('lgCutW').textContent = `${p.tm === myTm(cur) ? '我方' : '對手'}・${h.name || ''}`;
   $('lgCutN').textContent = name || (ult ? ult[1] : '');
-  el.classList.toggle('low', type === 'DIAOCHAN'); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  el.classList.toggle('low', type === 'DIAOCHAN' || type === 'FENGXIAN'); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
 }
 /** 甘寧的銅鈴聲（網頁音訊合成，不用音檔） */
 function lgBell() {
@@ -6528,11 +6717,12 @@ function lgEvent(type, a, n, s) {
   const q = a >= 0 && s.p[a]; if (!q) return;
   if (LG_CUT[type] && n === (LG_START[type] || 1)) {
     // 自己開：立繪橫幅＋拉近約 1 秒；別人開：上方小橫幅＋提醒聲，鏡頭不動
-    if (a === s.me && save.cine !== 0) { lgCutIn(type, a); ultCam = { a, until: performance.now() + (type === 'DIAOCHAN' ? 1250 : 950), dc: type === 'DIAOCHAN' }; ultSfx(true); }   // 貂蟬有自己的兩個分鏡（dcShot）
+    if (a === s.me && save.cine !== 0) { lgCutIn(type, a); ultCam = { a, until: performance.now() + (type === 'DIAOCHAN' ? 1250 : type === 'FENGXIAN' ? 1350 : 950), dc: type === 'DIAOCHAN', fx: type === 'FENGXIAN' }; ultSfx(true); }   // 貂蟬、呂布有自己的分鏡（dcShot、lbShot）
     else { miniBanner(a); ultSfx(a === s.me); }
     if (type === 'RAID') lgBell();
   }
   const r = rigs[a];
+  if (type === 'FENGXIAN' && n === 11 && a === s.me && save.cine !== 0) ultCam = { a, until: performance.now() + 760, fx: true };   // 呂布第二段「飛馬便回」：再切一個短短的第三鏡
   if (type === 'SCORE' && q.hz && q.hz[0]) {
     for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; lgFlame(Math.cos(a) * 0.24, 2.6 + Math.random() * 0.45, 1.575 + Math.sin(a) * 0.24, i & 1 ? 0xff5a10 : 0xffc23a, 0.6 + Math.random() * 0.4, 0.8); }
     fxBurst(0, 2.9, 1.575, 0xff8a2a, 1.6, 0.5);
@@ -7201,7 +7391,7 @@ const HFX = (() => {
   // ───────── 模組狀態 ─────────
   let B = null, PMAT = null, PAPER = null, UI = null, TX = [], TXO = [];
   const POOL = {}, FXL = [], TW = [], TS = [], TT = [], ST0 = {}, PH = {}, SHL = [], HELP = { k: '', at: 0 }, V = {};
-  const api = { ground, player, marks, hud, ev, reset, ultLabel, toasts: true, get yi() { return YI; }, get batch() { return B; } };   // yi：測試用（看后羿的金烏、餘燼）
+  const api = { ground, player, marks, hud, ev, reset, ultLabel, lbWall, toasts: true, get yi() { return YI; }, get batch() { return B; } };   // yi：測試用（看后羿的金烏、餘燼）
 
   // ═════════ 光暈、光環批次（Minecraft 的 glowFlat／glowBill／decal）═════════
   const CAP = 2048;
@@ -7468,6 +7658,7 @@ void main() {
     if (q.h === 'mulan') lift += 0.32;
     if (q.wh) lift += 0.55; else if (has(fx, 'L')) lift += 0.05;
     if (q.tb) lift += 0.3;
+    if (q.h === 'fengxian') lift += 0.34;   // 呂布：讓出紫金冠和頭上三盞燈
     if (lift || H.lift) { r.label.position.y = 32 * P * k * (r.eyBig || 1) + 0.42 + lift * hs; H.lift = lift; }
     H.ly = r.label.position.y;
     const x = ip.x, y = r.root.position.y, z = ip.z;
@@ -7497,6 +7688,7 @@ void main() {
     if (q.h === 'houyi' || has(fx, 'A')) yiPlayer(s, q, r, ip, fx, t, k, hs, cine || hidFromMe);   // 后羿：留一日、射日火星、射程圈；踩到餘燼的人腳下冒火星
     if (q.h === 'caoren' || has(fx, 'c') || has(fx, 'k') || has(fx, 'h')) crPlayer(s, q, r, ip, fx, t, k, hs, cine || hidFromMe, H);   // 曹仁：護臂金光、轉身蓋城牆紋；被樊城蓋過、被卡位、曹氏宗親
     if (q.h === 'diaochan' || q.an === 'dc_daze') dcPlayer(s, q, r, ip, t, k, hs, cine || hidFromMe, H);   // 貂蟬：月牙光、袖影；被她看呆的人頭上一彎月亮
+    if (q.fq || q.fd) lbPlayer(s, q, r, ip, t, k, hs, cine || hidFromMe, H);   // 呂布：燈籠光、橫掃、架隔、扎馬；對手頭上的「戰」字、手麻、三將的名字
   }
 
   // ───────── 花木蘭（MatchRender.mlFx）─────────
@@ -7722,6 +7914,7 @@ void main() {
       yiCourt(s, t, dt || 1 / 60);   // 后羿：十個太陽、金烏、餘燼、夕陽
       crCourt(s, t, dt || 1 / 60);   // 曹仁：八門金鎖、城牆磚、樊城城牆
       dcCourt(s, t, dt || 1 / 60);   // 貂蟬：紅線、拜月庭院、雲遮月
+      lbCourt(s, t, dt || 1 / 60);   // 呂布：虎牢關、走馬燈、赤兔、立戟
       if (typeof ball !== 'undefined') ballFx(s, t, bf);
     }
     drawFx(t);
@@ -7903,6 +8096,7 @@ void main() {
     if (type === 'HOUYI') { yiEv(s, a, b, n); return; }
     if (type === 'CAOREN') { crEv(s, a, b, n, text); return; }
     if (type === 'DIAOCHAN') { dcEv(s, a, b, n, text); return; }
+    if (type === 'FENGXIAN') { lbEv(s, a, b, n, text); return; }
     if (type !== 'MULAN' && type !== 'WUHOU' && type !== 'LIBAI') return;
     const meQ = s.me >= 0 ? s.p[s.me] : null, myT = meQ ? meQ.tm : -1, pa = a >= 0 ? s.p[a] : null;
     const mine = !!pa && a === s.me, ours = !!pa && pa.tm === myT, bMe = !!meQ && b === s.me, an = pa ? hname(a) : '';
@@ -8190,6 +8384,7 @@ void main() {
     if (me.ml && me.ml[0] > 0) return (me.ml[0] === 1 ? '百戰 ' : '紅妝 ') + Math.ceil(me.ml[1] / 20);
     if (me.wh && me.wh[2] > 0) return me.wh[2] === 1 ? '石陣 ' + me.wh[3] : '護軍 ' + me.wh[5];
     if (me.tb && me.tb[2] > 0) return (me.tb[2] === 1 ? '邀月 ' : '對影 ') + me.tb[3] + ' 句';
+    if (me.fq && me.fq[2]) return (me.fq[2] === 1 ? '轉燈 ' : '飛馬 ') + Math.ceil(me.fq[3] / 20);
     if (me.dc && me.dc[0]) return '拜月 ×' + cl(DC.star[me.id] || 1, 1, 5);
     if (me.my && me.my[0] > 0) return MY_PH[myWho(me)][me.my[0]] + ' ' + Math.ceil(me.my[1] / 20);
     return '';
@@ -10044,12 +10239,268 @@ void main() {
     }
   }
 
+  // ═════════ 殿堂・呂布「三英戰呂布」（只有網頁版）═════════
+  // 第一段「轉燈廝殺」：夜裡的虎牢關——底線後面升起城門、城樓、一盞比人高的走馬燈（燈紙上劉備、關羽、張飛騎馬的剪影追著轉）、左邊兩面「呂」字大旗；
+  //   呂布身邊一圈半透明的燈紙跟著他走，三騎影子繞著他轉，越轉越快；第二段「飛馬便回」：燈紙劃破，赤兔（火焰鬃毛）跟著他跑，馬蹄下一路火印；
+  // 身上與對手：燈籠發光、立戟插地的紅圈、蕩開陣角、架隔火花、搦戰的「戰」字印、手麻電光、三將的名字（斬掉劃線）、無人敢前
+  const LB_RED = 0xff3a22, LB_FIRE = 0xff8a2a, LB_GOLD = 0xffd86a, LB_HOT = 0xfff0b0, LB_DARK = 0x1c0804, LB_NAMES = ['方悅', '穆順', '武安國'];
+  const LB = { k: 0, k1: 0, k2: 0, sd: 1, sg: 1,   /* sd＝城門在右邊 1、左邊 -1；sg＝升起來多少 */
+    m: null, hs: {}, rear: {}, ball: 0, trail: [], ph: 0, hoof: [], hoofT: 0, at: null };
+  /** 騎馬的剪影（面向右、四蹄騰空）：0 劉備雙股劍、1 關羽青龍刀、2 張飛丈八蛇矛 */
+  function lbRider(g, cx, by, s, kind) {
+    g.save(); g.translate(cx, by); g.scale(s, s); g.lineCap = g.lineJoin = 'round'; g.fillStyle = g.strokeStyle = '#2c0704';
+    const poly = (...p) => { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); g.fill(); }, el = (x, y, a, b, r = 0) => { g.beginPath(); g.ellipse(x, y, a, b, r, 0, Math.PI * 2); g.fill(); }, ln = (w, ...p) => { g.lineWidth = w; g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.stroke(); };
+    el(0, -62, 50, 20); el(-34, -65, 24, 23); el(34, -66, 21, 22); poly(26, -80, 56, -122, 78, -108, 52, -58); poly(54, -124, 70, -124, 100, -102, 94, -90, 78, -92, 62, -104); poly(56, -120, 58, -136, 68, -122);
+    for (let i = 0; i < 5; i++) poly(54 - i * 8, -122 + i * 10, 30 - i * 8, -124 + i * 12, 44 - i * 8, -106 + i * 10);
+    ln(10, 40, -52, 70, -42); ln(8, 70, -42, 96, -26); ln(6, 96, -26, 104, -30); ln(10, 30, -50, 54, -30); ln(8, 54, -30, 50, -8); ln(11, -44, -56, -70, -38); ln(8, -70, -38, -98, -20); ln(6, -98, -20, -106, -12); ln(11, -34, -50, -52, -26); ln(8, -52, -26, -34, -6);
+    g.beginPath(); g.moveTo(-54, -78); g.quadraticCurveTo(-88, -100, -116, -70); g.quadraticCurveTo(-92, -78, -80, -52); g.quadraticCurveTo(-72, -70, -54, -66); g.fill();
+    ln(13, 2, -82, 20, -58); ln(9, 20, -58, 12, -40); poly(-12, -78, 18, -78, 22, -126, -8, -130); poly(-6, -128, -62, -112, -74, -84, -44, -92, -10, -84); el(9, -142, 11, 12); ln(9, 12, -118, 34, -104);
+    if (kind === 0) { poly(-2, -152, 20, -152, 16, -168, 8, -160, 2, -168); ln(4, 34, -104, 84, -146); poly(80, -148, 98, -160, 88, -140); ln(9, 2, -118, -22, -132); ln(4, -22, -132, -62, -168); poly(-58, -170, -72, -178, -64, -162); }
+    else if (kind === 1) { poly(-4, -150, 22, -150, 14, -162, -2, -160); poly(-4, -154, -24, -140, -6, -144); poly(6, -134, 22, -134, 26, -98, 12, -106); ln(4.5, -54, -62, 96, -152); g.beginPath(); g.moveTo(84, -146); g.quadraticCurveTo(104, -196, 144, -186); g.quadraticCurveTo(118, -172, 112, -146); g.quadraticCurveTo(100, -140, 84, -146); g.fill(); poly(98, -160, 84, -172, 92, -152); }
+    else { for (let i = 0; i < 9; i++) { const a = -0.6 + i * 0.36; poly(9 + Math.cos(a) * 8, -140 + Math.sin(a) * 8, 9 + Math.cos(a + 0.15) * 23, -140 + Math.sin(a + 0.15) * 22, 9 + Math.cos(a + 0.4) * 8, -140 + Math.sin(a + 0.4) * 8); } poly(-4, -150, 22, -150, 12, -162, 2, -160); ln(4.5, -66, -84, 98, -118); g.lineWidth = 7; g.beginPath(); g.moveTo(96, -118); for (let i = 1; i <= 12; i++) g.lineTo(96 + i * 4.4, -118 - i * 1 + Math.sin(i * 1.05) * 6); g.stroke(); poly(146, -134, 164, -136, 148, -124); }
+    g.restore();
+  }
+  function lbMeshes() {
+    if (LB.m) return LB.m;
+    // 走馬燈的燈紙：暖黃的紙、上下紅底金回紋、三騎剪影追著跑；bg=false＝只有剪影（身邊那一圈半透明的）
+    const W = 1536, paper = (bg) => dcCanvas(W, 300, g => {
+      const r = g.createLinearGradient(0, 0, 0, 300);
+      if (bg) { r.addColorStop(0, '#f09038'); r.addColorStop(0.4, '#ffd884'); r.addColorStop(0.72, '#ffbe58'); r.addColorStop(1, '#d8601e'); g.fillStyle = r; g.fillRect(0, 0, W, 300); g.strokeStyle = 'rgba(150,50,10,.16)'; g.lineWidth = 2; for (let i = 0; i < 48; i++) { g.beginPath(); g.moveTo(i * 32, 0); g.lineTo(i * 32, 300); g.stroke(); } }
+      else { r.addColorStop(0, 'rgba(255,170,70,0)'); r.addColorStop(0.25, 'rgba(255,180,84,.26)'); r.addColorStop(0.9, 'rgba(255,130,40,.4)'); r.addColorStop(1, 'rgba(255,90,30,.75)'); g.fillStyle = r; g.fillRect(0, 0, W, 300); }
+      for (let i = 0; i < 3; i++) { g.fillStyle = 'rgba(44,7,4,.35)'; g.beginPath(); g.ellipse(256 + i * 512, 266, 110, 7, 0, 0, Math.PI * 2); g.fill(); lbRider(g, 256 + i * 512, 262, 1.12, i); }
+      const bar = (y) => { g.fillStyle = '#b81c18'; g.fillRect(0, y, W, 24); g.fillStyle = '#ffcf5a'; g.fillRect(0, y, W, 3); g.fillRect(0, y + 21, W, 3); g.strokeStyle = '#ffcf5a'; g.lineWidth = 2.4; for (let i = 0; i < 64; i++) { const x = i * 24 + 4; g.beginPath(); g.moveTo(x, y + 17); g.lineTo(x, y + 7); g.lineTo(x + 14, y + 7); g.lineTo(x + 14, y + 14); g.lineTo(x + 6, y + 14); g.stroke(); } };
+      if (bg) bar(0); bar(276);
+    });
+    const tp = paper(true), tr = paper(false), cyl = (r, h, map, side, o) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 48, 1, true), new THREE.MeshBasicMaterial({ map, side, transparent: o < 1, opacity: o, depthWrite: o >= 1, toneMapped: false, fog: false })); m.layers.set(1); m.frustumCulled = false; m.visible = false; scene.add(m); return m; };
+    const txt = (w, h, pw, ph, fn) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph, 8, 1), new THREE.MeshBasicMaterial({ map: dcCanvas(w, h, fn), transparent: true, side: THREE.DoubleSide, toneMapped: false })); m.visible = false; scene.add(m); return m; };
+    const SF = '"Noto Serif TC","PMingLiU","Songti TC",serif';
+    const plaque = txt(240, 72, 1.16, 0.34, g => { g.font = `900 60px ${SF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffdc7a'; g.fillText('虎牢關', 120, 38); });
+    const flag = () => txt(160, 240, 1.0, 1.5, g => { g.fillStyle = '#b8141c'; g.beginPath(); g.moveTo(0, 0); g.lineTo(160, 0); g.lineTo(160, 206); g.lineTo(120, 240); g.lineTo(80, 206); g.lineTo(40, 240); g.lineTo(0, 206); g.fill(); g.strokeStyle = '#ffcf5a'; g.lineWidth = 7; g.strokeRect(9, 9, 142, 182); g.fillStyle = '#ffe08a'; g.beginPath(); g.arc(80, 98, 58, 0, Math.PI * 2); g.fill(); g.fillStyle = '#7a0a10'; g.font = `900 92px ${SF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('呂', 80, 102); });
+    // 被戟光劃開的燈紙（第三鏡）：左上、右下兩片，跟著鏡頭走
+    const half = (pts) => { const sh = new THREE.Shape(); pts.forEach((p, i) => i ? sh.lineTo(p[0], p[1]) : sh.moveTo(p[0], p[1])); const geo = new THREE.ShapeGeometry(sh), ps = geo.attributes.position.array, uv = geo.attributes.uv.array; for (let i = 0; i < ps.length / 3; i++) { uv[i * 2] = (ps[i * 3] / 3.2 + 0.5) * 0.62 + 0.02; uv[i * 2 + 1] = ps[i * 3 + 1] / 1.5 + 0.5; } const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tp, side: THREE.DoubleSide, transparent: true, depthTest: false, toneMapped: false })); m.layers.set(1); m.frustumCulled = false; m.renderOrder = 20; m.visible = false; scene.add(m); return m; };
+    const sl = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.05), new THREE.MeshBasicMaterial({ color: 0xfffbe0, transparent: true, depthTest: false, blending: THREE.AdditiveBlending, toneMapped: false })); sl.layers.set(1); sl.frustumCulled = false; sl.renderOrder = 21; sl.visible = false; scene.add(sl);
+    return LB.m = { lan: cyl(0.74, 1.6, tp, THREE.FrontSide, 1), ring: cyl(2.5, 1.35, tr, THREE.BackSide, 0.6), room: cyl(3.4, 5.6, tp, THREE.BackSide, 1), plaque, f1: flag(), f2: flag(), wa: half([[-1.6, -0.35], [1.6, 0.4], [1.6, 1.1], [-1.6, 1.1]]), wb: half([[-1.6, -0.35], [1.6, 0.4], [1.6, -1.1], [-1.6, -1.1]]), sl };
+  }
+  // 虎牢關：磚牆、拱門（兩扇朱紅門半開、金門釘）、城垛、重簷城樓、匾額、兩支火把
+  KIT.lbGate = () => {
+    const BRK = [0x6e6258, 0x7a6c60, 0x62564e, 0x84766a], DK = 0x3c322c, ST = 0x948676, RED = 0xb0241e, RED_D = 0x74140f, GLD = 0xf0c050, TILE = 0x2e3a44, TILE_L = 0x4a5a66, WIN = 0xffb84a, L = [], M4 = THREE.Matrix4;
+    L.push([-2.3, 0, -0.75, -0.58, 1.95, -0.03, DK], [0.58, 0, -0.75, 2.3, 1.95, -0.03, DK], [-0.6, 1.36, -0.75, 0.6, 1.95, -0.03, DK], [-0.58, 0, -0.7, 0.58, 1.4, -0.62, 0x140604]);
+    for (let r = 0; r < 10; r++) for (let i = -1; i < 11; i++) {
+      const y = r * 0.195, x0 = Math.max(-2.3, -2.3 + i * 0.46 + (r % 2) * 0.23), x1 = Math.min(2.3, -2.3 + i * 0.46 + (r % 2) * 0.23 + 0.44), top = y + 0.1, hw = top < 0.85 ? 0.58 : top < 1.36 ? Math.sqrt(Math.max(0, 0.34 - (top - 0.8) * (top - 0.8))) : 0; if (x1 - x0 < 0.06) continue;
+      const c = BRK[(i * 7 + r * 5 + 21) % 4]; if (hw && x0 < hw && x1 > -hw) { if (x0 < -hw) L.push([x0, y, -0.03, -hw, y + 0.18, 0.06, c]); if (x1 > hw) L.push([hw, y, -0.03, x1, y + 0.18, 0.06, c]); } else L.push([x0, y, -0.03, x1, y + 0.18, 0.06, c]);
+    }
+    for (let i = 0; i <= 10; i++) { const a = Math.PI * i / 10; L.push([-0.1, 0.56, -0.05, 0.1, 0.7, 0.12, i % 2 ? ST : shadeC(ST, 0.85), new M4().makeTranslation(0, 0.8, 0).multiply(new M4().makeRotationZ(a - Math.PI / 2))]); } for (const s of [-1, 1]) for (let y = 0; y < 0.75; y += 0.2) L.push([s * 0.63 - 0.08, y, -0.05, s * 0.63 + 0.08, y + 0.18, 0.12, ST]);
+    for (const s of [-1, 1]) { const m = new M4().makeTranslation(s * 0.56, 0, 0).multiply(new M4().makeRotationY(s * 0.85)), X = (a, b) => s < 0 ? [a, b] : [-b, -a], D = (a, b, y0, y1, z0, z1, c) => { const [p, q] = X(a, b); L.push([p, y0, z0, q, y1, z1, c, m]); }; D(0, 0.52, 0.02, 1.2, -0.05, 0.02, RED); D(0, 0.04, 0.02, 1.2, 0.02, 0.04, RED_D); D(0.48, 0.52, 0.02, 1.2, 0.02, 0.04, RED_D); for (let a = 0; a < 3; a++) for (let b = 0; b < 5; b++) D(0.1 + a * 0.14, 0.15 + a * 0.14, 0.16 + b * 0.22, 0.21 + b * 0.22, 0.02, 0.06, GLD); }
+    for (let i = 0; i < 10; i++) L.push([-2.3 + i * 0.48, 1.95, -0.1, -2.02 + i * 0.48, 2.24, 0.1, BRK[i % 4]]); L.push([-2.34, 1.88, -0.78, 2.34, 1.97, 0.1, ST]);
+    L.push([-0.68, 1.42, 0.06, 0.68, 1.86, 0.12, GLD], [-0.62, 1.47, 0.1, 0.62, 1.81, 0.14, 0x16204a]);
+    const roof = (w, y, d) => { L.push([-w, y, -0.36 - d, w, y + 0.09, -0.36 + d, TILE], [-w * 0.88, y + 0.09, -0.36 - d * 0.78, w * 0.88, y + 0.2, -0.36 + d * 0.78, TILE_L], [-w * 0.74, y + 0.2, -0.36 - d * 0.5, w * 0.74, y + 0.32, -0.36 + d * 0.5, TILE], [-w, y - 0.04, -0.36 + d - 0.05, w, y + 0.02, -0.36 + d + 0.02, GLD]); for (let x = -w + 0.08; x < w; x += 0.2) L.push([x - 0.035, y + 0.06, -0.36 + d - 0.12, x + 0.035, y + 0.13, -0.36 + d + 0.03, TILE_L]); for (const s of [-1, 1]) L.push([s * (w + 0.04) - 0.05, y, -0.36 + d - 0.22, s * (w + 0.04) + 0.05, y + 0.22, -0.36 + d + 0.04, TILE], [s * (w + 0.08) - 0.05, y + 0.16, -0.36 + d - 0.1, s * (w + 0.08) + 0.05, y + 0.32, -0.36 + d + 0.06, GLD]); };
+    L.push([-1.5, 1.97, -0.8, 1.5, 2.05, 0.06, ST], [-1.2, 2.05, -0.62, 1.2, 2.78, -0.16, RED_D]); for (const x of [-1.3, -0.65, 0, 0.65, 1.3]) L.push([x - 0.06, 2.05, -0.1, x + 0.06, 2.82, 0.02, RED], [x - 0.09, 2.7, -0.13, x + 0.09, 2.8, 0.05, GLD]);
+    for (const x of [-0.98, -0.33, 0.33, 0.98]) { L.push([x - 0.22, 2.2, -0.17, x + 0.22, 2.62, -0.13, WIN]); for (const d of [-0.11, 0, 0.11]) L.push([x + d - 0.012, 2.2, -0.14, x + d + 0.012, 2.62, -0.11, 0x4a1008]); L.push([x - 0.22, 2.4, -0.14, x + 0.22, 2.425, -0.11, 0x4a1008]); } L.push([-1.36, 2.12, 0.0, 1.36, 2.17, 0.04, GLD], [-1.36, 2.24, 0.0, 1.36, 2.28, 0.04, RED]);
+    roof(1.78, 2.82, 0.62); L.push([-0.82, 3.12, -0.6, 0.82, 3.5, -0.14, RED_D]); for (const x of [-0.8, -0.28, 0.28, 0.8]) L.push([x - 0.05, 3.12, -0.12, x + 0.05, 3.52, -0.02, RED]); for (const x of [-0.54, 0, 0.54]) L.push([x - 0.18, 3.2, -0.15, x + 0.18, 3.44, -0.11, WIN], [x - 0.012, 3.2, -0.12, x + 0.012, 3.44, -0.1, 0x4a1008]);
+    roof(1.25, 3.52, 0.5); L.push([-0.8, 3.82, -0.42, 0.8, 3.94, -0.3, TILE]); for (const s of [-1, 1]) L.push([s * 0.82 - 0.08, 3.82, -0.44, s * 0.82 + 0.08, 4.1, -0.28, GLD]); L.push([-0.08, 3.94, -0.42, 0.08, 4.12, -0.3, GLD]);
+    for (const s of [-1, 1]) L.push([s * 1.25 - 0.03, 0.7, 0.06, s * 1.25 + 0.03, 1.2, 0.14, 0x4a2c18], [s * 1.25 - 0.09, 1.2, 0.03, s * 1.25 + 0.09, 1.3, 0.2, GLD]);
+    return boxGeo(L);
+  };
+  // 大走馬燈的架子：木座、八根柱子、上下花框、八角攢尖頂、流蘇（燈紙是另外一片會轉的）
+  KIT.lbLan = () => {
+    const R = 0xb8241c, RD = 0x7a140f, G = 0xf0c050, L = [], rot = (a) => new THREE.Matrix4().makeRotationY(a), oct = (r, y0, y1, c) => { for (let i = 0; i < 4; i++) L.push([-r, y0, -r * 0.414, r, y1, r * 0.414, i % 2 ? c : shadeC(c, 0.92), rot(i * Math.PI / 4)]); };
+    oct(0.95, 0, 0.1, RD); oct(0.8, 0.1, 0.2, R); for (let i = 0; i < 4; i++) L.push([0.5, 0.2, -0.07, 0.64, 0.6, 0.07, RD, rot(i * Math.PI / 2 + Math.PI / 4)]); oct(0.9, 0.56, 0.66, R); oct(0.93, 0.64, 0.69, G);
+    for (let i = 0; i < 8; i++) { const m = rot(i * Math.PI / 4 + Math.PI / 8); L.push([-0.035, 0.66, 0.8, 0.035, 2.34, 0.87, R, m], [-0.05, 1.46, 0.79, 0.05, 1.54, 0.88, G, m], [-0.03, 2.1, 0.96, 0.03, 2.36, 1.02, 0xe03428, m], [-0.045, 2.02, 0.945, 0.045, 2.1, 1.035, G, m]); }
+    oct(0.93, 2.3, 2.36, G); oct(1.02, 2.36, 2.46, R); oct(0.84, 2.46, 2.56, RD); oct(0.62, 2.56, 2.68, R); oct(0.4, 2.68, 2.82, RD); oct(0.2, 2.82, 2.98, R); L.push([-0.08, 2.98, -0.08, 0.08, 3.14, 0.08, G], [-0.045, 3.14, -0.045, 0.045, 3.3, 0.045, G]);
+    return boxGeo(L);
+  };
+  KIT.lbPole = () => boxGeo([[-0.035, 0, -0.035, 0.035, 3.5, 0.035, 0x5a2a16], [-0.06, 3.5, -0.06, 0.06, 3.6, 0.06, 0xf0c050], [-0.03, 3.6, -0.03, 0.03, 3.86, 0.03, 0xd8e0e8], [-0.04, 3.36, -0.04, 1.04, 3.42, 0.04, 0x5a2a16], [-0.2, 0, -0.2, 0.2, 0.12, 0.2, 0x3c322c]]);
+  // 立戟：插在地上的方天畫戟（戟尖朝上）
+  KIT.lbJi = () => {
+    const ST = 0xd8e0e8, W = 0xffffff, G = 0xf0c050, R = 0xe02a30, L = [[-0.022, -0.1, -0.022, 0.022, 2.1, 0.022, 0x7a1a16], [-0.055, 1.85, -0.055, 0.055, 1.94, 0.055, G], [-0.07, 1.7, -0.07, 0.07, 1.86, 0.07, R], [-0.02, 2.08, -0.024, 0.02, 2.5, 0.024, G]];
+    for (const y of [0.4, 0.9, 1.4]) L.push([-0.032, y, -0.032, 0.032, y + 0.04, 0.032, G]); for (const [x, z] of [[-0.05, -0.05], [0.05, -0.05], [-0.05, 0.05], [0.05, 0.05]]) L.push([x - 0.016, 1.56, z - 0.016, x + 0.016, 1.71, z + 0.016, R]);
+    for (const [y, w] of [[2.08, 0.045], [2.17, 0.064], [2.26, 0.06], [2.35, 0.048], [2.44, 0.033], [2.53, 0.018]]) L.push([-w, y, -0.018, w, y + 0.1, 0.018, ST]);
+    for (const s of [-1, 1]) for (const [x0, x1, y0, y1, c] of [[0.02, 0.14, 1.96, 2.0, G], [0.02, 0.14, 2.14, 2.18, G], [0.12, 0.17, 1.92, 2.24, ST], [0.165, 0.215, 1.96, 2.2, ST], [0.21, 0.245, 2.0, 2.16, W], [0.1, 0.145, 1.86, 1.94, ST], [0.1, 0.145, 2.22, 2.3, ST], [0.07, 0.11, 1.8, 1.88, W], [0.07, 0.11, 2.28, 2.36, W]]) L.push([s < 0 ? -x1 : x0, y0, -0.015, s < 0 ? -x0 : x1, y1, 0.015, c]);
+    return boxGeo(L);
+  };
+  // 赤兔：渾身火炭般赤，鬃毛、尾巴、蹄邊都是火；四條腿各兩節會跑、脖子會點、抬前腿
+  function lbHorse() {
+    const A = 0xc42418, AD = 0x8c140e, AL = 0xe2442c, F = 0xff7a1e, FL = 0xffc83a, G = 0xf0c050, P1 = 0x5a2a80, K = 0x24100c, L0 = [], mat = toon({ vertexColors: true, transparent: true });
+    L0.push([-0.25, 0.86, -0.6, 0.25, 1.32, 0.5, A], [-0.27, 0.84, 0.3, 0.27, 1.36, 0.72, A], [-0.28, 0.88, -0.84, 0.28, 1.4, -0.38, A], [-0.2, 0.78, -0.5, 0.2, 0.9, 0.4, AD], [-0.16, 1.3, -0.8, 0.16, 1.44, -0.4, AL]);
+    L0.push([-0.31, 1.06, -0.32, 0.31, 1.4, 0.26, P1], [-0.33, 1.02, -0.34, 0.33, 1.08, 0.28, G], [-0.2, 1.38, -0.28, 0.2, 1.48, 0.22, 0xb8241c], [-0.2, 1.46, -0.3, 0.2, 1.58, -0.2, G], [-0.12, 1.46, 0.14, 0.12, 1.6, 0.24, G], [-0.29, 1.1, 0.62, 0.29, 1.16, 0.74, G], [-0.08, 0.94, 0.7, 0.08, 1.12, 0.78, 0xe03428]);
+    const mk = (L, par, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); g.add(new THREE.Mesh(boxGeo(L), mat)); par.add(g); return g; }, g = new THREE.Group(); mk(L0, g, 0, 0, 0); g.rotation.order = 'YXZ';
+    const N = [[-0.16, -0.1, -0.16, 0.16, 0.3, 0.2, A], [-0.14, 0.24, -0.1, 0.14, 0.58, 0.2, A], [-0.13, 0.52, -0.04, 0.13, 0.8, 0.26, A], [-0.12, 0.62, 0.22, 0.12, 0.86, 0.48, A], [-0.1, 0.6, 0.46, 0.1, 0.8, 0.7, AL], [-0.095, 0.58, 0.68, 0.095, 0.74, 0.78, K]];
+    for (const s of [-1, 1]) N.push([s * 0.08 - 0.035, 0.8, 0.06, s * 0.08 + 0.035, 0.98, 0.14, A], [s < 0 ? -0.13 : 0.115, 0.72, 0.34, s < 0 ? -0.115 : 0.13, 0.79, 0.42, FL], [s < 0 ? -0.135 : 0.1, 0.6, 0.5, s < 0 ? -0.1 : 0.135, 0.84, 0.54, G]); N.push([-0.125, 0.82, 0.3, 0.125, 0.88, 0.36, G], [-0.03, 0.84, 0.36, 0.03, 0.87, 0.7, 0xfff0d8], [-0.05, 0.46, 0.42, 0.05, 0.62, 0.52, 0xe03428]);
+    for (let i = 0; i < 6; i++) { const y = 0.08 + i * 0.15; N.push([-0.06, y, -0.34 + i * 0.03, 0.06, y + 0.2, -0.08 + i * 0.03, F], [-0.04, y + 0.08, -0.44 + i * 0.035, 0.04, y + 0.24, -0.3 + i * 0.03, FL]); } N.push([-0.05, 0.86, 0.1, 0.05, 1.04, 0.24, F], [-0.035, 0.98, 0.16, 0.035, 1.12, 0.26, FL]);
+    const neck = mk(N, g, 0, 1.2, 0.56), legs = [];
+    for (const [x, z] of [[0.16, 0.5], [-0.16, 0.5], [0.17, -0.62], [-0.17, -0.62]]) { const up = mk([[-0.1, -0.46, -0.11, 0.1, 0.08, 0.11, A]], g, x, 0.94, z), lo = mk([[-0.07, -0.4, -0.075, 0.07, 0.02, 0.075, AD], [-0.085, -0.5, -0.09, 0.085, -0.38, 0.11, K], [-0.06, -0.4, -0.2, 0.06, -0.2, -0.07, F], [-0.04, -0.3, -0.28, 0.04, -0.12, -0.16, FL]], up, 0, -0.44, 0); legs.push([up, lo]); }
+    let par = g; const tail = []; for (let i = 0; i < 4; i++) { const w = [0.07, 0.1, 0.09, 0.055][i]; par = mk([[-w, -0.06, -0.3, w, 0.08, 0, i % 2 ? F : 0xd8401c], [-w * 0.6, 0.04, -0.26, w * 0.6, 0.16, -0.04, FL]], par, 0, i ? 0 : 1.3, i ? -0.26 : -0.82); tail.push(par); }
+    g.visible = false; g.scale.setScalar(1.04); scene.add(g);
+    return { g, neck, legs, tail, mat, x: 0, y: 0, z: 0, yaw: 0, ph: 0, al: 0, seen: 0 };
+  }
+  /** run＝跑多快（0～1）、rear＝人立（0～1）：擺赤兔的腿、脖子、尾巴 */
+  function lbGallop(h, t, dt, run, rear) {
+    h.ph += dt * (3 + 15 * run); const p = h.ph, amp = 0.18 + 0.75 * run;
+    h.legs.forEach(([a, b], i) => { const o = [0, 0.7, 3.4, 4.1][i], f = i < 2; a.rotation.x = run > 0.05 ? Math.sin(p + o) * amp : 0; b.rotation.x = run > 0.05 ? Math.max(0, Math.sin(p + o + 1.3)) * 1.3 * run : 0; if (rear) { a.rotation.x = lerp(a.rotation.x, f ? -1.15 + Math.sin(t * 13 + i * 2) * 0.35 : 0.55, rear); b.rotation.x = lerp(b.rotation.x, f ? 1.35 : 0.1, rear); } });
+    h.neck.rotation.x = 0.62 + Math.sin(p) * 0.1 * run - 0.3 * rear; h.g.rotation.x = -0.75 * rear + Math.sin(p + 1) * 0.05 * run;
+    h.tail.forEach((g, i) => { g.rotation.x = (i ? -0.12 : -0.55 + 0.45 * run) + Math.sin(t * 8 - i * 0.8) * 0.12; g.rotation.y = Math.sin(t * 5 - i) * 0.14; });
+  }
+  function lbHide() { if (LB.m) for (const k in LB.m) LB.m[k].visible = false; for (const i in LB.hs) LB.hs[i].g.visible = false; }
+  const lbSealHtml = (sx, sy, u, ppm, m) => { const h = Math.max(0.4 * ppm, innerHeight * 0.05); return `<div style="position:fixed;pointer-events:none;left:${sx.toFixed(1)}px;top:${sy.toFixed(1)}px;width:${h.toFixed(1)}px;height:${h.toFixed(1)}px;transform:translate(-50%,-100%) scale(${m.d.s.toFixed(2)}) rotate(-6deg)"><svg viewBox="0 0 60 60" width="100%" height="100%"><rect x="3" y="3" width="54" height="54" rx="8" fill="#c8141c" stroke="#ffe08a" stroke-width="4"/><text x="30" y="44" text-anchor="middle" font-size="40" font-weight="900" font-family="'Noto Serif TC','PMingLiU',serif" fill="#fff4d0">戰</text></svg></div>`; };
+  const lbNameHtml = (sx, sy, u, ppm, m) => { const f = Math.max(0.17 * ppm, 11); return `<div style="position:fixed;pointer-events:none;left:${sx.toFixed(1)}px;top:${sy.toFixed(1)}px;transform:translate(-50%,-100%);font:900 ${f.toFixed(1)}px 'Noto Serif TC','PMingLiU',serif;padding:.05em .5em;border-radius:.25em;border:1px solid ${m.d.x ? '#8a8078' : '#ffcf5a'};background:${m.d.x ? 'rgba(40,34,32,.72)' : 'rgba(140,14,18,.86)'};color:${m.d.x ? '#a89c90' : '#ffeeb8'};white-space:nowrap">${m.d.n}${m.d.x ? '<i style="position:absolute;left:4%;right:4%;top:50%;height:.16em;background:#ff3a2a;transform:rotate(-8deg)"></i>' : ''}</div>`; };
+  function lbCourt(s, t, dt) {
+    let ult = null, any = false;
+    for (const q of s.p) if (q.h === 'fengxian' && q.fq) { any = true; if (q.fq[2]) ult = q; }
+    if (!any) { if (LB.m || LB.k) { lbHide(); LB.k = LB.k1 = LB.k2 = 0; } return; } if (!LB.k) { LB.sd = DC.k > 0.04 ? -1 : 1; LB.sg = 1; }
+    const p1 = ult && ult.fq[2] === 1 ? 1 : 0, p2 = ult && ult.fq[2] === 2 ? 1 : 0, ease = (v, g, a, b) => { const r = v + (g - v) * Math.min(1, dt * (g ? a : b)); return r < 0.004 ? 0 : r; };
+    LB.k = ease(LB.k, p1 || p2 ? 1 : 0, 9, 2.6); LB.k1 = ease(LB.k1, p1, 7, 5); LB.k2 = ease(LB.k2, p2, 6, 3);
+    const cj = lbShotI, now = crNow(), a0 = clamp(acc / DT, 0, 1);
+    if (LB.k) {
+      const M = lbMeshes(), k = LB.k, gy = -4.4 * (1 - crE(k * 1.1)), prog = ult ? 1 - ult.fq[3] / ult.fq[4] : 1; LB.ph += dt * (p1 ? 0.9 + 2.6 * prog + (cj >= 0 ? 1.6 : 0) : 0.5);
+      // 夜色、暖光、火星
+      dG(0, 0.0215, 7, 17, 0x92 * k, LB_DARK); dG(0, 0.0218, 4, 10, 0x48 * k, LB_DARK); gF(3.6, 0.026, 1.4, 4.4, 0x46 * k * (0.9 + 0.1 * Math.sin(t * 9)), LB_FIRE); gF(-4.4, 0.026, 1.2, 3.0, 0x26 * k, LB_FIRE);
+      for (let i = 0; i < 18; i++) { const p = (t * (0.16 + (i % 4) * 0.03) + i * 0.173) % 1; gB(-7 + (i * 4.37) % 14 + Math.sin(t * 1.3 + i) * 0.4, 0.2 + p * 4.6, -1.4 + (i * 2.9) % 5, 0.035 + 0.03 * (i % 3), 210 * k * Math.sin(p * Math.PI), i % 3 ? LB_FIRE : LB_HOT); }
+      // 城門（右後方）
+      const sdW = DC.k > 0.04 ? -1 : 1; LB.sg = clamp(LB.sg + (LB.sd === sdW ? dt : -dt) * 2.4, 0, 1); if (LB.sg <= 0) LB.sd = sdW;   // 貂蟬的月洞門也在場上：城門沉下去、改從左邊升起來（旗子讓位）
+      const G = prop('lbGate'), gx = 5.35 * LB.sd, gz = -1.25, gr = -0.16 * LB.sd, gY = gy - 4.4 * (1 - crE(LB.sg)), at = (lx, ly, lz) => [gx + lx * Math.cos(gr) + lz * Math.sin(gr), gY + ly, gz - lx * Math.sin(gr) + lz * Math.cos(gr)];
+      G.position.set(gx, gY, gz); G.rotation.y = gr; const pq = at(0, 1.64, 0.16); M.plaque.visible = true; M.plaque.position.set(pq[0], pq[1], pq[2]); M.plaque.rotation.y = gr;
+      for (const sx of [-1, 1]) { const f = 0.85 + 0.15 * Math.sin(t * 13 + sx * 3), p = at(sx * 1.25, 1.42, 0.14); gB(p[0], p[1], p[2], 0.5 * f, 0x90 * k, LB_FIRE); gB(p[0], p[1] + 0.06 * f, p[2], 0.2, 0xe0 * k, LB_HOT); for (let j = 0; j < 3; j++) { const u = (t * 1.6 + j / 3) % 1; gB(p[0] + Math.sin(t * 7 + j * 2) * 0.04, p[1] + u * 0.42, p[2], 0.14 * (1 - u), 210 * (1 - u) * k, j ? LB_FIRE : LB_GOLD); } }
+      for (const wx of [-0.98, -0.33, 0.33, 0.98]) { const p = at(wx, 2.41, -0.05); gB(p[0], p[1], p[2], 0.24, 0x40 * k, LB_FIRE); }
+      // 大走馬燈（籃架右邊）：第一段越轉越快；第二段燈紙劃破、剩架子和火
+      const Lg = prop('lbLan'), lx = 2.62, lz = -0.95; Lg.position.set(lx, gy, lz); M.lan.visible = LB.k1 > 0.06 && !p2; M.lan.position.set(lx, gy + 1.5, lz); M.lan.rotation.y = LB.ph;
+      const fk = 0.9 + 0.1 * Math.sin(t * 11);
+      if (!p2) { gB(lx, gy + 1.5, lz + 0.3, 1.5 * fk, 0x50 * LB.k1, LB_FIRE); gF(lx, 0.027, lz + 1.6, 2.0, 0x58 * LB.k1, LB_GOLD); }
+      else for (let j = 0; j < 8; j++) { const u = (t * 1.2 + j / 8) % 1; gB(lx + Math.sin(j * 2.4 + t) * 0.5 * (1 - u * 0.6), gy + 0.8 + u * 2.0, lz + Math.cos(j * 2.4) * 0.4, 0.3 * (1 - u * 0.7), 200 * (1 - u) * k, j % 3 ? LB_FIRE : LB_HOT); }
+      // 兩面「呂」字旗（左後方）
+      [[M.f1, -5.6, -1.0, 0], [M.f2, -3.3, -1.3, 2]].forEach(([f, x, z, o]) => {
+        const y0 = gy - 4.4 * (LB.sd > 0 ? 1 - crE(LB.sg) : 1); f.visible = y0 > -4; if (!f.visible) return;
+        const po = prop('lbPole'); po.position.set(x, y0, z); po.rotation.y = 0.15; f.position.set(x + 0.54 * Math.cos(0.15), y0 + 2.62, z - 0.54 * Math.sin(0.15)); f.rotation.y = 0.15;
+        const p = f.geometry.attributes.position, A = p.array; for (let i = 0; i < p.count; i++) { const u = A[i * 3] + 0.5; A[i * 3 + 2] = Math.sin(t * 4.5 + o - u * 4 - A[i * 3 + 1]) * 0.09 * u; } p.needsUpdate = true;
+      });
+      // 身邊那一圈燈紙：三騎影子繞著他轉（只看得到背後那半圈，不擋人）；地上一圈火線、三點馬蹄火
+      const me = ult && rigs[ult.id]; if (me && me.ip) LB.at = [me.ip.x, me.ip.z];
+      const ak = LB.k1, AT = LB.at || [0, 5], R = 2.5; M.ring.visible = ak > 0.02 && cj < 0; M.room.visible = cj === 1;
+      if (cj === 1) { M.room.position.set(AT[0], 2.35, AT[1]); M.room.rotation.y = LB.ph * 1.15; dG(AT[0], 0.03, AT[1], 4.2, 0xe8, 0x3a1206); gF(AT[0], 0.031, AT[1], 2.6, 0x60, LB_FIRE); rF(AT[0], 0.034, AT[1], 3.3, 0xff, LB_FIRE); }
+      if (M.ring.visible) { M.ring.position.set(AT[0], 0.68, AT[1]); M.ring.rotation.y = LB.ph; M.ring.material.opacity = 0.7 * ak * (p1 && ult.fq[3] < 60 ? 0.6 + 0.4 * Math.sin(t * 15) : 1); }
+      if (ak > 0.02 && cj !== 0) { rF(AT[0], 0.034, AT[1], R * 1.04, 0x90 * ak, LB_FIRE); dR(AT[0], 0.033, AT[1], R * 1.04, 0xa0 * ak, LB_RED); for (let i = 0; i < 3; i++) for (let j = 0; j < 7; j++) { const th = LB.ph + (i + 0.5) * TAU / 3 - j * 0.11; gF(AT[0] + Math.sin(th) * R, 0.037, AT[1] + Math.cos(th) * R, 0.2 - j * 0.022, 230 * ak * (1 - j / 7), j ? LB_FIRE : LB_HOT); } }
+    } else if (LB.m) for (const k in LB.m) LB.m[k].visible = false;
+    if (LB.m && cj !== 2) LB.m.wa.visible = LB.m.wb.visible = LB.m.sl.visible = false;
+    // 赤兔：第二段跟著他跑（踏馬飛扣時在腳下）；赤兔嘶風＝在旁邊人立一下
+    for (const q of s.p) {
+      if (q.h !== 'fengxian' || !q.fq) continue;
+      const r = rigs[q.id], on2 = q.fq[2] === 2, rr = (now - (LB.rear[q.id] || -9)) / 1.15, on = r && r.ip && (on2 || rr < 1); let h = LB.hs[q.id]; if (!on && !h) continue; if (!h) h = LB.hs[q.id] = lbHorse();
+      h.al = clamp(h.al + dt * (on ? 7 : -4), 0, 1); h.g.visible = h.al > 0.02; if (!h.g.visible || !r || !r.ip) { h.seen = 0; continue; }
+      const ip = r.ip, yw = r.root.rotation.y, f = q.an === 'fx_sweep' ? ip.f : yw, fin = String(q.an).endsWith('_finish'), fly = q.st === 'DUNK' && String(q.an).startsWith('fx_fly'), ft = cur.t - (q.as | 0) + a0, T3 = q.fq[23] + a0;
+      let tx = ip.x - Math.sin(f) * 0.35 - Math.cos(f) * 1.2, tz = ip.z - Math.cos(f) * 0.35 + Math.sin(f) * 1.2, ty = 0, rate = 7;   /* 跑在他旁邊，不擋在背後 */
+      if (fly && !fin && ft < 11) { tx = ip.x - Math.sin(f) * 0.12; tz = ip.z - Math.cos(f) * 0.12; ty = Math.max(0, (ip.y || 0) - 1.2); rate = 26; } else if (h.y > 0.02) ty = Math.max(0, h.y - dt * 6);
+      if (cj === 2) { const g = lerp(-3.6, 1.9, cl(T3 / 13, 0, 1)); tx = ip.x - Math.cos(f) * 1.25 + Math.sin(f) * g; tz = ip.z + Math.sin(f) * 1.25 + Math.cos(f) * g; rate = 60; }   // 第三鏡：赤兔從破口衝出來
+      if (!h.seen) { h.x = tx; h.z = tz; h.yaw = f; h.seen = 1; }
+      const ox = h.x, oz = h.z, g = 1 - Math.exp(-dt * rate); h.x = lerp(h.x, tx, g); h.z = lerp(h.z, tz, g); h.y = ty; const vx = (h.x - ox) / Math.max(dt, 0.001), vz = (h.z - oz) / Math.max(dt, 0.001), v = Math.hypot(vx, vz);
+      h.yaw = lerpAng(h.yaw, v > 0.7 && !fly && cj !== 2 ? Math.atan2(vx, vz) : f, 1 - Math.exp(-dt * 9)); h.g.position.set(h.x, ty, h.z); h.g.rotation.y = h.yaw;
+      const run = fly || cj === 2 ? 1 : cl(v / 4, 0, 1), rear = on2 ? (T3 < 8 && cj !== 2 ? Math.sin(Math.PI * T3 / 8) : 0) : Math.sin(Math.PI * cl(rr, 0, 1)); lbGallop(h, t, dt, run, rear);
+      h.mat.opacity = h.al * (cj === 2 ? 1 : on2 ? (q.fq[3] < 60 ? 0.6 + 0.3 * Math.sin(t * 14) : 0.92) : 0.72);
+      const bx = (dx, dy, dz) => [h.x + Math.cos(h.yaw) * dx + Math.sin(h.yaw) * dz, ty + dy, h.z - Math.sin(h.yaw) * dx + Math.cos(h.yaw) * dz];
+      for (let j = 0; j < 7; j++) { const u = (t * 1.7 + j / 7) % 1, p = bx(Math.sin(j * 3 + t * 5) * 0.06, 1.5 + (j % 4) * 0.17 + u * 0.28, 0.5 - u * 0.75); gB(p[0], p[1], p[2], 0.17 * (1 - u * 0.6), 200 * (1 - u) * h.al, j % 2 ? LB_FIRE : LB_GOLD); }
+      for (let j = 0; j < 4; j++) { const u = (t * 1.9 + j / 4) % 1, p = bx(Math.sin(t * 6 + j) * 0.12, 1.25 - u * 0.2, -1.0 - u * 0.8); gB(p[0], p[1], p[2], 0.2 * (1 - u * 0.5), 180 * (1 - u) * h.al, j % 2 ? LB_FIRE : LB_RED); }
+      dG(h.x, 0.022, h.z, 0.75, 0x66 * h.al * (1 - Math.min(1, ty)), 0x100402);
+      if (on2 && v > 1.2 && now - LB.hoofT > 0.07 && ty < 0.1) { LB.hoofT = now; const p = bx(LB.hoof.length % 2 ? 0.16 : -0.16, 0, -0.5); LB.hoof.push([p[0], p[2], now]); if (LB.hoof.length > 40) LB.hoof.shift(); }
+    }
+    LB.hoof = LB.hoof.filter(p => now - p[2] < 1.1); for (const p of LB.hoof) { const u = (now - p[2]) / 1.1; gF(p[0], 0.036, p[1], 0.24 * (1 - u * 0.5), 220 * (1 - u), u < 0.3 ? LB_GOLD : LB_FIRE); if (u < 0.6) gB(p[0], 0.1 + u * 0.5, p[1], 0.14 * (1 - u), 170 * (1 - u), LB_FIRE); }
+    // 立戟：畫戟從半空插下來、紅圈（圈上的火點＝還剩幾秒）
+    for (const q of s.p) {
+      if (q.h !== 'fengxian' || !q.fq || q.fq[8] <= 0) continue;
+      const C = q.fq, age = C[15] + a0, dn = cl((age - 3.5) / 3, 0, 1), x = C[6], z = C[7], left = C[8] / C[9], fl = C[8] < 40 ? 0.5 + 0.5 * Math.sin(t * 15) : 1, R = 3.0 * crE(cl((age - 6) / 6, 0, 1)), sh = age < 14 && dn >= 1 ? Math.sin(age * 5) * 0.06 * (1 - age / 14) : 0;
+      if (age >= 3.5) { const m = prop('lbJi'); m.position.set(x, 2.2 * (1 - dn * dn), z); m.rotation.y = 0.35; m.rotation.z = sh; m.scale.setScalar(1.08); gB(x, 2.3, z, 0.4, 0x50 * fl, LB_FIRE); }
+      if (R > 0.05) {
+        dG(x, 0.0225, z, R, 0x3c, 0x7a0a08); dR(x, 0.033, z, R, 0xd0 * fl, LB_RED); rF(x, 0.034, z, R * (0.86 + 0.14 * ((t * 0.7) % 1)), 0x70 * (1 - (t * 0.7) % 1), LB_FIRE); gF(x, 0.035, z, 0.7, 0x90, LB_FIRE);
+        const n = Math.ceil(36 * left); for (let j = 0; j < n; j++) { const th = -j / 36 * TAU; gF(x + Math.sin(th) * R, 0.038, z - Math.cos(th) * R, 0.1, 210 * fl, j % 3 ? LB_FIRE : LB_HOT); }
+        for (let j = 0; j < 8; j++) { const th = j / 8 * TAU + t * 0.25, u = (t * 0.9 + j * 0.37) % 1; gB(x + Math.sin(th) * R, 0.08 + u * 0.4, z + Math.cos(th) * R, 0.13 * (1 - u), 190 * (1 - u) * fl, LB_FIRE); }
+      }
+    }
+    // 轉燈分球：球後面拖一條燈火
+    if (typeof ball !== 'undefined') {
+      if (now < LB.ball && s.bm !== 'HELD') LB.trail.unshift({ x: ball.position.x, y: ball.position.y, z: ball.position.z, t }); LB.trail = LB.trail.filter(p => t - p.t < 0.5);
+      LB.trail.forEach((p, j) => { const q = 1 - (t - p.t) / 0.5; gB(p.x + Math.sin(j + t * 20) * 0.05, p.y, p.z, 0.17 * q + 0.03, 220 * q, j % 3 ? LB_FIRE : LB_HOT); });
+    }
+  }
+  /** 第三鏡：擋在鏡頭前的燈紙被一道戟光由左下劃到右上，裂成兩片翻開（T＝上馬後幾格） */
+  function lbWall(T) {
+    const M = lbMeshes(), cm = camera, fh = Math.tan(cm.fov * Math.PI / 360), sc = Math.max(fh / 0.72, fh * cm.aspect / 1.42), d = crE(cl((T - 2.6) / 4.6, 0, 1)), v = new THREE.Vector3(), on = T < 8;
+    const put = (m, x, y, z, rz, o) => { m.visible = on; if (!on) return; v.set(x * sc, y * sc, -z).applyQuaternion(cm.quaternion).add(cm.position); m.position.copy(v); m.quaternion.copy(cm.quaternion); m.rotateZ(rz); m.scale.setScalar(sc); m.material.opacity = o; };
+    put(M.wa, -0.5 * d, 1.25 * d, 1, 0.3 * d, 1); put(M.wb, 0.5 * d, -1.25 * d, 1, 0.3 * d, 1);
+    put(M.sl, 0, 0.025, 0.99, 0.23, T < 4 ? 1 : cl(1 - (T - 4) / 3, 0, 1)); if (on) { const g = crE(cl(T / 2.2, 0, 1)); M.sl.scale.set(sc * g, sc * (1 + 5 * d), 1); }
+  }
+  function lbPlayer(s, q, r, ip, t, k, hs, cine, H) {
+    const x = ip.x, y = r.root.position.y, z = ip.z, f = r.root.rotation.y, a0 = clamp(acc / DT, 0, 1), F = q.fd, sayUp = q.say ? 0.4 : 0;
+    if (F && !cine && !dcCine) {   // 對手身上：被叫陣、手麻、掛的名字
+      const up = y + H.ly + (s.me === q.id ? 0.72 : 0.2) + sayUp;
+      if (F[2] >= 0) mark(x, up, z, lbNameHtml, { n: LB_NAMES[F[2]], x: F[3] });
+      if (F[0] > 0) {
+        const L = s.p.find(o => o.h === 'fengxian' && o.tm !== q.tm), b = L && rigs[L.id]; mark(x, up + 0.3, z, lbSealHtml, { s: 1 + 0.08 * Math.sin(t * 9) });
+        rF(x, 0.035, z, 0.62 * k * (1 + 0.06 * Math.sin(t * 8)), 0xc0, LB_RED);
+        if (b && b.ip) { const dx = b.ip.x - x, dz = b.ip.z - z, l = Math.hypot(dx, dz); if (l > 1.4) for (let j = 0; j < 9; j++) { const u = (t * 0.9 + j / 9) % 1, g = 0.5 / l + u * (1 - 1.0 / l); gF(x + dx * g, 0.036, z + dz * g, 0.1 + 0.06 * u, 200 * Math.sin(Math.PI * u), LB_RED); } }
+      }
+      if (F[1] > 0) {
+        for (const sd of [-1, 1]) for (let j = 0; j < 3; j++) if (Math.sin(t * 37 + j * 5 + sd) > 0.1) gB(x + Math.cos(f) * sd * (0.36 + Math.sin(t * 51 + j) * 0.1) * k, y + (0.78 + Math.cos(t * 43 + j * 3) * 0.16) * hs, z - Math.sin(f) * sd * 0.36 * k, 0.09, 230, j ? 0xffe45a : 0xffffff);
+        if (F[0] <= 0) text(x, up + 0.3, z, 13, '手麻', '#ffe45a', 'rgba(60,40,4,.74)');
+      }
+    }
+    const C = q.h === 'fengxian' && q.fq; if (!C) return;
+    const tag = y + H.ly + 0.34 + (s.me === q.id ? 0.5 : 0) + sayUp;
+    // 頭上亮著的燈籠發光
+    const W = r.fxW; if (W && W.lan && W.lan.g.visible) W.lan.ls.forEach((l, i) => { if (!l.on.visible) return; const th = W.ph + i * TAU / 3, gl = 0.85 + 0.15 * Math.sin(t * 9 + i * 2); gB(x + Math.sin(th) * 0.55 * k, y + 37.2 * P * k, z + Math.cos(th) * 0.55 * k, 0.4 * gl * k, 0x58, LB_FIRE); });
+    if (C[2] === 2) { const fl = C[3] < 60 ? 0.55 + 0.45 * Math.sin(t * 15) : 1; rF(x, 0.036, z, 0.85 * k, 0xa0 * fl, LB_FIRE); for (let j = 0; j < 8; j++) { const p = (t * 0.9 + j / 8) % 1, th = t * 2.4 + j * TAU / 8; gB(x + Math.sin(th) * 0.5 * k, y + p * 1.5 * hs, z + Math.cos(th) * 0.5 * k, 0.13 * (1 - p * 0.5), 190 * (1 - p) * fl, j % 2 ? LB_FIRE : LB_GOLD); } }
+    if (C[16] < 12) {   // 飛馬便回：畫戟掃出一道大火弧（跟著轉一圈的動作）
+      const a = cl((C[16] + a0 - 1.5) / 6.5, 0, 1), e = a * a * (3 - 2 * a), out = 1 - cl((C[16] + a0 - 8) / 4, 0, 1), f0 = q.f + e * TAU;
+      for (let j = 0; j < 34; j++) { const b = j / 34, th = f0 - b * Math.min(e * TAU, 3.6), rr = (2.1 + 0.25 * Math.sin(j * 0.8)) * k; gB(x + Math.sin(th) * rr, y + 1.0 * hs, z + Math.cos(th) * rr, 0.27 * (1 - b * 0.75), 225 * (1 - b) * out, b < 0.2 ? LB_HOT : b < 0.55 ? LB_FIRE : LB_RED); gF(x + Math.sin(th) * rr * 1.25, 0.037, z + Math.cos(th) * rr * 1.25, 0.42 * (1 - b * 0.7), 190 * (1 - b) * out, b < 0.4 ? LB_FIRE : LB_RED); }
+    }
+    if (cine || dcCine) return;
+    if (s.me === q.id && !C[2]) dR(x, 0.0325, z, 3.5, C[0] >= 3 ? 0x80 : C[0] === 2 ? 0x5c : 0x34, C[0] >= 2 ? LB_FIRE : 0xffffff);   // 自己用的時候：地上一圈＝「圍著他」的範圍（3.5 格）
+    if (C[0] >= 3 && !C[2]) for (let j = 0; j < 12; j++) { const th = t * 1.6 + j * TAU / 12; gF(x + Math.sin(th) * 0.78 * k, 0.037, z + Math.cos(th) * 0.78 * k, 0.11, 200, j % 4 ? LB_FIRE : LB_HOT); }
+    if (C[13] < 8) {   // 蕩開陣角：身前往左右各掃開一道火弧
+      const a = (C[13] + a0) / 8, al = 235 * (1 - a), e = crE(cl(a * 1.6, 0, 1)); for (const sd of [-1, 1]) for (let j = 0; j < 12; j++) { const th = q.f + sd * (0.1 + (e * 1.75) * (j / 12)), rr = (0.7 + 1.1 * e) * k; gB(x + Math.sin(th) * rr, y + (0.95 + 0.02 * j) * hs, z + Math.cos(th) * rr, 0.09 + 0.17 * j / 12, al * (0.35 + 0.65 * j / 12), j > 8 ? LB_HOT : LB_FIRE); }
+    }
+    if (C[19] < 10) { const a = (C[19] + a0) / 10; for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) { const th = a * 7 + j * TAU / 3 - i * 0.16; gB(x + Math.sin(th) * 0.75 * k, y + 1.15 * hs, z + Math.cos(th) * 0.75 * k, 0.2 - i * 0.03, 230 * (1 - a) * (1 - i / 5), i ? LB_FIRE : LB_HOT); } }   // 轉燈分球：三點燈火繞身一圈
+    if (C[22] < 8) {   // 架隔遮攔：擋下來那一瞬間的金鐵火花（左、右、上）
+      const a = (C[22] + a0) / 8, w = (C[25] || 1) % 3, sd = w === 1 ? -0.4 : w === 2 ? 0.4 : 0, hy = w ? 1.35 : 1.95, px = x + Math.sin(f) * 0.45 * k + Math.cos(f) * sd * k, pz = z + Math.cos(f) * 0.45 * k - Math.sin(f) * sd * k;
+      gB(px, y + hy * hs, pz, 0.45 * (1 - a) + 0.1, 240 * (1 - a), 0xfff6d0); for (let j = 0; j < 9; j++) { const th = j * 0.7, d = 0.15 + a * 0.9; gB(px + Math.cos(th) * d * Math.cos(f), y + hy * hs + Math.sin(th) * d * 0.8, pz - Math.cos(th) * d * Math.sin(f), 0.08, 240 * (1 - a), j % 2 ? LB_GOLD : 0xffffff); }
+    }
+    if (C[12] > 0) {   // 獅蠻扎馬：腳下一圈、腰上獅頭亮起來；卡住人時變紅
+      const p = 0.85 + 0.15 * Math.sin(t * 8), hot = C[12] > 1, bx = x + Math.sin(f) * 0.3 * k, bz = z + Math.cos(f) * 0.3 * k; rF(x, 0.036, z, 0.95 * k * p, hot ? 0xe0 : 0x88, hot ? LB_RED : LB_GOLD); dR(x, 0.035, z, 1.5 * k, hot ? 0xa0 : 0x40, LB_GOLD); gB(bx, y + 0.72 * hs, bz, 0.24 * p, hot ? 0x90 : 0x58, LB_GOLD);
+      for (const sd of [-1, 1]) gB(bx + Math.cos(f) * sd * 0.07, y + 0.76 * hs, bz - Math.sin(f) * sd * 0.07, 0.07, 255, LB_RED);
+      if (hot) text(x, tag, z, 14, `卡住 ${C[12] - 1} 人`, '#ffe08a', 'rgba(110,14,10,.78)');
+    }
+    if (C[11] > 0) {   // 無人敢前：金紅的氣從腳下往上竄
+      const fl = C[11] < 50 ? 0.5 + 0.5 * Math.sin(t * 14) : 1; gF(x, 0.034, z, 1.5 * k, 0x78 * fl, LB_RED); rF(x, 0.036, z, 1.1 * k * (1 + 0.05 * Math.sin(t * 6)), 0xd0 * fl, LB_GOLD);
+      for (let j = 0; j < 12; j++) { const p = (t * 1.1 + j / 12) % 1, th = j * 2.4, rr = (0.55 + 0.1 * Math.sin(j)) * k; gB(x + Math.sin(th) * rr, y + p * 2.2 * hs, z + Math.cos(th) * rr, 0.2 * (1 - p), 215 * (1 - p) * fl, j % 3 ? LB_RED : LB_GOLD); }
+      if (C[12] < 2) text(x, tag, z, 15, '無人敢前 ' + Math.ceil(C[11] / 20), '#ffe08a', 'rgba(120,12,10,.82)');
+    }
+  }
+  /** 事件代號見 Lb.java：0 必殺結束、1 轉燈廝殺、2 手麻、3 赤兔嘶風、4 蕩開陣角、5 虛刺騙到、6 轉燈分球、7 扎馬、8 搦戰、9 怯戰、10 立戟、11 飛馬便回、12 橫掃、13 無人敢前結束、14 踏馬飛扣、15 斬將、16 無人敢前 */
+  function lbEv(s, ai, bi, n, tx) {
+    const pl = (i) => (i >= 0 && i < s.p.length ? s.p[i] : null), a = pl(ai), my = s.me >= 0 ? s.me : -2, mine = ai === my, myT = my >= 0 ? s.p[my].tm : -1, foe = my >= 0 && a && a.tm !== myT; if (!a) return;
+    switch (n) {
+      case 1: fxAdd(RING, a.x, 0.03, a.z, LB_FIRE, 4.6, 0.9); fxAdd(PILLAR, a.x, 0, a.z, LB_FIRE, 1.1, 0.8); shake(0.12); if (foe) big('呂布：虎牢關・三英戰呂布！', '別圍上去：圍他的人越多他越強。留一個人守，球快點傳遠、多投外線', '#ffcf7a'); break;
+      case 0: fxAdd(RING, a.x, 0.03, a.z, LB_FIRE, 2.4, 0.7); break;
+      case 2: fxAt(bi, BURST, 1.0, 0xffe45a, 0.7, 0.3); if (bi === my) say('手麻了：這幾秒投籃比較不準', '#ffe45a', ''); break;
+      case 3: LB.rear[ai] = crNow(); fxAt(ai, RING, 0, LB_FIRE, 2.2, 0.5); break;
+      case 4: fxAt(ai, RING, 0, LB_FIRE, 2.8, 0.45); shake(0.06); break;
+      case 5: fxAt(ai, BURST, 1.2, LB_GOLD, 0.9, 0.3); break;
+      case 6: LB.ball = crNow() + 0.9; fxAt(ai, RING, 0, LB_GOLD, 1.8, 0.4); break;
+      case 7: fxAt(ai, RING, 0, LB_GOLD, 1.9, 0.45); shake(0.05); break;
+      case 8: fxAt(ai, RING, 0, LB_RED, 2.4, 0.55); fxAt(bi, BURST, 1.6, LB_RED, 1.1, 0.4, 0.15); if (bi === my) big('呂布找你單挑！', '走進他身邊 3.5 格就是應戰；不去的話，下一球會投不準', '#ff9a7a'); break;
+      case 9: fxAt(ai, BURST, 1.6, 0x9aa4b8, 0.9, 0.5); if (mine) say('不敢應戰：下一球會比較不準', '#c8d0e0', ''); break;
+      case 10: fxAdd(RING, a.x, 0.03, a.z, LB_RED, 3.4, 0.6, 0.35); fxAdd(BURST, a.x, 0.3, a.z, LB_FIRE, 1.4, 0.4, 0.33); setTimeout(() => shake(0.12), 330); if (foe) say('呂布立戟：紅圈裡別跟他硬拼', '#ffb08a', ''); break;
+      case 11: fxAdd(RING, a.x, 0.03, a.z, LB_HOT, 4.2, 0.6); fxAdd(PILLAR, a.x, 0, a.z, LB_RED, 1.2, 0.7); shake(0.14); if (foe) say('飛馬便回：離籃框 5 格半他都能飛過去扣', '#ffcf7a', 'big'); break;
+      case 12: fxAdd(RING, a.x, 0.03, a.z, LB_FIRE, 5.2, 0.6, 0.12); shake(0.16); break;
+      case 14: fxAdd(RING, a.x, 0.03, a.z, LB_FIRE, 3.0, 0.5); fxAdd(BURST, a.x, 0.5, a.z, LB_HOT, 1.8, 0.4); shake(0.1); break;
+      case 15: fxAt(bi, BURST, 1.4, LB_RED, 1.6, 0.45); fxAt(bi, RING, 0, LB_RED, 1.8, 0.45); if (my >= 0) say(`${foe ? '對手' : ''}呂布斬「${tx}」`, '#ff9a7a', ''); break;
+      case 16: fxAt(ai, PILLAR, 0, LB_GOLD, 1.3, 1.0); fxAt(ai, RING, 0, LB_RED, 4.4, 0.8); shake(0.14); if (my >= 0) big('無人敢前！', foe ? '三將都被斬了：呂布這 8 秒都算三盞燈' : '三將全斬：全隊氣勢 +15，這 8 秒都算三盞燈', '#ffe08a'); break;
+    }
+  }
+
   // ═════════ 比賽結束、離開、換場：全部收掉 ═════════
   function reset() {
     FXL.length = 0; TW.length = 0; TS.length = 0; TT.length = 0; TX = []; TXO = [];
     YI.falls.length = 0; YI.arrows.length = 0; YI.bits.length = 0; YI.ashes.length = 0; YI.trail.length = 0; YI.sky = 0;
     CR.wall = 0; CR.fall.length = 0;
     DC.k = 0; DC.fly.length = 0; DC.trail.length = 0; DC.ball = 0; DC.star = {}; DC.told = 0; DC.last = null; for (const m of DC.th) m.visible = false; if (DC.spr) for (const k in DC.spr) DC.spr[k].visible = false;
+    LB.k = LB.k1 = LB.k2 = 0; LB.rear = {}; LB.trail.length = 0; LB.hoof.length = 0; LB.ball = 0; LB.at = null; lbShotI = -1; lbHide(); for (const i in LB.hs) { LB.hs[i].al = 0; LB.hs[i].seen = 0; }
     for (const c of YI.crows) c.g.visible = false;
     for (const k in ST0) delete ST0[k];
     for (const k in PH) delete PH[k];
@@ -10246,6 +10697,13 @@ function lgHud(me) {
     if (e[10] > 0) { kind = '七聖圍山'; col = '#ffd24a'; frac = e[10] / 80; val = `${Math.ceil(e[10] / 20)} 秒・對手不能加速、籃下出手干擾加重、傳球會被攔`; }
     else if (e[0]) { kind = e[0] === 1 ? '顯聖・法天象地' : '顯聖・真假真君'; col = '#ffd24a'; frac = e[1] / e[2]; val = `${Math.ceil(e[1] / 20)} 秒・梅山 ${e[9]}／7${e[11] ? '・七聖已出' : ''}${e[3] ? '・可換法相' : ''}`; }
     else if (e[9] || e[5]) { kind = '梅山七聖'; col = '#d6aa4f'; frac = e[9] / 7; val = `${e[9]}／7 顆（顯聖中騙人、空中抓球亮星）${tips}`; }
+  }
+  // 呂布：轉燈廝殺／飛馬便回剩幾秒、無人敢前、立戟剩幾秒
+  else if (me.fq && (me.fq[2] || me.fq[11] > 0 || me.fq[8] > 0)) {
+    const f = me.fq, cut = [0, 1, 2].filter(i => f[10] >> i & 1).length;
+    if (f[2]) { kind = f[2] === 1 ? '虎牢關・轉燈廝殺' : '虎牢關・飛馬便回'; col = '#ffb04a'; frac = f[3] / f[4]; val = `${Math.ceil(f[3] / 20)} 秒・${f[2] === 1 ? '三盞燈全亮，自動叫陣' : '離籃框 5 格半內投籃＝踏馬飛扣'}${f[11] > 0 ? '・無人敢前' : cut ? `・斬 ${cut}／3` : ''}`; }
+    else if (f[11] > 0) { kind = '無人敢前'; col = '#ffd86a'; frac = f[11] / 160; val = `${Math.ceil(f[11] / 20)} 秒・都算三盞燈`; }
+    else { kind = '虎牢關・立戟'; col = '#ff7a5a'; frac = f[8] / f[9]; val = `${Math.ceil(f[8] / 20)} 秒・紅圈裡的對手都算圍著你`; }
   }
   // 貂蟬：拜月剩幾秒、下一片雲還要幾秒、現在連著幾條紅線
   else if (me.dc && me.dc[0]) { const d = me.dc, n = me.dl ? me.dl.length / 6 : 0; kind = '拜月・閉月'; col = '#fff0b8'; frac = d[1] / d[2]; val = `${Math.ceil(d[1] / 20)} 秒・${d[5] < 10 ? '雲遮月！' : `雲還有 ${Math.max(0, Math.ceil(d[4] / 20))} 秒`}・紅線 ${n} 條`; }
@@ -11165,6 +11623,7 @@ const EYP = (() => {
 })();
 function animRig(r, q, ip, dt, time) {
   if (q.dc && q.dc[0] && q.dc[13] < 22 && q.st === 'NORMAL' && (q.an === 'dc_dance' || q.an === 'ready')) q = Object.assign({}, q, { an: 'dc_ult', as: cur.t - q.dc[13] });   // 貂蟬拜月開場被別的動作打斷（接球、站定）：照樣把拜月演完
+  if (q.fq && q.fq[2] === 1 && q.fq[17] < 26 && q.st === 'NORMAL' && q.an !== 'fx_ult' && (lbShotI >= 0 && cur.me === q.id || q.an === 'ready' || q.an === 'fx_dare')) q = Object.assign({}, q, { an: 'fx_ult', as: cur.t - q.fq[17] });   // 呂布開場掄戟被別的動作打斷：照樣演完
   const A = r.a, st = q.st, an = q.an || '';
   // 一格內瞬移的畫面補償：0.15 秒內慢慢滑到核心的位置（slideTeleports 記下的位移）
   if (r.sl) { const kd = Math.exp(-dt * 14); r.sl.x *= kd; r.sl.z *= kd; if (Math.abs(r.sl.x) + Math.abs(r.sl.z) < 0.01) r.sl = null; else { ip.x += r.sl.x; ip.z += r.sl.z; } }
@@ -11200,7 +11659,7 @@ function animRig(r, q, ip, dt, time) {
   if (air && st === 'NORMAL') { ll = -0.5; rl = 0.25; }
   // 背身：背對籃框、壓低重心、外側手往後架開防守者、內側手低運球、轉頭從肩膀後面看籃框
   let splay = 0, hy = 0, drop = 0, face = ip.f, dribUp = -1;
-  let hx = 0, capeT = null, wkStaff = false, wkRoll = null, nnTail = null;   // 抬頭低頭、披風角度、孫悟空拿出金箍棒、翻雲蓋頂的翻跟斗
+  let hx = 0, capeT = null, wkStaff = false, wkRoll = null, nnTail = null, fxWp = null;   // 抬頭低頭、披風角度、孫悟空拿出金箍棒、翻雲蓋頂的翻跟斗
   const post = holder && st === 'NORMAL' && !air && (an === 'post' || an === 'bj_post');   // 八戒拱豬背打也是背身
   const deny = !holder && st === 'NORMAL' && !air && q.sh && cur.off !== q.tm;
   if (post) {
@@ -12120,6 +12579,71 @@ function animRig(r, q, ip, dt, time) {
       } break;
     }
   }
+  // ───── 殿堂・呂布「三英戰呂布」（fx_）─────（兵器掛在 ra 那隻手；fxWp.wq＝畫戟在身體座標的方向 [x, y, z]：全 0＝戟尖朝上）
+  if (q.h === 'fengxian') {
+    const u = (a0, a1) => clamp((tt - a0) / (a1 - a0), 0, 1), e = (v) => v * v * (3 - 2 * v), io = (a0, a1, b0, b1) => e(u(a0, a1)) * (1 - e(u(b0, b1)));
+    const fresh = r.fxKey !== an + q.as, C = q.fq || [], up = (x, y, z, sl, s = 1) => { fxWp = { wq: [x, y, z], wSlide: sl, wScale: s }; wkStaff = true; }; if (fresh) r.fxKey = an + q.as;
+    // 架隔遮攔：左架、右隔、上遮輪流（站在地上擋住出手的那一下；跳起來封蓋照平常的高舉）
+    if (C[22] < 9 && st === 'NORMAL' && !air && !holder && !an.startsWith('fx_')) {
+      const k0 = C[22] + clamp(acc / DT, 0, 1), k1 = e(clamp(k0 / 2, 0, 1)) * (1 - e(clamp((k0 - 5) / 4, 0, 1))), w = (C[25] || 1) % 3;
+      if (w === 1) { la = lerp(la, -2.35, k1); lz = lerp(lz, 0.75, k1); ra = lerp(ra, 0.5, k1); rz = lerp(rz, 0.45, k1); tw = -0.4 * k1; hy = 0.3 * k1; }
+      else if (w === 2) { ra = lerp(ra, -2.35, k1); rz = lerp(rz, -0.75, k1); la = lerp(la, 0.5, k1); lz = lerp(lz, -0.45, k1); tw = 0.4 * k1; hy = -0.3 * k1; }
+      else { la = lerp(la, -2.75, k1); ra = lerp(ra, -2.75, k1); lz = lerp(lz, 0.62, k1); rz = lerp(rz, -0.62, k1); hx = -0.3 * k1; }
+      lean = lerp(lean, 0.1, k1); drop = -0.07 * k1; ll = lerp(ll, -0.45, k1); rl = lerp(rl, 0.4, k1); splay = 0.22 * k1;
+    }
+    // 無人敢前：沒事站著時雙手抱胸、下巴抬高
+    else if (C[11] > 0 && st === 'NORMAL' && !holder && !air && run < 0.12 && an !== 'fx_dare' && an !== 'fx_post' && an !== 'fx_horse') { la = -1.05; ra = -1.2; lz = 0.95; rz = -0.95; hx = -0.2; lean = -0.1; splay = 0.22; ll = rl = 0; }
+    // 虛刺一戟：單手抓球往前一刺（像挺戟），整個人弓步壓上去，再猛地縮回腰邊
+    if (pf >= 0 && pf < 1) {
+      const k1 = pf < 0.42 ? e(pf / 0.42) : 1 - e(clamp((pf - 0.5) / 0.4, 0, 1));
+      la = lerp(-0.55, -1.72, k1); lz = lerp(0.35, 0.06, k1); ra = lerp(-0.5, 0.75, k1); rz = lerp(0.1, 0.5, k1); tw = -0.5 * k1; lean = lerp(0.1, 0.42, k1); ll = -0.85 * k1; rl = 0.65 * k1; drop = -0.12 * k1; hx = -0.2 * k1; splay = 0;
+      const yw = r.fy == null ? face : r.fy, rr = (0.45 + 0.62 * k1) * kk0, sx = -0.18 * kk0;
+      crossBall = { x: ip.x + Math.sin(yw) * rr + Math.cos(yw) * sx, y: ip.y + (1.05 + 0.12 * k1) * kk0, z: ip.z + Math.cos(yw) * rr - Math.sin(yw) * sx };
+    }
+    switch (an) {
+      case 'fx_part': if (st === 'CROSS') {   // 蕩開陣角：低頭沉肩往縫裡鑽，兩手先在身前交叉，再像掄戟一樣左右一分把人撥開
+        const k1 = e(u(0, 2)), k2 = e(u(2, 4.5));
+        la = ra = lerp(-1.75, -1.2, k2); lz = lerp(0.75 * k1, -1.45, k2); rz = lerp(-0.75 * k1, 1.45, k2); lean = lerp(0.72, 0.5, k2); hx = 0.25 * (1 - k2); drop = -0.2 * k1; side = 0; splay = 0.16; ll = lerp(-0.95, -0.4, k2); rl = lerp(0.75, 0.4, k2); hy = 0;
+        if (holder) crossBall = { x: ip.x + Math.sin(ip.f) * 0.42 * kk0, y: ip.y + lerp(0.7, 0.45, Math.sin(Math.PI * k2)) * kk0, z: ip.z + Math.cos(ip.f) * 0.42 * kk0 };
+      } break;
+      case 'fx_turn': if (tt < 9) {   // 轉燈分球：身子一擰，球從背後一撥送出去，眼睛卻看著另一邊
+        const k1 = e(u(0, 3)), k2 = 1 - e(u(6, 9));
+        la = lerp(-0.5, 0.95, k1) * k2; lz = lerp(-0.5, 0.65, k1) * k2; ra = lerp(-0.6, -0.9, k1) * k2; rz = lerp(0.2, 1.15, k1) * k2; tw = lerp(0.5, -0.75, k1) * k2; hy = 0.8 * k1 * k2; lean = 0.16 * k2; drop = -0.06 * k2; ll = -0.4 * k2; rl = 0.35 * k2;
+      } break;
+      case 'fx_horse': if (st === 'NORMAL' && !air) {   // 獅蠻扎馬：雙腳往外一沉踩成馬步、兩肘往外頂開、腰帶獅頭朝前一挺
+        const k1 = e(u(0, 3)), sh = C[12] > 1 ? Math.sin(time * 22) * 0.04 : 0;
+        splay = 0.62 * k1; drop = -0.3 * k1; lean = lerp(lean, 0.16, k1); la = ra = lerp(la, -0.35, k1); lz = -1.2 * k1 + sh; rz = 1.2 * k1 + sh; ll = rl = -0.12 * k1; hx = -0.42 * k1; side = sh; hy = 0; tw = sh * 1.5;
+      } break;
+      case 'fx_dare': if (tt < 15 && st === 'NORMAL') {   // 搦戰：戟柄往地上一頓，另一手直直指著對方，下巴一抬
+        const k0 = io(0, 2, 12, 15), hit = e(u(1, 3.5)), bump = Math.sin(Math.PI * u(3, 5.5));
+        ra = lerp(ra, lerp(-1.75, -1.15, hit), k0); rz = lerp(rz, 0.5, k0); la = lerp(la, lerp(-0.4, -1.62, e(u(3, 6))), k0); lz = lerp(lz, -0.06, k0); lean = lerp(lean, -0.14, k0); hx = -0.22 * k0; tw = 0.28 * k0; splay = 0.2 * k0; ll = lerp(ll, -0.25, k0); rl = lerp(rl, 0.2, k0); drop = -0.05 * bump;
+        up(-0.06, 0.5, 0.05, lerp(10, 4.5, hit));
+      } break;
+      case 'fx_post': if (tt < 16 && st === 'NORMAL') {   // 立戟：雙手把畫戟舉過頭頂，轉半圈往腳邊一插，單手扶著戟桿
+        const k1 = e(u(0, 4)), k2 = e(u(4, 7)), k3 = 1 - e(u(12, 16));
+        ra = lerp(ra, lerp(-3.0, -0.95, k2), k1 * k3); la = lerp(la, lerp(-2.8, -1.1, k2), k1 * k3); rz = lerp(rz, lerp(0.1, 0.5, k2), k1 * k3); lz = lerp(lz, lerp(0.25, 0.5, k2), k1 * k3); lean = lerp(lean, lerp(-0.2, 0.34, k2), k1 * k3); drop = -0.2 * k2 * k3; splay = 0.32 * k1 * k3; hx = lerp(-0.4, 0.1, k2) * k3;
+        if (tt < 7) up(lerp(-0.5, 0, k1), k1 * Math.PI, 0, lerp(2, -2, k2), 1.05);
+      } break;
+      case 'fx_ult': if (tt < 26) {   // 三英戰呂布：畫戟在頭頂掄三圈，順勢往身側一橫，另一手往外一張——來！
+        const k1 = e(u(0, 3)), k2 = e(u(13, 17)), k3 = 1 - e(u(22, 26)), sp = tt < 15 ? tt * 1.35 : 15 * 1.35;
+        ra = lerp(ra, lerp(-3.0, -0.75, k2), k1 * k3); rz = lerp(rz, lerp(0.08, 1.15, k2), k1 * k3); la = lerp(la, lerp(-2.7, -1.15, k2), k1 * k3); lz = lerp(lz, lerp(0.3, -1.1, k2), k1 * k3); lean = lerp(lean, lerp(-0.12, 0.2, k2), k1 * k3); hx = lerp(-0.45, -0.18, k2) * k1 * k3; drop = -0.12 * k2 * k3; splay = 0.4 * k1 * k3; ll = lerp(ll, -0.2, k2 * k3); rl = lerp(rl, 0.25, k2 * k3); tw = lerp(Math.sin(sp) * 0.18, -0.25, k2) * k1 * k3; side = 0;
+        if (k2 < 0.5) up(Math.PI / 2, sp, 0, -3, 1.1); else { wkStaff = true; fxWp = { wr: [Math.PI, 0, 0], wSlide: 0, wScale: 1.1 }; }
+      } break;
+      case 'fx_sweep': if (tt < 13) {   // 飛馬便回：整個人帶著畫戟轉一圈，戟刃貼著腰的高度掃出一道大圓
+        const k1 = e(u(0, 2)), k2 = e(u(1.5, 8)), k3 = 1 - e(u(9, 13));
+        face = ip.f + Math.PI * 2 * k2; hardFace = true; ra = lerp(ra, -1.45, k1 * k3); rz = lerp(rz, 0.5, k1 * k3); la = lerp(la, -1.3, k1 * k3); lz = lerp(lz, 0.85, k1 * k3); lean = lerp(lean, 0.3, k1 * k3); drop = -0.2 * k1 * k3; splay = 0.3 * k1 * k3; tw = lerp(-0.5, 0.45, k2) * k1 * k3; ll = -0.5 * k1 * k3; rl = 0.45 * k1 * k3; wkStaff = true; fxWp = { wr: [Math.PI, 0, 0], wSlide: 5, wScale: 1.15 };
+      } break;
+    }
+    if (st === 'DUNK' && an.startsWith('fx_fly')) {   // 踏馬飛扣：一腳踩在赤兔背上一蹬，單手把球高舉像舉戟，飛到籃框前整個人往後弓，再雙手砸下去
+      const d0 = fin ? 1 : clamp((tt) / Math.max(6, (r.fxFlyT || 14)), 0, 1), k1 = e(u(0, 4)), k2 = e(clamp((d0 - 0.45) / 0.4, 0, 1));
+      la = lerp(lerp(-1.0, -2.95, k1), -3.15, k2); lz = lerp(-0.15, 0.1, k2); ra = lerp(lerp(-0.4, 0.95, k1), -2.95, k2); rz = lerp(lerp(0.3, 0.95, k1), -0.1, k2); lean = lerp(0.42 * k1, -0.35, k2); ll = lerp(-1.45 * k1, -0.75, k2); rl = lerp(0.95 * k1, 1.15, k2); hx = lerp(-0.45, -0.3, k2); drop = -0.05;
+      if (!fin) {   // 前半段站在赤兔背上（馬背約 1.45 格高），球跟著高舉的手
+        lift = Math.max(0, 1.5 * e(u(0, 3)) * (1 - e(u(7, 12))) - ip.y);
+        const yw = r.fy == null ? face : r.fy, hh = lerp(0.1, -0.25, k2) * kk0; crossBall = { x: ip.x + Math.sin(yw) * hh - Math.cos(yw) * 0.3 * kk0, y: ip.y + lift + lerp(1.2, 2.2, k1) * kk0, z: ip.z + Math.cos(yw) * hh + Math.sin(yw) * 0.3 * kk0 };
+      }
+      if (fin) { const f2 = e(clamp((cur.t + clamp(acc / DT, 0, 1) - q.as) / 4, 0, 1)); la = lerp(-3.15, -1.15, f2); ra = lerp(-2.95, -1.15, f2); lean = lerp(-0.35, 0.6, f2); hx = 0.15 * f2; ll = lerp(-0.75, -1.1, f2); rl = lerp(1.15, -0.4, f2); }
+    }
+  }
   // 整個人轉身（rootRy）：換動作時 0.1 秒順過去，其他時候照姿勢直接轉（翻身、轉一百八十度不會被平滑吃掉）
   {
     const key = eyP ? eyA + '|' + st : '', ry = eyP ? eyP.rootRy : 0, nowS = performance.now() / 1000;
@@ -12167,13 +12691,20 @@ function animRig(r, q, ip, dt, time) {
   const qkHum = r.look === 'qikai_h' || r.look === 'qikai_hd' || r.look === 'qikai_hb' || r.look === 'qikai_s';   // 還沒變成銀甲：不拿菜刀、背上也不掛
   if (r.weapons.length) { const on = (st === 'CELEBRATE' || st === 'CINE' || wkStaff) && !qkHum; r.wk = clamp(r.wk + (on ? dt : -dt) * (wkStaff ? 12 : 6), 0, 1); const s = smo(r.wk); for (const w of r.weapons) { w.visible = s > 0.01; w.scale.setScalar(Math.max(0.001, s)); } if (r.backW) r.backW.visible = s < 0.5 && !qkHum; }
   // 后羿拉弓、二郎神劈山／法天象地：兵器照 Minecraft 版的角度拿（eyP.wr），沿著兵器長軸滑動 wSlide；平常照原本的角度
-  if (r.weapons.length && (eyP && eyP.wr || r.eyW)) {
+  const wp = eyP && eyP.wr ? eyP : fxWp;   // fxWp＝呂布自己指定畫戟角度
+  if (r.weapons.length && (wp || r.eyW)) {
     const w = r.weapons[0], m = w.userData.m;
-    r.eyW = !!(eyP && eyP.wr);
-    if (r.eyW) { w.rotation.order = 'YXZ'; w.rotation.set(eyP.wr[0], eyP.wr[1], eyP.wr[2]); if (m) m.position.y = (eyP.wSlide || 0) * P; w.scale.multiplyScalar(eyP.wScale || 1); }
+    r.eyW = !!wp;
+    if (r.eyW) {
+      w.rotation.order = 'YXZ';
+      if (wp.wq) { const Q1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(A.lean, A.tw, A.tzz, r.torso.rotation.order)), Q2 = new THREE.Quaternion().setFromEuler(new THREE.Euler(A.ra, A.ayR, A.rz)); w.quaternion.copy(Q1.multiply(Q2).invert().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(wp.wq[0], wp.wq[1], wp.wq[2], 'YXZ')))); }
+      else w.rotation.set(wp.wr[0], wp.wr[1], wp.wr[2]);
+      if (m) m.position.y = (wp.wSlide || 0) * P; w.scale.multiplyScalar(wp.wScale || 1); }
     else { w.rotation.order = 'XYZ'; w.rotation.set(Math.PI, 0, 0); if (m) m.position.y = 0; }
   }
+  if (q.h === 'fengxian' && r.backW && q.fq && q.fq[8] > 0) r.backW.visible = false;   // 立戟：畫戟插在地上，背上那把不見
   if (r.dcW) dcRigTick(r, dt, time, an.startsWith('dc_spin') || an === 'dc_dance' || an === 'dc_ult');   // 貂蟬：步搖、水袖
+  if (r.fxW) fxRigTick(r, dt, time, q.fq ? (q.fq[2] === 1 ? 3 : q.fq[0]) : 0, q.fq && q.fq[2] === 1 ? 3.2 : 0);   // 呂布：雉尾、頭上三盞燈（轉燈廝殺時三盞全亮、轉得飛快）
   rebPose(r, q, ip, dt);
   if (r.eyTw) { r.torso.rotation.y = A.tw; r.head.rotation.x = A.hx; }   // 搶籃板以外 rebPose 會把扭腰、低頭慢慢收回去：專屬動作照姿勢擺
   // 后羿收球、起跳、出手前、站在扶桑樹上：球跟著手（照 Minecraft 版 YiRender；Minecraft 的右手＝網頁的 armL）；拿到時 0.1 秒順過去、離手時交給 rebOut 慢慢回到核心的位置
@@ -12201,8 +12732,8 @@ function updateCamera(dt, a) {
   const qkP = ultCam && ultCam.qk && cur.p[ultCam.a], qkOn = qkP && qkP.my && qkP.my[6] && qkP.my[8] && qkP.my[7] < 120;
   const c0 = cur.cine, selfCam = ultCam && (performance.now() < ultCam.until || qkOn) && cur.p[ultCam.a] ? ultCam : null;
   const c = c0 && c0.a >= 0 && (!c0.lv || (c0.a === cur.me && save.cine !== 0)) ? c0 : selfCam;
-  const qs = c && c === selfCam ? (c.qk ? qkShot(cur.p[c.a], a) : c.dc ? dcShot(cur.p[c.a], a) : null) : null;   // 業火完整版變身：照原作分鏡切鏡頭；貂蟬拜月：明月升起、月下回眸
-  dcCine = qs && c.dc ? 1 : 0;
+  const qs = c && c === selfCam ? (c.qk ? qkShot(cur.p[c.a], a) : c.dc ? dcShot(cur.p[c.a], a) : c.fx ? lbShot(cur.p[c.a], a) : null) : null;   // 業火完整版變身：照原作分鏡切鏡頭；貂蟬拜月：明月升起、月下回眸
+  dcCine = qs && (c.dc || c.fx) ? 1 : 0; if (!qs || !c.fx) lbShotI = -1; if (ball) ball.visible = lbShotI !== 1;   // 呂布的分鏡也一樣：演的時候名牌、標記先收起來
   if (qs) {
     const ip = interpP(c.a, a), kk = (rigs[c.a] && rigs[c.a].k) || 1;
     wx = ip.x + qs[0] * kk; wy = qs[1] * kk; wz = ip.z + qs[2] * kk; tx = ip.x + qs[3] * kk; ty = qs[4] * kk; tz = ip.z + qs[5] * kk; fov = qs[6];
@@ -12232,6 +12763,7 @@ function updateCamera(dt, a) {
   camera.position.set(camS.x, camS.y, camS.z); camera.lookAt(camS.tx, camS.ty, camS.tz);
   if (camShake > 0.002) { camera.position.x += (Math.random() - 0.5) * 2 * camShake; camera.position.y += (Math.random() - 0.5) * 2 * camShake; camShake *= Math.exp(-dt * 14); } else camShake = 0;
   if (Math.abs(camera.fov - camS.fov) > 0.01) { camera.fov = camS.fov; camera.updateProjectionMatrix(); }
+  if (lbShotI === 2) HFX.lbWall(cur.p[c.a].fq[23] + a);   // 呂布第三鏡：被劃開的燈紙貼在鏡頭前
   // 業火完整版變身：擋在鏡頭和業火（或火球、鍋子）中間的球員先藏起來（原作變身時畫面只有他一個人），演完放回來
   for (let j = 0; j < rigs.length; j++) {
     const r = rigs[j]; if (!r || !r.root) continue;
@@ -12240,7 +12772,7 @@ function updateCamera(dt, a) {
       const p = r.root.position, ax = camS.x, az = camS.z, dx = camS.tx - ax, dz = camS.tz - az, u = ((p.x - ax) * dx + (p.z - az) * dz) / (dx * dx + dz * dz || 1);
       if (dcCine && cur.p[c.a]) {   /* 貂蟬回眸：鏡頭和她中間、貼在她身邊的人先收起來（看的點在她旁邊的明月，所以另外算） */
         const h = rigs[c.a].root.position, hx = h.x - ax, hz = h.z - az, v = clamp(((p.x - ax) * hx + (p.z - az) * hz) / (hx * hx + hz * hz || 1), 0, 1), ex = ax + hx * v - p.x, ez = az + hz * v - p.z;
-        hide = dcShotI === 1 && ex * ex + ez * ez < 1.7;
+        hide = c.fx ? lbShotI === 1 || (lbShotI === 2 && ex * ex + ez * ez < 2.2) : dcShotI === 1 && ex * ex + ez * ez < 1.7;   // 呂布第二鏡在燈籠裡：其他人都收起來
       } else if (u > -0.1 && u < 1.2) { const ex = ax + dx * u - p.x, ez = az + dz * u - p.z; hide = ex * ex + ez * ez < 0.8; }
     }
     if (hide && r.root.visible) { r.root.visible = false; r.qkHid = true; }
@@ -12594,6 +13126,7 @@ function loadSave() {
       if (!s.tg3Gift) { s.tg3Gift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.tgNew) { s.tg3New = true; delete s.tg2New; } }
       if (!s.crGift) { s.crGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.welcome) s.crNew = true; }   // 虎符商店新上架傳奇「天人・曹仁」：送奪寶券
       if (!s.dcGift) { s.dcGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.welcome) s.dcNew = true; }   // 12/19 虎符商店新上架傳奇「閉月・貂蟬」：送奪寶券
+      if (!s.fxGift) { s.fxGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.welcome) s.fxNew = true; }   // 12/20 虎符商店新上架殿堂「三英戰呂布」：送奪寶券
       if (!s.kfGift) { s.kfGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.welcome) s.kfNew = true; }   // 12/17 虎符商店新上架神殿「逐日・夸父」：送奪寶券
       if (!s.zcGift) { s.zcGift = 1; s.tok = (s.tok || 0) + 10; if (!s.welcome) s.zcNew = true; }   // 限定招募新池「擲杯戲曹」（左慈，第一位招募得到的神殿武將）：送 10 張招募令
       qkInit(s);   // 限時聯動・器鎧廚俠：上架禮、活動結束換回招募令
@@ -13145,6 +13678,7 @@ function posePlayer(t, dt, ry) {
   ballShadow.position.set(wx, 0.011, wz);
   r.shadow.position.set(X, 0.012, Z);
   dcRigTick(r, dt, t, false);   // 貂蟬在大廳：步搖、水袖也會飄
+  fxRigTick(r, dt, t, 3, 0);   // 呂布在大廳：雉尾、三盞燈
   lobbyPlate.position.set(X, 0.015, Z); lobbyPlate.rotation.z += dt * 0.35;
 }
 function openLobby() {
@@ -13186,6 +13720,16 @@ function openLobby() {
       + `神格「<b>一步千里</b>」：對手在他 7 格內的三分線外接球、起手投三分，他腳下噴出金光、一步衝到射手面前；耳朵上的黃蛇抬頭吐信＝神格好了。被他罩住的三分，「一定進」也會不進，沒進的話太陽被他「<b>入日</b>」一口吞掉，射手疊起來的加成全部熄滅。<br>`
       + `代價是人都在外線追，<b>籃板不強</b>。招牌持球「入日」化成太陽衝籃灌籃、防守「日影千里」影子蓋滿三分線；必殺「<b>夸父逐日</b>」切換逐日、飲河，時間到把桃木杖往地上一插「<b>化為鄧林</b>」，三分線外長出一整圈桃林。<br>`
       + `在<b>虎符商店</b>換：${kf.join} 虎符入隊、每升一星 ${kf.star}。上架紀念已送 <b>奪寶券 ${TG_GIFT} 張</b>。</div>`, [['去虎符商店', () => { hgMode = 1; show('hgacha'); renderHGacha(); }], ['好', null, true]]);
+    return;
+  }
+  if (save.fxNew && !save.welcome) {
+    delete save.fxNew; persist();
+    const fx = TG_SHOP.find(x => x.id === 'fengxian');
+    modal(`<h2>虎符商店新上架：三英戰呂布</h2><div class="sum">殿堂中鋒<b>呂布</b>加入網頁版（六個動作技全帶、每隊最多一名殿堂，不能跟原版呂布同隊），<b>圍他的人越多，他越強</b>：3.5 格內每有一名對手，他頭上就亮一盞燈籠，兩盞開始加命中、加封蓋，三盞撞不倒、手也變長。<br>`
+      + `沒人圍他，他就自己找人打：「<b>搦戰</b>」叫對手過來單挑，玩家不應戰就是怯戰，下一球會投不準；招牌「<b>虎牢關・立戟</b>」把方天畫戟插在地上，踏進紅圈的人都算圍著他。<br>`
+      + `必殺「<b>虎牢關・三英戰呂布</b>」氣勢 50 就能開、合計 <b>30 秒</b>：籃框後面升起虎牢關和一盞大走馬燈，先「<b>轉燈廝殺</b>」16 秒三盞燈全亮，再「<b>飛馬便回</b>」14 秒騎上赤兔，離籃框 5.5 格就能飛過去灌籃。在對手面前得分、蓋掉他或把他晃倒，就斬一將；方悅、穆順、武安國三將都斬完＝「<b>無人敢前</b>」。<br>`
+      + `跟<b>貂蟬</b>同隊有「鳳儀亭」、跟<b>張遼</b>同隊有「下邳舊部」。小心對面同時有<b>關羽、張飛</b>，燈籠的加成只剩一半。<br>`
+      + `在<b>虎符商店</b>換：${fx.join} 虎符入隊、每升一星 ${fx.star}。上架紀念已送 <b>奪寶券 ${TG_GIFT} 張</b>。</div>`, [['去虎符商店', () => { hgMode = 1; show('hgacha'); renderHGacha(); }], ['好', null, true]]);
     return;
   }
   if (save.dcNew && !save.welcome) {
@@ -14049,11 +14593,12 @@ const TG_SLOTS = [
   { k: 'TACTIC', n: 1, w: 6, lb: ['兵法書', '×1'], tx: '兵法書 ×1', col: '#ffd24a' },
 ];
 // 虎符商店：招募池抽不到、銅錢也買不到的武將（之後的新武將都放這裡）＋名將秘卷
-const TG_SHOP = [{ id: 'diaochan', join: 15, star: 6 }, { id: 'kuafu', join: 15, star: 6 }, { id: 'caoren', join: 15, star: 6 }, { id: 'nezha', join: 15, star: 6 }, { id: 'change', join: 15, star: 6 }, { id: 'bajie', join: 15, star: 6 },
+const TG_SHOP = [{ id: 'fengxian', join: 15, star: 6 }, { id: 'diaochan', join: 15, star: 6 }, { id: 'kuafu', join: 15, star: 6 }, { id: 'caoren', join: 15, star: 6 }, { id: 'nezha', join: 15, star: 6 }, { id: 'change', join: 15, star: 6 }, { id: 'bajie', join: 15, star: 6 },
   { id: 'mulan', join: 15, star: 6 }, { id: 'wuhou', join: 15, star: 6 }, { id: 'libai', join: 15, star: 6 },
   { id: 'erlang', join: 15, star: 6 }, { id: 'houyi', join: 15, star: 6 }, { id: 'sunwukong', join: 15, star: 6 }];
 const TG_SCROLL = 3;
 const TG_TXT = {
+  fengxian: '殿堂武將（六個動作技全帶、每隊最多一名殿堂；不能跟原版呂布同隊），圍住他的人越多越強的中鋒。核心「三英戰呂布」：3.5 格內每有一名對手，頭上亮一盞燈籠。一盞沒有加成；兩盞＝兩分球命中 +4%、被抄 −40%、封蓋和搶籃板 +10%；三盞＝命中 +10%、被抄 −65%、封蓋 +25%、搶籃板 +20%、手長多半格，撞不倒。10 級「重戟震手」抄他沒抄到的人手麻 4 秒；20 級「赤兔嘶風」搶到籃板或蓋到火鍋後 3 秒跑得快。動作技：蕩開陣角（兩盞燈變向＝把兩個人往兩邊撥開、從中間擠過去）、虛刺一戟（假投範圍更遠，騙到越多人下一球越準）、轉燈分球（被圍住時傳球，圍他的人還盯著他）、架隔遮攔（擋過越多不同的人，下一次封蓋越強）、獅蠻扎馬（出手後自動卡位，被他卡住的人搶不到籃板）、搦戰（F 鈕，叫一名對手過來單挑，玩家不應戰會怯戰：氣勢 −8、下一球 −8%）。招牌「虎牢關・立戟」插下畫戟，3 格紅圈 6 秒，踏進來的人都算圍著他、往外走變慢。必殺「虎牢關・三英戰呂布」氣勢 50 就能開（只扣 50）、合計 30 秒：「轉燈廝殺」16 秒都算三盞燈、每 4 秒自動搦戰；「飛馬便回」14 秒先橫掃一圈把人掃倒，再騎上赤兔，離籃框 5.5 格內投籃＝踏馬飛扣。在對手面前得分、蓋掉他、把他晃倒撞倒就斬一將，三將全斬＝「無人敢前」8 秒、全隊氣勢 +15。3 星得分會延長第一段、4 星橫掃更遠、5 星飛扣只有時機完美才蓋得到、6 星兩段各多 2 秒。剋愛包夾、愛擠籃下的隊伍，怕一個人守他、其他人在外線拉開投三分的隊伍。和貂蟬同隊有「鳳儀亭」、和張遼同隊有「下邳舊部」；對面有關羽加張飛時加成減半。',
   diaochan: '傳奇武將，專門讓對手自己人亂掉的得分後衛。核心「紅線」：把兩名對手連住 6 秒，兩人互傳 35% 會爭球（球掉在地上）、跑到 1.5 格內會撞在一起站不穩、帶球一個人殺進去會被扯住 0.4 秒（硬上的上籃、灌籃少 15%）、出手時另一個人在旁邊就少 6%，而且手被纏住，抄截、截球機會減半。被動「閉月」：她變向、轉身時，2 格內守她的人看呆 0.35 秒；對手帶球從她身邊切過去也會看呆（共用 8 秒冷卻，看呆時拿著球更容易被抄）。10 級「翩若驚鴻」倒地時間減半、抄截撲空不踉蹌；20 級「傾國」可以同時有兩條紅線、每條多 2 秒。動作技：蓮步回旋（持球變向＝原地轉一圈）、回眸（籃框 6 格內轉身後仰跳投）、穿針引線（球從兩名對手中間穿過去，兩人撞在一起被紅線連上）、舞袖截球（抄截範圍加大，抄到後 0.6 秒內按傳球直接甩給隊友）、離間（F 鈕，把最近的對手跟他隊友連上）。招牌「連環計」防守時紅線串住三名對手、第一次互傳一定爭球；持球時是「美人計」，身邊 3 格的人全部看呆。必殺「拜月・閉月」氣勢 40 就能開（只扣 40）、20 秒：對手三人全部連成一圈、每 4 秒雲遮月全隊看呆；2 星舞袖抄截再加強、3 星收尾「鳳儀亭」互推倒地、4 星多 4 秒、5 星爭球機率 50%。剋愛傳球、愛切入的隊伍，怕中距離和三分準的隊伍，也怕關羽（不會看呆，還會斬斷紅線）。和呂布同隊有羈絆「鳳儀亭」、和嫦娥同隊有「拜月」。',
   kuafu: '神殿武將（七個動作技全帶，多一個神格；殿堂和神殿合計每隊最多一名），專剋三分射手的小前鋒。神格「一步千里」：對手在他 7 格內的三分線外接球或起手投三分，腳下噴金光 0.35 秒衝到那人面前（冷卻 12 秒、2 星 9 秒）。被動「追日影」：三分線外 4.5 格內前後左右都算貼身干擾，「一定進」改成 +25%、「蓋不到」他照樣蓋得到；「入日」：被他罩住沒進的三分，射手疊起來的加成全部熄掉、8 秒內三分 −8%。代價：搶籃板 ×0.75、籃下卡位推不動人。動作技：黃蛇探手（封蓋範圍 +0.7、蓋到三分 40% 被黃蛇叼回）、與日逐走（貼身守三分，晃開他只剩七成）、黃蛇盯梢（纏住對方三分最好的人）、跨河渭（5 格內一步跨過去灌籃）、逐日衝刺、日正當中（中距離干擾只剩六成）、擲日（抄到、蓋到後一傳一定到）。招牌「入日・日影千里」：持球化成太陽衝籃自動灌、防守 4 秒內三分線外出手全算他貼身。必殺「夸父逐日」氣勢 45、25 秒，切換「逐日」和「飲河」（對手全隊氣勢每秒 −2），收尾「化為鄧林」：三分線外長出一圈桃林 10 秒，對手三分 −15%。',
   caoren: '傳奇武將，防守型小前鋒。被動「鐵壁」：手長多 0.9 格，手搆得到、人不在投籃者背後，封蓋 100% 成功；技能卡「轉身蓋」連背後的球也蓋得到（範圍是正面的八成），空中轉一百八十度反手拍掉。代價：被假動作騙起跳，落地僵住加倍；周瑜、馬超、孫策的閃過封蓋對他只有一半機率生效。10 級「據城」自家籃框 3 格內手長再 +0.4，20 級「天人」完美時機蓋下來的球直接落在自己手上。招牌「八門金鎖」10 秒：籃框 4 格內出手，他一步跨到門前封蓋（最多 3 次），從生門那一側出手他趕不到。必殺「樊城死守」氣勢 40 就能開（只扣 40）、12 秒：手長再 +0.8、背後也能蓋，被他蓋過的人命中 −10%、全隊其他人封蓋 +15%。網頁版「城牆」：每蓋一次在籃框底下疊一塊城磚（最多 5 塊），每塊讓對手籃下命中 −2%，被灌籃塌一塊。動作技：護框跳、橫撲封蓋、蓋帽快傳、卡位搶板、江陵突圍。和曹操同隊有羈絆「曹氏宗親」。',
@@ -15355,7 +15900,7 @@ async function syncTestPage() {
 
 // ───────── 新版本提示：GitHub Pages 讓手機把頁面留 10 分鐘，遊戲開著也不會自己換新 ─────────
 // deploy.ps1 每次發布把 PAGE_V 和 ver.txt 寫成同一個發布編號（14 位數）；手機定時抓 ver.txt（只有十幾個字），比較新就在大廳問要不要更新
-const PAGE_V = '20261219163851';
+const PAGE_V = '20261220055749';
 let vcNew = '', vcAt = 0, vcAskAt = 0;
 async function vcCheck() {
   if (PAGE_V === '0' || location.protocol === 'file:') return;
