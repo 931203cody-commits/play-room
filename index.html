@@ -738,6 +738,33 @@ tr.me td{color:#ffe08a}
 .gth{width:clamp(11px,2.2vmin,15px);height:auto}
 .gth6.out{opacity:.42}
 .gth6 span{white-space:nowrap}
+/* 訓練場（12/21）：設定畫面＋比賽中右上角的訓練面板、招式清單 */
+.trvs{display:flex;align-items:center;gap:1.6vmin;flex-wrap:wrap}
+.trvs>b{font-size:clamp(16px,3.6vmin,26px);color:#ffd16a;font-style:italic;letter-spacing:.2vmin}
+.rkslot.trs{min-width:clamp(64px,12vmin,96px)}
+.rkslot.trs.on{outline:2px solid #7df4ff;outline-offset:2px;background:rgba(125,244,255,.12)}
+.rkslot.trs.dim{opacity:.45}
+.trrow{display:flex;align-items:center;gap:1.4vmin;flex-wrap:wrap;font-size:clamp(12px,2.3vmin,16px);color:var(--dim)}
+.trrow>span:first-child{min-width:3em}
+.trrow .row{display:flex;gap:1vmin;flex-wrap:wrap}
+.trh{position:relative}
+.trh em{position:absolute;top:-.7vmin;right:-.5vmin;font-style:normal;font-size:clamp(9px,1.6vmin,12px);padding:0 .6vmin;border-radius:.6vmin;background:#3a4258;color:#cfd6e6;line-height:1.5}
+.trh em.trk{background:#ffd16a;color:#3a2400;font-weight:800}
+#trHud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 1.2vmin);right:calc(11vmin + env(safe-area-inset-right,0px));display:grid;grid-template-columns:repeat(3,auto);gap:.6vmin;z-index:7;pointer-events:none}
+.trb{min-width:12vmin;height:8vmin;min-height:30px;padding:0 1.2vmin;border-radius:1.2vmin;border:1px solid var(--line);background:var(--panel);color:#ffe9b0;font-size:clamp(11px,2.2vmin,16px);font-weight:800;white-space:nowrap;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.trb.on{border-color:#ffd16a;background:rgba(255,190,60,.3);color:#fff}
+.trb:active{filter:brightness(1.4)}
+#hud.drill #hallCol,#hud.drill>#hfxBar{top:calc(env(safe-area-inset-top,0px) + 19vmin)}
+@media (max-aspect-ratio:3/2){#trHud{grid-template-columns:repeat(2,auto)}#hud.drill #hallCol,#hud.drill>#hfxBar{top:calc(env(safe-area-inset-top,0px) + 28vmin)}}
+.trsks{display:flex;flex-direction:column;gap:.8vmin;max-height:56vh;overflow:auto;padding-right:.6vmin}
+.trsk{display:flex;gap:1.2vmin;align-items:flex-start;cursor:pointer;padding:.8vmin 1vmin;border-radius:.8vmin;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:clamp(12px,2.2vmin,15px)}
+.trsk>i{font-style:normal;font-weight:900;width:1.6em;text-align:center;color:var(--dim);flex:none;font-size:1.25em}
+.trsk.ok{border-color:rgba(125,244,160,.5);background:rgba(80,200,120,.1)}
+.trsk.ok>i{color:#7df4a0}
+.trsk.off{opacity:.5}
+.trsk b{color:#ffe2a0;margin-right:.8vmin}
+.trsk em{font-style:normal;font-size:.85em;color:var(--dim)}
+.trsk small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#d9ceb2;line-height:1.45;margin-top:.3vmin}
 .gtwk .hgitem{align-items:center}
 .gtf3{display:flex;flex-direction:column;gap:.3vmin;flex:none}
 .gtf3 canvas{width:clamp(22px,4.4vmin,32px)!important;height:clamp(22px,4.4vmin,32px)!important}
@@ -929,6 +956,7 @@ body.gtcd #hud{visibility:hidden}
   <div id="lgBar" hidden><div class="lgk" id="lgKind"></div><div class="lgt"><i id="lgFill"></i></div><div class="lgv" id="lgVal"></div></div>
   <div id="yiSuns" hidden></div>
   <button id="bPause" aria-label="暫停"><b class="bi" id="pauseIc"></b></button>
+  <div id="trHud" hidden></div>
   <div id="keys">移動 WASD／方向鍵　加速 Shift　投籃／封蓋／籃板 左鍵或 J（按一下出手，出手前再按一次＝假投）　傳球 右鍵或 K（按久＝高吊）<br>跳／抄截 空白鍵　變向 E　招牌 Q　必殺 R　擋拆／卡位 F　背身／貼防 C　指定傳球 1／2　換人操作 V　業火最大火候 X　暫停 P　<b>別按 Ctrl＋W（會關掉分頁）</b></div>
 </div>
 
@@ -956,6 +984,7 @@ body.gtcd #hud{visibility:hidden}
     <button class="side" data-go="nian" id="nnSide" hidden><i class="sic" data-ic="nian"></i><span>年獸來襲</span><em class="badge" id="nnBadge" hidden></em><small class="qkcd2" id="nnCd" hidden></small></button>
     <button class="side" data-go="duel" id="dqSide"><i class="sic" data-ic="duel"></i><span>紳士決鬥</span><em class="badge" id="dqBadge" hidden></em></button>
     <button class="side" data-go="gate" id="gtSide"><i class="sic" data-ic="gate"></i><span>過關斬將</span><em class="badge" id="gtBadge" hidden></em></button>
+    <button class="side" data-go="train" id="trSide"><i class="sic" data-ic="train"></i><span>訓練場</span></button>
     <button class="side" data-go="gacha"><i class="sic" data-ic="gacha"></i><span>特質招募</span></button>
     <button class="side" data-go="rank"><i class="sic" data-ic="rank"></i><span>排位</span><em class="badge" id="rkBadge" hidden></em></button>
     <button class="side" data-go="net"><i class="sic" data-ic="net"></i><span>連線對戰</span></button>
@@ -1086,6 +1115,16 @@ body.gtcd #hud{visibility:hidden}
   </div>
 </section>
 
+<section id="trScr" class="screen" hidden>
+  <div class="wrap">
+    <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>訓練場</h1></div>
+    <div class="detail">隨便挑武將來試招，<b>還沒擁有的也能選</b>。不計時、不會結束、<b>沒有任何獎勵</b>。比賽中右上角有訓練面板：氣勢無限、填滿能量、冷卻歸零、攻守交換、換對手、招式清單。</div>
+    <div class="nbox" id="trTeams"></div>
+    <div class="nbox" id="trOpts"></div>
+    <div class="nbox" id="trPick"></div>
+  </div>
+</section>
+
 <section id="dqScr" class="screen" hidden>
   <div class="wrap">
     <div class="hdr"><button class="back" data-back>‹ 大廳</button><h1>關主戰・紳士決鬥</h1>
@@ -1125,6 +1164,7 @@ body.gtcd #hud{visibility:hidden}
     <div class="detail"><b>關主戰「紳士決鬥」</b>：大廳左邊「紳士決鬥」，自己選 3 名武將打怪物隊，每場 4 分鐘。第 1 關豌豆怪人：把他的分身晃倒、蓋火鍋就會變回豌豆 3 秒。第 2 關土豆怪：每 40 秒「對槍」，12 秒內先投進三分的贏。你先進，他卡彈 6 秒不能出手；他先進，你隊每人扣 8 氣勢。他停下來架火箭筒時貼到身邊就會啞火。打贏第 2 關開放「加場決鬥」，一場比一場強。打贏拿食材晶片，可以換材料；打贏第 2 關後還能用晶片請傳奇武將土豆怪入隊（400 片，每升一星 120 片）。帶業火器鎧打贏第 2 關，業火永久學會「爆發模式」：變身後火候滿了，按紅色「最大火候」鈕（電腦 X）啟動，每場一次，用食材晶片最多升到 3 級。來源：B站器鎧廚俠。</div>
     <div class="detail"><b>春節活動「年獸來襲」</b>：除夕 2027/2/5 00:00 到元宵 2/20 23:59（台灣時間），大廳左邊「年獸來襲」。你的 3 人隊打年獸＋兩隻小妖「祟」：每 20 秒場邊冒出一串鞭炮，撿起來按擋拆鈕（電腦 F）丟向年獸，炸到他受驚 1.5 秒、球掉出來；你隊每進一球自家籃架貼一副春聯（最多 3 副），年獸靠近會變慢。小年、除夕、初一三關，打完初一開「年年有餘」無限層。打贏拿紅包，拿去換年獸入隊（300）、年糕（年獸升星）和其他材料；大年初一到初七每天登入領紅包袋。</div>
     <div class="detail"><b>單人闖關「過關斬將」</b>：大廳左邊「過關斬將」。選 6 名武將連闖 5 場三國戰役，每關派 3 人，每人最多打贏 3 關，所以要想好誰留給關主戰。每場戰役規則不一樣：官渡要先搶籃板滅火，定軍山別讓對手連進兩球，虎牢關要三個人都得過分，五丈原要投三分或抄截滅燈，夜燒鹿角要快攻得分燒掉夏侯淵的鹿角。過一關選一張軍功（赤兔馬、百步穿楊、空城計……共 15 張）帶到後面。輸一場扣一面軍令，三面用完就結束，可以馬上再闖。校尉、將軍、霸王三個難度，每週各領一次獎勵；第一次打通霸王拿到稱號「過關斬將」。</div>
+    <div class="detail"><b>訓練場</b>：大廳左邊「訓練場」。自己選雙方武將（還沒擁有的也能選）來試招，對手可以選沒人、木樁、陪練（會跑位但不抄不蓋）或人機；養成可選試玩規格、我的養成或滿配。比賽中右上角有訓練面板：氣勢無限、填滿能量（氣勢和武將專屬能量）、冷卻歸零、攻守交換、換對手、招式清單（用出來一次就打勾，判斷不了的招式點一下自己打勾）。不計時、不會結束，沒有任何獎勵。</div>
     <div class="detail">規則：3 對 3 半場，時間到分數高的贏，平手延長 1 分鐘，再平手驟死。隊友與對手隨機。</div>
   </div>
 </section>
@@ -1169,7 +1209,7 @@ body.gtcd #hud{visibility:hidden}
 <div id="ltoast" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="core.js?v=3e82cc298431"></script>
+<script src="core.js?v=ae38b792da27"></script>
 <script>
 "use strict";
 (function () {
@@ -1867,7 +1907,7 @@ function buildCrowd() {
 function drawJumbo() {
   const J = ARENA.jumbo, g = J.g, W = 1024, H = 228, s = running && cur ? cur : null, now = performance.now();
   const fl = s && ARENA.flash && now < ARENA.flash.until ? ARENA.flash : null;
-  const key = s ? `${s.s0}|${s.s1}|${s.sd ? 'sd' : clockText(s.clk)}|${s.ot ? 1 : 0}|${fl ? fl.text : ''}` : 'idle';
+  const key = s ? `${s.s0}|${s.s1}|${mcfg.drill ? 'tr' : s.sd ? 'sd' : clockText(s.clk)}|${s.ot ? 1 : 0}|${fl ? fl.text : ''}` : 'idle';
   if (key === J.key) return; J.key = key;
   g.fillStyle = '#04060c'; g.fillRect(0, 0, W, H);
   g.fillStyle = '#6d160f'; g.fillRect(0, 0, W, 46); g.fillStyle = '#e3b75a'; g.fillRect(0, 44, W, 3);
@@ -1887,7 +1927,7 @@ function drawJumbo() {
       g.fillStyle = '#ffffff'; g.font = `800 34px ${SANS}`; g.fillText(names[k], x0 + 201, 88);
       g.fillStyle = '#ffd24a'; g.font = '900 96px "Arial Black",Impact,sans-serif'; g.fillText(String(k ? s.s1 : s.s0), x0 + 201, 164);
     }
-    g.fillStyle = s.ot || s.sd ? '#ff6a4a' : '#7fffb0'; g.font = s.sd ? `900 64px ${SANS}` : '900 66px "Arial Black",Impact,sans-serif'; g.fillText(s.sd ? '驟死' : clockText(s.clk), W / 2, 128);
+    g.fillStyle = s.ot || s.sd ? '#ff6a4a' : '#7fffb0'; g.font = s.sd || mcfg.drill ? `900 64px ${SANS}` : '900 66px "Arial Black",Impact,sans-serif'; g.fillText(mcfg.drill ? '訓練' : s.sd ? '驟死' : clockText(s.clk), W / 2, 128);   // 訓練場不計時
     g.fillStyle = '#9fb0d0'; g.font = `700 26px ${SANS}`; g.fillText(s.sd ? '先得分的贏' : s.ot ? '延長賽' : '比賽中', W / 2, 188);
   }
   g.fillStyle = 'rgba(0,0,0,.3)'; for (let x = 0; x < W; x += 4) g.fillRect(x, 0, 1, H); for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1);
@@ -6634,14 +6674,17 @@ function startMatch(teams) {
   rigs.forEach(freeRig);
   const G = teams.gate || null;   // 過關斬將：{ g 戰役, d 難度, st 第幾關, pk 軍功 }
   // 潛能：你隊上的武將都帶自己的潛能（隊友也算），對手沒有
-  const pots = teams.home.map(id => potStr(id)).concat(teams.away.map(() => '')).join(';');
+  const D = teams.drill || null;   // 訓練場：{ foe 對手模式, diff 人機難度, own 1＝我的養成, gauge 1＝氣勢無限 }
+  const pots = teams.home.map(id => D && !(D.own === 1 && owned(id)) ? '' : potStr(id)).concat(teams.away.map(() => '')).join(';');
   // 養成：你隊上的武將照存檔的等級、技能等級、帶上場的動作技；對手照難度
   const slots = teams.home.map(id => slotStr(id)).concat(teams.away.map(id => teams.nian ? nnSlot(id, teams.nian, teams.home) : teams.duel ? dqSlot(id, teams.duel, teams.home) : G ? '' : aiSlotStr(id))).join(';');   // 過關斬將：守將的等級、技能由核心照戰役決定
   if (G) LT.gate([G.g, G.d, G.st, G.pk.join('+')].join(','));
-  const sp = !!(teams.nian || teams.duel), diff = G ? G.d : sp ? 2 : setup.diff, min = G ? (G.g === 3 ? 4 : 2) : sp ? 4 : setup.minutes;   // 活動關卡：固定將軍級獎勵、4 分鐘；過關斬將 2 分鐘（神亭嶺 4 分鐘）
-  const err = LT.start(teams.home.join(','), teams.away.join(','), 0, diff, min, (Math.random() * 2147483647) | 0, 1 | (save.cine === 0 ? 2 : 0) | ((teams.nian | 0) << 4) | ((teams.duel | 0) << 12), pots, slots);   // 年獸來襲：關卡等級放在 easy 第 5 位起；關主戰：第 13 位起
+  const slotsD = D ? teams.home.map(id => trnSlot(id, D.own)).concat(teams.away.map(id => D.foe === 3 ? aiSlot(id, D.diff) : trnSlot(id, 0))).join(';') : slots;   // 訓練場：試玩規格或你的養成；人機照難度
+  if (D) LT.drill(D.foe + ',' + (D.gauge ? 1 : 0));
+  const sp = !!(teams.nian || teams.duel), diff = D ? (D.foe === 3 ? D.diff : 1) : G ? G.d : sp ? 2 : setup.diff, min = G ? (G.g === 3 ? 4 : 2) : sp ? 4 : setup.minutes;   // 活動關卡：固定將軍級獎勵、4 分鐘；過關斬將 2 分鐘（神亭嶺 4 分鐘）
+  const err = LT.start(teams.home.join(','), teams.away.join(','), 0, diff, min, (Math.random() * 2147483647) | 0, 1 | (save.cine === 0 ? 2 : 0) | ((teams.nian | 0) << 4) | ((teams.duel | 0) << 12), pots, slotsD);   // 年獸來襲：關卡等級放在 easy 第 5 位起；關主戰：第 13 位起
   if (err) { $('goSub').textContent = '開賽失敗，請重新整理'; console.error(err); return; }
-  mcfg = { diff, min, net: false, nian: teams.nian | 0, duel: teams.duel | 0, gate: G ? G.g : 0, gd: G ? G.d : 0, gs: G ? G.st : 0 };
+  mcfg = { diff, min, net: false, drill: D ? 1 : 0, nian: teams.nian | 0, duel: teams.duel | 0, gate: G ? G.g : 0, gd: G ? G.d : 0, gs: G ? G.st : 0 };
   hideLobbyRig(); rewarded = false; lastRw = null;
   cur = JSON.parse(LT.step()); prev = cur; acc = 0;
   enterHud();
@@ -6671,7 +6714,7 @@ function enterHud(tags) {
 let keysUntil = 0;
 
 function show(which) {
-  for (const id of ['hud', 'lobby', 'roster', 'potScr', 'gacha', 'hgacha', 'helpScr', 'netScr', 'rkScr', 'pauseScr', 'endScr', 'nianScr', 'dqScr', 'gtScr']) $(id).hidden = true;
+  for (const id of ['hud', 'lobby', 'roster', 'potScr', 'gacha', 'hgacha', 'helpScr', 'netScr', 'rkScr', 'pauseScr', 'endScr', 'nianScr', 'dqScr', 'gtScr', 'trScr']) $(id).hidden = true;
   if (which === 'hud') $('hud').hidden = false;
   else if (which === 'pause') { $('hud').hidden = false; $('pauseScr').hidden = false; }
   else $(which).hidden = false;
@@ -6888,6 +6931,7 @@ function togglePause(force) {
     show(open ? 'pause' : 'hud'); return;
   }
   $('pauseBig').textContent = '暫停'; $('pauseNet').hidden = true; gtPauseInfo();
+  if (mcfg.drill) { const el = $('pauseGt'); el.hidden = false; el.innerHTML = '<b>訓練場</b>　不計時、不會結束、沒有獎勵。按「離開比賽」回到訓練場設定。'; }
   paused = force === undefined ? !paused : force;
   resetInput();
   show(paused ? 'pause' : 'hud');
@@ -6899,6 +6943,7 @@ $('quitBtn').addEventListener('click', () => {
     if (ended) { showEnd(); return; }
     modal('<h2>離開這一場？</h2><div class="sum">中途離開算輸一場，會扣一面軍令。已經過的關和軍功都留著。</div>', [['繼續打', null, true], ['離開', () => { paused = false; openGt(); }]]); return;
   }
+  if (mcfg.drill) { paused = false; openTr(); return; }   // 訓練場：回訓練場設定畫面
   if (NET) netLeave(); openLobby();
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && running && !ended && !mcfg.net) togglePause(true); });
@@ -7648,6 +7693,7 @@ function handleEvents(s) {
   slideTeleports(s);
   SFX.step(prev, s);
   for (const [type, a, b, n, text] of s.ev) {
+    if (mcfg.drill) trnEv(type, a, b, n, text, s);   // 訓練場：招式清單打勾
     if (type === 'POP') { spawnPop(a, b, n, text); continue; }
     if (type === 'GATE') { gtEv(a, b, n, text, s); continue; }   // 過關斬將：戰役規則的提示
     vibEvent(type, a, b, n, text, s);
@@ -7704,11 +7750,13 @@ function updateHud() {
   const s = cur, me = myP();
   setText('s0', String(s.s0)); setText('s1', String(s.s1));
   const live = s.ph === 'LIVE' || s.ph === 'CINE';
-  setText('clock', s.sd ? '驟死' : clockText(s.clk)); $('clock').classList.toggle('ot', !!s.ot);
-  setText('shot', String(Math.max(0, Math.ceil(s.sc / 20))));
+  setText('clock', mcfg.drill ? '訓練' : s.sd ? '驟死' : clockText(s.clk)); $('clock').classList.toggle('ot', !!s.ot);
+  setText('shot', mcfg.drill ? '∞' : String(Math.max(0, Math.ceil(s.sc / 20))));
+  trnHud(s);   // 訓練場：右上角的訓練面板
   $('pos0').classList.toggle('on', s.off === 0); $('pos1').classList.toggle('on', s.off === 1);
-  setText('rule', s.sd ? '驟死：先得分的贏' : s.ot ? '延長賽：時間到分數高的贏' : mcfg.gate === 3 ? '先到 20 分的贏' : '時間到分數高的贏'); $('rule').classList.toggle('ot', !!(s.ot || s.sd));
+  setText('rule', mcfg.drill ? '訓練場：不計時、沒有獎勵' : s.sd ? '驟死：先得分的贏' : s.ot ? '延長賽：時間到分數高的贏' : mcfg.gate === 3 ? '先到 20 分的贏' : '時間到分數高的贏'); $('rule').classList.toggle('ot', !!(s.ot || s.sd));
   if (s.ph === 'INTRO' && mcfg.gate) { $('center').hidden = false; setText('c1', `第${GT_NO[mcfg.gs]}關　${GT_B[mcfg.gate].nm}`); setText('c2', GT_B[mcfg.gate].how); }
+  else if (s.ph === 'INTRO' && mcfg.drill) { $('center').hidden = false; setText('c1', '訓練場'); setText('c2', '不計時、不會結束、沒有獎勵・右上角是訓練面板'); }
   else if (s.ph === 'INTRO') { $('center').hidden = false; setText('c1', mcfg.net ? '藍隊　VS　紅隊' : `你的隊　VS　${$('n1').textContent}`); setText('c2', `${mcfg.min} 分鐘・時間到分數高的贏${mcfg.net ? `・你在${myTm(s) ? '紅隊' : '藍隊'}` : ''}`); }
   else if (performance.now() > centerUntil) $('center').hidden = true;
   if (!me) return;
@@ -15748,6 +15796,144 @@ function gtViewEnd(g, R, M) {
   M.innerHTML = `<div class="gtfin${win ? ' win' : ''}"><div class="t1">${win ? '五關全破！' : '軍令用完，這趟結束'}</div><div class="hint">${GT_DN[R.d]}・${win ? `軍令剩 ${R.flag} 面、總共輸 ${R.lost} 場` : `打到第 ${R.st} 關「${GT_B[gtNow(R)].nm}」`}</div>
     <div class="rw">${gtPill({ gem: R.gem, tkt: R.box ? R.box.tkt : 0, tig: R.box ? R.box.tig : 0 }) || '<span class="hint">這週這個難度的獎勵已經領過</span>'}</div><div class="fs">${gtFaces(R.six)}</div>${gtChips(R.pk)}<button class="sbtn big" id="gtAgain">再闖一次</button></div>`;
 }
+// ───────── 訓練場（12/21）─────────
+// 自選雙方武將（還沒擁有的也能選）、四種對手、試玩規格或自己的養成；比賽中：氣勢無限、填滿能量、冷卻歸零、攻守交換、換對手、招式清單。
+// 核心是 MatchConfig.practice＋drill（Pr.java）：不計時、不會結束，所以永遠走不到發獎勵。設定存在這台裝置（localStorage），不進存檔。
+const TRN_FOE = ['沒人', '木樁', '陪練', '人機'];
+const TRN_FOE_TX = ['對面沒人：專心練進攻、投籃、招式。', '對手站著不動：練切入、晃人、出手的距離。', '對手會跑位、會跟著你，但不抄、不蓋、不截球、不放招。', '照難度打的正常電腦。'];
+const TRN_DN = ['新兵', '校尉', '將軍', '霸王'];
+const TRN_KEEP = ['home', 'away', 'foe', 'diff', 'own', 'gauge'];
+// 用出來時核心不跳招名的動作技（條件到了自己發動、或只改數值）：招式清單上自己點一下打勾（12/21 掃核心程式找出來的）
+const TRN_MAN = new Set(['hz_guard', 'wk_block', 'zu_fire', 'zu_pass', 'zu_reed', 'gn_pass', 'gn_steal', 'tc_pass', 'tc_steal', 'mc_flash', 'mc_block', 'sc_steal', 'ml_box', 'wh_reb', 'wh_wind', 'er_perch', 'yi_four', 'yi_string', 'yi_bird', 'yi_left', 'yi_boar', 'ce_frost', 'ht_roll']);
+const TRN = { home: [], away: [], foe: 2, diff: 1, own: 0, gauge: 1, slot: 0, used: {}, lk: '', L: [] };
+function trnLoad() { try { const o = JSON.parse(localStorage.getItem('lt_trn') || 'null'); if (o) for (const k of TRN_KEEP) if (k in o) TRN[k] = o[k]; } catch (e) { /* 讀不到就用預設 */ } }
+function trnSave() { try { const o = {}; for (const k of TRN_KEEP) o[k] = TRN[k]; localStorage.setItem('lt_trn', JSON.stringify(o)); } catch (e) { /* 存不了就算了 */ } }
+const trnAll = () => FREE.concat(LEGEND).filter(id => HMAP[id]);
+const trnTeam = i => i < 3 ? TRN.home : TRN.away;
+const trnSame = l => l.some((x, a) => l.some((y, c) => c !== a && personOf(x) === personOf(y)));   // 同一隊有同一個人（臥龍＋武鄉侯、呂布＋殿堂呂布）
+/** 兩隊各 3 名、六個人不重複、同一隊沒有同一個人。 */
+function trnFix() {
+  const all = trnAll(), used = [];
+  const fix = (l, pref) => {
+    const r = [];
+    const add = id => { if (r.length < 3 && all.includes(id) && !used.includes(id) && !r.some(x => personOf(x) === personOf(id))) { r.push(id); used.push(id); } };
+    (Array.isArray(l) ? l : []).forEach(add); pref.concat(all).forEach(add);
+    return r;
+  };
+  TRN.home = fix(TRN.home, [save.main]); TRN.away = fix(TRN.away, FREE);
+  TRN.foe = Math.max(0, Math.min(3, TRN.foe | 0)); TRN.diff = Math.max(0, Math.min(3, TRN.diff | 0));
+  TRN.own = Math.max(0, Math.min(2, TRN.own | 0)); TRN.gauge = TRN.gauge ? 1 : 0; TRN.slot = Math.max(0, Math.min(5, TRN.slot | 0));
+}
+function openTr() { running = false; paused = false; ended = false; clearMatchRigs(); trnLoad(); trnFix(); show('trScr'); renderTr(); $('trScr').scrollTop = 0; }
+function renderTr() {
+  const all3 = TRN.home.concat(TRN.away);
+  const slot = i => { const id = all3[i]; return `<button class="rkslot trs${i === 0 ? ' main' : ''}${TRN.slot === i ? ' on' : ''}${i >= 3 && TRN.foe === 0 ? ' dim' : ''}" data-trs="${i}"><canvas data-face="${id}" width="8" height="8"></canvas><span>${HMAP[id].name}</span><i>${i === 0 ? '你操作' : i < 3 ? '隊友' : '對手'}</i></button>`; };
+  const ch = (k, list) => list.map((t, v) => `<button class="chip${TRN[k] === v ? ' sel' : ''}" data-trk="${k}" data-trv="${v}">${t}</button>`).join('');
+  $('trTeams').innerHTML = `<div class="gthd"><h3>上場武將</h3><button class="sbtn sec" id="trFlip">兩隊互換</button><button class="sbtn big" id="trGo">開始訓練</button></div>
+    <div class="trvs"><div class="rklu">${[0, 1, 2].map(slot).join('')}</div><b>VS</b><div class="rklu">${[3, 4, 5].map(slot).join('')}</div></div>
+    <div class="hint">先點上面一格，再從下面挑武將換上去；挑已經上場的人就兩格互換。第一格是你操作的。${TRN.foe === 0 ? '對手選「沒人」時，對面三人會站到中線外。' : ''}</div>`;
+  $('trOpts').innerHTML = `<div class="trrow"><span>對手</span><span class="row">${ch('foe', TRN_FOE)}</span></div><div class="hint">${TRN_FOE_TX[TRN.foe]}</div>
+    ${TRN.foe === 3 ? `<div class="trrow"><span>難度</span><span class="row">${ch('diff', TRN_DN)}</span></div>` : ''}
+    <div class="trrow"><span>養成</span><span class="row">${ch('own', ['試玩規格', '我的養成', '滿配'])}</span></div>
+    <div class="hint">${TRN.own === 2 ? '每名武將都是 Lv30、技能 5 級（技能卡效果全開）、傳奇 6 星，被動全部解鎖、動作技全部帶上場（業火爆發 3 級），沒有潛能。' : TRN.own ? '照你練的等級、技能、帶上場的動作技和潛能；還沒擁有的武將照試玩規格。' : '每名武將都是 Lv15、技能 3 級、傳奇 3 星，動作技全部帶上場（業火爆發 3 級），沒有潛能。'}</div>
+    <div class="trrow"><span>氣勢</span><span class="row">${ch('gauge', ['照常累積', '無限'])}</span></div>`;
+  const tag = id => { const k = all3.indexOf(id); return k >= 0 ? `<em class="trk">${k === 0 ? '你' : k < 3 ? '隊友' : '對手'}</em>` : owned(id) ? '' : '<em>未擁有</em>'; };
+  const grp = (t, l) => `<h3>${t}</h3><div class="nheroes">${l.map(id => `<button class="htab trh${all3.includes(id) ? ' sel' : ''}" data-trh="${id}"><canvas data-face="${id}" width="8" height="8"></canvas><span>${HMAP[id].name}</span>${tag(id)}</button>`).join('')}</div>`;
+  $('trPick').innerHTML = grp('免費武將', FREE.filter(id => HMAP[id])) + grp('傳奇武將', LEGEND.filter(id => HMAP[id]));
+  document.querySelectorAll('#trScr canvas[data-face]').forEach(cv => faceTo(cv, cv.dataset.face));
+  const on = (sel, fn) => document.querySelectorAll('#trScr ' + sel).forEach(b => b.addEventListener('click', () => fn(b)));
+  on('[data-trs]', b => { TRN.slot = +b.dataset.trs; renderTr(); });
+  on('[data-trk]', b => { TRN[b.dataset.trk] = +b.dataset.trv; trnSave(); renderTr(); });
+  on('[data-trh]', b => trnPut(b.dataset.trh));
+  on('#trFlip', () => { const h = TRN.home; TRN.home = TRN.away; TRN.away = h; trnSave(); renderTr(); });
+  on('#trGo', () => trnGo());
+}
+/** 把武將放到選中的那一格；他已經在別格就兩格互換。 */
+function trnPut(id) {
+  const i = TRN.slot, T = trnTeam(i), old = T[i % 3];
+  if (old === id) return;
+  const keep = [TRN.home.slice(), TRN.away.slice()], j = TRN.home.concat(TRN.away).indexOf(id);
+  if (j >= 0) trnTeam(j)[j % 3] = old;
+  T[i % 3] = id;
+  if (trnSame(TRN.home) || trnSame(TRN.away)) { TRN.home = keep[0]; TRN.away = keep[1]; ltoast(`${HMAP[id].name}和同隊的人是同一個人，不能同隊`); return; }
+  trnSave(); renderTr();
+}
+function trnGo() {
+  trnFix(); trnSave(); TRN.used = {}; TRN.lk = '';
+  startMatch({ home: TRN.home.slice(), away: TRN.away.slice(), drill: { foe: TRN.foe, diff: TRN.diff, own: TRN.own, gauge: TRN.gauge } });
+}
+/** 交給核心的養成字串：等級|技能=等級|動作技|星|業火爆發|1＝動作技全帶。own：0 試玩規格、1 我的養成（有這名武將才照存檔）、2 滿配。 */
+function trnSlot(id, own) {
+  if (own === 1 && owned(id)) return slotStr(id);
+  if (own === 2) return `30|${HMAP[id].skills.map(s => s[3] + '=5').join(',')}||${LEGEND.includes(id) ? 6 : 1}|${id === 'qikai' ? 3 : 0}|1`;   // 滿配：滿等、技能卡全開、傳奇 6 星
+  return `15|${HMAP[id].skills.map(s => s[3] + '=3').join(',')}||${LEGEND.includes(id) ? 3 : 1}|${id === 'qikai' ? 3 : 0}|1`;
+}
+/** 招式清單：必殺、招牌、動作技、被動；on＝這場有帶上場（被動＝已經解鎖）；c＝要自己按出來的（算進度）。 */
+function trnList() {
+  const me = myP(); if (!me || !HMAP[me.h]) return [];
+  const sks = me.sks || null, k = me.h + '|' + (sks ? sks.join(',') : '');
+  if (TRN.lk === k) return TRN.L;
+  const ord = { ULTIMATE: 0, SIGNATURE: 1, ACTION: 2, PASSIVE: 3 };
+  TRN.lk = k;
+  TRN.L = HMAP[me.h].skills.slice().sort((a, b) => ord[a[0]] - ord[b[0]]).map(sd => ({ sd, on: !sks || sks.includes(sd[3]), c: sd[0] !== 'PASSIVE', man: TRN_MAN.has(sd[3]) }));
+  return TRN.L;
+}
+function trnProg() { const c = trnList().filter(x => x.c && x.on); return [c.filter(x => TRN.used[x.sd[3]]).length, c.length]; }
+/** 比賽事件：自己用出招式就打勾（必殺看 ULT_START、招牌看 SIG；所有招式也看跳字、事件文字有沒有招名）。 */
+function trnEv(type, a, b, n, text, s) {
+  if (a !== s.me || !s.p[a]) return;
+  const L = trnList(); let hit = null;
+  if (type === 'ULT_START') hit = L.find(x => x.sd[0] === 'ULTIMATE');
+  else if (type === 'SIG') hit = L.find(x => x.sd[0] === 'SIGNATURE');
+  else if (text) {
+    const t = String(text).replace(/[！!？?。，、「」『』…\s]/g, '');
+    if (t.length >= 2) hit = L.find(x => t.includes(x.sd[1]) || (t.length >= 3 && x.sd[1].includes(t)));   // 傳奇的必殺多半走自己的事件，跳字是招名
+  }
+  if (!hit || TRN.used[hit.sd[3]]) return;
+  TRN.used[hit.sd[3]] = 1;
+  const [d, all] = trnProg();
+  toast(hit.c ? `✓ ${hit.sd[1]}（${d}／${all}）` : `✓ ${hit.sd[1]}（被動）`, 'big');
+  if (hit.c && all && d === all) toast('這名武將的招式全部用過一次了！', 'big');
+}
+/** 比賽畫面右上角的訓練面板（每格叫；字有變才改）。 */
+function trnHud(s) {
+  const el = $('trHud'), hd = $('hud');
+  if (hd.classList.contains('drill') !== !!mcfg.drill) hd.classList.toggle('drill', !!mcfg.drill);   // 訓練場：右上的武將專屬面板往下移，讓出訓練面板
+  if (!mcfg.drill || !s) { if (!el.hidden) el.hidden = true; return; }
+  if (!el.firstChild) {
+    el.innerHTML = ['gauge', 'fill', 'cool', 'swap', 'foe', 'list'].map(k => `<button class="trb" tabindex="-1" data-tr="${k}"></button>`).join('');
+    el.querySelectorAll('[data-tr]').forEach(b => { b.addEventListener('pointerdown', e => e.stopPropagation()); b.addEventListener('click', () => { b.blur(); trnBtn(b.dataset.tr); }); });
+  }
+  el.hidden = false;
+  const dr = s.dr || [0, TRN.foe, TRN.gauge], [d, all] = trnProg();
+  const tx = { gauge: dr[2] ? '氣勢 ∞' : '氣勢 照常', fill: '填滿能量', cool: '冷卻歸零', swap: dr[0] ? '換我進攻' : '換我防守', foe: '對手：' + TRN_FOE[dr[1]], list: `招式 ${d}／${all}` };
+  for (const b of el.children) { const k = b.dataset.tr; if (b.textContent !== tx[k]) b.textContent = tx[k]; b.classList.toggle('on', k === 'gauge' ? !!dr[2] : k === 'list' && all > 0 && d === all); }
+}
+function trnBtn(k) {
+  if (!running || ended || !mcfg.drill || !cur) return;
+  const dr = cur.dr || [0, TRN.foe, TRN.gauge];
+  if (k === 'gauge') { TRN.gauge = dr[2] ? 0 : 1; trnSave(); LT.drillOp(0, TRN.gauge, 0); toast(TRN.gauge ? '氣勢無限：必殺隨時能開' : '氣勢改回照常累積'); }
+  else if (k === 'fill') { LT.drillOp(3, 0, 0); toast('氣勢和武將專屬能量都填滿了', 'big'); }
+  else if (k === 'cool') { LT.drillOp(4, 0, 0); toast('冷卻全部好了', 'big'); }
+  else if (k === 'swap') { if (cur.ph !== 'LIVE' && cur.ph !== 'DEAD') { toast('必殺演完再換'); return; } LT.drillOp(2, 0, 0); toast(dr[0] ? '換你進攻' : `換你防守${dr[1] === 0 ? '（對手改成陪練）' : ''}`); }
+  else if (k === 'foe') { let v = (dr[1] + 1) % 4; if (v === 0 && dr[0] === 1) v = 1; TRN.foe = v; trnSave(); LT.drillOp(1, v, 0); toast('對手改成' + TRN_FOE[v] + '：' + TRN_FOE_TX[v]); }
+  else if (k === 'list') trnShowList();
+}
+/** 招式清單（打開時比賽暫停）。點一列可以自己打勾或取消（判斷不了的招式就靠這個）。 */
+function trnShowList() {
+  const me = myP(); if (!me) return;
+  const L = trnList(), [d, all] = trnProg();
+  paused = true; resetInput();
+  const row = x => {
+    const sd = x.sd, ok = TRN.used[sd[3]];
+    const why = !x.on ? (sd[0] === 'ACTION' ? '・這場沒帶上場' : '・還沒解鎖') : x.man ? '・遊戲判斷不了，用了點一下打勾' : '';
+    return `<div class="trsk${ok ? ' ok' : ''}${x.on ? '' : ' off'}" data-trm="${sd[3]}"><i>${ok ? '✓' : x.c ? '○' : '・'}</i><div><b>${sd[1]}</b><em>${SKIND[sd[0]] || ''}${why}${sd[7] > 0 ? `・冷卻 ${sd[7]} 秒` : ''}</em><small>${sd[2]}</small></div></div>`;
+  };
+  modal(`<h2>${HMAP[me.h].name}的招式（${d}／${all}）</h2><div class="trsks">${L.map(row).join('')}</div><div class="hint">用出來一次就自動打勾；點一列可以自己打勾或取消。被動不用按，條件到了自己發動。</div>`,
+    [['重新計算', () => { TRN.used = {}; paused = false; }, true], ['繼續練', () => { paused = false; }]]);
+  const sc = document.querySelector('#modalBox .trsks'), top = trnShowList.top || 0; trnShowList.top = 0; if (sc) sc.scrollTop = top;
+  document.querySelectorAll('#modalBox [data-trm]').forEach(r => r.addEventListener('click', () => { const k = r.dataset.trm; if (TRN.used[k]) delete TRN.used[k]; else TRN.used[k] = 1; trnShowList.top = sc ? sc.scrollTop : 0; trnShowList(); }));
+}
 let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);
@@ -15808,6 +15994,7 @@ const GLYPH = {
 };
 const ICO = {
   gate: '<path d="M6 24h36v19H6z" class="fa"/><path d="M6 43V24h36v19M6 24v-5h5v5M17 24v-5h5v5M26 24v-5h5v5M37 24v-5h5v5M17 43v-7a7 7 0 0114 0v7"/><path class="t" d="M24 19V4l12 3.500L24 11"/><circle cx="24" cy="36" r="1.600" class="f"/>',
+  train: '<path d="M24 6l12 32H12z" class="fa"/><path d="M24 6l12 32H12z"/><path class="t" d="M18.5 22h11M16 30h16"/><path d="M6 41h36"/>',
   duel: '<path d="M12 21c0-9 5-16 12-16s12 7 12 16c0 12-4 22-12 22S12 33 12 21z" class="fa"/><path d="M12 21c0-9 5-16 12-16s12 7 12 16c0 12-4 22-12 22S12 33 12 21z"/><path d="M9 17c8-4 22-4 30 0" /><path d="M14 30c3-4 7-3 10 0 3-3 7-4 10 0M18 23v1M30 23v1"/><circle cx="20" cy="11" r="1.6" class="f"/><circle cx="28" cy="10" r="1.6" class="f"/>',
   nian: '<path d="M24 4v5"/><ellipse cx="24" cy="24" rx="14" ry="13"/><path d="M17 11h14M17 37h14M24 11v26M15 16c-3 5-3 11 0 16M33 16c3 5 3 11 0 16"/><path d="M21 37l-1 7M24 37v8M27 37l1 7"/>',
   shoot: '<ellipse cx="34" cy="11" rx="9" ry="3"/><path class="t" d="M26 12l3 9h10l3-9M31.5 12.5l.8 8.5M36.5 12.5l-.8 8.5"/><path class="t" d="M17 26C16 15 21 9 27 9" stroke-dasharray="2.5 4"/>' + ballSvg(14, 35, 8),
@@ -16028,6 +16215,7 @@ function loadSave() {
       if (!s.dcGift) { s.dcGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.welcome) s.dcNew = true; }   // 12/19 虎符商店新上架傳奇「閉月・貂蟬」：送奪寶券
       if (!s.fxGift) { s.fxGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.welcome) s.fxNew = true; }   // 12/20 虎符商店新上架殿堂「三英戰呂布」：送奪寶券
       if (!s.xyGift) { s.xyGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.welcome) s.xyNew = true; }   // 12/21 虎符商店新上架傳奇「虎步關右・夏侯淵」：送奪寶券
+      if (!s.trSeen) { s.trSeen = 1; if (!s.welcome) s.trNew = true; }   // 12/21 新模式「訓練場」：上線公告一次（沒有獎勵，不送東西）
       if (!s.kfGift) { s.kfGift = 1; s.tkt = (s.tkt || 0) + TG_GIFT; if (!s.welcome) s.kfNew = true; }   // 12/17 虎符商店新上架神殿「逐日・夸父」：送奪寶券
       if (!s.zcGift) { s.zcGift = 1; s.tok = (s.tok || 0) + 10; if (!s.welcome) s.zcNew = true; }   // 限定招募新池「擲杯戲曹」（左慈，第一位招募得到的神殿武將）：送 10 張招募令
       qkInit(s);   // 限時聯動・器鎧廚俠：上架禮、活動結束換回招募令
@@ -16657,6 +16845,15 @@ function openLobby() {
       + `跟<b>曹操、曹仁</b>同隊有「曹氏宗親・妙才」、跟<b>張郃</b>同隊有「漢中督軍」。小心對面的<b>黃忠</b>（「定軍山」）：奔襲中被他抄到、蓋到＝<b>斬夏侯</b>，令旗當場折斷。<br>`
       + `過關斬將也多了第三場關主戰「<b>夜燒鹿角</b>」：快攻得分燒掉守將籃框四周的鹿角，四道燒光，夏侯淵就得親自去修。<br>`
       + `在<b>虎符商店</b>換：${xy.join} 虎符入隊、每升一星 ${xy.star}。上架紀念已送 <b>奪寶券 ${TG_GIFT} 張</b>。</div>`, [['去虎符商店', () => { hgMode = 1; show('hgacha'); renderHGacha(); }], ['好', null, true]]);
+    return;
+  }
+  if (save.trNew && !save.welcome) {
+    delete save.trNew; persist();
+    modal(`<h2>新模式：訓練場</h2><div class="sum">大廳左邊「<b>訓練場</b>」：隨便挑武將來試招，<b>還沒擁有的傳奇也能選</b>。<br>`
+      + `・自己選雙方 6 名武將；對手可以選<b>沒人、木樁、陪練</b>（會跑位但不抄不蓋）或正常<b>人機</b>。<br>`
+      + `・養成選<b>試玩規格</b>（Lv15、技能 3 級、傳奇 3 星）、<b>我的養成</b>或<b>滿配</b>（滿等、技能卡全開、6 星）。<br>`
+      + `・比賽中右上角：<b>氣勢無限、填滿能量、冷卻歸零、攻守交換、換對手</b>，還有<b>招式清單</b>，用出來一次就打勾。<br>`
+      + `・不計時、不會結束，也<b>沒有任何獎勵</b>。</div>`, [['之後再說', null, true], ['去訓練場', () => { openTr(); }]]);
     return;
   }
   if (save.kfNew && !save.welcome) {
@@ -18964,6 +19161,7 @@ document.querySelectorAll('.side[data-go]').forEach(b => b.addEventListener('cli
   else if (g === 'nian') openNian();
   else if (g === 'duel') openDq();
   else if (g === 'gate') openGt();
+  else if (g === 'train') openTr();
   else if (g === 'rank') openRank();
   else if (g === 'net') openNet();
   else show('helpScr');
@@ -19068,7 +19266,7 @@ function bbTell() {
 
 // ───────── 新版本提示：GitHub Pages 讓手機把頁面留 10 分鐘，遊戲開著也不會自己換新 ─────────
 // deploy.ps1 每次發布把 PAGE_V 和 ver.txt 寫成同一個發布編號（14 位數）；手機定時抓 ver.txt（只有十幾個字），比較新就在大廳問要不要更新
-const PAGE_V = '20261221041533';
+const PAGE_V = '20261221075058';
 let vcNew = '', vcAt = 0, vcAskAt = 0;
 async function vcCheck() {
   if (PAGE_V === '0' || location.protocol === 'file:') return;
