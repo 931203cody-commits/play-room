@@ -1003,6 +1003,7 @@ body.gtcd #hud{visibility:hidden}
       <div class="optrow"><span>必殺特寫</span><span id="cines" class="row"></span></div>
       <div class="optrow"><span>震動</span><span id="vibs" class="row"></span></div>
       <div class="optrow"><span>音效</span><span id="snds" class="row"></span></div>
+      <div class="optrow"><span>音樂</span><span id="bgms" class="row"></span></div>
       <div class="optrow"><span>兌換碼</span><span class="row"><button class="chip" id="rdBtn">輸入</button></span></div>
     </div>
     <button class="lb-go" id="goBtn"><span class="t1">開始比賽</span><span class="t2" id="goSub">3 對 3・人機對戰</span></button>
@@ -6718,6 +6719,7 @@ function show(which) {
   if (which === 'hud') $('hud').hidden = false;
   else if (which === 'pause') { $('hud').hidden = false; $('pauseScr').hidden = false; }
   else $(which).hidden = false;
+  bgmScreen(which);   // 大廳音樂：比賽、暫停、結算畫面停，其他選單畫面播
 }
 
 // ───────── 操作 ─────────
@@ -7689,6 +7691,23 @@ const SFX = (() => {
   };
 })();
 ['pointerdown', 'touchend', 'keydown'].forEach(t => document.addEventListener(t, () => SFX.unlock(), true));
+
+// ───────── 大廳音樂：籃壇三國主題曲・饒舌版（觀眾跟喊 B 版；電腦上用 ACE-Step 產生，MIT 授權，歌詞自己寫的） ─────────
+// 只在大廳和選單畫面播，比賽、暫停、結算畫面停；切到背景也停。用 <audio> 邊下載邊播（約 1.9 MB），第一次點畫面之後才開始下載。
+// 手機要在點擊裡才能開始播：每次點擊都再試一次（已經在播就什麼都不做），touchend 才算數、pointerdown 不算。
+var bgmEl, bgmWant, bgmTap;   // 用 var 不給初值：show() 比這裡早被呼叫也不會出錯或被重設
+function bgmOn() { return save.bgm !== 0; }
+function bgmSync() {
+  try {
+    if (bgmWant && bgmTap && bgmOn() && !document.hidden) {
+      if (!bgmEl) { bgmEl = new Audio('bgm/lobby.m4a'); bgmEl.loop = true; bgmEl.volume = 0.35; }
+      if (bgmEl.paused) { const p = bgmEl.play(); if (p && p.catch) p.catch(() => {}); }
+    } else if (bgmEl && !bgmEl.paused) bgmEl.pause();
+  } catch (_) {}
+}
+function bgmScreen(which) { bgmWant = !['hud', 'pause', 'endScr'].includes(which); bgmSync(); }
+['pointerdown', 'touchend', 'keydown'].forEach(t => document.addEventListener(t, () => { bgmTap = true; bgmSync(); }, true));
+document.addEventListener('visibilitychange', bgmSync);
 function handleEvents(s) {
   slideTeleports(s);
   SFX.step(prev, s);
@@ -16385,7 +16404,7 @@ function chips(el, list, key) {
   el.innerHTML = '';
   list.forEach(([v, t]) => {
     const c = document.createElement('button'); c.className = 'chip' + (save[key] === v ? ' sel' : ''); c.textContent = t;
-    c.addEventListener('click', () => { save[key] = v; if (key === 'gfx') delete save.gfxLo; if (key === 'vib' && v) vib(VIB.test, 9); if (key === 'snd' && v) SFX.test(v === 2); persist(); renderLobby(); });
+    c.addEventListener('click', () => { save[key] = v; if (key === 'gfx') delete save.gfxLo; if (key === 'vib' && v) vib(VIB.test, 9); if (key === 'snd' && v) SFX.test(v === 2); if (key === 'bgm') bgmSync(); persist(); renderLobby(); });
     el.appendChild(c);
   });
 }
@@ -16965,6 +16984,8 @@ function renderLobby() {
   else $('vibs').innerHTML = '<span class="vibNo">這台裝置的瀏覽器不支援</span>';
   if (save.snd == null) save.snd = 2;
   chips($('snds'), [[2, '開'], [1, '無觀眾'], [0, '關']], 'snd');   // 2 全開、1 只關觀眾（進球歡呼、火鍋「喔～」）、0 全關；選開的時候試放一聲
+  if (save.bgm == null) save.bgm = 1;
+  chips($('bgms'), [[1, '開'], [0, '關']], 'bgm');   // 大廳音樂（主題曲饒舌版），比賽中本來就不播
   $('goSub').textContent = `3 對 3・人機對戰・${['新兵', '校尉', '將軍', '霸王'][save.diff]}`;
   curPills(); ensureLobbyRig();
 }
@@ -19266,7 +19287,7 @@ function bbTell() {
 
 // ───────── 新版本提示：GitHub Pages 讓手機把頁面留 10 分鐘，遊戲開著也不會自己換新 ─────────
 // deploy.ps1 每次發布把 PAGE_V 和 ver.txt 寫成同一個發布編號（14 位數）；手機定時抓 ver.txt（只有十幾個字），比較新就在大廳問要不要更新
-const PAGE_V = '20261221075058';
+const PAGE_V = '20261223184425';
 let vcNew = '', vcAt = 0, vcAskAt = 0;
 async function vcCheck() {
   if (PAGE_V === '0' || location.protocol === 'file:') return;
