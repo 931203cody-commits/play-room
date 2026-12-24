@@ -6705,7 +6705,7 @@ function enterHud(tags) {
   $('meHero').textContent = me.name; $('meRole').textContent = me.title + '・' + (POS[me.pos] || '');
   const sig = me.skills.find(s => s[0] === 'SIGNATURE'), ult = me.skills.find(s => s[0] === 'ULTIMATE');
   $('sigNm').textContent = sig ? sig[1] : ''; $('ultNm').textContent = ult ? ult[1] : '';
-  sigBase = hudCache.sigNm = sig ? sig[1] : ''; ultBase = ult ? ult[1] : ''; lgReset(); SFX.reset();
+  sigBase = hudCache.sigNm = sig ? sig[1] : ''; ultBase = ult ? ult[1] : ''; lgReset(); SFX.reset(); mbReset();
   $('sigIc').innerHTML = ico('sig'); $('crossIc').innerHTML = ico('cross'); $('pauseIc').innerHTML = ico('pause');
   faceTo($('ultPf'), myHero); hudCache.pf = myHero;
   Object.assign(camS, { x: 0, y: 6.8, z: 17.5, tx: 0, ty: 0.9, tz: 4.2, fov: 45 });
@@ -7683,7 +7683,7 @@ const SFX = (() => {
     return 0.88 + (((h % 9) + 9) % 9) * 0.035;
   }
   return {
-    unlock, reset, step, crowd, play,
+    unlock, reset, step, crowd, play, ctx,
     ready: () => state === 2 && sfxOn(),
     test: (withCrowd) => { unlock(); setTimeout(() => { play('net', 0.7, 1); if (withCrowd) later(0.15, () => { crowdUntil = 0; crowd('crowd_clap', 1, 0.4); }); }, state === 2 ? 0 : 600); },
     stat: () => ({ state, ok: nOk, all: nAll, ctx: ac ? ac.state : 'none', cnt: Object.assign({}, cnt) }),
@@ -7695,22 +7695,79 @@ const SFX = (() => {
 // ───────── 大廳音樂：籃壇三國主題曲・饒舌版（觀眾跟喊 B 版；電腦上用 ACE-Step 產生，MIT 授權，歌詞自己寫的） ─────────
 // 只在大廳和選單畫面播，比賽、暫停、結算畫面停；切到背景也停。用 <audio> 邊下載邊播（約 1.9 MB），第一次點畫面之後才開始下載。
 // 手機要在點擊裡才能開始播：每次點擊都再試一次（已經在播就什麼都不做），touchend 才算數、pointerdown 不算。
+// 音量先壓在檔案裡（原曲的 0.35 倍）：iPhone 不讓網頁調 <audio> 的音量，寫 volume 沒有用。
 var bgmEl, bgmWant, bgmTap;   // 用 var 不給初值：show() 比這裡早被呼叫也不會出錯或被重設
 function bgmOn() { return save.bgm !== 0; }
 function bgmSync() {
   try {
     if (bgmWant && bgmTap && bgmOn() && !document.hidden) {
-      if (!bgmEl) { bgmEl = new Audio('bgm/lobby.m4a'); bgmEl.loop = true; bgmEl.volume = 0.35; }
+      if (!bgmEl) { bgmEl = new Audio('bgm/lobby.m4a?v=2'); bgmEl.loop = true; }
       if (bgmEl.paused) { const p = bgmEl.play(); if (p && p.catch) p.catch(() => {}); }
     } else if (bgmEl && !bgmEl.paused) bgmEl.pause();
   } catch (_) {}
 }
-function bgmScreen(which) { bgmWant = !['hud', 'pause', 'endScr'].includes(which); bgmSync(); }
-['pointerdown', 'touchend', 'keydown'].forEach(t => document.addEventListener(t, () => { bgmTap = true; bgmSync(); }, true));
-document.addEventListener('visibilitychange', bgmSync);
+function bgmScreen(which) {
+  bgmWant = !['hud', 'pause', 'endScr'].includes(which); bgmSync();
+  mbHud = which === 'hud'; if (!mbHud) mbStop(0.25);
+}
+['pointerdown', 'touchend', 'keydown'].forEach(t => document.addEventListener(t, () => { bgmTap = true; bgmSync(); mbUnlock(); }, true));
+document.addEventListener('visibilitychange', () => { bgmSync(); if (document.hidden) mbStop(0.1); });
+
+// ───────── 比賽音樂：兩首沒有人聲的伴奏（一樣是 ACE-Step 產生）。match＝一般時段、clutch＝最後 30 秒、延長賽、驟死賽 ─────────
+// 用音效那個音訊播，循環接點才不會頓（<audio> 的 loop 在手機上會空一下）。檔案頭尾各多包 0.15 秒循環的內容，解碼時前面多一點空白也接得起來。
+// 比賽每一格呼叫 mbStep：決定放哪首、特寫時壓低。暫停、離開、切到背景就停，回來從停的地方接著放。只在自己這台播，不影響比賽。
+var mbHud, mbNow;   // mbHud：現在是比賽畫面；mbNow：正在播的 { k 哪首, src, g, t0, off, duck }。不給初值，理由同 bgmEl
+var MB_PAD = 0.15, MB_T = { match: { len: 91.9149, vol: 0.22, pos: 0 }, clutch: { len: 20.5714, vol: 0.17, pos: 0 } };
+function mbOn() { return save.bgm == null || save.bgm === 1; }   // 1 開、2 只有大廳、0 關
+function mbUnlock() { try { if (mbOn()) { const c = SFX.ctx(); if (c && c.state !== 'running') c.resume(); } } catch (_) {} }
+async function mbLoad(k) {
+  const q = MB_T[k]; if (q.buf || q.busy || performance.now() < (q.retry || 0)) return;
+  q.busy = true;
+  try {
+    const r = await fetch('bgm/' + k + '.m4a'); if (!r.ok) throw new Error(r.status);
+    const ab = await r.arrayBuffer(), O = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    const dec = (c, b) => new Promise((ok, no) => { const p = c.decodeAudioData(b, ok, no); if (p && p.then) p.then(ok, no); });
+    try { q.buf = await dec(new O(2, 1, 32000), ab.slice(0)); } catch (_) { q.buf = await dec(SFX.ctx(), ab); }   // 解成 32 kHz，少佔三分之一記憶體
+  } catch (_) { q.retry = performance.now() + 15000; }   // 沒抓到：15 秒後再試，比賽照打
+  q.busy = false;
+}
+function mbStop(fade) {
+  const n = mbNow; if (!n) return;
+  mbNow = null;
+  try {
+    const t = SFX.ctx().currentTime, q = MB_T[n.k];
+    q.pos = (n.off + Math.max(0, t - n.t0)) % q.len;
+    n.g.gain.cancelScheduledValues(t); n.g.gain.setTargetAtTime(0, t, fade / 3); n.src.stop(t + fade * 1.5);
+  } catch (_) {}
+}
+function mbPlay(k, duck) {
+  const q = MB_T[k], c = SFX.ctx();
+  if (!q.buf) { mbLoad(k); return; }   // 還沒載好：原本那首先繼續放
+  mbStop(0.3);
+  const src = c.createBufferSource(), g = c.createGain(), t = c.currentTime;
+  src.buffer = q.buf; src.loop = true; src.loopStart = MB_PAD; src.loopEnd = MB_PAD + q.len;
+  g.gain.value = 0; g.gain.setTargetAtTime(q.vol * (duck ? 0.3 : 1), t, k === 'clutch' ? 0.05 : 0.2);
+  src.connect(g); g.connect(c.destination); src.start(t, MB_PAD + q.pos);
+  mbNow = { k, src, g, t0: t, off: q.pos, duck };
+}
+function mbReset() { mbStop(0.2); MB_T.match.pos = MB_T.clutch.pos = 0; }
+function mbStep(s) {
+  try {
+    if (s.ph === 'END') { mbStop(0.9); return; }
+    if (!mbHud || !mbOn() || document.hidden) { mbStop(0.25); return; }
+    const c = SFX.ctx(); if (!c || c.state !== 'running') return;
+    const timed = !mcfg.drill;   // 訓練場不計時，一直放一般時段那首
+    if (timed && s.clk < 1200) mbLoad('clutch');   // 剩 1 分鐘先下載
+    const k = timed && (s.clk <= 600 || s.ot || s.sd) ? 'clutch' : 'match';
+    const duck = s.ph === 'CINE' || !!s.cine || !!(ultCam && ultCam.until > performance.now());   // 必殺、特寫：壓到三成
+    if (!mbNow || mbNow.k !== k) mbPlay(k, duck);
+    if (mbNow && mbNow.duck !== duck) { mbNow.duck = duck; mbNow.g.gain.setTargetAtTime(MB_T[mbNow.k].vol * (duck ? 0.3 : 1), c.currentTime, duck ? 0.06 : 0.35); }
+  } catch (_) {}
+}
 function handleEvents(s) {
   slideTeleports(s);
   SFX.step(prev, s);
+  mbStep(s);
   for (const [type, a, b, n, text] of s.ev) {
     if (mcfg.drill) trnEv(type, a, b, n, text, s);   // 訓練場：招式清單打勾
     if (type === 'POP') { spawnPop(a, b, n, text); continue; }
@@ -16985,7 +17042,7 @@ function renderLobby() {
   if (save.snd == null) save.snd = 2;
   chips($('snds'), [[2, '開'], [1, '無觀眾'], [0, '關']], 'snd');   // 2 全開、1 只關觀眾（進球歡呼、火鍋「喔～」）、0 全關；選開的時候試放一聲
   if (save.bgm == null) save.bgm = 1;
-  chips($('bgms'), [[1, '開'], [0, '關']], 'bgm');   // 大廳音樂（主題曲饒舌版），比賽中本來就不播
+  chips($('bgms'), [[1, '開'], [2, '只有大廳'], [0, '關']], 'bgm');   // 1 大廳主題曲＋比賽伴奏、2 比賽中不播、0 全關
   $('goSub').textContent = `3 對 3・人機對戰・${['新兵', '校尉', '將軍', '霸王'][save.diff]}`;
   curPills(); ensureLobbyRig();
 }
@@ -19201,7 +19258,7 @@ $('g1').addEventListener('click', () => doGacha(1));
 $('g10').addEventListener('click', () => doGacha(10));
 
 // ───────── 開始 ─────────
-window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, get ultCam() { return ultCam; }, set ultCam(v) { ultCam = v; }, hold: false, dqT: null, get dqc() { return DQC; }, endNow(win) { cur.ph = 'END'; cur.win = win ? myTm(cur) : 1 - myTm(cur); ended = true; endAt = 0; }, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, scr(x, y, z) { const v = new THREE.Vector3(x, y, z).project(camera); return [Math.round((v.x + 1) / 2 * innerWidth), Math.round((1 - v.y) / 2 * innerHeight)]; }, get save() { return save; }, inp, joy, vibEvent, SFX, HFX, stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate, startMatch, get HMAP() { return HMAP; }, nn: { openNian, nnStart, renderNian, nnInit, nnLobbyUi, nnOn, nnPre, nnShop, nnTeams, nnSlot, nnS, nnBuy, nnDraw, nnOpen, ensureLobbyRig, get ri() { return renderer.info.render; }, get lobbyRig() { return lobbyRig; } } };   // nn＝測試年獸來襲用
+window.LTDBG = { get cur() { return cur; }, get ls() { const L = LSG; return L ? { k: L.k, D: L.D, waits: L.waits, waitMs: Math.round(L.waitMs), done: L.done, top: L.top, secs: Math.round((performance.now() - L.t0) / 100) / 10 } : null; }, get net() { return NET; }, get running() { return running; }, get ultCam() { return ultCam; }, set ultCam(v) { ultCam = v; }, hold: false, dqT: null, get dqc() { return DQC; }, endNow(win) { cur.ph = 'END'; cur.win = win ? myTm(cur) : 1 - myTm(cur); ended = true; endAt = 0; }, get rigs() { return rigs; }, get prev() { return prev; }, get cam() { return { pos: camera.position.toArray(), fov: camera.fov, camS }; }, scr(x, y, z) { const v = new THREE.Vector3(x, y, z).project(camera); return [Math.round((v.x + 1) / 2 * innerWidth), Math.round((1 - v.y) / 2 * innerHeight)]; }, get save() { return save; }, inp, joy, vibEvent, SFX, HFX, mb: () => ({ now: mbNow ? mbNow.k : '', duck: !!(mbNow && mbNow.duck), gain: mbNow ? mbNow.g.gain.value : 0, off: mbNow ? mbNow.off : -1, bufs: Object.keys(MB_T).filter(k => MB_T[k].buf), pos: [MB_T.match.pos, MB_T.clutch.pos], lobby: !!(bgmEl && !bgmEl.paused) }), stepOnce, setup, grantRewards, drawTraits, heroBonus, potStr, power, openLobby, openPot, slotStr, aiSlotStr, hs, feedHero, upSkill, skBlock, equipped, baseStats, ico, ICOL, BOOK, itemAttrs, itemLabel, upItem, salvage, item, freeItems, renderPot, openPot, get NET() { return NET; }, get netUid() { return netUid; }, get mcfg() { return mcfg; }, openNet, netStart, netJoin, netCreate, startMatch, get HMAP() { return HMAP; }, nn: { openNian, nnStart, renderNian, nnInit, nnLobbyUi, nnOn, nnPre, nnShop, nnTeams, nnSlot, nnS, nnBuy, nnDraw, nnOpen, ensureLobbyRig, get ri() { return renderer.info.render; }, get lobbyRig() { return lobbyRig; } } };   // nn＝測試年獸來襲用
 // ───────── 連線同步計算：跨裝置一致性測試（網址加 ?synctest）─────────
 // 這台裝置用同一份比賽核心把固定的幾場比賽跑一遍，跟電腦上 Java 算出的標準答案（sync-expect.json）逐段比對。
 // 全部一致＝這台裝置跟電腦算得一模一樣，連線時兩邊各自算也不會分岔。不會讀寫存檔。
@@ -19287,7 +19344,7 @@ function bbTell() {
 
 // ───────── 新版本提示：GitHub Pages 讓手機把頁面留 10 分鐘，遊戲開著也不會自己換新 ─────────
 // deploy.ps1 每次發布把 PAGE_V 和 ver.txt 寫成同一個發布編號（14 位數）；手機定時抓 ver.txt（只有十幾個字），比較新就在大廳問要不要更新
-const PAGE_V = '20261223184425';
+const PAGE_V = '20261224060859';
 let vcNew = '', vcAt = 0, vcAskAt = 0;
 async function vcCheck() {
   if (PAGE_V === '0' || location.protocol === 'file:') return;
